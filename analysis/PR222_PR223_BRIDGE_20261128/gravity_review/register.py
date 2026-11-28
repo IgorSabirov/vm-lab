@@ -13,7 +13,8 @@ def stable(obj):
 def main():
     plan=json.loads((P/"REGISTRATION.json").read_text()); main=json.loads((ROOT/MAIN).read_text())
     before=copy.deepcopy(main["results"]); questions=(ROOT/QUESTIONS).read_bytes()
-    assert len(before)==150 and len(json.loads(questions)["questions"])==12
+    question_count=len(json.loads(questions)["questions"])
+    assert len(before)==150 and question_count==14
     source_state=stable(before)
     review={k:copy.deepcopy(v) for k,v in plan.items() if k!="standalone_cards"}
     review["managed_sources"]=[f.relative_to(ROOT).as_posix() for f in sorted(P.rglob("*"))
@@ -53,7 +54,7 @@ def main():
     index=json.loads((ROOT/"analysis/REGISTRY_LINKS/INDEX.json").read_text())
     for row in plan["links"]:
         assert any(e["source"]=="review:"+plan["id"] and e["target"]==row["target"] and e["relation"]==row["relation"] for e in index["edges"])
-    receipt={"status":"PASS","results_preserved":len(before),"questions_preserved":12,
+    receipt={"status":"PASS","results_preserved":len(before),"questions_preserved":question_count,
              "original_result_records_sha256":source_state,"scientific_status_promoted":False,
              "links":len(plan["links"]),"standalone_cards":len(plan["standalone_cards"]),
              "registry_compiler":"tools/registry_links.py"}

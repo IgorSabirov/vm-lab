@@ -100,7 +100,7 @@ jobs:
             core.notice('Published '+commit.data.sha);
             await github.rest.actions.createWorkflowDispatch({...context.repo,workflow_id:'development.yml',ref:branch});
             await core.summary.addHeading('PR224 gravity review')
-              .addRaw('Mathematical checks PASS; registry PASS. Original 150 results and 12 questions preserved. Scientific statuses unchanged.\n')
+              .addRaw('Mathematical checks PASS; registry PASS. Original 150 results and 14 questions preserved. Scientific statuses unchanged.\n')
               .addLink('Published commit',context.serverUrl+'/'+context.repo.owner+'/'+context.repo.repo+'/commit/'+commit.data.sha)
               .addRaw('\nChanged paths: '+changed.length+'. Deleted paths: 0.\n').write();
       - name: Preserve available execution evidence
