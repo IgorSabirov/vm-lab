@@ -12169,6 +12169,38 @@
       ],
       "scientific_status_promoted": false,
       "note": "Явное представление полного регистра и разбор вложения; старые данные и статусы сохранены."
+    },
+    {
+      "id": "PR222_PR223_OBSERVABILITY_20261128",
+      "date": "2026-11-28",
+      "base_commit": "df881f4888b65af16cabaf2f85db6e4809d6062b",
+      "report": "analysis/PR222_PR223_BRIDGE_20261128/README.md",
+      "new_records": [],
+      "linked_results": [
+        "R130",
+        "R132",
+        "R133",
+        "R135",
+        "R139",
+        "R140",
+        "R141",
+        "R142",
+        "R143",
+        "R149",
+        "R150",
+        "R131",
+        "R144",
+        "R146",
+        "R148",
+        "R052",
+        "R053"
+      ],
+      "linked_questions": [
+        "U006",
+        "U010"
+      ],
+      "scientific_status_promoted": false,
+      "note": "Матрица выбранных 11 записей, граничные контроли и воспроизводимые конечные проверки."
     }
   ],
   "lineage_edges": [
@@ -19293,6 +19325,161 @@
         }
       ],
       "excluded_links": []
+    },
+    {
+      "id": "PR222_PR223_OBSERVABILITY_20261128",
+      "title": "#222 ↔ #223. Различимость листа, заряда и локального порта",
+      "status": "FINITE_REGISTER_CHECKS_AND_SCOPED_ANALYTIC_RESULTS",
+      "date": "2026-11-28",
+      "base_commit": "df881f4888b65af16cabaf2f85db6e4809d6062b",
+      "report": "analysis/PR222_PR223_BRIDGE_20261128/README.md",
+      "managed_sources": [
+        "analysis/PR222_PR223_BRIDGE_20261128/ALGEBRA.md",
+        "analysis/PR222_PR223_BRIDGE_20261128/CHECKS.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/CORPUS.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/EVIDENCE.md",
+        "analysis/PR222_PR223_BRIDGE_20261128/MATRIX.md",
+        "analysis/PR222_PR223_BRIDGE_20261128/MEASUREMENT.md",
+        "analysis/PR222_PR223_BRIDGE_20261128/README.md",
+        "analysis/PR222_PR223_BRIDGE_20261128/check.py"
+      ],
+      "links": [
+        {
+          "target": "result:R130",
+          "relation": "operational_requirement",
+          "claim": "Именованный битовый такт и его контактная компрессия заданы на конкретных срезах.",
+          "rationale": "Именованный битовый такт и его контактная компрессия заданы на конкретных срезах.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r130"
+        },
+        {
+          "target": "result:R132",
+          "relation": "operational_requirement",
+          "claim": "Проверены спуск d, ядро W и восстановление амплитуд двумя картами.",
+          "rationale": "Проверены спуск d, ядро W и восстановление амплитуд двумя картами.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r132"
+        },
+        {
+          "target": "result:R133",
+          "relation": "scope_boundary",
+          "claim": "Маркированный перенос на фиксированном носителе ограничивает переход к общему спинору.",
+          "rationale": "Маркированный перенос на фиксированном носителе ограничивает переход к общему спинору.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r133"
+        },
+        {
+          "target": "result:R135",
+          "relation": "scope_boundary",
+          "claim": "Различены отражение, сопряжение и знак ориентационной пробы; однокопийный источник имеет условный нулевой средний контраст.",
+          "rationale": "Различены отражение, сопряжение и знак ориентационной пробы; однокопийный источник имеет условный нулевой средний контраст.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r135"
+        },
+        {
+          "target": "result:R139",
+          "relation": "operational_requirement",
+          "claim": "Материальный репер и позиционное диэдральное действие требуют разных отображений.",
+          "rationale": "Материальный репер и позиционное диэдральное действие требуют разных отображений.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r139"
+        },
+        {
+          "target": "result:R140",
+          "relation": "operational_requirement",
+          "claim": "Проверены секторные суммы, фазовый контрконтроль, запись пути и ранги двух различных опытов.",
+          "rationale": "Проверены секторные суммы, фазовый контрконтроль, запись пути и ранги двух различных опытов.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r140"
+        },
+        {
+          "target": "result:R141",
+          "relation": "operational_requirement",
+          "claim": "Классифицированы заданные генераторы на одночастичном носителе; L даёт дополнительное чтение после W.",
+          "rationale": "Классифицированы заданные генераторы на одночастичном носителе; L даёт дополнительное чтение после W.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r141"
+        },
+        {
+          "target": "result:R142",
+          "relation": "classification_only",
+          "claim": "Вырождения и происхождение инварианта ограничивают смысл термина «партнёр».",
+          "rationale": "Вырождения и происхождение инварианта ограничивают смысл термина «партнёр».",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r142"
+        },
+        {
+          "target": "result:R143",
+          "relation": "scope_boundary",
+          "claim": "Массовые края, хиральные пары и центральная видимость являются отдельными чтениями.",
+          "rationale": "Массовые края, хиральные пары и центральная видимость являются отдельными чтениями.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r143"
+        },
+        {
+          "target": "result:R149",
+          "relation": "operational_requirement",
+          "claim": "Дефект, тёмная мода, голономия и однопортовая неидентифицируемость проверяются разными пробами.",
+          "rationale": "Дефект, тёмная мода, голономия и однопортовая неидентифицируемость проверяются разными пробами.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r149"
+        },
+        {
+          "target": "result:R150",
+          "relation": "scope_boundary",
+          "claim": "Размерный якорь, калибровочные представления и кратности поколений остаются открыты.",
+          "rationale": "Размерный якорь, калибровочные представления и кратности поколений остаются открыты.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#r150"
+        },
+        {
+          "target": "result:R131",
+          "relation": "scope_boundary",
+          "claim": "Гомометрические слова с разной будущей длиной ограничивают вывод из равных пар.",
+          "rationale": "Гомометрические слова с разной будущей длиной ограничивают вывод из равных пар.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#controls"
+        },
+        {
+          "target": "result:R144",
+          "relation": "scope_boundary",
+          "claim": "Усреднение матриц и скалярных определителей даёт разные наблюдаемые.",
+          "rationale": "Усреднение матриц и скалярных определителей даёт разные наблюдаемые.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#controls"
+        },
+        {
+          "target": "result:R146",
+          "relation": "scope_boundary",
+          "claim": "Галуа-действие и естественные редукции двух башен проверены в заданных конвенциях.",
+          "rationale": "Галуа-действие и естественные редукции двух башен проверены в заданных конвенциях.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#controls"
+        },
+        {
+          "target": "result:R148",
+          "relation": "premise_context_not_evidence",
+          "claim": "Золотой сдвиг и контроль усреднения расширяют исходный список спектральной линии.",
+          "rationale": "Золотой сдвиг и контроль усреднения расширяют исходный список спектральной линии.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#controls"
+        },
+        {
+          "target": "result:R052",
+          "relation": "classification_only",
+          "claim": "Внутренняя обнаружимость скрытого различия фиксируется в R052.",
+          "rationale": "Внутренняя обнаружимость скрытого различия фиксируется в R052.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#controls"
+        },
+        {
+          "target": "result:R053",
+          "relation": "classification_only",
+          "claim": "Изменение достаточности описания даёт родственную границу для R052.",
+          "rationale": "Изменение достаточности описания даёт родственную границу для R052.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#controls"
+        },
+        {
+          "target": "question:U006",
+          "relation": "joint_model_requirement",
+          "claim": "Для переноса на физический порт нужны независимый словарь операторов и энергетическая шкала.",
+          "rationale": "Для переноса на физический порт нужны независимый словарь операторов и энергетическая шкала.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#limits"
+        },
+        {
+          "target": "question:U010",
+          "relation": "operational_requirement",
+          "claim": "Ранг чтения зависит от заданного класса состояний, фазовой опоры и детекторов.",
+          "rationale": "Ранг чтения зависит от заданного класса состояний, фазовой опоры и детекторов.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/README.md#limits"
+        }
+      ],
+      "excluded_links": [],
+      "scientific_status_promoted": false
     }
   ],
   "architecture_components": [
