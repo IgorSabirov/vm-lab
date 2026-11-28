@@ -1619,6 +1619,8 @@
 <!-- generated:review-card-result-r047 -->
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#clocks); `clock_comparison`. Сопоставление разных условных конструкций часов. Координатная замена и скалярное поле не тождественны PW-условлению и не строят внутреннего читателя. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
 
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `clock_comparison`. Условные часы Page–Wootters требуют заданных состояния и чтения. Для опыта ОТО задано собственное время нормальной конгруэнции. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
+
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#pw-clock); `clock_comparison`. Согласованная спектральная опора, чтение часов и подготовка остаются входами; общий параметр сам не выводит термодинамическую стрелу. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
 <!-- /generated:review-card-result-r047 -->
 
@@ -1721,6 +1723,8 @@
 
 
 <!-- generated:review-card-result-r052 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#local); `operational_requirement`. Точечная спектральная мера использует веса мод. При общем коротковременном коэффициенте конечновременный возврат различает две проверенные точки. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r052).
+
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#internal-detection); `scope_boundary`. Исправлена прежняя атрибуция R053: исходный результат принадлежит R052; квадратичный член отделён от поздней точной формулы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r052).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `classification_only`. Внутренняя обнаружимость скрытого различия фиксируется в R052. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r052).
@@ -1851,6 +1855,8 @@
 
 
 <!-- generated:review-card-result-r058 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#static); `scope_boundary`. Трёхмерная метрика и положительный лапласиан задают риманов эталон. Лоренцево продолжение проверяется отдельно по G и нулевой свёртке. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
+
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#spectral-scope); `scope_boundary`. Инерция Gram-формы, PSD-метрика отклика и физическая лоренцева метрика не отождествлены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
 <!-- /generated:review-card-result-r058 -->
 
@@ -3985,6 +3991,21 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 | [result:R100](../REGISTRY_LINKS/INDEX.md#result-r100) | [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md) | `joint_model_requirement` | Раздельные удачные описания требуют одного закона для фона, сигналов, часов и возмущений; совместимость не следует из общей терминологии. |
 | [result:R123](../REGISTRY_LINKS/INDEX.md#result-r123) | [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md) | `operational_requirement` | Проверять релятивистский смысл часов, причинный доступ и выбранную фолиацию; готовая FLRW-метрика не устанавливает физическое настоящее. |
 | [result:R129](../REGISTRY_LINKS/INDEX.md#result-r129) | [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md) | `time_scale_analogy` | Общий постоянный множитель всех интенсивностей обеих рук меняет шкалу времени; ёмкость меняет разрешённые переходы. Это формальная аналогия, не космологическое свидетельство. |
+| [result:R047](../REGISTRY_LINKS/INDEX.md#result-r047) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `clock_comparison` | Условные часы Page–Wootters требуют заданных состояния и чтения. Для опыта ОТО задано собственное время нормальной конгруэнции. |
+| [result:R052](../REGISTRY_LINKS/INDEX.md#result-r052) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `operational_requirement` | Точечная спектральная мера использует веса мод. При общем коротковременном коэффициенте конечновременный возврат различает две проверенные точки. |
+| [result:R058](../REGISTRY_LINKS/INDEX.md#result-r058) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `scope_boundary` | Трёхмерная метрика и положительный лапласиан задают риманов эталон. Лоренцево продолжение проверяется отдельно по G и нулевой свёртке. |
+| [result:R130](../REGISTRY_LINKS/INDEX.md#result-r130) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `clock_comparison` | Полный редуцированный шаг на шести состояниях и возврат на трёх дают разные спектры H*. Оба оператора независимы от b. |
+| [result:R132](../REGISTRY_LINKS/INDEX.md#result-r132) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `operational_requirement` | Вычислены глобальный и локальный эталоны. Для порта требуется трёхмерное вложение и геометрическая нормировка весов. |
+| [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `joint_model_requirement` | Для переноса отмеченного наблюдателя из R133 на Sol нужны носитель, мера, оператор и совместимое уточнение. Сохранены частные результаты первого порядка. |
+| [result:R134](../REGISTRY_LINKS/INDEX.md#result-r134) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `scope_boundary` | Скалярный тепловой коэффициент оставляет открытыми физический спинор, спектральный триплет и независимое сравнение амплитудных каналов. |
+| [result:R140](../REGISTRY_LINKS/INDEX.md#result-r140) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `scope_boundary` | Равенство средних сопряжённых наблюдаемых зависит от подготовки. Фазовое чтение и стрелу записей нужно задавать вместе с прибором. |
+| [result:R141](../REGISTRY_LINKS/INDEX.md#result-r141) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `scope_boundary` | Изометрия Галуа спускается на компактный фактор и сохраняет спектр. Диагональное ядро ковариантно в сопряжённых точках. |
+| [result:R142](../REGISTRY_LINKS/INDEX.md#result-r142) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `classification_only` | Период 2 ln φ вынужден при заданной нормировке монодромии. Выбор решётки и абсолютной единицы имеет отдельное происхождение. |
+| [result:R145](../REGISTRY_LINKS/INDEX.md#result-r145) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `premise_context_not_evidence` | Тот же характер χ₅ входит в число идеалов вещественного поля. В R145 он входит в другую факторизацию для мнимого квадратичного поля. |
+| [result:R146](../REGISTRY_LINKS/INDEX.md#result-r146) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `operational_requirement` | Для фиксированных решётки и склейки построен спектр, из которого извлечены объём и R/6 на трёх метриках. Независимо вычислена локальная диагональ. |
+| [result:R147](../REGISTRY_LINKS/INDEX.md#result-r147) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `scope_boundary` | Множитель φ² общий. Гиперболическая длина трансляции 2T и собственная длина базового сечения Sol T√b принадлежат разным метрикам. |
+| [result:R149](../REGISTRY_LINKS/INDEX.md#result-r149) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `joint_model_requirement` | Для сопоставления шва с дефицитом Редже нужно раздельно варьировать внутреннюю фазу и геометрию и переносить репер. |
+| [result:R150](../REGISTRY_LINKS/INDEX.md#result-r150) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `scope_boundary` | Безразмерная форма различима при фиксированном слое. Переход в физические единицы и SCALE-09–12 остаются открытыми. |
 | [construct:C041](../REGISTRY_LINKS/INDEX.md#construct-c041) | [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md) | `scope_boundary` | COR18: Изоморфное представление само по себе не новый физический результат. |
 | [link:L04](../REGISTRY_LINKS/INDEX.md#link-l04) | [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md) | `scope_boundary` | COR20: Новая физическая связка/мера/контракт не выбраны. |
 | [link:L07](../REGISTRY_LINKS/INDEX.md#link-l07) | [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md) | `scope_boundary` | COR20: Новая физическая связка/мера/контракт не выбраны. |
@@ -4112,6 +4133,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [ADD_SPECTRAL_SESSION_20261120](../../analysis/ADD_CONNES_PORT_TRANSPORT_20261120/REPORT.md#flux-control); `scope_boundary`. Рёберный и вершинный следы считывают разные направления контакта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#bh1-epochs); `operational_requirement`. Шагу графа нужны физическое время, энергия и барионно-фотонный баланс. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
+
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `clock_comparison`. Полный редуцированный шаг на шести состояниях и возврат на трёх дают разные спектры H*. Оба оператора независимы от b. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#mod4); `scope_boundary`. Все матрицы F,T,C′ и заряд d согласованы с 12 единицами O/(4). [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
@@ -4263,6 +4286,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#microphysics); `scope_boundary`. Для передачи спектральных параметров нужны обоснованный переход к МэВ и выбор нормировки. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer); `operational_requirement`. Вычислены глобальный и локальный эталоны. Для порта требуется трёхмерное вложение и геометрическая нормировка весов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
+
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#mod4); `scope_boundary`. d=ε и p=N(x) различены; q не спускается через прежний W. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#charges); `scope_boundary`. Заряды q и χ различают некоторые партнёрские секторы; их число не является числом пространственных координат или определением стрелы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
@@ -4323,6 +4348,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Центральный зна
 **Внешний разбор:** [ADD_SPECTRAL_SESSION_20261120](../../analysis/R133_LOOP_CONNES_20261120/entropy_block_review/REPORT.md#kms-length); `scope_boundary`. Энтропия по длине не различает такие перестройки. Для T3/T4 требуется перенести оператор или спинор. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#expansion-history); `scope_boundary`. Эффективное G(a) Bojowald–Das–Scherrer задаёт внешний контроль; его происхождение из R133 открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
+
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer); `joint_model_requirement`. Для переноса отмеченного наблюдателя из R133 на Sol нужны носитель, мера, оператор и совместимое уточнение. Сохранены частные результаты первого порядка. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r133); `scope_boundary`. Маркированный перенос на фиксированном носителе ограничивает переход к общему спинору. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
@@ -4385,6 +4412,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 <!-- generated:review-card-result-r134 -->
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#microphysics); `operational_requirement`. Для позднего каскада нужны численность, время жизни и спектр распада реликта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r134).
+
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#scope); `scope_boundary`. Скалярный тепловой коэффициент оставляет открытыми физический спинор, спектральный триплет и независимое сравнение амплитудных каналов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r134).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#r133); `premise_context_not_evidence`. Струнные и амплитудные доноры не закрывают общий геометрический перенос и физический триплет R133. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r134).
 <!-- /generated:review-card-result-r134 -->
@@ -4462,6 +4491,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 
 <!-- generated:review-card-result-r142 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic); `classification_only`. Период 2 ln φ вынужден при заданной нормировке монодромии. Выбор решётки и абсолютной единицы имеет отдельное происхождение. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
+
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r142); `classification_only`. Вырождения и происхождение инварианта ограничивают смысл термина «партнёр». [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
 <!-- /generated:review-card-result-r142 -->
 
@@ -4602,6 +4633,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 
 <!-- generated:review-card-result-r141 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#reduction); `scope_boundary`. Изометрия Галуа спускается на компактный фактор и сохраняет спектр. Диагональное ядро ковариантно в сопряжённых точках. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
+
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#sheets); `scope_boundary`. Уточнены прямое включение, нативное Галуа и фактор O/(4). [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#two-sheets); `classification_only`. Периоды и дзета-функция сохраняются; обмен листов и запрет записи b₂ не интерпретируются автоматически как две физические вселенные или запрет возникновения. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
@@ -4726,6 +4759,13 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 ### R145. Ланглендс. Характеры классов и локально-глобальная арифметика модели
 
+
+
+<!-- generated:review-card-result-r145 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic); `premise_context_not_evidence`. Тот же характер χ₅ входит в число идеалов вещественного поля. В R145 он входит в другую факторизацию для мнимого квадратичного поля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r145).
+<!-- /generated:review-card-result-r145 -->
+
+
 **Статус:** OPEN · проверенные частные результаты общей модели
 
 **Результат.** Для K=ℚ(√−5) поле классов Гильберта есть ℚ(i,√5). Нетривиальный характер класса даёт L_K(s,η)=L(s,χ₅)L(s,χ₋₄). Сверены 109 простых меньше 600 и коэффициенты двух форм по 5000 нормам. 27.11.2026 — Обращение Мёбиуса отделяет примитивные периоды от повторов Tr M^n; разведены ζ(s), ζ_M(t), дзета Ихары и дзета представлений. Для SU(2) сумма размерностей в степени −s даёт ζ(s); для SU(3) размерности ab(a+b)/2 дают иную сумму.
@@ -4769,6 +4809,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 
 <!-- generated:review-card-result-r146 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#global); `operational_requirement`. Для фиксированных решётки и склейки построен спектр, из которого извлечены объём и R/6 на трёх метриках. Независимо вычислена локальная диагональ. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
+
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#geometry); `scope_boundary`. Доказаны геометрическое действие, поправка знака θ и границы знаковой башни. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `scope_boundary`. Галуа-действие и естественные редукции двух башен проверены в заданных конвенциях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
@@ -4825,6 +4867,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 
 <!-- generated:review-card-result-r147 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic); `scope_boundary`. Множитель φ² общий. Гиперболическая длина трансляции 2T и собственная длина базового сечения Sol T√b принадлежат разным метрикам. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r147).
+
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#arithmetic); `scope_boundary`. Золотой множитель и гиперболическая геометрия сохраняют отдельные носители; равенство констант не устанавливает общий физический механизм. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r147).
 <!-- /generated:review-card-result-r147 -->
 
@@ -5076,6 +5120,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 
 
 <!-- generated:review-card-result-r140 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `scope_boundary`. Равенство средних сопряжённых наблюдаемых зависит от подготовки. Фазовое чтение и стрелу записей нужно задавать вместе с прибором. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
+
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#observer); `operational_requirement`. Старый опыт используется без повторного исполнения; управление, подготовка и прибор остаются входами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 
 **Внешний разбор:** [MIRROR_R140_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/r140_bridge/REPORT.md#field); `operational_requirement`. Два подъёма поля различены; все выходы и инструменты записи проверены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
@@ -5117,6 +5163,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 
 
 <!-- generated:review-card-result-r149 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#regge); `joint_model_requirement`. Для сопоставления шва с дефицитом Редже нужно раздельно варьировать внутреннюю фазу и геометрию и переносить репер. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
+
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#benzyl); `scope_boundary`. Проверены портовые веса и оператор G₊RK; изоспектральность и чётность одной моды не заменяют симметрию полного оператора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r149); `operational_requirement`. Дефект, тёмная мода, голономия и однопортовая неидентифицируемость проверяются разными пробами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
@@ -5186,6 +5234,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 
 
 <!-- generated:review-card-result-r150 -->
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#scope); `scope_boundary`. Безразмерная форма различима при фиксированном слое. Переход в физические единицы и SCALE-09–12 остаются открытыми. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
+
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#provenance); `premise_context_not_evidence`. Прежний результат атрибутирован; массы и поколения не выводятся новым представлением. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#graph); `scope_boundary`. P7 служит контрпримером широкому запрету; хиральные доли, пространственные орбиты, массовые края и Floquet-индексы сопоставляются при фиксированных определениях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).

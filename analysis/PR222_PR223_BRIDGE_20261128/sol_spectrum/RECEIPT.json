@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "scalar quotient benchmark, donor replay and GR initial jet",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sympy": "1.14.0",
+  "json_relative_tolerance": 1e-07,
+  "json_absolute_tolerance": 5e-10,
+  "checks": [
+    {
+      "script": "replay.py",
+      "output": "REPLAY.txt",
+      "status": "PASS",
+      "elapsed_seconds": 20.74,
+      "checked_output_sha256": "3aac66f69c38784d59a212ba1aee1daa32e720af5bd06df19c765d2088ed0628"
+    },
+    {
+      "script": "spectrum.py",
+      "output": "RESULTS.json",
+      "status": "PASS",
+      "elapsed_seconds": 4.148,
+      "checked_output_sha256": "e0e0ae0c8a9b7dae052b80ff21da84c599c358bb4333b817111bb8b4e85b6762"
+    },
+    {
+      "script": "local_port.py",
+      "output": "LOCAL.json",
+      "status": "PASS",
+      "elapsed_seconds": 4.013,
+      "checked_output_sha256": "226e4b47bae332ecdeec5e4b415021c772f2fdf6984fefbb0378b8a375048640"
+    },
+    {
+      "script": "geometry.py",
+      "output": "GEOMETRY.json",
+      "status": "PASS",
+      "elapsed_seconds": 0.719,
+      "checked_output_sha256": "495af0adf705bf51acc8f2b5a1e778fdbb3b618d32624df70d9c1468fd88272e"
+    }
+  ]
+}

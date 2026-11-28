@@ -91,6 +91,8 @@
 
 <!-- generated:review-card-question-u005 -->
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#function); `scope_boundary`. Активность постоянного размера не устанавливает обратное управление носителем со стороны организации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
+
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics); `premise_context_not_evidence`. Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 <!-- /generated:review-card-question-u005 -->
 
 
@@ -123,6 +125,8 @@
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#expansion-history); `operational_requirement`. Нужен вывод H(T) и часов из выбранной модели. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#geometry); `scope_boundary`. CCC/CBST начинают с заданной геометрии; динамика на ней не выводит причинную и метрическую структуру из организации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics); `joint_model_requirement`. Выведена разность начального приливного отклика при равных h,K,ρ,j и разных напряжениях. Микроскопическое происхождение метрики открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md#bbn); `scope_boundary`. COR02: Следующий PASS не переписывает исходный FAIL.; COR15: reliable=true/ambiguous=false не восстанавливают исходную точность.; COR16: Космологическое отображение/кинетика не определены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
@@ -198,6 +202,8 @@
 
 <!-- generated:review-card-question-u007 -->
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#c2); `scope_boundary`. Обращение носителя C2 не реализует обращение аппарата, ресурсов, отходов и среды. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
+
+**Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `clock_comparison`. Геометрическое зеркало и обратный процесс с подготовкой прибора используются для разных проверок. Для стрелы нужны два определённых ансамбля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#reversal); `scope_boundary`. У T=IεR проверяется TFT⁻¹=F⁻¹; коммутирующее C′ и обращение носителя не реализуют обращение аппарата, среды и записи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
@@ -496,6 +502,9 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [ANTHROPIC_BH_20261112](../../analysis/ANTHROPIC_BH_20261112/REPORT.md) | `scope_boundary` | Ограниченный модуль фазовой организации не закрывает происхождение условий. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md) | `operational_requirement` | Нужен вывод H(T) и часов из выбранной модели. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md) | `scope_boundary` | CCC/CBST начинают с заданной геометрии; динамика на ней не выводит причинную и метрическую структуру из организации. |
+| [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `premise_context_not_evidence` | Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `joint_model_requirement` | Выведена разность начального приливного отклика при равных h,K,ρ,j и разных напряжениях. Микроскопическое происхождение метрики открыто. |
+| [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `clock_comparison` | Геометрическое зеркало и обратный процесс с подготовкой прибора используются для разных проверок. Для стрелы нужны два определённых ансамбля. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md) | `scope_boundary` | COR02: Следующий PASS не переписывает исходный FAIL.; COR15: reliable=true/ambiguous=false не восстанавливают исходную точность.; COR16: Космологическое отображение/кинетика не определены. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md) | `scope_boundary` | COR01: Новый закон или физическая полнота не приняты.; COR19: Fallback Mahalanobis не convex hull; первичные npz/prereg не прочитаны.; COR20: Новая физическая связка/мера/контракт не выбраны. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [EXTERNAL_20261112](../../infra/reviews/EXTERNAL_20261112/REPORT.md) | `scope_boundary` | Автоматизация не производит аппарат и не закрывает вопрос возникновения. Статус карточки сохранён. |

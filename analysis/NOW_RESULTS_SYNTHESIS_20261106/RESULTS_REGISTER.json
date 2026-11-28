@@ -12235,6 +12235,37 @@
       ],
       "scientific_status_promoted": false,
       "note": "Сравнение Квина с #224; точные контрпримеры к чрезмерным выводам, ненулевая Sol-кривизна, актуальная граница R133."
+    },
+    {
+      "id": "COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "date": "2026-11-28",
+      "base_commit": "5c509588479a86d2f2df073a69be9180859a23a6",
+      "report": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+      "new_records": [],
+      "linked_results": [
+        "R047",
+        "R052",
+        "R058",
+        "R130",
+        "R132",
+        "R133",
+        "R134",
+        "R140",
+        "R141",
+        "R142",
+        "R145",
+        "R146",
+        "R147",
+        "R149",
+        "R150"
+      ],
+      "linked_questions": [
+        "U005",
+        "U006",
+        "U007"
+      ],
+      "scientific_status_promoted": false,
+      "note": "Повтор исходника, свободная реконструкция объёма и кривизны, точечная мера и два согласованных начальных состояния в ОТО."
     }
   ],
   "lineage_edges": [
@@ -19698,6 +19729,158 @@
         "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/qwen_part2.py",
         "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/register.py",
         "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/symmetry_source_checks.py"
+      ]
+    },
+    {
+      "id": "COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "date": "2026-11-28",
+      "base_commit": "5c509588479a86d2f2df073a69be9180859a23a6",
+      "title": "Компактный Sol. Арифметический спектр, локальный порт и начальный отклик ОТО",
+      "status": "FINITE_SPECTRAL_BENCHMARK_AND_ANALYTIC_GR_REFERENCE_WITH_CORPUS_TRANSFER_OPEN",
+      "report": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+      "scientific_status_promoted": false,
+      "links": [
+        {
+          "target": "result:R047",
+          "relation": "clock_comparison",
+          "claim": "Условные часы Page–Wootters требуют заданных состояния и чтения. Для опыта ОТО задано собственное время нормальной конгруэнции.",
+          "rationale": "Условные часы Page–Wootters требуют заданных состояния и чтения. Для опыта ОТО задано собственное время нормальной конгруэнции.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks"
+        },
+        {
+          "target": "result:R052",
+          "relation": "operational_requirement",
+          "claim": "Точечная спектральная мера использует веса мод. При общем коротковременном коэффициенте конечновременный возврат различает две проверенные точки.",
+          "rationale": "Точечная спектральная мера использует веса мод. При общем коротковременном коэффициенте конечновременный возврат различает две проверенные точки.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#local"
+        },
+        {
+          "target": "result:R058",
+          "relation": "scope_boundary",
+          "claim": "Трёхмерная метрика и положительный лапласиан задают риманов эталон. Лоренцево продолжение проверяется отдельно по G и нулевой свёртке.",
+          "rationale": "Трёхмерная метрика и положительный лапласиан задают риманов эталон. Лоренцево продолжение проверяется отдельно по G и нулевой свёртке.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#static"
+        },
+        {
+          "target": "result:R130",
+          "relation": "clock_comparison",
+          "claim": "Полный редуцированный шаг на шести состояниях и возврат на трёх дают разные спектры H*. Оба оператора независимы от b.",
+          "rationale": "Полный редуцированный шаг на шести состояниях и возврат на трёх дают разные спектры H*. Оба оператора независимы от b.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks"
+        },
+        {
+          "target": "result:R132",
+          "relation": "operational_requirement",
+          "claim": "Вычислены глобальный и локальный эталоны. Для порта требуется трёхмерное вложение и геометрическая нормировка весов.",
+          "rationale": "Вычислены глобальный и локальный эталоны. Для порта требуется трёхмерное вложение и геометрическая нормировка весов.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer"
+        },
+        {
+          "target": "result:R133",
+          "relation": "joint_model_requirement",
+          "claim": "Для переноса отмеченного наблюдателя из R133 на Sol нужны носитель, мера, оператор и совместимое уточнение. Сохранены частные результаты первого порядка.",
+          "rationale": "Для переноса отмеченного наблюдателя из R133 на Sol нужны носитель, мера, оператор и совместимое уточнение. Сохранены частные результаты первого порядка.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer"
+        },
+        {
+          "target": "result:R134",
+          "relation": "scope_boundary",
+          "claim": "Скалярный тепловой коэффициент оставляет открытыми физический спинор, спектральный триплет и независимое сравнение амплитудных каналов.",
+          "rationale": "Скалярный тепловой коэффициент оставляет открытыми физический спинор, спектральный триплет и независимое сравнение амплитудных каналов.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#scope"
+        },
+        {
+          "target": "result:R140",
+          "relation": "scope_boundary",
+          "claim": "Равенство средних сопряжённых наблюдаемых зависит от подготовки. Фазовое чтение и стрелу записей нужно задавать вместе с прибором.",
+          "rationale": "Равенство средних сопряжённых наблюдаемых зависит от подготовки. Фазовое чтение и стрелу записей нужно задавать вместе с прибором.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks"
+        },
+        {
+          "target": "result:R141",
+          "relation": "scope_boundary",
+          "claim": "Изометрия Галуа спускается на компактный фактор и сохраняет спектр. Диагональное ядро ковариантно в сопряжённых точках.",
+          "rationale": "Изометрия Галуа спускается на компактный фактор и сохраняет спектр. Диагональное ядро ковариантно в сопряжённых точках.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#reduction"
+        },
+        {
+          "target": "result:R142",
+          "relation": "classification_only",
+          "claim": "Период 2 ln φ вынужден при заданной нормировке монодромии. Выбор решётки и абсолютной единицы имеет отдельное происхождение.",
+          "rationale": "Период 2 ln φ вынужден при заданной нормировке монодромии. Выбор решётки и абсолютной единицы имеет отдельное происхождение.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic"
+        },
+        {
+          "target": "result:R145",
+          "relation": "premise_context_not_evidence",
+          "claim": "Тот же характер χ₅ входит в число идеалов вещественного поля. В R145 он входит в другую факторизацию для мнимого квадратичного поля.",
+          "rationale": "Тот же характер χ₅ входит в число идеалов вещественного поля. В R145 он входит в другую факторизацию для мнимого квадратичного поля.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic"
+        },
+        {
+          "target": "result:R146",
+          "relation": "operational_requirement",
+          "claim": "Для фиксированных решётки и склейки построен спектр, из которого извлечены объём и R/6 на трёх метриках. Независимо вычислена локальная диагональ.",
+          "rationale": "Для фиксированных решётки и склейки построен спектр, из которого извлечены объём и R/6 на трёх метриках. Независимо вычислена локальная диагональ.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#global"
+        },
+        {
+          "target": "result:R147",
+          "relation": "scope_boundary",
+          "claim": "Множитель φ² общий. Гиперболическая длина трансляции 2T и собственная длина базового сечения Sol T√b принадлежат разным метрикам.",
+          "rationale": "Множитель φ² общий. Гиперболическая длина трансляции 2T и собственная длина базового сечения Sol T√b принадлежат разным метрикам.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic"
+        },
+        {
+          "target": "result:R149",
+          "relation": "joint_model_requirement",
+          "claim": "Для сопоставления шва с дефицитом Редже нужно раздельно варьировать внутреннюю фазу и геометрию и переносить репер.",
+          "rationale": "Для сопоставления шва с дефицитом Редже нужно раздельно варьировать внутреннюю фазу и геометрию и переносить репер.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#regge"
+        },
+        {
+          "target": "result:R150",
+          "relation": "scope_boundary",
+          "claim": "Безразмерная форма различима при фиксированном слое. Переход в физические единицы и SCALE-09–12 остаются открытыми.",
+          "rationale": "Безразмерная форма различима при фиксированном слое. Переход в физические единицы и SCALE-09–12 остаются открытыми.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#scope"
+        },
+        {
+          "target": "question:U005",
+          "relation": "premise_context_not_evidence",
+          "claim": "Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона.",
+          "rationale": "Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics"
+        },
+        {
+          "target": "question:U006",
+          "relation": "joint_model_requirement",
+          "claim": "Выведена разность начального приливного отклика при равных h,K,ρ,j и разных напряжениях. Микроскопическое происхождение метрики открыто.",
+          "rationale": "Выведена разность начального приливного отклика при равных h,K,ρ,j и разных напряжениях. Микроскопическое происхождение метрики открыто.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics"
+        },
+        {
+          "target": "question:U007",
+          "relation": "clock_comparison",
+          "claim": "Геометрическое зеркало и обратный процесс с подготовкой прибора используются для разных проверок. Для стрелы нужны два определённых ансамбля.",
+          "rationale": "Геометрическое зеркало и обратный процесс с подготовкой прибора используются для разных проверок. Для стрелы нужны два определённых ансамбля.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks"
+        }
+      ],
+      "managed_sources": [
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/DESIGN.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/GEOMETRY.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/LOCAL.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/NEIGHBOR_INPUT.txt",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RECEIPT.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPLAY.txt",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RESULTS.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/check.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/geometry.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/local_port.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/replay.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/spectrum.py"
       ]
     }
   ],

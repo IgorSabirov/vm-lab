@@ -1,7 +1,7 @@
 {
   "schema": "vm-lab-registry-links-v4",
   "sources": {
-    "analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.json": "a5e81e74a3f20658b392ead8a05bf59e3e7f422499cdac3e6f70223e3beb928a",
+    "analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.json": "c76c3d3c9dbbf4b88c64cce52d70ed34c32963d2b55e3783f02583add0af390d",
     "analysis/NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.json": "c9fd4e89146c53254ce457f7ced2eee5466c37d4543063ffb4f5c30ad6b34c39",
     "analysis/FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.md": "8faf1f6440e5dfcbde89bfc1ddb48ea20559a3671ac9cd265569ea88d66cb496",
     "analysis/FOUR_CANDIDATE_INTEGRATION_20261108/SOURCE_INDEX.json": "c9537c2fa74c77896258e16c7dc258fde517e2e7a454062c0b4c8133459ef44b",
@@ -196,7 +196,20 @@
     "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/qwen_part1.py": "ff4388aecc6015c858efc23727b05e711a30065c7aaa10bef80d6eecb830277c",
     "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/qwen_part2.py": "9faa5aa923ec23fb144c74979cd732de59ef976d4317e5f9d7a2089711751a81",
     "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/register.py": "deb6b80b41723d9e2e8cb9f3c5af59ae48e07b37ebaf2f6703b27e4fe1c60ad6",
-    "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/symmetry_source_checks.py": "2851bd4de098a57501a44026aac0d697c94cf0dfba2fd86bc3a3a886f58d520d"
+    "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/symmetry_source_checks.py": "2851bd4de098a57501a44026aac0d697c94cf0dfba2fd86bc3a3a886f58d520d",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/DESIGN.json": "89ff987fc8de4ef20944bb02d5c134517c20a9a80351bbff89a05d1d7b5e97ba",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/GEOMETRY.json": "495af0adf705bf51acc8f2b5a1e778fdbb3b618d32624df70d9c1468fd88272e",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/LOCAL.json": "226e4b47bae332ecdeec5e4b415021c772f2fdf6984fefbb0378b8a375048640",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/NEIGHBOR_INPUT.txt": "cb66f4c6096f3287e0572277ed233a86f83a33891824191e4f070501c7bbf0c3",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RECEIPT.json": "f41122f8de7de4c0aa77e6008124c917fde52ab2b7d23505beae7c0f37a5fec2",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPLAY.txt": "3aac66f69c38784d59a212ba1aee1daa32e720af5bd06df19c765d2088ed0628",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md": "bf3cd53de86d11def57e6839fdbd1e4509862646f0b9933803ab38245cfc1dfe",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RESULTS.json": "e0e0ae0c8a9b7dae052b80ff21da84c599c358bb4333b817111bb8b4e85b6762",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/check.py": "e7233425ec23a0b464b36edc7136c49aae99ad6fa612575b73d607b00f8112cc",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/geometry.py": "ce6e103182dbf0a3ee239d60b08aba30ede49b9d1da4b4d8a1971c558ec2f3b5",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/local_port.py": "e556bc22aceb19d58d3ab94d892abf9adfb57247b40c1e29942b2fdc9cf41793",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/replay.py": "6085407de089709a55075a08134f853207797b39f50628be661f428ecdc37bff",
+    "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/spectrum.py": "610fb851d0fb709498b38130e89be6b17e524f261611addcf4af3d34511a5a05"
   },
   "counts": {
     "result": 150,
@@ -205,11 +218,11 @@
     "question": 14,
     "premise": 66,
     "obligation": 9,
-    "review": 21,
+    "review": 22,
     "component": 45,
     "external": 18,
     "decision": 4,
-    "source": 561
+    "source": 574
   },
   "semantics": "Typed navigation; a link never proves a claim or closes a question. Literature Lxx and research link Lxxx namespaces are not inferred from prose.",
   "nodes": [
@@ -3490,6 +3503,15 @@
       "fragment": ""
     },
     {
+      "key": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "id": "COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "kind": "review",
+      "title": "Компактный Sol. Арифметический спектр, локальный порт и начальный отклик ОТО",
+      "status": "FINITE_SPECTRAL_BENCHMARK_AND_ANALYTIC_GR_REFERENCE_WITH_CORPUS_TRANSFER_OPEN",
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+      "fragment": ""
+    },
+    {
       "key": "review:CORPUS_RECONCILIATION_20261115",
       "id": "CORPUS_RECONCILIATION_20261115",
       "kind": "review",
@@ -5963,6 +5985,162 @@
       "sha256": "2851bd4de098a57501a44026aac0d697c94cf0dfba2fd86bc3a3a886f58d520d",
       "git_blob_sha": "43c94874323577fd2dcfd3dae29c6ec43dd2ebb6",
       "size_bytes": 15487
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/DESIGN.json",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/DESIGN.json",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/DESIGN.json",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/DESIGN.json",
+      "fragment": "",
+      "sha256": "89ff987fc8de4ef20944bb02d5c134517c20a9a80351bbff89a05d1d7b5e97ba",
+      "git_blob_sha": "b7e7f296ee187bb1a9d0c04fef20c471c6dd5b15",
+      "size_bytes": 1185
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/GEOMETRY.json",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/GEOMETRY.json",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/GEOMETRY.json",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/GEOMETRY.json",
+      "fragment": "",
+      "sha256": "495af0adf705bf51acc8f2b5a1e778fdbb3b618d32624df70d9c1468fd88272e",
+      "git_blob_sha": "d931e5705a121cd91f05fe9adde79a501abf40ad",
+      "size_bytes": 765
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/LOCAL.json",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/LOCAL.json",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/LOCAL.json",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/LOCAL.json",
+      "fragment": "",
+      "sha256": "226e4b47bae332ecdeec5e4b415021c772f2fdf6984fefbb0378b8a375048640",
+      "git_blob_sha": "8ca7d7afd25e652b880bcdcd4aac78ade62198d3",
+      "size_bytes": 10773
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/NEIGHBOR_INPUT.txt",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/NEIGHBOR_INPUT.txt",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/NEIGHBOR_INPUT.txt",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/NEIGHBOR_INPUT.txt",
+      "fragment": "",
+      "sha256": "cb66f4c6096f3287e0572277ed233a86f83a33891824191e4f070501c7bbf0c3",
+      "git_blob_sha": "15c8147d47f34976300d0dcf8af5079dcd457128",
+      "size_bytes": 99913
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RECEIPT.json",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RECEIPT.json",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RECEIPT.json",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RECEIPT.json",
+      "fragment": "",
+      "sha256": "f41122f8de7de4c0aa77e6008124c917fde52ab2b7d23505beae7c0f37a5fec2",
+      "git_blob_sha": "95aca25521459e7ec15eb629bde626b8c4615b91",
+      "size_bytes": 1188
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPLAY.txt",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPLAY.txt",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPLAY.txt",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPLAY.txt",
+      "fragment": "",
+      "sha256": "3aac66f69c38784d59a212ba1aee1daa32e720af5bd06df19c765d2088ed0628",
+      "git_blob_sha": "cf771348fa74d51c850f15ad71e3e4d452102480",
+      "size_bytes": 4511
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+      "fragment": "",
+      "sha256": "bf3cd53de86d11def57e6839fdbd1e4509862646f0b9933803ab38245cfc1dfe",
+      "git_blob_sha": "ad1cd3692547835f05e7bfc219c34dbc18afbbd7",
+      "size_bytes": 38556
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RESULTS.json",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RESULTS.json",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RESULTS.json",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RESULTS.json",
+      "fragment": "",
+      "sha256": "e0e0ae0c8a9b7dae052b80ff21da84c599c358bb4333b817111bb8b4e85b6762",
+      "git_blob_sha": "1b5578e29bff87e64bca712eccce2da88f4497f9",
+      "size_bytes": 29150
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/check.py",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/check.py",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/check.py",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/check.py",
+      "fragment": "",
+      "sha256": "e7233425ec23a0b464b36edc7136c49aae99ad6fa612575b73d607b00f8112cc",
+      "git_blob_sha": "012e0ffe0b59a0d4e66f37b7258e9d461d49061f",
+      "size_bytes": 2221
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/geometry.py",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/geometry.py",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/geometry.py",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/geometry.py",
+      "fragment": "",
+      "sha256": "ce6e103182dbf0a3ee239d60b08aba30ede49b9d1da4b4d8a1971c558ec2f3b5",
+      "git_blob_sha": "e5289b0b5755e2c62ecebd0650664b2a86f3f0dd",
+      "size_bytes": 3117
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/local_port.py",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/local_port.py",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/local_port.py",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/local_port.py",
+      "fragment": "",
+      "sha256": "e556bc22aceb19d58d3ab94d892abf9adfb57247b40c1e29942b2fdc9cf41793",
+      "git_blob_sha": "83af9b61f82f200392b0fe409963713fa00a1a72",
+      "size_bytes": 4038
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/replay.py",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/replay.py",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/replay.py",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/replay.py",
+      "fragment": "",
+      "sha256": "6085407de089709a55075a08134f853207797b39f50628be661f428ecdc37bff",
+      "git_blob_sha": "aa00ea308c67dd8befe8f1ab14567c402b922208",
+      "size_bytes": 1840
+    },
+    {
+      "key": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/spectrum.py",
+      "id": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/spectrum.py",
+      "kind": "source",
+      "title": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/spectrum.py",
+      "status": null,
+      "path": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/spectrum.py",
+      "fragment": "",
+      "sha256": "610fb851d0fb709498b38130e89be6b17e524f261611addcf4af3d34511a5a05",
+      "git_blob_sha": "4e39227783e35048e02a02e3b98982ba95d2f840",
+      "size_bytes": 6017
     },
     {
       "key": "source:analysis/PRIMAT_INTEGRATION_20261113/REPORT.md",
@@ -22041,6 +22219,215 @@
     {
       "source": "review:CCC_TL_20261112",
       "target": "source:analysis/CCC_TL_REVIEW_20261112/verify_algebra.py",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "question:U005",
+      "relation": "premise_context_not_evidence",
+      "rationale": "Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics",
+      "claim": "Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "question:U006",
+      "relation": "joint_model_requirement",
+      "rationale": "Выведена разность начального приливного отклика при равных h,K,ρ,j и разных напряжениях. Микроскопическое происхождение метрики открыто.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics",
+      "claim": "Выведена разность начального приливного отклика при равных h,K,ρ,j и разных напряжениях. Микроскопическое происхождение метрики открыто."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "question:U007",
+      "relation": "clock_comparison",
+      "rationale": "Геометрическое зеркало и обратный процесс с подготовкой прибора используются для разных проверок. Для стрелы нужны два определённых ансамбля.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks",
+      "claim": "Геометрическое зеркало и обратный процесс с подготовкой прибора используются для разных проверок. Для стрелы нужны два определённых ансамбля."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R047",
+      "relation": "clock_comparison",
+      "rationale": "Условные часы Page–Wootters требуют заданных состояния и чтения. Для опыта ОТО задано собственное время нормальной конгруэнции.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks",
+      "claim": "Условные часы Page–Wootters требуют заданных состояния и чтения. Для опыта ОТО задано собственное время нормальной конгруэнции."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R052",
+      "relation": "operational_requirement",
+      "rationale": "Точечная спектральная мера использует веса мод. При общем коротковременном коэффициенте конечновременный возврат различает две проверенные точки.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#local",
+      "claim": "Точечная спектральная мера использует веса мод. При общем коротковременном коэффициенте конечновременный возврат различает две проверенные точки."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R058",
+      "relation": "scope_boundary",
+      "rationale": "Трёхмерная метрика и положительный лапласиан задают риманов эталон. Лоренцево продолжение проверяется отдельно по G и нулевой свёртке.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#static",
+      "claim": "Трёхмерная метрика и положительный лапласиан задают риманов эталон. Лоренцево продолжение проверяется отдельно по G и нулевой свёртке."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R130",
+      "relation": "clock_comparison",
+      "rationale": "Полный редуцированный шаг на шести состояниях и возврат на трёх дают разные спектры H*. Оба оператора независимы от b.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks",
+      "claim": "Полный редуцированный шаг на шести состояниях и возврат на трёх дают разные спектры H*. Оба оператора независимы от b."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R132",
+      "relation": "operational_requirement",
+      "rationale": "Вычислены глобальный и локальный эталоны. Для порта требуется трёхмерное вложение и геометрическая нормировка весов.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer",
+      "claim": "Вычислены глобальный и локальный эталоны. Для порта требуется трёхмерное вложение и геометрическая нормировка весов."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R133",
+      "relation": "joint_model_requirement",
+      "rationale": "Для переноса отмеченного наблюдателя из R133 на Sol нужны носитель, мера, оператор и совместимое уточнение. Сохранены частные результаты первого порядка.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer",
+      "claim": "Для переноса отмеченного наблюдателя из R133 на Sol нужны носитель, мера, оператор и совместимое уточнение. Сохранены частные результаты первого порядка."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R134",
+      "relation": "scope_boundary",
+      "rationale": "Скалярный тепловой коэффициент оставляет открытыми физический спинор, спектральный триплет и независимое сравнение амплитудных каналов.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#scope",
+      "claim": "Скалярный тепловой коэффициент оставляет открытыми физический спинор, спектральный триплет и независимое сравнение амплитудных каналов."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R140",
+      "relation": "scope_boundary",
+      "rationale": "Равенство средних сопряжённых наблюдаемых зависит от подготовки. Фазовое чтение и стрелу записей нужно задавать вместе с прибором.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks",
+      "claim": "Равенство средних сопряжённых наблюдаемых зависит от подготовки. Фазовое чтение и стрелу записей нужно задавать вместе с прибором."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R141",
+      "relation": "scope_boundary",
+      "rationale": "Изометрия Галуа спускается на компактный фактор и сохраняет спектр. Диагональное ядро ковариантно в сопряжённых точках.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#reduction",
+      "claim": "Изометрия Галуа спускается на компактный фактор и сохраняет спектр. Диагональное ядро ковариантно в сопряжённых точках."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R142",
+      "relation": "classification_only",
+      "rationale": "Период 2 ln φ вынужден при заданной нормировке монодромии. Выбор решётки и абсолютной единицы имеет отдельное происхождение.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic",
+      "claim": "Период 2 ln φ вынужден при заданной нормировке монодромии. Выбор решётки и абсолютной единицы имеет отдельное происхождение."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R145",
+      "relation": "premise_context_not_evidence",
+      "rationale": "Тот же характер χ₅ входит в число идеалов вещественного поля. В R145 он входит в другую факторизацию для мнимого квадратичного поля.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic",
+      "claim": "Тот же характер χ₅ входит в число идеалов вещественного поля. В R145 он входит в другую факторизацию для мнимого квадратичного поля."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R146",
+      "relation": "operational_requirement",
+      "rationale": "Для фиксированных решётки и склейки построен спектр, из которого извлечены объём и R/6 на трёх метриках. Независимо вычислена локальная диагональ.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#global",
+      "claim": "Для фиксированных решётки и склейки построен спектр, из которого извлечены объём и R/6 на трёх метриках. Независимо вычислена локальная диагональ."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R147",
+      "relation": "scope_boundary",
+      "rationale": "Множитель φ² общий. Гиперболическая длина трансляции 2T и собственная длина базового сечения Sol T√b принадлежат разным метрикам.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic",
+      "claim": "Множитель φ² общий. Гиперболическая длина трансляции 2T и собственная длина базового сечения Sol T√b принадлежат разным метрикам."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R149",
+      "relation": "joint_model_requirement",
+      "rationale": "Для сопоставления шва с дефицитом Редже нужно раздельно варьировать внутреннюю фазу и геометрию и переносить репер.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#regge",
+      "claim": "Для сопоставления шва с дефицитом Редже нужно раздельно варьировать внутреннюю фазу и геометрию и переносить репер."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "result:R150",
+      "relation": "scope_boundary",
+      "rationale": "Безразмерная форма различима при фиксированном слое. Переход в физические единицы и SCALE-09–12 остаются открытыми.",
+      "evidence": "analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#scope",
+      "claim": "Безразмерная форма различима при фиксированном слое. Переход в физические единицы и SCALE-09–12 остаются открытыми."
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/DESIGN.json",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/GEOMETRY.json",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/LOCAL.json",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/NEIGHBOR_INPUT.txt",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RECEIPT.json",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPLAY.txt",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/RESULTS.json",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/check.py",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/geometry.py",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/local_port.py",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/replay.py",
+      "relation": "review_source_not_attestation"
+    },
+    {
+      "source": "review:COMPACT_SOL_SPECTRUM_AND_GR_20261128",
+      "target": "source:analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/spectrum.py",
       "relation": "review_source_not_attestation"
     },
     {
