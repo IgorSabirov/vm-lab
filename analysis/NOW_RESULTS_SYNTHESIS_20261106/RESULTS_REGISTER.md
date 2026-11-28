@@ -615,6 +615,8 @@
 
 <!-- generated:review-card-construct-c035 -->
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#c2); `scope_boundary`. Для заданной C2 обращение носителя установлено локально; физическая стрела целого этим не выведена. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `scope_boundary`. Обратимый конечный счётчик различает несколько оборотов. Ориентация истории и термодинамическая стрела требуют разных условий. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
 <!-- /generated:review-card-construct-c035 -->
 
 
@@ -636,6 +638,13 @@
 
 <a id="c036"></a>
 ### C036. Генетический порядок до временной стрелы
+
+
+
+<!-- generated:review-card-construct-c036 -->
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#order); `premise_context_not_evidence`. Отношение обусловливания может дать порядок событий. Назначенный преемник F уже вносит отношение и не объясняет его происхождение. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c036).
+<!-- /generated:review-card-construct-c036 -->
+
 
 **Назначение:** Исследовать порядок происхождения и наследование его структуры временем и наблюдаемым.
 
@@ -719,6 +728,8 @@
 
 <!-- generated:review-card-construct-c041 -->
 **Внешний разбор:** [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md#six); `scope_boundary`. COR18: Изоморфное представление само по себе не новый физический результат. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `operational_requirement`. Отличающий опыт меняет содержание записи и проверяет способность выполнить следующее действие при одинаковом текущем показании. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
 
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Контрпример ограничивает кандидата G, не опровергает условную спецификацию полного профиля продолжения. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
 
@@ -901,6 +912,13 @@
 
 <a id="r006"></a>
 ### R006. Генетический порядок до времени
+
+
+
+<!-- generated:review-card-result-r006 -->
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#order); `premise_context_not_evidence`. Обусловливание может предшествовать метрическому времени. Отдельно требуются наблюдаемые порядка, длительности и памяти. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r006).
+<!-- /generated:review-card-result-r006 -->
+
 
 **Статус:** ПОСТАНОВКА.
 
@@ -1621,6 +1639,8 @@
 
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `clock_comparison`. Условные часы Page–Wootters требуют заданных состояния и чтения. Для опыта ОТО задано собственное время нормальной конгруэнции. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
 
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#clock); `clock_comparison`. Условная эволюция в стационарном целом воспроизводит чтения для заданных H, разбиения и состояния. Вопрос о фундаментальном течении остаётся открытым. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
+
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#pw-clock); `clock_comparison`. Согласованная спектральная опора, чтение часов и подготовка остаются входами; общий параметр сам не выводит термодинамическую стрелу. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
 <!-- /generated:review-card-result-r047 -->
 
@@ -1856,6 +1876,8 @@
 
 <!-- generated:review-card-result-r058 -->
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#static); `scope_boundary`. Трёхмерная метрика и положительный лапласиан задают риманов эталон. Лоренцево продолжение проверяется отдельно по G и нулевой свёртке. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#levels); `scope_boundary`. Пространственный срез и интервальная геометрия сами по себе не выбирают временную ориентацию и физические часы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#spectral-scope); `scope_boundary`. Инерция Gram-формы, PSD-метрика отклика и физическая лоренцева метрика не отождествлены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
 <!-- /generated:review-card-result-r058 -->
@@ -2242,6 +2264,8 @@
 
 <!-- generated:review-card-result-r077 -->
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#genealogy); `scope_boundary`. Конечный компактный класс, изменяемый размер и алгебра имён имеют разные предпосылки; нет автоматического переноса запрета. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r077).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `scope_boundary`. Обратимый конечный регистр с памятью считает обороты до возврата и не создаёт вечного монотонного времени целого. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r077).
 <!-- /generated:review-card-result-r077 -->
 
 
@@ -2267,6 +2291,8 @@
 
 <!-- generated:review-card-result-r078 -->
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#genealogy); `scope_boundary`. Обратимость, инволюция обращения, асимптотика отдельной истории и типичность ансамбля разделены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r078).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `scope_boundary`. Отдельная ориентированная история совместима с симметричным ансамблем. Для отношения вероятностей нужны определённые прямой и обратный законы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r078).
 <!-- /generated:review-card-result-r078 -->
 
 
@@ -2398,6 +2424,8 @@
 
 <!-- generated:review-card-result-r084 -->
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#clocks); `operational_requirement`. Проверять релятивистский смысл часов, причинный доступ и выбранную фолиацию; готовая FLRW-метрика не устанавливает физическое настоящее. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r084).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `operational_requirement`. Различаются локальное собственное время, синхронизация удалённых событий и сопоставление событий двух историй. Привилегированное настоящее не получено. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r084).
 <!-- /generated:review-card-result-r084 -->
 
 
@@ -2425,6 +2453,8 @@
 
 <!-- generated:review-card-result-r085 -->
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#geometry); `scope_boundary`. CCC/CBST начинают с заданной геометрии; динамика на ней не выводит причинную и метрическую структуру из организации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r085).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#clock); `clock_comparison`. Модульный поток и условные часы имеют разные входы. Классификация часов не доказывает исключительность одного механизма. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r085).
 <!-- /generated:review-card-result-r085 -->
 
 
@@ -2649,6 +2679,8 @@
 
 
 <!-- generated:review-card-result-r096 -->
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `scope_boundary`. Согласованная запись и фактическое прохождение прошлого различимы только при разных доступных следствиях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
+
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Баланс частей не создаёт самосогласованную историю или происхождение целого. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
 <!-- /generated:review-card-result-r096 -->
 
@@ -4027,6 +4059,23 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 | [result:R141](../REGISTRY_LINKS/INDEX.md#result-r141) | [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md) | `scope_boundary` | Уточнены прямое включение, нативное Галуа и фактор O/(4). |
 | [result:R146](../REGISTRY_LINKS/INDEX.md#result-r146) | [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md) | `scope_boundary` | Доказаны геометрическое действие, поправка знака θ и границы знаковой башни. |
 | [result:R150](../REGISTRY_LINKS/INDEX.md#result-r150) | [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md) | `premise_context_not_evidence` | Прежний результат атрибутирован; массы и поколения не выводятся новым представлением. |
+| [construct:C035](../REGISTRY_LINKS/INDEX.md#construct-c035) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `scope_boundary` | Обратимый конечный счётчик различает несколько оборотов. Ориентация истории и термодинамическая стрела требуют разных условий. |
+| [construct:C036](../REGISTRY_LINKS/INDEX.md#construct-c036) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `premise_context_not_evidence` | Отношение обусловливания может дать порядок событий. Назначенный преемник F уже вносит отношение и не объясняет его происхождение. |
+| [construct:C041](../REGISTRY_LINKS/INDEX.md#construct-c041) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `operational_requirement` | Отличающий опыт меняет содержание записи и проверяет способность выполнить следующее действие при одинаковом текущем показании. |
+| [result:R006](../REGISTRY_LINKS/INDEX.md#result-r006) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `premise_context_not_evidence` | Обусловливание может предшествовать метрическому времени. Отдельно требуются наблюдаемые порядка, длительности и памяти. |
+| [result:R047](../REGISTRY_LINKS/INDEX.md#result-r047) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `clock_comparison` | Условная эволюция в стационарном целом воспроизводит чтения для заданных H, разбиения и состояния. Вопрос о фундаментальном течении остаётся открытым. |
+| [result:R058](../REGISTRY_LINKS/INDEX.md#result-r058) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `scope_boundary` | Пространственный срез и интервальная геометрия сами по себе не выбирают временную ориентацию и физические часы. |
+| [result:R077](../REGISTRY_LINKS/INDEX.md#result-r077) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `scope_boundary` | Обратимый конечный регистр с памятью считает обороты до возврата и не создаёт вечного монотонного времени целого. |
+| [result:R078](../REGISTRY_LINKS/INDEX.md#result-r078) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `scope_boundary` | Отдельная ориентированная история совместима с симметричным ансамблем. Для отношения вероятностей нужны определённые прямой и обратный законы. |
+| [result:R084](../REGISTRY_LINKS/INDEX.md#result-r084) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `operational_requirement` | Различаются локальное собственное время, синхронизация удалённых событий и сопоставление событий двух историй. Привилегированное настоящее не получено. |
+| [result:R085](../REGISTRY_LINKS/INDEX.md#result-r085) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `clock_comparison` | Модульный поток и условные часы имеют разные входы. Классификация часов не доказывает исключительность одного механизма. |
+| [result:R096](../REGISTRY_LINKS/INDEX.md#result-r096) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `scope_boundary` | Согласованная запись и фактическое прохождение прошлого различимы только при разных доступных следствиях. |
+| [result:R130](../REGISTRY_LINKS/INDEX.md#result-r130) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `clock_comparison` | Фаза F, условный счётчик оборотов и знак ориентированного чтения дают разные сведения о последовательности. |
+| [result:R132](../REGISTRY_LINKS/INDEX.md#result-r132) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `operational_requirement` | Фиксированный чётный оператор шага и тепловое разрешение Sol требуют отдельной карты наблюдателя и калибровки. |
+| [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `scope_boundary` | Трёхмерный геометрический зонд и отмеченный порт корпуса ещё не дают тождества их физических часов. |
+| [result:R140](../REGISTRY_LINKS/INDEX.md#result-r140) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `scope_boundary` | Симметрия подготовки и среднего оставляет открытой операциональную ориентацию историй и статус их записей. |
+| [result:R146](../REGISTRY_LINKS/INDEX.md#result-r146) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `clock_comparison` | При равной базовой длине пространственная кривизна Sol совпадает, при равном собственном времени возможен измеримый отклик на разное давление. |
+| [result:R150](../REGISTRY_LINKS/INDEX.md#result-r150) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `scope_boundary` | Безразмерные отношения и единица E*=J/N² не калибруют время физического сектора. |
 | [construct:C041](../REGISTRY_LINKS/INDEX.md#construct-c041) | [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/REPORT.md) | `scope_boundary` | Контрпример ограничивает кандидата G, не опровергает условную спецификацию полного профиля продолжения. Статус существующей записи сохраняется. |
 | [construct:C042](../REGISTRY_LINKS/INDEX.md#construct-c042) | [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/REPORT.md) | `scope_boundary` | Релятивистская совместимость и происхождение причинной геометрии остаются разными требованиями. Статус существующей записи сохраняется. |
 | [link:L04](../REGISTRY_LINKS/INDEX.md#link-l04) | [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/REPORT.md) | `scope_boundary` | Носитель и механизм чтения не возникают из интерпретации f как среднего. Статус существующей записи сохраняется. |
@@ -4137,6 +4186,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `clock_comparison`. Полный редуцированный шаг на шести состояниях и возврат на трёх дают разные спектры H*. Оба оператора независимы от b. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#mod4); `scope_boundary`. Все матрицы F,T,C′ и заряд d согласованы с 12 единицами O/(4). [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#clock); `clock_comparison`. Фаза F, условный счётчик оборотов и знак ориентированного чтения дают разные сведения о последовательности. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#c2-dynamics); `scope_boundary`. Сохранены конечные проверки и локальное обоснование; различены M/B, T и C′, а счёт 0/574 ограничен свежими атомарными именами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
@@ -4290,6 +4341,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#mod4); `scope_boundary`. d=ε и p=N(x) различены; q не спускается через прежний W. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#levels); `operational_requirement`. Фиксированный чётный оператор шага и тепловое разрешение Sol требуют отдельной карты наблюдателя и калибровки. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
+
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#charges); `scope_boundary`. Заряды q и χ различают некоторые партнёрские секторы; их число не является числом пространственных координат или определением стрелы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
 **Внешний разбор:** [MIRROR_R140_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/r140_bridge/REPORT.md#observable); `scope_boundary`. Заряд d различает реализации; явный вектор ядра запрещает спуск q. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
@@ -4350,6 +4403,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Центральный зна
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#expansion-history); `scope_boundary`. Эффективное G(a) Bojowald–Das–Scherrer задаёт внешний контроль; его происхождение из R133 открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer); `joint_model_requirement`. Для переноса отмеченного наблюдателя из R133 на Sol нужны носитель, мера, оператор и совместимое уточнение. Сохранены частные результаты первого порядка. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#levels); `scope_boundary`. Трёхмерный геометрический зонд и отмеченный порт корпуса ещё не дают тождества их физических часов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r133); `scope_boundary`. Маркированный перенос на фиксированном носителе ограничивает переход к общему спинору. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
@@ -4813,6 +4868,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#geometry); `scope_boundary`. Доказаны геометрическое действие, поправка знака θ и границы знаковой башни. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `clock_comparison`. При равной базовой длине пространственная кривизна Sol совпадает, при равном собственном времени возможен измеримый отклик на разное давление. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
+
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `scope_boundary`. Галуа-действие и естественные редукции двух башен проверены в заданных конвенциях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#sol-curvature); `operational_requirement`. Точно вычислены Ric=diag(0,0,−2), R=−2/b и Ricci flow; Sol уже даёт кривизну без добавления швов R149. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
@@ -5124,6 +5181,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#observer); `operational_requirement`. Старый опыт используется без повторного исполнения; управление, подготовка и прибор остаются входами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `scope_boundary`. Симметрия подготовки и среднего оставляет открытой операциональную ориентацию историй и статус их записей. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
+
 **Внешний разбор:** [MIRROR_R140_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/r140_bridge/REPORT.md#field); `operational_requirement`. Два подъёма поля различены; все выходы и инструменты записи проверены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r140); `operational_requirement`. Проверены секторные суммы, фазовый контрконтроль, запись пути и ранги двух различных опытов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
@@ -5237,6 +5296,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#scope); `scope_boundary`. Безразмерная форма различима при фиксированном слое. Переход в физические единицы и SCALE-09–12 остаются открытыми. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#provenance); `premise_context_not_evidence`. Прежний результат атрибутирован; массы и поколения не выводятся новым представлением. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#levels); `scope_boundary`. Безразмерные отношения и единица E*=J/N² не калибруют время физического сектора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#graph); `scope_boundary`. P7 служит контрпримером широкому запрету; хиральные доли, пространственные орбиты, массовые края и Floquet-индексы сопоставляются при фиксированных определениях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 

@@ -132,6 +132,8 @@
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#scope); `joint_model_requirement`. Сложение кольца, локальность, энергетический оператор и физическое время остаются отдельными интерфейсами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `joint_model_requirement`. Переход от порядка и часов к общей причинной и метрической структуре требует наблюдаемого правила сопоставления событий. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Радиус исходной S³ не считается выведенной причинной геометрией. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#question-10); `scope_boundary`. Пункт 10 использует конструкции 1–9 и три масштаба; происхождение метрики и физическая общая стрела этим разбором не выведены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
@@ -204,6 +206,8 @@
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#c2); `scope_boundary`. Обращение носителя C2 не реализует обращение аппарата, ресурсов, отходов и среды. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `clock_comparison`. Геометрическое зеркало и обратный процесс с подготовкой прибора используются для разных проверок. Для стрелы нужны два определённых ансамбля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `operational_requirement`. У отношения вероятностей историй должны быть заданы обратный опыт, его ансамбль и чтение памяти. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#reversal); `scope_boundary`. У T=IεR проверяется TFT⁻¹=F⁻¹; коммутирующее C′ и обращение носителя не реализуют обращение аппарата, среды и записи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
@@ -308,6 +312,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [EXTERNAL_20261112](../../infra/reviews/EXTERNAL_20261112/REPORT.md#science); `scope_boundary`. Автоматизация не производит аппарат и не закрывает вопрос возникновения. Статус карточки сохранён. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#observer); `operational_requirement`. Равенства операторов сохраняют согласованные вероятности, но не выводят закон приготовления. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
+**Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `operational_requirement`. Вмешательство в память с контролем следующего действия даёт возможное испытание передачи продолжения, не вывод физического времени. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Энергетический баланс не воспроизводит средства действия следующего носителя. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
@@ -510,6 +516,9 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [EXTERNAL_20261112](../../infra/reviews/EXTERNAL_20261112/REPORT.md) | `scope_boundary` | Автоматизация не производит аппарат и не закрывает вопрос возникновения. Статус карточки сохранён. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md) | `joint_model_requirement` | Сложение кольца, локальность, энергетический оператор и физическое время остаются отдельными интерфейсами. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md) | `operational_requirement` | Равенства операторов сохраняют согласованные вероятности, но не выводят закон приготовления. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `joint_model_requirement` | Переход от порядка и часов к общей причинной и метрической структуре требует наблюдаемого правила сопоставления событий. |
+| [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `operational_requirement` | У отношения вероятностей историй должны быть заданы обратный опыт, его ансамбль и чтение памяти. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `operational_requirement` | Вмешательство в память с контролем следующего действия даёт возможное испытание передачи продолжения, не вывод физического времени. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/REPORT.md) | `scope_boundary` | Радиус исходной S³ не считается выведенной причинной геометрией. Статус существующей записи сохраняется. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/REPORT.md) | `scope_boundary` | Энергетический баланс не воспроизводит средства действия следующего носителя. Статус существующей записи сохраняется. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [METHOD_20261112](../../infra/reviews/GITHUB_20261112/METHOD_ASSESSMENT.md) | `scope_boundary` | Функция и воспроизводство условий различаются. Научный статус не изменяется. |
