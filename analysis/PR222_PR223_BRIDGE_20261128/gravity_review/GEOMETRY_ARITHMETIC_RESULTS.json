@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "title": "R146 geometry and arithmetic audit of the Qwen gravity cut",
+  "inputs": [
+    {
+      "uploaded_name": "Вставленный текст(20261128-152521).txt",
+      "sha256": "d62c25421daf3953b5555a6bc43f220a627f00e38d04957528630f97c4178e8c",
+      "role": "Qwen finite audit scripts and pasted results"
+    },
+    {
+      "uploaded_name": "Вставленный текст(20261128-153029).txt",
+      "sha256": "af18c20f4de8f117b50697c8fb331a0ba60191fe18ebb5df9c12c123b3a75772",
+      "role": "Qwen gravity-cut prose reviewed here"
+    }
+  ],
+  "status": "PASS_WITH_INTERPRETATION_CORRECTIONS",
+  "geometry": {
+    "status": "EXACT_SYMBOLIC_PASS",
+    "metric": [
+      [
+        "exp(-2*z)",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "exp(2*z)",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "b"
+      ]
+    ],
+    "inverse_metric": [
+      [
+        "exp(2*z)",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "exp(-2*z)",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1/b"
+      ]
+    ],
+    "nonzero_christoffel_symbols": {
+      "Gamma^u_{uz}": "-1",
+      "Gamma^u_{zu}": "-1",
+      "Gamma^v_{vz}": "1",
+      "Gamma^v_{zv}": "1",
+      "Gamma^z_{uu}": "exp(-2*z)/b",
+      "Gamma^z_{vv}": "-exp(2*z)/b"
+    },
+    "ricci_tensor": [
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-2"
+      ]
+    ],
+    "scalar_curvature": "-2/b",
+    "positive_b_curvature_is_nonzero": true,
+    "reflection_jacobian": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "reflection_determinant": 1,
+    "isometry_for_every_positive_b": true,
+    "ricci_flow": {
+      "equation": "partial_t g = -2 Ric(g)",
+      "b(t)": "b0 + 4*t",
+      "domain": "b0 + 4*t > 0",
+      "exact_residual": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "reflection_reverses_flow_parameter": false
+    },
+    "scalar_laplacian_local_heat_a2_density_without_prefactor": "-1/(3*b)",
+    "heat_density_convention": "a2 density = (4*pi)^(-d/2) * (R/6) dvol for the pure scalar Laplacian on a smooth boundaryless manifold",
+    "scope": [
+      "Three-dimensional positive-definite Riemannian metric; not Lorentzian spacetime.",
+      "Exact local geometry; a global heat trace additionally needs a compact quotient or trace regularization.",
+      "A compact quotient also needs the chosen lattice and gluing to be respected.",
+      "Ricci-flow parameter t is not identified with physical time.",
+      "The isometry does not fix b or an independent dimensional energy/length anchor."
+    ]
+  },
+  "arithmetic": {
+    "status": "EXACT_INTEGER_PASS",
+    "M_phi_in_basis_phi_1": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "P_G": [
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "A": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "M_conjugacy": "P_G*M*P_G = -M^(-1)",
+    "A_conjugacy": "P_G*A*P_G = A^(-1)",
+    "period3_identity": "A^3-I=4*M^3; M^3 unimodular",
+    "tower_rows": [
+      {
+        "n": 1,
+        "periodic_order": 1,
+        "sign_twisted_order": 5,
+        "canonical_F4_factor_both": false,
+        "canonical_mod4_factor_periodic": false,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 2,
+        "periodic_order": 5,
+        "sign_twisted_order": 9,
+        "canonical_F4_factor_both": false,
+        "canonical_mod4_factor_periodic": false,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 3,
+        "periodic_order": 16,
+        "sign_twisted_order": 20,
+        "canonical_F4_factor_both": true,
+        "canonical_mod4_factor_periodic": true,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 4,
+        "periodic_order": 45,
+        "sign_twisted_order": 49,
+        "canonical_F4_factor_both": false,
+        "canonical_mod4_factor_periodic": false,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 5,
+        "periodic_order": 121,
+        "sign_twisted_order": 125,
+        "canonical_F4_factor_both": false,
+        "canonical_mod4_factor_periodic": false,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 6,
+        "periodic_order": 320,
+        "sign_twisted_order": 324,
+        "canonical_F4_factor_both": true,
+        "canonical_mod4_factor_periodic": true,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 7,
+        "periodic_order": 841,
+        "sign_twisted_order": 845,
+        "canonical_F4_factor_both": false,
+        "canonical_mod4_factor_periodic": false,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 8,
+        "periodic_order": 2205,
+        "sign_twisted_order": 2209,
+        "canonical_F4_factor_both": false,
+        "canonical_mod4_factor_periodic": false,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 9,
+        "periodic_order": 5776,
+        "sign_twisted_order": 5780,
+        "canonical_F4_factor_both": true,
+        "canonical_mod4_factor_periodic": true,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 10,
+        "periodic_order": 15125,
+        "sign_twisted_order": 15129,
+        "canonical_F4_factor_both": false,
+        "canonical_mod4_factor_periodic": false,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 11,
+        "periodic_order": 39601,
+        "sign_twisted_order": 39605,
+        "canonical_F4_factor_both": false,
+        "canonical_mod4_factor_periodic": false,
+        "canonical_mod4_factor_sign_twisted": false
+      },
+      {
+        "n": 12,
+        "periodic_order": 103680,
+        "sign_twisted_order": 103684,
+        "canonical_F4_factor_both": true,
+        "canonical_mod4_factor_periodic": true,
+        "canonical_mod4_factor_sign_twisted": false
+      }
+    ],
+    "phi_power_orbit_mod2": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "phi_power_orbit_mod4": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "all_n_factor_proof": {
+      "mod2": "ord(phi mod 2)=3; phi^(2n)+/-1 vanish iff 3 divides n",
+      "mod4_periodic": "ord(phi mod 4)=6; phi^(2n)-1 vanishes iff 3 divides n",
+      "mod4_sign_twisted": "-1 is not in <phi> mod 4; phi^(2n)+1 never vanishes",
+      "factor_scope": "canonical O-algebra quotient induced by reduction; not an assertion about every abstract additive-group quotient"
+    },
+    "cokernel_rows": [
+      {
+        "n": 2,
+        "eta": 1,
+        "boundary_convention": "B=A^n-eta*I; eta=+1 periodic, eta=-1 sign-twisted",
+        "B": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "determinant": -5,
+        "smith_invariants": [
+          1,
+          5
+        ],
+        "induced_reverser_on_lattice": [
+          [
+            2,
+            -3
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "congruence": "B*P*B^(-1) = -P mod B*Z^2",
+        "congruence_exact_witness": [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            -1
+          ]
+        ]
+      },
+      {
+        "n": 2,
+        "eta": -1,
+        "boundary_convention": "B=A^n-eta*I; eta=+1 periodic, eta=-1 sign-twisted",
+        "B": [
+          [
+            6,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "determinant": 9,
+        "smith_invariants": [
+          3,
+          3
+        ],
+        "induced_reverser_on_lattice": [
+          [
+            -2,
+            3
+          ],
+          [
+            -1,
+            2
+          ]
+        ],
+        "congruence": "B*P*B^(-1) = -P mod B*Z^2",
+        "congruence_exact_witness": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "eta": 1,
+        "boundary_convention": "B=A^n-eta*I; eta=+1 periodic, eta=-1 sign-twisted",
+        "B": [
+          [
+            12,
+            8
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "determinant": -16,
+        "smith_invariants": [
+          4,
+          4
+        ],
+        "induced_reverser_on_lattice": [
+          [
+            5,
+            -8
+          ],
+          [
+            3,
+            -5
+          ]
+        ],
+        "congruence": "B*P*B^(-1) = -P mod B*Z^2",
+        "congruence_exact_witness": [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            -1
+          ]
+        ]
+      },
+      {
+        "n": 3,
+        "eta": -1,
+        "boundary_convention": "B=A^n-eta*I; eta=+1 periodic, eta=-1 sign-twisted",
+        "B": [
+          [
+            14,
+            8
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "determinant": 20,
+        "smith_invariants": [
+          2,
+          10
+        ],
+        "induced_reverser_on_lattice": [
+          [
+            -5,
+            8
+          ],
+          [
+            -3,
+            5
+          ]
+        ],
+        "congruence": "B*P*B^(-1) = -P mod B*Z^2",
+        "congruence_exact_witness": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "n": 6,
+        "eta": 1,
+        "boundary_convention": "B=A^n-eta*I; eta=+1 periodic, eta=-1 sign-twisted",
+        "B": [
+          [
+            232,
+            144
+          ],
+          [
+            144,
+            88
+          ]
+        ],
+        "determinant": -320,
+        "smith_invariants": [
+          8,
+          40
+        ],
+        "induced_reverser_on_lattice": [
+          [
+            89,
+            -144
+          ],
+          [
+            55,
+            -89
+          ]
+        ],
+        "congruence": "B*P*B^(-1) = -P mod B*Z^2",
+        "congruence_exact_witness": [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            -1
+          ]
+        ]
+      },
+      {
+        "n": 6,
+        "eta": -1,
+        "boundary_convention": "B=A^n-eta*I; eta=+1 periodic, eta=-1 sign-twisted",
+        "B": [
+          [
+            234,
+            144
+          ],
+          [
+            144,
+            90
+          ]
+        ],
+        "determinant": 324,
+        "smith_invariants": [
+          18,
+          18
+        ],
+        "induced_reverser_on_lattice": [
+          [
+            -89,
+            144
+          ],
+          [
+            -55,
+            89
+          ]
+        ],
+        "congruence": "B*P*B^(-1) = -P mod B*Z^2",
+        "congruence_exact_witness": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "n2_counterexample": {
+      "cokernel_order": 5,
+      "quotient_coordinate_row_mod5": [
+        1,
+        2
+      ],
+      "arithmetic_P_action": "+id",
+      "transferred_geometric_action": "-id",
+      "arithmetic_fixed_point_count": 5,
+      "geometric_fixed_point_count": 1
+    },
+    "n6_F4_kernel_sizes": {
+      "periodic": 80,
+      "sign_twisted": 81
+    }
+  },
+  "interpretation_corrections": [
+    {
+      "id": "GA-CURVATURE-SOURCE",
+      "verdict": "REFUTED_AS_EXCLUSIVITY_CLAIM",
+      "claim": "Curvature must come from R149 defects/seams as the only corpus source.",
+      "correction": "The already defined R146 Sol metric has scalar curvature -2/b for every b>0, without adding seams. R149-to-Regge remains a proposed alternative route, not the unique source of geometric curvature."
+    },
+    {
+      "id": "GA-FLAT-A2",
+      "verdict": "CONDITIONAL",
+      "claim": "Flat ring products have a2=0.",
+      "correction": "For a smooth closed flat torus with the pure scalar Laplacian, R=0 and a2=0. With L=-(nabla^2+E), a2 contains tr(E+R/6); potentials, finite internal operators, boundaries and singular defects need separate treatment. Flatness alone does not force the full a2 to vanish. Zero curvature on one fixed background does not remove an integral-R term from the spectral-action functional when metric variations are allowed."
+    },
+    {
+      "id": "GA-SPECTRAL-ACTION-SCALE",
+      "verdict": "NOTATION_CORRECTION",
+      "claim": "S=Tr f(D/Lambda^2) for a first-order Dirac D.",
+      "correction": "Use Tr f(D/Lambda), or a function of D^2/Lambda^2. State the chosen cutoff function and operator convention."
+    },
+    {
+      "id": "GA-PROFINITE-UV",
+      "verdict": "OPEN_NOT_NO_GO",
+      "claim": "Arithmetic tower gives a profinite non-Riemannian UV object.",
+      "correction": "An inverse limit first requires compatible quotient maps. The periodic ideals are ordered by n dividing m; sign-twisted ideals have the simple divisibility map when m/n is odd. Such a profinite limit has no automatic Riemannian metric, physical length scale or UV dynamics. This does not prove an emergent-continuum construction impossible."
+    },
+    {
+      "id": "GA-GEOMETRY-PHYSICS",
+      "verdict": "SCOPE_BOUNDARY",
+      "claim": "The Sol isometry/Ricci flow is a physical gravity result.",
+      "correction": "It is an exact result in three-dimensional Riemannian geometry. No Lorentzian spacetime, Einstein dynamics, stress tensor or physical clock is constructed here."
+    }
+  ]
+}
