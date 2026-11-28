@@ -93,6 +93,8 @@
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#function); `scope_boundary`. Активность постоянного размера не устанавливает обратное управление носителем со стороны организации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics); `premise_context_not_evidence`. Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
+
+**Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#dynamics); `joint_model_requirement`. Эталон ОТО показывает спектральный отклик на изменение давления при равной начальной плотности. Получение тензора источника из корпуса открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 <!-- /generated:review-card-question-u005 -->
 
 
@@ -151,6 +153,8 @@
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#next); `joint_model_requirement`. Нужны явные карты носителей, физический K/контакт и геометрический транспорт; структурные аналоги не закрывают происхождение геометрии. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#review); `operational_requirement`. Голономия цикла зависит от того, что считается одной геометрией. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
+**Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#protocols); `joint_model_requirement`. Пять протоколов разграничивают генетический порядок, длительность и сопоставление событий двух историй. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 <!-- /generated:review-card-question-u006 -->
 
 
@@ -212,6 +216,8 @@
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#reversal); `scope_boundary`. У T=IεR проверяется TFT⁻¹=F⁻¹; коммутирующее C′ и обращение носителя не реализуют обращение аппарата, среды и записи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `joint_model_requirement`. Для X требуется источник/резервуар, объём, энергия и динамика; C′-симметрия сама не является запретом C′-чётного источника. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
+
+**Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#path); `operational_requirement`. Для интегрального равенства нужны обратный ансамбль, обращение аппарата и соответствующая поддержка. В трёх конечных примерах условия разделены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 <!-- /generated:review-card-question-u007 -->
 
 
@@ -334,6 +340,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability); `operational_requirement`. Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#tests); `scope_boundary`. Перенос спинора через слияние сам по себе не даёт функционального наследования. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
+**Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md#memory); `operational_requirement`. Смена записи при фиксированном быстром чтении меняет допустимое продолжение в обратимом регистре. Указаны проверки происхождения и подмены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 <!-- /generated:review-card-question-u010 -->
 
 
@@ -540,6 +548,10 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `operational_requirement` | Голономия цикла зависит от того, что считается одной геометрией. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `scope_boundary` | Перенос спинора через слияние сам по себе не даёт функционального наследования. |
+| [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `joint_model_requirement` | Эталон ОТО показывает спектральный отклик на изменение давления при равной начальной плотности. Получение тензора источника из корпуса открыто. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `joint_model_requirement` | Пять протоколов разграничивают генетический порядок, длительность и сопоставление событий двух историй. |
+| [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `operational_requirement` | Для интегрального равенства нужны обратный ансамбль, обращение аппарата и соответствующая поддержка. В трёх конечных примерах условия разделены. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `operational_requirement` | Смена записи при фиксированном быстром чтении меняет допустимое продолжение в обратимом регистре. Указаны проверки происхождения и подмены. |
 <!-- /generated:external-review-links -->
 
 ## Свидетельство R130 после полного C1 и повторного исполнения — 17 ноября
