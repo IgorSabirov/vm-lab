@@ -1724,6 +1724,8 @@
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#internal-detection); `scope_boundary`. Исправлена прежняя атрибуция R053: исходный результат принадлежит R052; квадратичный член отделён от поздней точной формулы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r052).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `classification_only`. Внутренняя обнаружимость скрытого различия фиксируется в R052. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r052).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability); `operational_requirement`. Внутренняя обнаружимость требует заданного класса чтений; потеря информации фактором и возможность дополнительного вмешательства различаются. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r052).
 <!-- /generated:review-card-result-r052 -->
 
 
@@ -1845,6 +1847,13 @@
 
 <a id="r058"></a>
 ### R058. Геометрия откликов не лоренцева геометрия
+
+
+
+<!-- generated:review-card-result-r058 -->
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#spectral-scope); `scope_boundary`. Инерция Gram-формы, PSD-метрика отклика и физическая лоренцева метрика не отождествлены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
+<!-- /generated:review-card-result-r058 -->
+
 
 **Статус:** АНАЛИТИКА.
 
@@ -4069,6 +4078,24 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 | [result:R148](../REGISTRY_LINKS/INDEX.md#result-r148) | [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md) | `premise_context_not_evidence` | Золотой сдвиг и контроль усреднения расширяют исходный список спектральной линии. |
 | [result:R149](../REGISTRY_LINKS/INDEX.md#result-r149) | [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md) | `operational_requirement` | Дефект, тёмная мода, голономия и однопортовая неидентифицируемость проверяются разными пробами. |
 | [result:R150](../REGISTRY_LINKS/INDEX.md#result-r150) | [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md) | `scope_boundary` | Размерный якорь, калибровочные представления и кратности поколений остаются открыты. |
+| [result:R052](../REGISTRY_LINKS/INDEX.md#result-r052) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | Внутренняя обнаружимость требует заданного класса чтений; потеря информации фактором и возможность дополнительного вмешательства различаются. |
+| [result:R058](../REGISTRY_LINKS/INDEX.md#result-r058) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | Инерция Gram-формы, PSD-метрика отклика и физическая лоренцева метрика не отождествлены. |
+| [result:R130](../REGISTRY_LINKS/INDEX.md#result-r130) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | Сохранён словарь именованного F, листа и заряда; LF=FL не выводит физическую стрелу времени. |
+| [result:R131](../REGISTRY_LINKS/INDEX.md#result-r131) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | Равенство 72 парных компонент гомометрической пары не заменяет равенство полного спектра указанного оператора. |
+| [result:R132](../REGISTRY_LINKS/INDEX.md#result-r132) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | На буквальном регистре q не спускается через W, но q² и непостоянная H*=2I−F−F† спускаются; физическая алгебра источника остаётся открытой. |
+| [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | Сохранены уже полученные частные результаты первого порядка и SU(2)-переноса; общий перенос отметки и спинора через исчезающую вершину открыт. |
+| [result:R134](../REGISTRY_LINKS/INDEX.md#result-r134) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `premise_context_not_evidence` | Струнные и амплитудные доноры не закрывают общий геометрический перенос и физический триплет R133. |
+| [result:R135](../REGISTRY_LINKS/INDEX.md#result-r135) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | C′-симметрия обнуляет нечётные средние, но допускает C′-чётную энергию и обмен с явно заданным резервуаром; источник X не выведен. |
+| [result:R136](../REGISTRY_LINKS/INDEX.md#result-r136) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `premise_context_not_evidence` | Внешняя фазовая калибровка сохраняет свой предмет; размерный якорь спектрального носителя ею автоматически не задаётся. |
+| [result:R137](../REGISTRY_LINKS/INDEX.md#result-r137) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `premise_context_not_evidence` | Космологическая линия остаётся отдельным внешним ограничением; физическое отображение на спектральный носитель открыто. |
+| [result:R138](../REGISTRY_LINKS/INDEX.md#result-r138) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `premise_context_not_evidence` | Рекомбинационные/пост-BBN ограничения не заменяют независимые часы, носитель и энергетическую опору. |
+| [result:R140](../REGISTRY_LINKS/INDEX.md#result-r140) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | Фазы, запись сектора и согласованный перенос прибора различаются; гравитационная диффеоинвариантность из конечной ковариантности не выведена. |
+| [result:R141](../REGISTRY_LINKS/INDEX.md#result-r141) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | Подтверждены L, mod-4/mod-2 редукция и периодический счёт; число листов не задаёт спектральную или KO-размерность. |
+| [result:R143](../REGISTRY_LINKS/INDEX.md#result-r143) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | В C6+подвесной узел вес 4/7 зависит от равных связей; стабилизатор нулевой моды не равен симметрии всего оператора. |
+| [result:R146](../REGISTRY_LINKS/INDEX.md#result-r146) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | Точно вычислены Ric=diag(0,0,−2), R=−2/b и Ricci flow; Sol уже даёт кривизну без добавления швов R149. |
+| [result:R147](../REGISTRY_LINKS/INDEX.md#result-r147) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | Золотой множитель и гиперболическая геометрия сохраняют отдельные носители; равенство констант не устанавливает общий физический механизм. |
+| [result:R149](../REGISTRY_LINKS/INDEX.md#result-r149) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `joint_model_requirement` | Шов→Regge остаётся кандидатом с необходимой картой реперов/геометрии; единственность R149 как источника кривизны опровергнута Sol-примером. |
+| [result:R150](../REGISTRY_LINKS/INDEX.md#result-r150) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | Нормированная прямая сумма и два объекта с аддитивным H дают разные энергии; физический источник, плотность, поколения и SCALE-09–12 остаются открытыми. |
 | [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `scope_boundary` | Цикл требует явного транспорта имён, связностей и рамок. |
 <!-- /generated:external-review-links -->
 
@@ -4103,6 +4130,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [NOW_PROJECT_INTEGRATION_20261119](../../analysis/NOW_PROJECT_INTEGRATION_20261119/REPORT.md#c2); `scope_boundary`. Одинаковые числа блоков до k допускают разные длины на шаге k+1. Отображение в физический объём открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r130); `operational_requirement`. Именованный битовый такт и его контактная компрессия заданы на конкретных срезах. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#agreement); `operational_requirement`. Сохранён словарь именованного F, листа и заряда; LF=FL не выводит физическую стрелу времени. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 <!-- /generated:review-card-result-r130 -->
 
 
@@ -4200,6 +4229,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#expansion-history); `scope_boundary`. Достаточность счётчиков для L(2) не даёт физического H(T). [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r131).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `scope_boundary`. Гомометрические слова с разной будущей длиной ограничивают вывод из равных пар. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r131).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#regge); `scope_boundary`. Равенство 72 парных компонент гомометрической пары не заменяет равенство полного спектра указанного оператора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r131).
 <!-- /generated:review-card-result-r131 -->
 
 
@@ -4239,6 +4270,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [MIRROR_R140_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/r140_bridge/REPORT.md#observable); `scope_boundary`. Заряд d различает реализации; явный вектор ядра запрещает спуск q. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r132); `operational_requirement`. Проверены спуск d, ядро W и восстановление амплитуд двумя картами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-descent); `operational_requirement`. На буквальном регистре q не спускается через W, но q² и непостоянная H*=2I−F−F† спускаются; физическая алгебра источника остаётся открытой. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 <!-- /generated:review-card-result-r132 -->
 
 
@@ -4292,6 +4325,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Центральный зна
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#expansion-history); `scope_boundary`. Эффективное G(a) Bojowald–Das–Scherrer задаёт внешний контроль; его происхождение из R133 открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r133); `scope_boundary`. Маркированный перенос на фиксированном носителе ограничивает переход к общему спинору. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#r133); `scope_boundary`. Сохранены уже полученные частные результаты первого порядка и SU(2)-переноса; общий перенос отметки и спинора через исчезающую вершину открыт. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#tests); `scope_boundary`. Цикл требует явного транспорта имён, связностей и рамок. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 <!-- /generated:review-card-result-r133 -->
@@ -4350,6 +4385,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 <!-- generated:review-card-result-r134 -->
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#microphysics); `operational_requirement`. Для позднего каскада нужны численность, время жизни и спектр распада реликта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r134).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#r133); `premise_context_not_evidence`. Струнные и амплитудные доноры не закрывают общий геометрический перенос и физический триплет R133. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r134).
 <!-- /generated:review-card-result-r134 -->
 
 
@@ -4379,6 +4416,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 <!-- generated:review-card-result-r135 -->
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r135); `scope_boundary`. Различены отражение, сопряжение и знак ориентационной пробы; однокопийный источник имеет условный нулевой средний контраст. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r135).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `scope_boundary`. C′-симметрия обнуляет нечётные средние, но допускает C′-чётную энергию и обмен с явно заданным резервуаром; источник X не выведен. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r135).
 <!-- /generated:review-card-result-r135 -->
 
 
@@ -4493,6 +4532,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 <!-- generated:review-card-result-r143 -->
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r143); `scope_boundary`. Массовые края, хиральные пары и центральная видимость являются отдельными чтениями. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r143).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#regge); `scope_boundary`. В C6+подвесной узел вес 4/7 зависит от равных связей; стабилизатор нулевой моды не равен симметрии всего оператора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r143).
 <!-- /generated:review-card-result-r143 -->
 
 
@@ -4568,6 +4609,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [MIRROR_R140_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/r140_bridge/REPORT.md#register); `scope_boundary`. Именные срезы представлены явно и отделены от зеркальных секторов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r141); `operational_requirement`. Классифицированы заданные генераторы на одночастичном носителе; L даёт дополнительное чтение после W. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#agreement); `scope_boundary`. Подтверждены L, mod-4/mod-2 редукция и периодический счёт; число листов не задаёт спектральную или KO-размерность. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
 <!-- /generated:review-card-result-r141 -->
 
 
@@ -4729,6 +4772,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#geometry); `scope_boundary`. Доказаны геометрическое действие, поправка знака θ и границы знаковой башни. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `scope_boundary`. Галуа-действие и естественные редукции двух башен проверены в заданных конвенциях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#sol-curvature); `operational_requirement`. Точно вычислены Ric=diag(0,0,−2), R=−2/b и Ricci flow; Sol уже даёт кривизну без добавления швов R149. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 <!-- /generated:review-card-result-r146 -->
 
 
@@ -4776,6 +4821,13 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 <a id="r147"></a>
 
 ### R147. Гиперболическая геометрия Фибоначчи и два канала арифметического рассеяния
+
+
+
+<!-- generated:review-card-result-r147 -->
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#arithmetic); `scope_boundary`. Золотой множитель и гиперболическая геометрия сохраняют отдельные носители; равенство констант не устанавливает общий физический механизм. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r147).
+<!-- /generated:review-card-result-r147 -->
+
 
 **Статус:** OPEN · проверенные частные результаты общей модели
 
@@ -4893,6 +4945,13 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 ### R136. Независимая проверка температурной калибровки Shirogane и согласованности фазовых данных
 
+
+
+<!-- generated:review-card-result-r136 -->
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#scale); `premise_context_not_evidence`. Внешняя фазовая калибровка сохраняет свой предмет; размерный якорь спектрального носителя ею автоматически не задаётся. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r136).
+<!-- /generated:review-card-result-r136 -->
+
+
 **Статус:** ИССЛЕДОВАНИЕ ОТКРЫТО · ЗНАК СДВИГА И ЧИСЛЕННЫЕ КОНТРОЛИ ПРОВЕРЕНЫ
 
 **Результат.** Шкала из ссылки [7], восстановленная по 100 вершинам опубликованной кривой отдельно от энтальпии, помещает объёмные βc на x=0.99735 и 0.99875. Остатки J₁₅−J₃ становятся +0.0244 и −0.0293 при Nt=8, t/a²=1.4, NNLO μ₀. Расширенный аудит: знаки остатков устойчивы к степени/окну полинома и способу интерполяции; Δbeta-origin≈6.23×10^-4. Flow-time drift Figure 3 отрицателен на обеих решётках; различие дрейфов 0.54σ. Значимость общего сдвига зависит от неизвестной ковариации. D=0.000622844634102 по неокруглённой реконструкции. Архивная разность двух округлённых якорей 0.000622900 сохраняется для повтора. На рис. 15 раздельный сдвиг восьми локальных координат на ±½ единицы EPS дал максимальное |δD|=3.46×10⁻⁶. При локальных якобианах диагональный порог z=1.96 достигается при ρ=0.787 для ρ_β=0 и при ρ=0.540 для ρ_β=1. Отдельный открытый вопрос #201 в генеалогии R136/U013: объёмная зависимость разности метода производных и SFtX. По #201 при t→0 разность методов между объёмами I=+0.47968±0.24411 (z=1.965 при ρₓ=0), тогда как равновзвешенный средний остаток m=+0.07788±0.12206 (z≈0.64): это кандидат на V-зависимость разности методов, не общий методный сдвиг. При t/a²=1.4 I=+0.50252±0.24348 (z=2.064), но времена используют общую информацию. Контроль по следу даёт I_trace=+0.355±0.09612 номинально, но выбран после просмотра энтальпии и не считается независимым подтверждением.
@@ -4915,6 +4974,13 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 ### R137. Lumina. Проверка сопряжения CCC+TL/BBN с радиационной гидродинамикой при a=1/50
 
+
+
+<!-- generated:review-card-result-r137 -->
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#scale); `premise_context_not_evidence`. Космологическая линия остаётся отдельным внешним ограничением; физическое отображение на спектральный носитель открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r137).
+<!-- /generated:review-card-result-r137 -->
+
+
 **Статус:** ИССЛЕДОВАНИЕ ОТКРЫТО · СТАНДАРТНЫЙ НИЗКОКРАСНОСМЕЩЁННЫЙ ВКЛАД В τ ПРОВЕРЕН
 
 **Результат.** Четыре открытые таблицы проверены. Δτ(3,49)=0,03906762. Полностью ионизованное продолжение ниже z=3 даёт 28,15% общей τ. Независимое интегрирование даёт 0,01530341 против 0,01530663 в таблице.
@@ -4936,6 +5002,13 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 <a id="r138"></a>
 
 ### R138. Доноры эволюции от BBN через рекомбинацию и тёмные века до a=1/50
+
+
+
+<!-- generated:review-card-result-r138 -->
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#scale); `premise_context_not_evidence`. Рекомбинационные/пост-BBN ограничения не заменяют независимые часы, носитель и энергетическую опору. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r138).
+<!-- /generated:review-card-result-r138 -->
+
 
 **Статус:** СИНТЕЗ ДОНОРОВ И ПРОВЕРКА ТАБЛИЦ · ФИЗИЧЕСКОЕ СОПРЯЖЕНИЕ ОТКРЫТО
 
@@ -5008,6 +5081,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 **Внешний разбор:** [MIRROR_R140_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/r140_bridge/REPORT.md#field); `operational_requirement`. Два подъёма поля различены; все выходы и инструменты записи проверены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r140); `operational_requirement`. Проверены секторные суммы, фазовый контрконтроль, запись пути и ранги двух различных опытов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability); `operational_requirement`. Фазы, запись сектора и согласованный перенос прибора различаются; гравитационная диффеоинвариантность из конечной ковариантности не выведена. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 <!-- /generated:review-card-result-r140 -->
 
 
@@ -5045,6 +5120,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#benzyl); `scope_boundary`. Проверены портовые веса и оператор G₊RK; изоспектральность и чётность одной моды не заменяют симметрию полного оператора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r149); `operational_requirement`. Дефект, тёмная мода, голономия и однопортовая неидентифицируемость проверяются разными пробами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#regge); `joint_model_requirement`. Шов→Regge остаётся кандидатом с необходимой картой реперов/геометрии; единственность R149 как источника кривизны опровергнута Sol-примером. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
 <!-- /generated:review-card-result-r149 -->
 
 
@@ -5114,6 +5191,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#graph); `scope_boundary`. P7 служит контрпримером широкому запрету; хиральные доли, пространственные орбиты, массовые края и Floquet-индексы сопоставляются при фиксированных определениях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r150); `scope_boundary`. Размерный якорь, калибровочные представления и кратности поколений остаются открыты. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `scope_boundary`. Нормированная прямая сумма и два объекта с аддитивным H дают разные энергии; физический источник, плотность, поколения и SCALE-09–12 остаются открытыми. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 <!-- /generated:review-card-result-r150 -->
 
 

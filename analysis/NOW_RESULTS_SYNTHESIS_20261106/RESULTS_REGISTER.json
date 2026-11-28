@@ -12201,6 +12201,40 @@
       ],
       "scientific_status_promoted": false,
       "note": "Матрица выбранных 11 записей, граничные контроли и воспроизводимые конечные проверки."
+    },
+    {
+      "id": "PR224_GRAVITY_CUT_REVIEW_20261128",
+      "date": "2026-11-28",
+      "base_commit": "5ddcb4fb60fa803c920769c297d2b5ac4c0f3caf",
+      "report": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md",
+      "new_records": [],
+      "linked_results": [
+        "R052",
+        "R058",
+        "R130",
+        "R131",
+        "R132",
+        "R133",
+        "R134",
+        "R135",
+        "R136",
+        "R137",
+        "R138",
+        "R140",
+        "R141",
+        "R143",
+        "R146",
+        "R147",
+        "R149",
+        "R150"
+      ],
+      "linked_questions": [
+        "U006",
+        "U007",
+        "U010"
+      ],
+      "scientific_status_promoted": false,
+      "note": "Сравнение Квина с #224; точные контрпримеры к чрезмерным выводам, ненулевая Sol-кривизна, актуальная граница R133."
     }
   ],
   "lineage_edges": [
@@ -19480,6 +19514,191 @@
       ],
       "excluded_links": [],
       "scientific_status_promoted": false
+    },
+    {
+      "id": "PR224_GRAVITY_CUT_REVIEW_20261128",
+      "date": "2026-11-28",
+      "base_commit": "5ddcb4fb60fa803c920769c297d2b5ac4c0f3caf",
+      "title": "Гравитационный разрез #224: совпадения, точные контрпримеры и исправленные границы",
+      "status": "FINITE_AND_SYMBOLIC_AUDIT_WITH_PHYSICAL_MAPPING_OPEN",
+      "report": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md",
+      "scientific_status_promoted": false,
+      "links": [
+        {
+          "target": "result:R052",
+          "relation": "operational_requirement",
+          "claim": "Внутренняя обнаружимость требует заданного класса чтений; потеря информации фактором и возможность дополнительного вмешательства различаются.",
+          "rationale": "Внутренняя обнаружимость требует заданного класса чтений; потеря информации фактором и возможность дополнительного вмешательства различаются.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability"
+        },
+        {
+          "target": "result:R058",
+          "relation": "scope_boundary",
+          "claim": "Инерция Gram-формы, PSD-метрика отклика и физическая лоренцева метрика не отождествлены.",
+          "rationale": "Инерция Gram-формы, PSD-метрика отклика и физическая лоренцева метрика не отождествлены.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#spectral-scope"
+        },
+        {
+          "target": "result:R130",
+          "relation": "operational_requirement",
+          "claim": "Сохранён словарь именованного F, листа и заряда; LF=FL не выводит физическую стрелу времени.",
+          "rationale": "Сохранён словарь именованного F, листа и заряда; LF=FL не выводит физическую стрелу времени.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#agreement"
+        },
+        {
+          "target": "result:R131",
+          "relation": "scope_boundary",
+          "claim": "Равенство 72 парных компонент гомометрической пары не заменяет равенство полного спектра указанного оператора.",
+          "rationale": "Равенство 72 парных компонент гомометрической пары не заменяет равенство полного спектра указанного оператора.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#regge"
+        },
+        {
+          "target": "result:R132",
+          "relation": "operational_requirement",
+          "claim": "На буквальном регистре q не спускается через W, но q² и непостоянная H*=2I−F−F† спускаются; физическая алгебра источника остаётся открытой.",
+          "rationale": "На буквальном регистре q не спускается через W, но q² и непостоянная H*=2I−F−F† спускаются; физическая алгебра источника остаётся открытой.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-descent"
+        },
+        {
+          "target": "result:R133",
+          "relation": "scope_boundary",
+          "claim": "Сохранены уже полученные частные результаты первого порядка и SU(2)-переноса; общий перенос отметки и спинора через исчезающую вершину открыт.",
+          "rationale": "Сохранены уже полученные частные результаты первого порядка и SU(2)-переноса; общий перенос отметки и спинора через исчезающую вершину открыт.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#r133"
+        },
+        {
+          "target": "result:R134",
+          "relation": "premise_context_not_evidence",
+          "claim": "Струнные и амплитудные доноры не закрывают общий геометрический перенос и физический триплет R133.",
+          "rationale": "Струнные и амплитудные доноры не закрывают общий геометрический перенос и физический триплет R133.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#r133"
+        },
+        {
+          "target": "result:R135",
+          "relation": "scope_boundary",
+          "claim": "C′-симметрия обнуляет нечётные средние, но допускает C′-чётную энергию и обмен с явно заданным резервуаром; источник X не выведен.",
+          "rationale": "C′-симметрия обнуляет нечётные средние, но допускает C′-чётную энергию и обмен с явно заданным резервуаром; источник X не выведен.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry"
+        },
+        {
+          "target": "result:R136",
+          "relation": "premise_context_not_evidence",
+          "claim": "Внешняя фазовая калибровка сохраняет свой предмет; размерный якорь спектрального носителя ею автоматически не задаётся.",
+          "rationale": "Внешняя фазовая калибровка сохраняет свой предмет; размерный якорь спектрального носителя ею автоматически не задаётся.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#scale"
+        },
+        {
+          "target": "result:R137",
+          "relation": "premise_context_not_evidence",
+          "claim": "Космологическая линия остаётся отдельным внешним ограничением; физическое отображение на спектральный носитель открыто.",
+          "rationale": "Космологическая линия остаётся отдельным внешним ограничением; физическое отображение на спектральный носитель открыто.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#scale"
+        },
+        {
+          "target": "result:R138",
+          "relation": "premise_context_not_evidence",
+          "claim": "Рекомбинационные/пост-BBN ограничения не заменяют независимые часы, носитель и энергетическую опору.",
+          "rationale": "Рекомбинационные/пост-BBN ограничения не заменяют независимые часы, носитель и энергетическую опору.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#scale"
+        },
+        {
+          "target": "result:R140",
+          "relation": "operational_requirement",
+          "claim": "Фазы, запись сектора и согласованный перенос прибора различаются; гравитационная диффеоинвариантность из конечной ковариантности не выведена.",
+          "rationale": "Фазы, запись сектора и согласованный перенос прибора различаются; гравитационная диффеоинвариантность из конечной ковариантности не выведена.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability"
+        },
+        {
+          "target": "result:R141",
+          "relation": "scope_boundary",
+          "claim": "Подтверждены L, mod-4/mod-2 редукция и периодический счёт; число листов не задаёт спектральную или KO-размерность.",
+          "rationale": "Подтверждены L, mod-4/mod-2 редукция и периодический счёт; число листов не задаёт спектральную или KO-размерность.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#agreement"
+        },
+        {
+          "target": "result:R143",
+          "relation": "scope_boundary",
+          "claim": "В C6+подвесной узел вес 4/7 зависит от равных связей; стабилизатор нулевой моды не равен симметрии всего оператора.",
+          "rationale": "В C6+подвесной узел вес 4/7 зависит от равных связей; стабилизатор нулевой моды не равен симметрии всего оператора.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#regge"
+        },
+        {
+          "target": "result:R146",
+          "relation": "operational_requirement",
+          "claim": "Точно вычислены Ric=diag(0,0,−2), R=−2/b и Ricci flow; Sol уже даёт кривизну без добавления швов R149.",
+          "rationale": "Точно вычислены Ric=diag(0,0,−2), R=−2/b и Ricci flow; Sol уже даёт кривизну без добавления швов R149.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#sol-curvature"
+        },
+        {
+          "target": "result:R147",
+          "relation": "scope_boundary",
+          "claim": "Золотой множитель и гиперболическая геометрия сохраняют отдельные носители; равенство констант не устанавливает общий физический механизм.",
+          "rationale": "Золотой множитель и гиперболическая геометрия сохраняют отдельные носители; равенство констант не устанавливает общий физический механизм.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#arithmetic"
+        },
+        {
+          "target": "result:R149",
+          "relation": "joint_model_requirement",
+          "claim": "Шов→Regge остаётся кандидатом с необходимой картой реперов/геометрии; единственность R149 как источника кривизны опровергнута Sol-примером.",
+          "rationale": "Шов→Regge остаётся кандидатом с необходимой картой реперов/геометрии; единственность R149 как источника кривизны опровергнута Sol-примером.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#regge"
+        },
+        {
+          "target": "result:R150",
+          "relation": "scope_boundary",
+          "claim": "Нормированная прямая сумма и два объекта с аддитивным H дают разные энергии; физический источник, плотность, поколения и SCALE-09–12 остаются открытыми.",
+          "rationale": "Нормированная прямая сумма и два объекта с аддитивным H дают разные энергии; физический источник, плотность, поколения и SCALE-09–12 остаются открытыми.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry"
+        },
+        {
+          "target": "question:U006",
+          "relation": "joint_model_requirement",
+          "claim": "Нужны явные карты носителей, физический K/контакт и геометрический транспорт; структурные аналоги не закрывают происхождение геометрии.",
+          "rationale": "Нужны явные карты носителей, физический K/контакт и геометрический транспорт; структурные аналоги не закрывают происхождение геометрии.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#next"
+        },
+        {
+          "target": "question:U007",
+          "relation": "joint_model_requirement",
+          "claim": "Для X требуется источник/резервуар, объём, энергия и динамика; C′-симметрия сама не является запретом C′-чётного источника.",
+          "rationale": "Для X требуется источник/резервуар, объём, энергия и динамика; C′-симметрия сама не является запретом C′-чётного источника.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry"
+        },
+        {
+          "target": "question:U010",
+          "relation": "operational_requirement",
+          "claim": "Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него.",
+          "rationale": "Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него.",
+          "evidence": "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability"
+        }
+      ],
+      "excluded_links": [],
+      "managed_sources": [
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/BIBLIOGRAPHY.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/CLAIMS.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/EDGES.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/EXECUTION.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/EXECUTION_HISTORY.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/EXECUTION_PLAN.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/GEOMETRY_ARITHMETIC_RESULTS.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/LINEAGE.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/MANIFEST.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/QWEN_REPLAY_RESULTS.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/QWEN_STDOUT.txt",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REGISTRATION.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/SOURCES.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/SYMMETRY_SOURCE_RESULTS.json",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/check.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/geometry_arithmetic_checks.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/inputs/qwen_code_and_results.txt",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/inputs/qwen_gravity_review.txt",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/prepare_checkout.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/qwen_part1.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/qwen_part2.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/register.py",
+        "analysis/PR222_PR223_BRIDGE_20261128/gravity_review/symmetry_source_checks.py"
+      ]
     }
   ],
   "architecture_components": [
