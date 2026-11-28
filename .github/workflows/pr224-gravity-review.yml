@@ -1,0 +1,114 @@
+name: PR224 gravity review and registration
+on:
+  push:
+    branches: ['research/pr222-pr223-observability-20261128']
+    paths:
+      - 'analysis/PR222_PR223_BRIDGE_20261128/gravity_review/**'
+      - '.github/workflows/pr224-gravity-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pr224-gravity-review
+  cancel-in-progress: false
+jobs:
+  verify-register:
+    if: github.repository == 'IgorSabirov/vm-lab' && github.ref == 'refs/heads/research/pr222-pr223-observability-20261128'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PACKAGE: analysis/PR222_PR223_BRIDGE_20261128/gravity_review
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /analysis/PR222_PR223_BRIDGE_20261128/gravity_review/
+            /analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.json
+            /analysis/FOUR_CANDIDATE_INTEGRATION_20261108/SOURCE_INDEX.json
+            /decisions/
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install only audit dependencies
+        run: python -m pip install --disable-pip-version-check numpy==2.2.6 sympy==1.14.0
+      - name: Materialize existing registry dependencies
+        run: python "$PACKAGE/prepare_checkout.py"
+      - name: Execute bounded mathematical review
+        run: python "$PACKAGE/check.py"
+      - name: Register typed links with original-record preservation
+        run: python "$PACKAGE/register.py"
+      - name: Publish only declared outputs on the same branch
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: |
+            const fs = require('fs');
+            const cp = require('child_process');
+            const packagePath = process.env.PACKAGE;
+            const plan = JSON.parse(fs.readFileSync(packagePath + '/REGISTRATION.json','utf8'));
+            const exact = new Set([
+              'analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.json',
+              'analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.md',
+              'analysis/NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.md',
+              'analysis/REGISTRY_LINKS/INDEX.json',
+              'analysis/REGISTRY_LINKS/INDEX.md',
+              ...plan.standalone_cards.map(x=>x.path)
+            ]);
+            function paths(args) {
+              return cp.execFileSync('git',args,{encoding:'utf8'}).split('\0').filter(Boolean);
+            }
+            const deleted=paths(['diff','--name-only','--diff-filter=D','-z','HEAD']);
+            if(deleted.length) throw new Error('Deletion forbidden: '+JSON.stringify(deleted));
+            const changed=[...new Set([
+              ...paths(['diff','--name-only','-z','HEAD']),
+              ...paths(['ls-files','--others','--exclude-standard','-z'])
+            ])].sort();
+            for(const path of changed) {
+              if(path.startsWith('/') || path.split('/').includes('..') ||
+                 (!exact.has(path) && !path.startsWith(packagePath+'/')))
+                throw new Error('Unexpected publication path: '+path);
+              const stat=fs.lstatSync(path);
+              if(!stat.isFile() || stat.isSymbolicLink()) throw new Error('Not a regular file: '+path);
+            }
+            const source=context.sha;
+            const branch='research/pr222-pr223-observability-20261128';
+            const remote=await github.rest.git.getRef({...context.repo,ref:'heads/'+branch});
+            if(remote.data.object.sha!==source) throw new Error('Branch moved; refusing stale publication');
+            const parent=await github.rest.git.getCommit({...context.repo,commit_sha:source});
+            const entries=[];
+            for(const path of changed) {
+              const blob=await github.rest.git.createBlob({...context.repo,content:fs.readFileSync(path,'utf8'),encoding:'utf-8'});
+              entries.push({path,mode:'100644',type:'blob',sha:blob.data.sha});
+            }
+            if(!entries.length) {core.notice('No publication changes'); return;}
+            const tree=await github.rest.git.createTree({...context.repo,base_tree:parent.data.tree.sha,tree:entries});
+            const commit=await github.rest.git.createCommit({...context.repo,
+              message:'Сохранить проверки гравитационного разреза и обратные ссылки к 18 R',
+              tree:tree.data.sha,parents:[source]});
+            const compare=await github.rest.repos.compareCommits({...context.repo,base:source,head:commit.data.sha});
+            const files=compare.data.files||[];
+            if(files.length!==changed.length || files.some(x=>!changed.includes(x.filename) || !['added','modified'].includes(x.status)))
+              throw new Error('Tree preservation guard rejected the commit');
+            const fresh=await github.rest.git.getRef({...context.repo,ref:'heads/'+branch});
+            if(fresh.data.object.sha!==source) throw new Error('Branch moved during publication');
+            await github.rest.git.updateRef({...context.repo,ref:'heads/'+branch,sha:commit.data.sha,force:false});
+            core.notice('Published '+commit.data.sha);
+            await github.rest.actions.createWorkflowDispatch({...context.repo,workflow_id:'development.yml',ref:branch});
+            await core.summary.addHeading('PR224 gravity review')
+              .addRaw('Mathematical checks PASS; registry PASS. Original 150 results and 14 questions preserved. Scientific statuses unchanged.\n')
+              .addLink('Published commit',context.serverUrl+'/'+context.repo.owner+'/'+context.repo.repo+'/commit/'+commit.data.sha)
+              .addRaw('\nChanged paths: '+changed.length+'. Deleted paths: 0.\n').write();
+      - name: Preserve available execution evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pr224-gravity-review-${{ github.run_id }}
+          path: |
+            analysis/PR222_PR223_BRIDGE_20261128/gravity_review/
+          if-no-files-found: error
+          retention-days: 90

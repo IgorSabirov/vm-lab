@@ -140,6 +140,10 @@
 
 **Внешний разбор:** [NEUTRINO_GW_ARCHITECTURE_20261118](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md#scope); `scope_boundary`. Происхождение геометрии остаётся открытым. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
+**Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#limits); `joint_model_requirement`. Для переноса на физический порт нужны независимый словарь операторов и энергетическая шкала. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#next); `joint_model_requirement`. Нужны явные карты носителей, физический K/контакт и геометрический транспорт; структурные аналоги не закрывают происхождение геометрии. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#review); `operational_requirement`. Голономия цикла зависит от того, что считается одной геометрией. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 <!-- /generated:review-card-question-u006 -->
 
@@ -196,6 +200,8 @@
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#c2); `scope_boundary`. Обращение носителя C2 не реализует обращение аппарата, ресурсов, отходов и среды. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#reversal); `scope_boundary`. У T=IεR проверяется TFT⁻¹=F⁻¹; коммутирующее C′ и обращение носителя не реализуют обращение аппарата, среды и записи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `joint_model_requirement`. Для X требуется источник/резервуар, объём, энергия и динамика; C′-симметрия сама не является запретом C′-чётного источника. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 <!-- /generated:review-card-question-u007 -->
 
 
@@ -310,6 +316,10 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [NEUTRINO_GW_ARCHITECTURE_20261118](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md#scope); `scope_boundary`. Нейтринная/GW наблюдаемость не закрывает внутреннее функциональное продолжение. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [NOW_PROJECT_INTEGRATION_20261119](../../analysis/NOW_PROJECT_INTEGRATION_20261119/REPORT.md#gravity); `operational_requirement`. Для местного чтения требуются физические часы, носитель, ресурсы и контроль следующего действия. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
+**Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#limits); `operational_requirement`. Ранг чтения зависит от заданного класса состояний, фазовой опоры и детекторов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
+**Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability); `operational_requirement`. Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#tests); `scope_boundary`. Перенос спинора через слияние сам по себе не даёт функционального наследования. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 <!-- /generated:review-card-question-u010 -->
@@ -505,6 +515,11 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [NEUTRINO_GW_ARCHITECTURE_20261118](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md) | `scope_boundary` | Происхождение геометрии остаётся открытым. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [NEUTRINO_GW_ARCHITECTURE_20261118](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md) | `scope_boundary` | Нейтринная/GW наблюдаемость не закрывает внутреннее функциональное продолжение. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [NOW_PROJECT_INTEGRATION_20261119](../../analysis/NOW_PROJECT_INTEGRATION_20261119/REPORT.md) | `operational_requirement` | Для местного чтения требуются физические часы, носитель, ресурсы и контроль следующего действия. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md) | `joint_model_requirement` | Для переноса на физический порт нужны независимый словарь операторов и энергетическая шкала. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md) | `operational_requirement` | Ранг чтения зависит от заданного класса состояний, фазовой опоры и детекторов. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `joint_model_requirement` | Нужны явные карты носителей, физический K/контакт и геометрический транспорт; структурные аналоги не закрывают происхождение геометрии. |
+| [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `joint_model_requirement` | Для X требуется источник/резервуар, объём, энергия и динамика; C′-симметрия сама не является запретом C′-чётного источника. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `operational_requirement` | Голономия цикла зависит от того, что считается одной геометрией. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `scope_boundary` | Перенос спинора через слияние сам по себе не даёт функционального наследования. |
 <!-- /generated:external-review-links -->

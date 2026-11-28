@@ -1,0 +1,70 @@
+{
+  "schema": "vm-lab-research-lineage-v1",
+  "date": "2026-11-28",
+  "input_commit": "5ddcb4fb60fa803c920769c297d2b5ac4c0f3caf",
+  "active_pr": 224,
+  "branch": "research/pr222-pr223-observability-20261128",
+  "user_request": "А вот как думает Квин на эту тему. Вы совпали мыслями? Итоговый разбор сделай и сохрани в целевых на гитхаб результаты и данные",
+  "inputs": [
+    {
+      "uploaded_name": "Вставленный текст(20261128-152521).txt",
+      "path": "inputs/qwen_code_and_results.txt",
+      "sha256": "d62c25421daf3953b5555a6bc43f220a627f00e38d04957528630f97c4178e8c",
+      "bytes": 12100,
+      "role": "USER_PROVIDED_SOURCE"
+    },
+    {
+      "uploaded_name": "Вставленный текст(20261128-153029).txt",
+      "path": "inputs/qwen_gravity_review.txt",
+      "sha256": "af18c20f4de8f117b50697c8fb331a0ba60191fe18ebb5df9c12c123b3a75772",
+      "bytes": 29733,
+      "role": "USER_PROVIDED_SOURCE"
+    }
+  ],
+  "events": [
+    {
+      "id": "CODE_INTERPRETATION",
+      "before": "Two supplied scripts and pasted results",
+      "action": "Independent mathematical checks and scoped interpretation of PR224",
+      "outcome": "Core algebra agrees; gravity intention was not yet explicit",
+      "role": "REPRODUCED_PREVIOUS_TURN"
+    },
+    {
+      "id": "GRAVITY_TEXT_COMPARISON",
+      "before": "Qwen gravity-cut prose supplied",
+      "action": "Compare to fixed PR224 and primary literature",
+      "outcome": "Broader gravity purpose agrees; exclusivity and necessity claims require correction",
+      "role": "DOCUMENTED"
+    },
+    {
+      "id": "EXACT_COUNTEREXAMPLES",
+      "before": "Claims about curvature, quotients, C-symmetry and antiunitarity",
+      "action": "Symbolic Sol curvature and exact finite counterexamples",
+      "outcome": "R=-2/b; q2/Hstar descend; C-even energy and symmetric exchange exist",
+      "role": "COMPUTED_OUTPUT",
+      "physical_assignment": "NONE"
+    },
+    {
+      "id": "PUBLISH_REVIEW",
+      "before": "New analytical results and source data",
+      "action": "Publish package and typed backlinks in PR224; preserve existing records and statuses",
+      "role": "CONTEXTUAL_LINK",
+      "scientific_acceptance": false
+    }
+  ],
+  "parameter_roles": {
+    "b": "INPUT_ASSIGNED_SYMBOLIC_POSITIVE",
+    "omega_3": "INPUT_ASSIGNED_COUNTEREXAMPLE",
+    "N4000": "INPUT_ASSIGNED_NUMERICAL_CONTROL",
+    "four_ring_factors": "INPUT_ASSIGNED_NOT_PREDICTED",
+    "scalar_curvature": "COMPUTED_OUTPUT",
+    "physical_G_N": "OPEN",
+    "SCALE_09_12": "OPEN_UNCHANGED"
+  },
+  "not_recomputed": [
+    "92 R140 histories",
+    "96-row same-free campaign",
+    "physical X/EOS/BBN/GW ensembles"
+  ],
+  "publication_authorization": "Current explicit user instruction plus standing repository publication authorization; no merge or scientific acceptance implied"
+}
