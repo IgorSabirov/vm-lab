@@ -33,6 +33,8 @@
 
 
 <!-- generated:review-card-question-u002 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#clock); `operational_requirement`. Два входящих профиля имеют те же концы, накопление и часы. Установлено различие входящих данных; различие следующего действия при одном полном состоянии из этого не выводится. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
+
 **Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#horizon); `operational_requirement`. Смена горизонта 1→2 обнаруживает зависимость от скрытого чередования. Для способности продолжения нужен собственный выход. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
 
 **Внешний разбор:** [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#t12); `operational_requirement`. Минимальный автомат классифицирует подготовку по будущим выходам. Для способности продолжать действие нужен заданный физический выход. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
@@ -61,6 +63,13 @@
 
 <a id="u003"></a>
 ## U003 — Как перейти от подготовленных геометрий к обоснованной совместной мере?
+
+
+
+<!-- generated:review-card-question-u003 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#thermal); `scope_boundary`. Для совместной меры требуется физический закон склейки. В C08 сходимость сети конечных пар эквивалентна конечному тепловому бюджету при 0<p<1. Сокращение полных строк и отдельная метка площади не дают такого бюджета. Для R140 измеряется мера промежуточного физического сектора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u003).
+<!-- /generated:review-card-question-u003 -->
+
 
 **Статус:** OPEN
 
@@ -104,6 +113,8 @@
 
 <!-- generated:review-card-question-u005 -->
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#function); `scope_boundary`. Активность постоянного размера не устанавливает обратное управление носителем со стороны организации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
+
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#closure); `operational_requirement`. Переход Π′=R(S,S′,Π) должен изменять фактическую доступность следующего действия. Требуются контроль выключения производящего процесса и проверка физической функции границы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics); `premise_context_not_evidence`. Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
@@ -150,6 +161,8 @@
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#mixed); `scope_boundary`. Происхождение причинной и метрической структур не выведено из правил кольца. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#expansion-history); `operational_requirement`. Нужен вывод H(T) и часов из выбранной модели. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#graph); `operational_requirement`. Часы конуса предполагают причинную ориентацию. Для сравнения с ADD задаются независимо площадь узла, Δu и дискретная конформная метрика с двумя поляризациями, затем проверяется остаток Рейчаудхури на обеих ветвях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#geometry); `scope_boundary`. CCC/CBST начинают с заданной геометрии; динамика на ней не выводит причинную и метрическую структуру из организации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
@@ -363,6 +376,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [ADD_SPECTRAL_SESSION_20261120](../../analysis/ADD_CONNES_PORT_TRANSPORT_20261120/critique/REPORT.md#reader-bit); `operational_requirement`. Проверка внутреннего читателя требует вмешательства в доступ к ориентированному контакту и регистрации действия. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [ANTHROPIC_BH_20261112](../../analysis/ANTHROPIC_BH_20261112/REPORT.md#origin); `scope_boundary`. Ограниченный модуль фазовой организации не закрывает происхождение условий. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#closure); `operational_requirement`. Композиция готовых каналов даёт передачу состояния. Свидетель следующего допуска требует цикла производства/снятия разрешения, контроля удаления и воспроизводства физической функции на следующем носителе. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md#genealogy); `scope_boundary`. COR01: Новый закон или физическая полнота не приняты.; COR19: Fallback Mahalanobis не convex hull; первичные npz/prereg не прочитаны.; COR20: Новая физическая связка/мера/контракт не выбраны. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
@@ -578,6 +593,11 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [ADD_SPECTRAL_SESSION_20261120](../../analysis/NOW_PROJECT_INTEGRATION_20261119/session_20261120/REPORT.md) | `operational_requirement` | Проверка внутреннего читателя требует вмешательства в доступ к ориентированному контакту и регистрации действия. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [ANTHROPIC_BH_20261112](../../analysis/ANTHROPIC_BH_20261112/REPORT.md) | `scope_boundary` | Ограниченный модуль фазовой организации не закрывает происхождение условий. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md) | `operational_requirement` | Нужен вывод H(T) и часов из выбранной модели. |
+| [question:U002](../REGISTRY_LINKS/INDEX.md#question-u002) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Два входящих профиля имеют те же концы, накопление и часы. Установлено различие входящих данных; различие следующего действия при одном полном состоянии из этого не выводится. |
+| [question:U003](../REGISTRY_LINKS/INDEX.md#question-u003) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `scope_boundary` | Для совместной меры требуется физический закон склейки. В C08 сходимость сети конечных пар эквивалентна конечному тепловому бюджету при 0<p<1. Сокращение полных строк и отдельная метка площади не дают такого бюджета. Для R140 измеряется мера промежуточного физического сектора. |
+| [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Переход Π′=R(S,S′,Π) должен изменять фактическую доступность следующего действия. Требуются контроль выключения производящего процесса и проверка физической функции границы. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Часы конуса предполагают причинную ориентацию. Для сравнения с ADD задаются независимо площадь узла, Δu и дискретная конформная метрика с двумя поляризациями, затем проверяется остаток Рейчаудхури на обеих ветвях. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Композиция готовых каналов даёт передачу состояния. Свидетель следующего допуска требует цикла производства/снятия разрешения, контроля удаления и воспроизводства физической функции на следующем носителе. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md) | `scope_boundary` | CCC/CBST начинают с заданной геометрии; динамика на ней не выводит причинную и метрическую структуру из организации. |
 | [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `premise_context_not_evidence` | Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md) | `joint_model_requirement` | Выведена разность начального приливного отклика при равных h,K,ρ,j и разных напряжениях. Микроскопическое происхождение метрики открыто. |
