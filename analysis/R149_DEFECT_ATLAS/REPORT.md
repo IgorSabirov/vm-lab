@@ -133,3 +133,9 @@ IMPORTANT: For finite signed hopping ring with maximal displacement R on the uni
 **ВАЖНО — идентифицируемость, 27.11.2026.** Точное f(K_NN)=positive LR hopping; j̃_r>0 via Bernstein/Bessel, j̃2/j̃1=.0572500, η=1.46725255, ratio limit .230558. Общий p* — первый ненулевой weighted Wilson-trace difference. Для R<N,p0=ceil(N/R): Δ_p0=4N(−1)^(p0+1)Σ_{r1+…+rp0=N}Π J_ri, ri∈[1,R]. N6,R4 Δ2=−24(J3²+2J2J4); (1,1,1,−.5) даёт Δ1=Δ2=0,Δ3=78. N6 chords 0→2,2→4,4→0 (J2=−.1) дают p*/Δ=(6,−24),(5,−2),(4,−.16),(3,−.012), b1=1→4 при locked Peierls Wilson variations. J_N aliases scalar shift 2J_N(1−cosφ)I. При fixed signed J2 три конечных C zeros .45306036,1.51223633,14.62659718. Nonlocal continuum C~2g²/T²; AP antipodal zero общий parity control.
 
 **Дополнение — ограничение идентифицируемости:** Длина пути — нижняя граница, компенсация весов повышает p*. J_N scalar alias не доказательство физического winding; free f и equivalent LR неразличимы. Три нуля не фазовые переходы; локальный/nonlocal continuum и projection различны. Не новый I2 или determinant, G7/U010 OPEN. [Полный отчёт, данные и replay](../R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/operator_identifiability_20261127/REPORT.md).
+
+[Шов R149 и динамическая память R151](../R149_R151_SEAM_MEMORY_20261129/REPORT.md). Точная иерархия коэффициентов, пробы зазоров и минимальный регистр будущих показаний.
+
+## Пределы прогноза и различения, 29 ноября
+
+Наименьшая неоднозначность полного набора обезличенных одиночных активаций и удалений возникает при n=8, с обоими профилями — при n=10. Для n≥8 дано бесконечное семейство. Двойные пробы различают оба свидетеля. [Подробности](../R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#tomography).

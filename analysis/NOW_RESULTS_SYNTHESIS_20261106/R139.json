@@ -49,7 +49,9 @@
     "analysis/R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/long_range_20261127/replay.py",
     "analysis/R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/operator_identifiability_20261127/REPORT.md",
     "analysis/R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/operator_identifiability_20261127/RESULTS.json",
-    "analysis/R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/operator_identifiability_20261127/replay.py"
+    "analysis/R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/operator_identifiability_20261127/replay.py",
+    "analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md",
+    "analysis/R149_R151_SEAM_MEMORY_20261129/OBSERVATION.json"
   ],
   "managed_sources": [
     "analysis/R139_ARRIGHI_DISCRETE_DYNAMICS/REPORT.md",
@@ -76,5 +78,10 @@
     "analysis/R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/operator_identifiability_20261127/replay.py"
   ],
   "genealogy_note": "R130 — Именованное взаимодействие двух каналов и проверка обратного хода. R132 — Градуированная инцидентность и направленный перенос между концами ребра. R133 — Поднятие функцией произведения связей и действие внутреннего репера.",
-  "scientific_acceptance": false
+  "scientific_acceptance": false,
+  "observation_quotient_evidence": {
+    "finding": "Косинус фазы склеивает противоположные U(1)-голономии. Для нового отклика после разреза необходимы сохранение различия и чувствительный к нему закон замыкания.",
+    "source": "analysis/R149_R151_SEAM_MEMORY_20261129/OBSERVATION.json"
+  },
+  "model_review": "#### Хранение фазы при перестройке\n\nЗамкнутый одноканальный шов читает $L_{2n}-2\\cos\\phi$. Даже до разреза фазы $\\phi$ и $-\\phi$ могут давать одинаковый определитель при разных $U(1)$-голономиях. В разрезанном лесу выбор базиса вдоль каждого пути устраняет унитарные переносы из данного спектра. Равенство статических показаний не устанавливает равенства голономий. Для последующего обнаружения различия нужна сохранившая его степень свободы и закон замыкания, который снова связывает её с чувствительным детектором. Если детектор остаётся чувствителен только к косинусу, противоположные фазы и после замыкания дадут одинаковый выход. Для матрицы $A\\in SL(2,\\mathbb R)$ со следом 3 выполняется $|\\det(A^n-e^{i\\phi}I)|=L_{2n}-2\\cos\\phi$; тождество оставляет метрику Sol и длительность неопределёнными. [Область спектрального тождества](../R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md#geometry)."
 }

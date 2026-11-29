@@ -1,0 +1,11 @@
+{
+  "base": "5c509588479a86d2f2df073a69be9180859a23a6",
+  "scope": "Retrospective audit of the supplied calculation. Numeric choices below fixed locally before running the independent fit. No timestamped prospective physics registration.",
+  "independent_method": "Dirichlet sine collocation on [-L,L], split by reflection parity. Arithmetic orbit counts from divisor sums, checked by exhaustive strip enumeration.",
+  "baseline": {"half_width": 5, "spacing_requested": 0.016, "energy_cut": 6000, "b": [1, 2.25, 4]},
+  "primary_times": [0.006, 0.007, 0.008, 0.009, 0.010, 0.011, 0.012],
+  "primary_fit": "unweighted quadratic with free intercept on raw (4*pi*s)^(3/2)*Z; report c1/c0",
+  "finite_test": {"relative_intercept_error_max": 0.0001, "relative_slope_ratio_error_max": 0.003},
+  "controls": "independently vary spacing, interval, energy cutoff, orbit cutoff, window and fit order; missing orbits, wrong strip sign and missing base branch; replay original grids and negative runs",
+  "interpretation": "Checks at finite resolutions only. Spectral predictions compared with geometry after fitting. The extra b=2.25 is an interpolation test outside the original two examples."
+}

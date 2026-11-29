@@ -1,0 +1,1390 @@
+python3 << 'PY'
+import itertools, math, collections
+from fractions import Fraction
+def fib(n):
+    if n < 0:
+        return (-1)**(n+1)*fib(-n)
+    a,b=0,1
+    for _ in range(n):
+        a,b=b,a+b
+    return a
+def parts_at_least(n, maxp=None):
+    # partitions of n
+    def rec(rest, cap):
+        if rest==0:
+            yield ()
+            return
+        for x in range(1, min(cap, rest)+1):
+            for t in rec(rest-x, x):
+                yield (x,)+t
+    return list(rec(n, n if maxp is None else maxp))
+def p(n):
+    return len(parts_at_least(n))
+def Mpoly(l):
+    return [math.comb(2*l-k, k) for k in range(l+1)]
+def polmul(a,b):
+    c=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b):
+            c[i+j]+=x*y
+    return c
+def Dpoly(profile):
+    poly=[1]
+    for l in profile:
+        poly=polmul(poly, Mpoly(l))
+    return poly
+def runs_of(mask):
+    n=len(mask)
+    if n==0 or all(mask):
+        return None
+    s=mask.index(0)
+    runs=[]; L=0
+    for k in range(1,n+1):
+        b=mask[(s+k)%n]
+        if b:
+            L+=1
+        elif L:
+            runs.append(L); L=0
+    if L: runs.append(L)
+    return tuple(runs)
+def zero_runs(mask):
+    return runs_of(tuple(1-b for b in mask))
+def pair(mask):
+    n=len(mask)
+    c=collections.Counter((mask[i], mask[(i+1)%n]) for i in range(n))
+    return (c[(0,0)], c[(0,1)], c[(1,0)], c[(1,1)])
+# --- profile count vs p(N)-1 ---
+profs=set()
+byN={}
+for n in range(1,16):
+    for mask in itertools.product([0,1], repeat=n):
+        r=runs_of(mask)
+        if r:
+            profs.add(tuple(sorted(r, reverse=True)))
+    byN[n]=len(profs)
+print("cumulative profiles", {n:(byN[n], p(n)-1) for n in range(1,16)})
+# bijection hunt: profile <-> ?
+# cost = sum(l+1)
+from functools import lru_cache
+def all_profiles_cost_le(N):
+    out=[]
+    def rec(remain_cost, max_l):
+        # not used
+        pass
+    # generate all profiles with sum(l_i+1)<=N
+    def gen(max_l, budget):
+        yield ()
+        for l in range(1, max_l+1):
+            c=l+1
+            if c<=budget:
+                for rest in gen(l, budget-c):
+                    yield (l,)+rest
+    return list(gen(N, N))
+for N in range(1,13):
+    gens=[pr for pr in all_profiles_cost_le(N) if pr]
+    print(f"N={N} generated {len(gens)} p-1={p(N)-1} cum_from_masks {byN[N]}")
+# --- e1 e2 and |delta|!=1 ---
+def e_formula(profile):
+    m=sum(profile); r=len(profile)
+    e1=2*m-r
+    e2=Fraction((2*m-r)**2,2)-3*m+Fraction(5,2)*r
+    return e1,e2
+bad=0; checked=0
+# all pairs of profiles with same (m,r), cost<=12
+bucket=collections.defaultdict(list)
+for N in range(1,13):
+    pass
+profiles=set()
+for n in range(1,13):
+    for mask in itertools.product([0,1], repeat=n):
+        r=runs_of(mask)
+        if r:
+            profiles.add(tuple(sorted(r)))
+for pr in profiles:
+    poly=Dpoly(pr)
+    e1,e2=e_formula(pr)
+    if poly[1]!=e1 or (poly[2] if len(poly)>2 else 0)!=e2:
+        bad+=1
+        print("formula fail", pr, poly[:3], e1, e2)
+print("e1 e2 failures", bad, "profiles", len(profiles))
+def first_diff(p1,p2):
+    a,b=Dpoly(p1),Dpoly(p2)
+    L=max(len(a),len(b))
+    a=a+[0]*(L-len(a)); b=b+[0]*(L-len(b))
+    for k in range(L):
+        if a[k]!=b[k]:
+            return k, a[k]-b[k]
+    return None,0
+pairs=[((4,1,1),(2,2,2)),((1,3),(2,2)),((3,5),(4,4)),((1,1,1,1),(2,1,1))]
+for a,b in pairs:
+    c1,c2=collections.Counter(a),collections.Counter(b)
+    ell=min(l for l in set(c1)|set(c2) if c1[l]!=c2[l])
+    k,d=first_diff(tuple(sorted(a)), tuple(sorted(b)))
+    print(f"{a} vs {b}: ell={ell} k*={k} gap={d} pred={2*ell+1}")
+# position of k* exhaustive for profiles with m+r<=16
+pos_bad=0; mag_not1=0; npairs=0
+by_mr=collections.defaultdict(list)
+for pr in profiles:
+    # only those with sum(l+1)<=12 already
+    by_mr[(sum(pr), len(pr))].append(pr)
+for key, ps in by_mr.items():
+    ps=list(set(ps))
+    for i in range(len(ps)):
+        for j in range(i+1,len(ps)):
+            a,b=ps[i],ps[j]
+            c1,c2=collections.Counter(a),collections.Counter(b)
+            ell=min(l for l in set(c1)|set(c2) if c1[l]!=c2[l])
+            k,d=first_diff(a,b)
+            npairs+=1
+            if k!=2*ell+1: pos_bad+=1
+            if abs(d)!=1: mag_not1+=1
+print(f"pairs {npairs} k* position fails {pos_bad} |gap|!=1 {mag_not1}")
+# --- majority CA radius 1 ---
+def majority(mask):
+    n=len(mask)
+    return tuple(1 if mask[(i-1)%n]+mask[i]+mask[(i+1)%n]>=2 else 0 for i in range(n))
+def show(mask):
+    return ''.join(str(b) for b in mask)
+w1=(0,1,0,1,1,1)  # runs 1,3
+w2=(0,1,1,0,1,1)  # runs 2,2
+print("anchors", show(w1), pair(w1), runs_of(w1), "D", fib(3)*fib(7))
+print("       ", show(w2), pair(w2), runs_of(w2), "D", fib(5)*fib(5))
+print("maj1", show(majority(w1)), pair(majority(w1)), runs_of(majority(w1)))
+print("maj2", show(majority(w2)), pair(majority(w2)), runs_of(majority(w2)))
+g1=(0,0,0,1,0,1)
+g2=(0,0,1,0,0,1)
+print("gaps", show(g1), "runs", runs_of(g1), "zeros", zero_runs(g1), "D", math.prod(fib(2*l+1) for l in runs_of(g1)))
+print("    ", show(g2), "runs", runs_of(g2), "zeros", zero_runs(g2), "D", math.prod(fib(2*l+1) for l in runs_of(g2)))
+print("gap pair", pair(g1), pair(g2))
+print("gap maj", show(majority(g1)), pair(majority(g1)), runs_of(majority(g1)))
+print("       ", show(majority(g2)), pair(majority(g2)), runs_of(majority(g2)))
+# closure debt of pair-reading under majority, n=6..10
+def debt(n, F):
+    # group masks by q, see distribution of q(F(w))
+    fibers=collections.defaultdict(list)
+    for mask in itertools.product([0,1], repeat=n):
+        fibers[pair(mask)].append(mask)
+    # conditional entropy H(qF | q)
+    H=0.0
+    splits=0
+    max_out=0
+    examples=[]
+    for q, ms in fibers.items():
+        outs=collections.Counter(pair(F(m)) for m in ms)
+        if len(outs)>1:
+            splits+=1
+            if len(examples)<3:
+                # pick two with different outs
+                by=collections.defaultdict(list)
+                for m in ms:
+                    by[pair(F(m))].append(m)
+                keys=list(by)
+                examples.append((q, show(by[keys[0]][0]), pair(F(by[keys[0]][0])), show(by[keys[1]][0]), pair(F(by[keys[1]][0]))))
+        max_out=max(max_out, len(outs))
+        tot=len(ms)
+        for c in outs.values():
+            p=c/tot
+            H -= (tot/2**n) * p*math.log2(p)
+    return H, splits, len(fibers), max_out, examples
+for n in range(4,11):
+    H,sp,nf,mx,ex=debt(n, majority)
+    print(f"majority n={n}: H(qF|q)={H:.4f} bits  splitting fibers {sp}/{nf}  max futures/fiber {mx}")
+    for e in ex[:1]:
+        print("   eg", e)
+# Does the active profile make majority autonomous? (future pair determined by profile)
+def profile_autonomous(n, F):
+    fibers=collections.defaultdict(set)
+    for mask in itertools.product([0,1], repeat=n):
+        r=runs_of(mask)
+        key=tuple(sorted(r)) if r is not None else ("closed",)
+        if r==():
+            key=("empty",)
+        fibers[key].add(pair(F(mask)))
+    bad=[(k,v) for k,v in fibers.items() if len(v)>1]
+    return len(fibers), len(bad), bad[:4]
+for n in range(4,11):
+    nf,nb,ex=profile_autonomous(n, majority)
+    print(f"profile->future q autonomous n={n}: classes {nf} failures {nb} ex {ex[:2]}")
+# gap profile (zero runs) as completion of seam-profile
+def seam_profile_blind_but_gap_efficacious(n, F):
+    # same active profile, different zero profile, different future q
+    fibers=collections.defaultdict(list)
+    for mask in itertools.product([0,1], repeat=n):
+        r=runs_of(mask)
+        if not r: continue
+        fibers[tuple(sorted(r))].append(mask)
+    hits=[]
+    for k,ms in fibers.items():
+        outs={}
+        for m in ms:
+            o=pair(F(m))
+            z=tuple(sorted(zero_runs(m) or ()))
+            outs.setdefault(o, set()).add(z)
+        if len(outs)>1:
+            hits.append((k, {str(o):list(zs)[:3] for o,zs in list(outs.items())[:3]}))
+    return len(hits), hits[:3]
+for n in [6,8,9]:
+    c,h=seam_profile_blind_but_gap_efficacious(n, majority)
+    print(f"same active profile, majority splits q, n={n}: {c}")
+    for item in h[:2]:
+        print("  ", item)
+# window statistics: digrams already = pair. trigrams
+def tri(mask):
+    n=len(mask)
+    c=collections.Counter((mask[i],mask[(i+1)%n],mask[(i+2)%n]) for i in range(n))
+    return tuple(c[(a,b,c_)] for a in (0,1) for b in (0,1) for c_ in (0,1))
+# smallest window that splits (1,3) vs (2,2) and gaps
+print("tri w1", tri(w1), "w2", tri(w2), "equal", tri(w1)==tri(w2))
+print("tri g1", tri(g1), "g2", tri(g2), "equal", tri(g1)==tri(g2))
+# For fixed window W, log2 of number of count vectors upper bound vs log2 of profile count
+def profile_count_upto(N):
+    return byN[N]
+print("\\nwidth vs memory")
+for N in [8,12,16,20,30,40]:
+    # lower bound: all partitions of m<=N/2
+    # use p(N)
+    import math as M
+    # compute p up to N via dp
+print("--- p(n) and bounds ---")
+# dp partitions
+Nmax=60
+dp=[0]*(Nmax+1); dp[0]=1
+for x in range(1,Nmax+1):
+    for s in range(x,Nmax+1):
+        dp[s]+=dp[s-x]
+for N in [6,8,10,12,14,20,30,40,60]:
+    # realizable profiles on rings of length exactly N: sum(l)+r <=N and n=N so sum(l)+sum(g)=N with r gaps >=1 so r<=N-m
+    # count via generating: number of multisets
+    pass
+def count_profiles_exact(N):
+    # profiles with m+r <=N and gaps summing to N-m with exactly r positive gaps — always possible iff r>=1 and N-m>=r i.e. m+r<=N
+    # each such multiset once
+    cnt=0
+    # recursion over partitions
+    def gen(maxl, m_left, r_left_min_ok):
+        pass
+    s=set()
+    def rec(remaining_vertices_budget, maxl):
+        # budget = N, each part costs l+1
+        yield ()
+        for l in range(1, min(maxl, remaining_vertices_budget-1)+1):
+            for rest in rec(remaining_vertices_budget-(l+1), l):
+                yield (l,)+rest
+    return sum(1 for pr in rec(N, N) if pr)
+for N in [6,8,10,12,14,20]:
+    c=count_profiles_exact(N)
+    # upper bound window W=2: digram counts determined by (n,m,r) roughly O(n^2) states
+    print(f"N={N} profiles_cost<=N {c} p(N)={dp[N]} p-1={dp[N]-1} log2={math.log2(c):.3f}  2.62*sqrt={2.616*math.sqrt(N):.2f}  3.70*sqrt={3.7007*math.sqrt(N):.2f}")
+# one-step debt bits vs log2(profile classes) for majority
+print("--- debt vs profile bits exact n ---")
+for n in range(4,12):
+    H,sp,nf,mx,ex=debt(n, majority)
+    c=count_profiles_exact(n)
+    print(f"n={n} debt_bits={H:.4f} profile_log2={math.log2(c):.3f} pair_fibers={nf}")
+PYcumulative profiles {1: (0, 0), 2: (1, 1), 3: (2, 2), 4: (4, 4), 5: (6, 6), 6: (10, 10), 7: (14, 14), 8: (21, 21), 9: (29, 29), 10: (41, 41), 11: (55, 55), 12: (76, 76), 13: (100, 100), 14: (134, 134), 15: (175, 175)}
+N=1 generated 0 p-1=0 cum_from_masks 0
+N=2 generated 1 p-1=1 cum_from_masks 1
+N=3 generated 2 p-1=2 cum_from_masks 2
+N=4 generated 4 p-1=4 cum_from_masks 4
+N=5 generated 6 p-1=6 cum_from_masks 6
+N=6 generated 10 p-1=10 cum_from_masks 10
+N=7 generated 14 p-1=14 cum_from_masks 14
+N=8 generated 21 p-1=21 cum_from_masks 21
+N=9 generated 29 p-1=29 cum_from_masks 29
+N=10 generated 41 p-1=41 cum_from_masks 41
+N=11 generated 55 p-1=55 cum_from_masks 55
+N=12 generated 76 p-1=76 cum_from_masks 76
+e1 e2 failures 0 profiles 76
+(4, 1, 1) vs (2, 2, 2): ell=1 k*=3 gap=2 pred=3
+(1, 3) vs (2, 2): ell=1 k*=3 gap=1 pred=3
+(3, 5) vs (4, 4): ell=3 k*=7 gap=1 pred=7
+(1, 1, 1, 1) vs (2, 1, 1): ell=1 k*=1 gap=-1 pred=3
+pairs 86 k* position fails 0 |gap|!=1 13
+anchors 010111 (0, 2, 2, 2) (1, 3) D 26
+        011011 (0, 2, 2, 2) (2, 2) D 25
+maj1 101111 (0, 1, 1, 4) (5,)
+maj2 111111 (0, 0, 0, 6) None
+gaps 000101 runs (1, 1) zeros (1, 3) D 4
+     001001 runs (1, 1) zeros (2, 2) D 4
+gap pair (2, 2, 2, 0) (2, 2, 2, 0)
+gap maj 000010 (4, 1, 1, 0) (1,)
+        000000 (6, 0, 0, 0) ()
+majority n=4: H(qF|q)=0.0000 bits  splitting fibers 0/6  max futures/fiber 1
+majority n=5: H(qF|q)=0.0000 bits  splitting fibers 0/8  max futures/fiber 1
+majority n=6: H(qF|q)=0.2583 bits  splitting fibers 2/11  max futures/fiber 2
+   eg ((2, 2, 2, 0), '000101', (4, 1, 1, 0), '001001', (6, 0, 0, 0))
+majority n=7: H(qF|q)=0.5201 bits  splitting fibers 4/14  max futures/fiber 2
+   eg ((3, 2, 2, 0), '0000101', (5, 1, 1, 0), '0001001', (7, 0, 0, 0))
+majority n=8: H(qF|q)=0.8711 bits  splitting fibers 8/18  max futures/fiber 4
+   eg ((4, 2, 2, 0), '00000101', (6, 1, 1, 0), '00001001', (8, 0, 0, 0))
+majority n=9: H(qF|q)=1.2286 bits  splitting fibers 10/22  max futures/fiber 4
+   eg ((5, 2, 2, 0), '000000101', (7, 1, 1, 0), '000001001', (9, 0, 0, 0))
+majority n=10: H(qF|q)=1.5178 bits  splitting fibers 15/27  max futures/fiber 6
+   eg ((6, 2, 2, 0), '0000000101', (8, 1, 1, 0), '0000001001', (10, 0, 0, 0))
+profile->future q autonomous n=4: classes 6 failures 0 ex []
+profile->future q autonomous n=5: classes 8 failures 0 ex []
+profile->future q autonomous n=6: classes 12 failures 1 ex [((1, 1), {(6, 0, 0, 0), (4, 1, 1, 0)})]
+profile->future q autonomous n=7: classes 16 failures 2 ex [((1, 1), {(5, 1, 1, 0), (7, 0, 0, 0)}), ((1, 2), {(3, 1, 1, 2), (4, 1, 1, 1)})]
+profile->future q autonomous n=8: classes 23 failures 6 ex [((1, 1), {(8, 0, 0, 0), (6, 1, 1, 0)}), ((1, 2), {(5, 1, 1, 1), (4, 1, 1, 2)})]
+profile->future q autonomous n=9: classes 31 failures 10 ex [((1, 1), {(9, 0, 0, 0), (7, 1, 1, 0)}), ((1, 2), {(5, 1, 1, 2), (6, 1, 1, 1)})]
+profile->future q autonomous n=10: classes 43 failures 17 ex [((1, 1), {(8, 1, 1, 0), (10, 0, 0, 0)}), ((1, 2), {(7, 1, 1, 1), (6, 1, 1, 2)})]
+same active profile, majority splits q, n=6: 1
+   ((1, 1), {'(4, 1, 1, 0)': [(1, 3)], '(6, 0, 0, 0)': [(2, 2)]})
+same active profile, majority splits q, n=8: 6
+   ((1, 1), {'(6, 1, 1, 0)': [(1, 5)], '(8, 0, 0, 0)': [(2, 4), (3, 3)]})
+   ((1, 2), {'(4, 1, 1, 2)': [(1, 4)], '(5, 1, 1, 1)': [(2, 3)]})
+same active profile, majority splits q, n=9: 10
+   ((1, 1), {'(7, 1, 1, 0)': [(1, 6)], '(9, 0, 0, 0)': [(2, 5), (3, 4)]})
+   ((1, 2), {'(5, 1, 1, 2)': [(1, 5)], '(6, 1, 1, 1)': [(2, 4), (3, 3)]})
+tri w1 (0, 0, 1, 1, 0, 2, 1, 1) w2 (0, 0, 0, 2, 0, 2, 2, 0) equal False
+tri g1 (1, 1, 2, 0, 1, 1, 0, 0) g2 (0, 2, 2, 0, 2, 0, 0, 0) equal False
+\nwidth vs memory
+--- p(n) and bounds ---
+N=6 profiles_cost<=N 10 p(N)=11 p-1=10 log2=3.322  2.62*sqrt=6.41  3.70*sqrt=9.06
+N=8 profiles_cost<=N 21 p(N)=22 p-1=21 log2=4.392  2.62*sqrt=7.40  3.70*sqrt=10.47
+N=10 profiles_cost<=N 41 p(N)=42 p-1=41 log2=5.358  2.62*sqrt=8.27  3.70*sqrt=11.70
+N=12 profiles_cost<=N 76 p(N)=77 p-1=76 log2=6.248  2.62*sqrt=9.06  3.70*sqrt=12.82
+N=14 profiles_cost<=N 134 p(N)=135 p-1=134 log2=7.066  2.62*sqrt=9.79  3.70*sqrt=13.85
+N=20 profiles_cost<=N 626 p(N)=627 p-1=626 log2=9.290  2.62*sqrt=11.70  3.70*sqrt=16.55
+--- debt vs profile bits exact n ---
+n=4 debt_bits=0.0000 profile_log2=2.000 pair_fibers=6
+n=5 debt_bits=0.0000 profile_log2=2.585 pair_fibers=8
+n=6 debt_bits=0.2583 profile_log2=3.322 pair_fibers=11
+n=7 debt_bits=0.5201 profile_log2=3.807 pair_fibers=14
+n=8 debt_bits=0.8711 profile_log2=4.392 pair_fibers=18
+n=9 debt_bits=1.2286 profile_log2=4.858 pair_fibers=22
+n=10 debt_bits=1.5178 profile_log2=5.358 pair_fibers=27
+n=11 debt_bits=1.7859 profile_log2=5.781 pair_fibers=32
+
+
+python3 << 'PY'
+import itertools, math, collections
+def fib(n):
+    a,b=0,1
+    for _ in range(n):
+        a,b=b,a+b
+    return a
+def pair(mask):
+    n=len(mask)
+    c=collections.Counter((mask[i], mask[(i+1)%n]) for i in range(n))
+    return (c[(0,0)], c[(0,1)], c[(1,0)], c[(1,1)])
+def majority(mask):
+    n=len(mask)
+    return tuple(1 if mask[(i-1)%n]+mask[i]+mask[(i+1)%n] >= 2 else 0 for i in range(n))
+def alt(mask):
+    # elementary CA 90: new = left XOR right
+    n=len(mask)
+    return tuple(mask[(i-1)%n] ^ mask[(i+1)%n] for i in range(n))
+def rule110(mask):
+    n=len(mask)
+    code={(1,1,1):0,(1,1,0):1,(1,0,1):1,(1,0,0):0,(0,1,1):1,(0,1,0):1,(0,0,1):1,(0,0,0):0}
+    return tuple(code[(mask[(i-1)%n], mask[i], mask[(i+1)%n])] for i in range(n))
+def necklace_runs(mask):
+    """Cyclic sequence of (bit, length) starting at first change, rotation-normalized by min rotation of the run word. Returns canonical tuple."""
+    n=len(mask)
+    if all(mask) or not any(mask):
+        return ("const", mask[0], n)
+    # find a 01 or just start at a boundary: site where bit != prev
+    s=0
+    for i in range(n):
+        if mask[i]!=mask[(i-1)%n]:
+            s=i
+            break
+    runs=[]
+    L=1
+    b=mask[s]
+    for k in range(1,n):
+        bit=mask[(s+k)%n]
+        if bit==b:
+            L+=1
+        else:
+            runs.append((b,L))
+            b=bit
+            L=1
+    runs.append((b,L))
+    # canonical under rotation: if starts with 0, rotate to start with 1? keep both phases, pick lex min of rotations
+    r=tuple(runs)
+    cand=[]
+    for k in range(len(r)):
+        cand.append(r[k:]+r[:k])
+    # also reflection
+    rev=tuple(reversed(r))
+    for k in range(len(rev)):
+        cand.append(rev[k:]+rev[:k])
+    return min(cand)
+def show(m):
+    return ''.join(map(str,m))
+# Is cyclic run code autonomous for majority?
+for n in range(6,12):
+    fibers=collections.defaultdict(set)
+    multi=collections.defaultdict(set)  # sorted active + sorted zero
+    for mask in itertools.product([0,1], repeat=n):
+        key=necklace_runs(mask)
+        fibers[key].add(pair(majority(mask)))
+        # multiset pair
+        # extract
+        code=necklace_runs(mask)
+        multi[code].add(pair(majority(mask)))  # same
+    bad=sum(1 for v in fibers.values() if len(v)>1)
+    print(f"n={n} cyclic-run classes {len(fibers)} majority-not-autonomous {bad}")
+# Compare registers: how many classes, and debt if we use each register as the 'present'
+# Register A: pair q
+# Register B: sorted active runs
+# Register C: sorted active + sorted zero
+# Register D: cyclic interleaving (necklace_runs)
+def zero_active_multi(mask):
+    code=necklace_runs(mask)
+    if code[0]=="const":
+        return code
+    ones=tuple(sorted(L for b,L in code if b==1))
+    zeros=tuple(sorted(L for b,L in code if b==0))
+    return (ones, zeros)
+for n in [8,10]:
+    print(f"\\n=== n={n} which register closes majority ===")
+    regs={
+        "pair": lambda m: pair(m),
+        "active_profile": lambda m: (lambda c: c if c[0]=='const' else tuple(sorted(L for b,L in c if b==1)))(necklace_runs(m)),
+        "both_multisets": zero_active_multi,
+        "cyclic_runs": necklace_runs,
+    }
+    for name,R in regs.items():
+        fibers=collections.defaultdict(set)
+        for mask in itertools.product([0,1], repeat=n):
+            fibers[R(mask)].add(pair(majority(mask)))
+        bad=sum(1 for v in fibers.values() if len(v)>1)
+        # entropy of future pair given register
+        H=0.0
+        N=2**n
+        for key, ms_outs in collections.defaultdict(list).items():
+            pass
+        groups=collections.defaultdict(list)
+        for mask in itertools.product([0,1], repeat=n):
+            groups[R(mask)].append(mask)
+        for ms in groups.values():
+            outs=collections.Counter(pair(majority(m)) for m in ms)
+            tot=len(ms)
+            for c in outs.values():
+                p=c/tot
+                H -= (tot/N)*p*math.log2(p)
+        print(f"  {name:16} classes {len(groups):5}  unclosed {bad:3}  H(qF|R) {H:.4f}")
+# explicit interleaving residue: same multisets, different cyclic order
+print("\\n=== interleaving residue under majority ===")
+for n in range(8,13):
+    groups=collections.defaultdict(list)
+    for mask in itertools.product([0,1], repeat=n):
+        groups[zero_active_multi(mask)].append(mask)
+    hits=0
+    ex=None
+    for key, ms in groups.items():
+        outs={}
+        for m in ms:
+            outs.setdefault(pair(majority(m)), []).append(m)
+        if len(outs)>1:
+            hits+=1
+            if ex is None:
+                ks=list(outs)
+                ex=(key, show(outs[ks[0]][0]), outs[ks[0]][0] and pair(majority(outs[ks[0]][0])),
+                    show(outs[ks[1]][0]), pair(majority(outs[ks[1]][0])),
+                    necklace_runs(outs[ks[0]][0]), necklace_runs(outs[ks[1]][0]))
+    print(f"n={n} multiset-fibers split by interleaving: {hits}" + (f" ex {ex}" if ex else ""))
+# CA90 and rule110 debt of pair reading
+def debt(n, F):
+    groups=collections.defaultdict(list)
+    for mask in itertools.product([0,1], repeat=n):
+        groups[pair(mask)].append(mask)
+    H=0.0; sp=0; N=2**n
+    for ms in groups.values():
+        outs=collections.Counter(pair(F(m)) for m in ms)
+        if len(outs)>1: sp+=1
+        tot=len(ms)
+        for c in outs.values():
+            p=c/tot
+            H -= (tot/N)*p*math.log2(p)
+    return H, sp, len(groups)
+print("\\n=== pair-debt by rule ===")
+for name,F in [("majority",majority),("ca90",alt),("rule110",rule110)]:
+    for n in [6,8,10]:
+        H,sp,nf=debt(n,F)
+        print(f"  {name:10} n={n} H={H:.4f} split_fibers={sp}/{nf}")
+# Reversibility / arrow: fraction of words with unique preimage under majority, mean log preimage
+print("\\n=== majority irreversibility ===")
+for n in range(4,11):
+    pre=collections.Counter()
+    for mask in itertools.product([0,1], repeat=n):
+        pre[majority(mask)] += 1
+    # image size
+    occupied=len(pre)
+    # entropy production: H(micro) - H(image weighted) roughly log preimage average
+    # KL style: each micro maps forward; reverse uniform on fiber
+    # mean log2 |preimage| = sum_y (|pre|/2^n) log2(|pre|) 
+    mean_log=sum((c/2**n)*math.log2(c) for c in pre.values())
+    # this equals H(micro)-H(F(micro)) if F deterministic: log(2^n) - H(image)
+    # check
+    Himage= -sum((c/2**n)*math.log2(c/2**n) for c in pre.values())
+    print(f"n={n} image {occupied}/{2**n}  mean log2|pre|={mean_log:.4f}  H(x)-H(Fx)={n-Himage:.4f}")
+# Famous pair futures step by step under majority until stable, and under rule110 for 6 steps — pair trajectory
+print("\\n=== trajectories of the two anchors ===")
+w1=(0,1,0,1,1,1)
+w2=(0,1,1,0,1,1)
+for name,F in [("majority",majority),("rule110",rule110),("ca90",alt)]:
+    a,b=w1,w2
+    print(name)
+    for t in range(6):
+        print(f"  t={t} {show(a)} q={pair(a)}  |  {show(b)} q={pair(b)}  split_q={pair(a)!=pair(b)}")
+        a,b=F(a),F(b)
+# k* theorem restricted to same (m,r): already know 0 fails. 
+# Window vs ell_dagger: minimal W such that W-mer counts differ
+def wmer(mask, W):
+    n=len(mask)
+    c=collections.Counter(tuple(mask[(i+j)%n] for j in range(W)) for i in range(n))
+    keys=list(itertools.product([0,1], repeat=W))
+    return tuple(c[k] for k in keys)
+def min_window(m1,m2, Wmax=8):
+    for W in range(1, Wmax+1):
+        if wmer(m1,W)!=wmer(m2,W):
+            return W
+    return None
+print("\\nmin window 26-vs-25", min_window(w1,w2), "ell_dagger+2", 1+2)
+g1=(0,0,0,1,0,1); g2=(0,0,1,0,0,1)
+print("min window gaps", min_window(g1,g2))
+# Find same (m,r) profile pairs and their min window vs ell+2
+def runs_active(mask):
+    n=len(mask)
+    if all(mask) or not any(mask):
+        return None
+    s=next(i for i in range(n) if mask[i]==0)
+    runs=[]; L=0
+    for k in range(1,n+1):
+        b=mask[(s+k)%n]
+        if b: L+=1
+        elif L: runs.append(L); L=0
+    if L: runs.append(L)
+    return tuple(sorted(runs))
+print("\\n=== window vs ell_dagger for same (m,r), n=10 ===")
+# pick one representative word per profile with SAME gap pattern (single separator zeros) so the only difference is profile
+# Build words with exactly the runs separated by single zeros: profile determines the word up to rotation IF gaps are all 1.
+# Then different profiles with same (m,r) have different words; compare their windows.
+# If gaps all equal 1, word is determined by profile. m+r = n.
+def word_from_profile(profile):
+    # gaps of 1
+    bits=[]
+    for L in profile:
+        bits += [1]*L + [0]
+    return tuple(bits)
+bucket=collections.defaultdict(list)
+for n in range(1,11):
+    for mask_n in [word_from_profile(p) for p in []]:
+        pass
+# generate all profiles cost == their length with single-zero gaps, group by (m,r)
+profs=[]
+def gen(maxl, budget):
+    yield ()
+    for l in range(1, maxl+1):
+        if l+1<=budget:
+            for rest in gen(l, budget-(l+1)):
+                yield (l,)+rest
+allp=[pr for pr in gen(12,12) if pr]
+by=collections.defaultdict(list)
+for pr in allp:
+    by[(sum(pr), len(pr))].append(pr)
+mism=0; checked=0
+for key, ps in by.items():
+    if len(ps)<2: continue
+    # only if cost = m+r <= 10 so word length small, and SAME cost so same n if we pad? 
+    # compare only profiles with the same cost (same minimal n) so the ring length matches
+    bycost=collections.defaultdict(list)
+    for pr in ps:
+        bycost[sum(pr)+len(pr)].append(pr)
+    for cost, group in bycost.items():
+        if cost>10 or len(group)<2: continue
+        for i in range(len(group)):
+            for j in range(i+1,len(group)):
+                a,b=group[i],group[j]
+                c1,c2=collections.Counter(a),collections.Counter(b)
+                ell=min(L for L in set(c1)|set(c2) if c1[L]!=c2[L])
+                wa,wb=word_from_profile(a), word_from_profile(b)
+                W=min_window(wa,wb, Wmax=cost)
+                checked+=1
+                if W!=ell+2:
+                    mism+=1
+                    if mism<=8:
+                        print(f"  MISMATCH {a} vs {b} ell={ell} ell+2={ell+2} W={W} n={cost}")
+print(f"checked {checked} mismatches vs ell+2: {mism}")
+PYn=6 cyclic-run classes 13 majority-not-autonomous 0
+n=7 cyclic-run classes 18 majority-not-autonomous 0
+n=8 cyclic-run classes 30 majority-not-autonomous 0
+n=9 cyclic-run classes 46 majority-not-autonomous 0
+n=10 cyclic-run classes 78 majority-not-autonomous 0
+n=11 cyclic-run classes 126 majority-not-autonomous 0
+\n=== n=8 which register closes majority ===
+  pair             classes    18  unclosed   8  H(qF|R) 0.8711
+  active_profile   classes    23  unclosed   6  H(qF|R) 0.4786
+  both_multisets   classes    29  unclosed   1  H(qF|R) 0.0861
+  cyclic_runs      classes    30  unclosed   0  H(qF|R) 0.0000
+\n=== n=10 which register closes majority ===
+  pair             classes    27  unclosed  15  H(qF|R) 1.5178
+  active_profile   classes    43  unclosed  17  H(qF|R) 0.9422
+  both_multisets   classes    65  unclosed   9  H(qF|R) 0.3081
+  cyclic_runs      classes    78  unclosed   0  H(qF|R) 0.0000
+\n=== interleaving residue under majority ===
+n=8 multiset-fibers split by interleaving: 1 ex (((1, 1, 2), (1, 1, 2)), '00101011', (2, 2, 2, 2), '00101101', (3, 1, 1, 3), ((0, 1), (1, 1), (0, 1), (1, 1), (0, 2), (1, 2)), ((0, 1), (1, 1), (0, 2), (1, 1), (0, 1), (1, 2)))
+n=9 multiset-fibers split by interleaving: 4 ex (((1, 1, 2), (1, 1, 3)), '000101011', (3, 2, 2, 2), '000101101', (4, 1, 1, 3), ((0, 1), (1, 1), (0, 1), (1, 1), (0, 3), (1, 2)), ((0, 1), (1, 1), (0, 3), (1, 1), (0, 1), (1, 2)))
+n=10 multiset-fibers split by interleaving: 9 ex (((1, 1, 2), (1, 1, 4)), '0000101011', (4, 2, 2, 2), '0000101101', (5, 1, 1, 3), ((0, 1), (1, 1), (0, 1), (1, 1), (0, 4), (1, 2)), ((0, 1), (1, 1), (0, 4), (1, 1), (0, 1), (1, 2)))
+n=11 multiset-fibers split by interleaving: 18 ex (((1, 1, 2), (1, 1, 5)), '00000101011', (5, 2, 2, 2), '00000101101', (6, 1, 1, 3), ((0, 1), (1, 1), (0, 1), (1, 1), (0, 5), (1, 2)), ((0, 1), (1, 1), (0, 5), (1, 1), (0, 1), (1, 2)))
+n=12 multiset-fibers split by interleaving: 33 ex (((1, 1, 2), (1, 1, 6)), '000000101011', (6, 2, 2, 2), '000000101101', (7, 1, 1, 3), ((0, 1), (1, 1), (0, 1), (1, 1), (0, 6), (1, 2)), ((0, 1), (1, 1), (0, 6), (1, 1), (0, 1), (1, 2)))
+\n=== pair-debt by rule ===
+  majority   n=6 H=0.2583 split_fibers=2/11
+  majority   n=8 H=0.8711 split_fibers=8/18
+  majority   n=10 H=1.5178 split_fibers=15/27
+  ca90       n=6 H=0.2583 split_fibers=2/11
+  ca90       n=8 H=0.8947 split_fibers=8/18
+  ca90       n=10 H=1.7388 split_fibers=15/27
+  rule110    n=6 H=0.2583 split_fibers=2/11
+  rule110    n=8 H=0.8280 split_fibers=7/18
+  rule110    n=10 H=1.3788 split_fibers=14/27
+\n=== majority irreversibility ===
+n=4 image 8/16  mean log2|pre|=1.4512  H(x)-H(Fx)=1.4512
+n=5 image 22/32  mean log2|pre|=0.9694  H(x)-H(Fx)=0.9694
+n=6 image 34/64  mean log2|pre|=1.4839  H(x)-H(Fx)=1.4839
+n=7 image 58/128  mean log2|pre|=1.6545  H(x)-H(Fx)=1.6545
+n=8 image 96/256  mean log2|pre|=1.8928  H(x)-H(Fx)=1.8928
+n=9 image 182/512  mean log2|pre|=2.1474  H(x)-H(Fx)=2.1474
+n=10 image 334/1024  mean log2|pre|=2.3821  H(x)-H(Fx)=2.3821
+\n=== trajectories of the two anchors ===
+majority
+  t=0 010111 q=(0, 2, 2, 2)  |  011011 q=(0, 2, 2, 2)  split_q=False
+  t=1 101111 q=(0, 1, 1, 4)  |  111111 q=(0, 0, 0, 6)  split_q=True
+  t=2 111111 q=(0, 0, 0, 6)  |  111111 q=(0, 0, 0, 6)  split_q=False
+  t=3 111111 q=(0, 0, 0, 6)  |  111111 q=(0, 0, 0, 6)  split_q=False
+  t=4 111111 q=(0, 0, 0, 6)  |  111111 q=(0, 0, 0, 6)  split_q=False
+  t=5 111111 q=(0, 0, 0, 6)  |  111111 q=(0, 0, 0, 6)  split_q=False
+rule110
+  t=0 010111 q=(0, 2, 2, 2)  |  011011 q=(0, 2, 2, 2)  split_q=False
+  t=1 111101 q=(0, 1, 1, 4)  |  111111 q=(0, 0, 0, 6)  split_q=True
+  t=2 000111 q=(2, 1, 1, 2)  |  000000 q=(6, 0, 0, 0)  split_q=True
+  t=3 001101 q=(1, 2, 2, 1)  |  000000 q=(6, 0, 0, 0)  split_q=True
+  t=4 011111 q=(0, 1, 1, 4)  |  000000 q=(6, 0, 0, 0)  split_q=True
+  t=5 110001 q=(2, 1, 1, 2)  |  000000 q=(6, 0, 0, 0)  split_q=True
+ca90
+  t=0 010111 q=(0, 2, 2, 2)  |  011011 q=(0, 2, 2, 2)  split_q=False
+  t=1 000101 q=(2, 2, 2, 0)  |  011011 q=(0, 2, 2, 2)  split_q=True
+  t=2 101000 q=(2, 2, 2, 0)  |  011011 q=(0, 2, 2, 2)  split_q=True
+  t=3 000101 q=(2, 2, 2, 0)  |  011011 q=(0, 2, 2, 2)  split_q=True
+  t=4 101000 q=(2, 2, 2, 0)  |  011011 q=(0, 2, 2, 2)  split_q=True
+  t=5 000101 q=(2, 2, 2, 0)  |  011011 q=(0, 2, 2, 2)  split_q=True
+\nmin window 26-vs-25 3 ell_dagger+2 3
+min window gaps 3
+\n=== window vs ell_dagger for same (m,r), n=10 ===
+checked 25 mismatches vs ell+2: 0
+
+
+python3 << 'PY'
+import itertools, collections, math
+def pair(mask):
+    n=len(mask)
+    c=collections.Counter((mask[i], mask[(i+1)%n]) for i in range(n))
+    return (c[(0,0)], c[(0,1)], c[(1,0)], c[(1,1)])
+def majority(mask):
+    n=len(mask)
+    return tuple(1 if mask[(i-1)%n]+mask[i]+mask[(i+1)%n] >= 2 else 0 for i in range(n))
+def ca90(mask):
+    n=len(mask)
+    return tuple(mask[(i-1)%n] ^ mask[(i+1)%n] for i in range(n))
+def rule110(mask):
+    n=len(mask)
+    code={(1,1,1):0,(1,1,0):1,(1,0,1):1,(1,0,0):0,(0,1,1):1,(0,1,0):1,(0,0,1):1,(0,0,0):0}
+    return tuple(code[(mask[(i-1)%n], mask[i], mask[(i+1)%n])] for i in range(n))
+def active_profile(mask):
+    n=len(mask)
+    if all(mask): return ("closed",)
+    if not any(mask): return ("empty",)
+    s=mask.index(0)
+    runs=[]; L=0
+    for k in range(1,n+1):
+        b=mask[(s+k)%n]
+        if b: L+=1
+        elif L: runs.append(L); L=0
+    if L: runs.append(L)
+    return tuple(sorted(runs))
+def show(m): return ''.join(map(str,m))
+g1=(0,0,0,1,0,1)
+g2=(0,0,1,0,0,1)
+print("same seam", active_profile(g1), active_profile(g2))
+for name,F in [("majority",majority),("ca90",ca90),("rule110",rule110)]:
+    a,b=F(g1),F(g2)
+    print(name, show(a), active_profile(a), pair(a), "|", show(b), active_profile(b), pair(b),
+          "seam_splits", active_profile(a)!=active_profile(b))
+# H(next active profile | active profile) and existence for n=6..10
+print("\\nseam-instrument debt")
+for name,F in [("majority",majority),("ca90",ca90),("rule110",rule110)]:
+    for n in range(6,11):
+        groups=collections.defaultdict(list)
+        for mask in itertools.product([0,1], repeat=n):
+            groups[active_profile(mask)].append(mask)
+        H=0.0; sp=0; N=2**n
+        for ms in groups.values():
+            outs=collections.Counter(active_profile(F(m)) for m in ms)
+            if len(outs)>1: sp+=1
+            tot=len(ms)
+            for c in outs.values():
+                p=c/tot
+                H -= (tot/N)*p*math.log2(p)
+        print(f"  {name:10} n={n} H(profileF|profile)={H:.4f} split_classes={sp}/{len(groups)}")
+# persistence: for gap pair, do microstates merge? for anchors?
+print("\\npersistence of gap distinction (microstate equality)")
+for name,F in [("majority",majority),("ca90",ca90),("rule110",rule110)]:
+    a,b=g1,g2
+    merge=None
+    for t in range(1,9):
+        a,b=F(a),F(b)
+        if a==b or a==tuple(reversed(b)):
+            merge=t
+            break
+    print(f"  gaps {name}: merge_by={merge} t8 {show(a)} vs {show(b)}")
+# dihedral-free check: cyclic runs WITHOUT reflection still closes? already know with reflection H=0
+# entropy production vs debt table already have
+# exact fractions for n=6 pair debt
+print("\\nexact n=6 pair fibers that split")
+groups=collections.defaultdict(list)
+for mask in itertools.product([0,1], repeat=6):
+    groups[pair(mask)].append(mask)
+for q, ms in groups.items():
+    outs=collections.Counter(pair(majority(m)) for m in ms)
+    if len(outs)>1:
+        print(q, "size", len(ms), dict(outs))
+# bit cost: log2(p(n)-1) vs pair classes vs seam debt
+def p_upto(N):
+    dp=[0]*(N+1); dp[0]=1
+    for x in range(1,N+1):
+        for s in range(x,N+1):
+            dp[s]+=dp[s-x]
+    return dp
+dp=p_upto(30)
+print("\\nregister sizes n, log2 profiles, log2 pair-fibers")
+for n in range(6,13):
+    nf=0
+    # pair fibers = number of distinct (n,m,r) realizable = 
+    s=set()
+    for mask in itertools.product([0,1], repeat=n):
+        s.add(pair(mask))
+    print(f"n={n} profiles p-1={dp[n]-1} log2={math.log2(dp[n]-1):.3f} pair_classes={len(s)} log2={math.log2(len(s)):.3f}")
+PYsame seam (1, 1) (1, 1)
+majority 000010 (1,) (4, 1, 1, 0) | 000000 ('empty',) (6, 0, 0, 0) seam_splits True
+ca90 101000 (1, 1) (2, 2, 2, 0) | 110110 (2, 2) (0, 2, 2, 2) seam_splits True
+rule110 001111 (4,) (1, 1, 1, 3) | 011011 (2, 2) (0, 2, 2, 2) seam_splits True
+\nseam-instrument debt
+  majority   n=6 H(profileF|profile)=0.1291 split_classes=1/12
+  majority   n=7 H(profileF|profile)=0.2600 split_classes=2/16
+  majority   n=8 H(profileF|profile)=0.4786 split_classes=6/23
+  majority   n=9 H(profileF|profile)=0.7112 split_classes=10/31
+  majority   n=10 H(profileF|profile)=0.9557 split_classes=18/43
+  ca90       n=6 H(profileF|profile)=0.1291 split_classes=1/12
+  ca90       n=7 H(profileF|profile)=0.2600 split_classes=2/16
+  ca90       n=8 H(profileF|profile)=0.5216 split_classes=6/23
+  ca90       n=9 H(profileF|profile)=0.7947 split_classes=10/31
+  ca90       n=10 H(profileF|profile)=1.1504 split_classes=17/43
+  rule110    n=6 H(profileF|profile)=0.1291 split_classes=1/12
+  rule110    n=7 H(profileF|profile)=0.3694 split_classes=3/16
+  rule110    n=8 H(profileF|profile)=0.5800 split_classes=7/23
+  rule110    n=9 H(profileF|profile)=0.8252 split_classes=11/31
+  rule110    n=10 H(profileF|profile)=1.0972 split_classes=18/43
+\npersistence of gap distinction (microstate equality)
+  gaps majority: merge_by=2 t8 000000 vs 000000
+  gaps ca90: merge_by=None t8 000101 vs 110110
+  gaps rule110: merge_by=None t8 100110 vs 000000
+\nexact n=6 pair fibers that split
+(2, 2, 2, 0) size 9 {(4, 1, 1, 0): 6, (6, 0, 0, 0): 3}
+(0, 2, 2, 2) size 9 {(0, 1, 1, 4): 6, (0, 0, 0, 6): 3}
+\nregister sizes n, log2 profiles, log2 pair-fibers
+n=6 profiles p-1=10 log2=3.322 pair_classes=11 log2=3.459
+n=7 profiles p-1=14 log2=3.807 pair_classes=14 log2=3.807
+n=8 profiles p-1=21 log2=4.392 pair_classes=18 log2=4.170
+n=9 profiles p-1=29 log2=4.858 pair_classes=22 log2=4.459
+n=10 profiles p-1=41 log2=5.358 pair_classes=27 log2=4.755
+n=11 profiles p-1=55 log2=5.781 pair_classes=32 log2=5.000
+n=12 profiles p-1=76 log2=6.248 pair_classes=38 log2=5.248
+
+
+Сущность, которую здесь можно честно назвать временем, не фаза шва и не параметр монодромии. Это темпоральный остаток чтения: то, чего в текущем показании прибора нет, но что закон на следующем шаге превращает в показание.
+
+## Три исхода одного различия
+
+Пусть прибор задаёт чтение \(R\), закон — локальное отображение \(F\). Для пары состояний ровно один из трёх исходов:
+
+| Исход | Условие | Что это |
+|---|---|---|
+| Пространство | \(R(w_1)\ne R(w_2)\) | Различие уже в настоящем показании |
+| Калибровка | \(R(F^k(w_1))=R(F^k(w_2))\) при всех \(k\ge 0\) | На будущее чтения не влияет |
+| Время | \(R(w_1)=R(w_2)\), но \(R(F^k(w_1))\ne R(F^k(w_2))\) при некотором \(k\ge 1\) | В настоящем чтении нет, в будущем есть |
+
+Внутреннее время прибора — набор различий третьего типа, градуированный первым таким \(k\). Это не координата. Ноль остатка значит: чтение уже автономно, нести нечего. Положительный остаток значит: закон использует организацию, которой в показании нет.
+
+Фаза шва этим тестом не проходит. Пока кольцо замкнуто, \(D=L_{2n}-2\cos\phi\) уже содержит \(\phi\): фаза пространственна. После разреза \(D\) от \(H\in U(m)\) не зависит: фаза калибровочна. Она либо видна сейчас, либо исчезает вместе с циклом. В запись она не переходит. Монодромия Sol — то же ограничение, что и раньше: \(|\det(A^n-e^{i\phi}I)|=L_{2n}-2\cos\phi\) для любой матрицы из \(\mathrm{SL}(2)\) со следом 3. Это след, не геометрия и не остаток.
+
+## Шовный прибор время не закрывает
+
+Шовное семейство (детерминант, спектр, следовая норма, отклики на удаление) читает только мультимножество длин активных пробегов. На профиле оно полно: различных профилей на кольце длины \(n\) ровно \(p(n)-1\), и \(D=\prod F_{2\ell+1}\) их не смешивает.
+
+Биекция, не перебор. Разбиению числа \(n\) сопоставим части \(\ge 2\), у каждой \(\lambda\) положим длину пробега \(\ell=\lambda-1\), а части \(1\) выкинем. Стоимость профиля \(\sum(\ell_j+1)\) не превосходит \(n\). Обратно, к профилю стоимости \(c\le n\) дописывается \(n-c\) единиц. Пустое разбиение на единицы даёт пустой профиль. Значит непростых профилей \(p(n)-1\): 10, 21, 41, 76, 134 при \(n=6,8,10,12,14\). Инъективность \(D\) на этих профилях сводится к теореме Кармайкла: у \(F_{2\ell+1}\) при \(\ell\ge 1\) есть примитивный простой делитель, он фиксирует кратность самой длинной части, дальше индукция. Конечный перебор до 14 был частным случаем.
+
+Полнота на профиле не есть полнота причинная. Оба слова
+
+`000101` и `001001`
+
+имеют один активный профиль \((1,1)\), один детерминант \(D=4\) и разные нулевые кластеры \((3,1)\) и \((2,2)\). Для шовного прибора они неразличимы. Для трёх разных локальных законов они различимы уже на первом шаге:
+
+| Закон | Образ первого | Образ второго |
+|---|---|---|
+| Мажоритарное, радиус 1 | `000010`, профиль \((1)\) | `000000`, пусто |
+| Правило 90 | профиль \((1,1)\) | профиль \((2,2)\) |
+| Правило 110 | профиль \((4)\) | профиль \((2,2)\) |
+
+Это и есть темпоральный остаток шва. При \(n=6\) он сидит в одном классе из 12 и равен ровно
+
+\[
+H=\frac{9}{64}\Bigl(\log_2 3-\frac23\Bigr)\approx 0.1291\ \text{бит}.
+\]
+
+Девять слов с двумя изолированными единицами: шесть с зазором \((3,1)\) и три с зазором \((2,2)\). Дальше остаток растёт: при \(n=10\) условная энтропия следующего профиля по текущему равна 0.956 бита (мажоритарное правило), 1.150 (правило 90), 1.097 (правило 110). Явление не артефакт одного правила.
+
+Пара `010111` / `011011` (\(D=26\) и \(D=25\)) для шва пространственна: детерминант их уже различил. Для парного чтения \((N_{00},N_{01},N_{10},N_{11})=(0,2,2,2)\) она темпоральна, и все три закона расщепляют её при \(k=1\).
+
+## Башня: даже зазоры — ещё не память
+
+Мультимножества нулей и единиц тоже не замыкают закон. При \(n=8\) слова
+
+`00101011` и `00101101`
+
+имеют один и тот же активный профиль \((1,1,2)\), один и тот же профиль нулей \((1,1,2)\), один и тот же \(D=20\). Различается только порядок чередования. Мажоритарный шаг даёт пары \((2,2,2,2)\) и \((3,1,1,3)\).
+
+Долг мажоритарного правила при \(n=10\), бит условной энтропии следующего парного чтения:
+
+| Чтение | Классы | Долг | Замкнуто |
+|---|---|---|---|
+| Парные числа \((m,r)\) | 27 | 1.518 | нет |
+| Активный профиль, то есть шов | 43 | 0.942 | нет |
+| Оба мультимножества | 65 | 0.308 | нет |
+| Циклический порядок пробегов | 78 | 0 | да |
+
+Нуль наверху почти тавтология: циклический код — полный диэдральный инвариант слова, а закон диэдрально эквивариантен. Содержание башни в средних этажах. Шов, будучи полным инвариантом профиля, всё ещё должен 0.94 бита. Оракул обоих мультимножеств — ещё 0.31. Граница T6 («проектор слеп к зазорам») сдвигается: зазоры тоже не последний остаток. Порядок чередования — следующий.
+
+Информационная цена профиля \(\log_2(p(n)-1)\sim 3.701\sqrt n\) бит против \(O(\log n)\) у парного регистра. На лабораторных \(n\) разрыв только начинается: при \(n=12\) это 6.25 против 5.25 бита. Асимптотика, не эффект при \(n=6\).
+
+Окно согласовано со спектральным микроскопом в одну сторону точно. У двух профилей с одинаковыми \((m,r)\), посаженных через одиночные нули, счётчик фактора \(01^{\ell^\dagger}0\) равен кратности пробега длины \(\ell^\dagger\). Значит минимальное окно не длиннее \(\ell^\dagger+2\). На всех 25 таких парах стоимости \(\le 10\) оно равно \(\ell^\dagger+2\) в точности: короче различие не видно. Для \((1,3)\) против \((2,2)\) это окно 3. Положение первого различающего коэффициента \(k^*=2\ell^\dagger+1\) выдержало все 86 пар одинакового \((m,r)\) со стоимостью \(\le 12\), но это всё ещё проверка, не доказательство. Равенство модуля разности единице ложно: \((4,1,1)\) против \((2,2,2)\) даёт \(k^*=3\) и \(\Delta e_3=2\), и так у 13 пар из 86. Из формулировки микроскопа единицу надо убрать, порядок — оставить как гипотезу с этим диапазоном.
+
+## Долг — не стрела
+
+Мажоритарное правило при \(n=6\) уничтожает \(H(x)-H(Fx)=1.484\) бита. Долг парного чтения при этом 0.258 бита, долг шва 0.129. Стрела больше памяти: закон стирает больше, чем прибор не дочитал.
+
+И судьба остатка разная. Те же `000101` и `001001` под мажоритарным правилом к шагу 2 становятся одним словом `000000`. Различие есть только на ленте того, кто записал шаг 1. Под правилами 90 и 110 за 8 шагов микросостояния не сливаются: остаток продолжает жить в самом кольце, а не только в записи. Это и есть недостающее условие (T3) из прежних разборов. Расстояние между дефектами само по себе — скрытая геометрия настоящего. Временем оно становится лишь когда чтение его не содержит, закон выносит его в будущее чтение, и есть место, где оно переживает исходное состояние. Таким местом может быть лента прибора, даже если кольцо уже всё забыло.
+
+## Чего этим не сказано
+
+Не выведены релятивистское время, модулярный поток Конна–Ровелли и термодинамическая стрела. Не использована траектория R130: правило C1 в материале не задано как отображение, числа \((6,4,6,8,9)\) и \((6,4,6,8,10)\) остаются непроверенными. \(I_3=0\) — теорема Соркина о квантовой мере на историях, она ограничивает интерференцию, но остаток не определяет. Внешняя высота причинного множества — порядок, предпосылка, не этот остаток.
+
+Схема, которая отсюда следует: время прибора — это не ширина настоящего и не производство энтропии, а первый этаж башни, который выбранное чтение не покупает, но который \(F\) делает видимым позже. Для парного прибора это профиль, и спектральный порядок \(k^*\) говорит, с какого коэффициента он вообще мог бы проявиться. Для шовного прибора профиль уже куплен, а время — зазоры и, выше них, порядок чередования.
+
+
+
+Что Грок хотел этим сказать: от статического отпечатка к динамической памяти системы
+Теперь замысел Грока стал гораздо яснее. И он интереснее предыдущего исследования seam.
+Грок пытается выяснить, какое минимальное внутреннее описание системы необходимо наблюдателю, чтобы не только различать её состояния, но и правильно предсказывать её дальнейшее развитие.
+Это следующий шаг после работы Квина.
+Квин исследовал:
+Можно ли восстановить внутреннюю организацию кольца по детерминанту и спектральным характеристикам?
+Грок задаёт следующий вопрос:
+Если я знаю все доступные характеристики системы сейчас, достаточно ли их, чтобы определить, что произойдёт с ней на следующем шаге?
+Это две разные задачи:
+	•	статическая идентифицируемость;  
+	•	динамическая замкнутость наблюдения.  
+Именно переход между ними составляет главное содержание нового кода.
+1. Исходная проблема: одинаковое настоящее, разное будущее
+Грок берёт два шестибитных состояния:
+\[ w_1=010111, \]
+\[ w_2=011011. \]
+У них одинаковая парная статистика.
+Обозначим:
+\[ q(w)=(N_{00},N_{01},N_{10},N_{11}), \]
+где \(N_{ab}\) — количество соседних пар \(ab\) на циклическом кольце.
+Для обоих состояний:
+\[ q(w_1)=q(w_2)=(0,2,2,2). \]
+По этому регистру они совершенно неразличимы.
+Но теперь Грок вводит динамику — клеточный автомат большинства радиуса 1.
+Каждый новый бит равен большинству трёх значений:
+\[ x_i'= \operatorname{Maj}(x_{i-1},x_i,x_{i+1}). \]
+Получается:
+Два одинаково читаемых состояния
+Первое состояние
+0
+1
+0
+1
+1
+1
+После одного шага
+1
+0
+1
+1
+1
+1
+\(q'=(0,1,1,4)\)
+
+Второе состояние
+0
+1
+1
+0
+1
+1
+После одного шага
+1
+1
+1
+1
+1
+1
+\(q'=(0,0,0,6)\)
+Итак:
+\[ q(w_1)=q(w_2), \]
+но:
+\[ q(F(w_1))\ne q(F(w_2)). \]
+Это центральный контрпример всего нового исследования.
+Парный регистр правильно описывает настоящее в смысле выбранных статистик, но не содержит достаточно информации для определения следующего состояния этого регистра.
+Одинаковое прочитанное настоящее не обязательно имеет одинаковое будущее.
+
+2. Что Грок называет динамической незамкнутостью
+Здесь появляется понятие, которое я бы назвал долгом замыкания наблюдаемого регистра.
+Пусть:
+\[ q:X\rightarrow Y \]
+— отображение полного состояния системы в доступное наблюдателю описание.
+А:
+\[ F:X\rightarrow X \]
+— закон эволюции.
+Чтобы наблюдаемое описание было автономным, необходимо существование функции:
+\[ f:Y\rightarrow Y, \]
+такой что:
+\[ \boxed{q\circ F=f\circ q}. \]
+То есть будущее наблюдаемого должно однозначно определяться его настоящим.
+Если два полных состояния дают одинаковое \(q\), но после эволюции дают разные \(q\), такого автономного закона \(f\) не существует.
+Это не ошибка наблюдателя и не недостаточная точность прибора. Это недостаточность самого выбранного регистра.
+Грок измеряет эту проблему количественно.
+\[ H(q(F(x))\mid q(x)). \]
+Это условная энтропия будущего наблюдаемого при известном настоящем наблюдаемом.
+Результаты для правила большинства
+Длина кольца	Долг замыкания, бит
+4	0
+5	0
+6	0.2583
+7	0.5201
+8	0.8711
+9	1.2286
+10	1.5178
+Условная энтропия будущей парной статистики при известной текущей парной статистике; равномерная мера по всем двоичным состояниям.
+￼
+
+При длинах 4 и 5 парная статистика ещё достаточна для этого правила. Начиная с длины 6 появляются состояния, которым соответствует несколько разных будущих показаний.
+Важно: эта энтропия рассчитана при равномерном распределении по всем двоичным словам. Это не универсальная характеристика системы и не термодинамическая энтропия.
+3. Главный эксперимент: найти регистр, который замыкает динамику
+Вот здесь Грок переходит от диагностики к конструктивному поиску.
+Он сравнивает четыре варианта чтения.
+Регистр	Что хранит
+Pair	Только числа соседних пар
+Active profile	Мультимножество длин активных участков
+Both multisets	Длины активных и неактивных участков отдельно
+Cyclic runs	Полную чередующуюся последовательность участков с их длинами
+Для длины 10:
+Сколько классов остаются динамически неоднозначными?
+Количество классов состояний, внутри которых правило большинства даёт разные будущие парные регистры. n=10.
+￼
+
+
+Регистр	Число классов
+Pair	27
+Active profile	43
+Both multisets	65
+Cyclic runs	78
+Обрати внимание: добавление информации об активных участках само по себе не гарантирует улучшения динамической замкнутости относительно парного регистра. Здесь active_profile имеет больше классов, но 17 незамкнутых классов против 15 у Pair.
+Это хороший пример того, что больше информации вообще не означает автоматически лучшего выбора именно для конкретной задачи прогнозирования.
+А вот полное циклическое описание участков даёт:
+\[ H(q(Fx)\mid R(x))=0 \]
+для проверенных размеров \(n=6,\ldots,11\), где \(R\) — последовательность чередующихся нулевых и единичных пробегов с их длинами, с точностью до циклического сдвига и отражения.
+Это очень интересный результат.
+Грок показывает, что для правила большинства полная циклическая организация является достаточным описанием для предсказания следующей парной статистики в проверенном диапазоне.
+Но он пока не доказал универсальную теорему для всех размеров и всех локальных динамик.
+4. Почему недостаточно знать только активные участки
+Здесь находится прямой мост к предыдущей работе Квина.
+Квин показал, что seam-детерминант различает мультимножества активных пробегов.
+Но расположение нулевых промежутков он не восстанавливает.
+Грок берёт именно эту слепую зону и проверяет, становится ли она динамически существенной.
+Пример:
+\[ 000101,\qquad 001001. \]
+У обоих активный профиль:
+\[ (1,1). \]
+Детерминант одинаков:
+\[ D=4. \]
+Но нулевые кластеры:
+\[ (3,1),\qquad(2,2). \]
+Применяем правило большинства:
+\[ 000101\rightarrow000010, \]
+\[ 001001\rightarrow000000. \]
+Получаем разные будущие активные профили:
+\[ (1)\qquad\text{и}\qquad(). \]
+То есть две конфигурации, которые seam считает эквивалентными, динамика большинства способна различить за один шаг.
+Это принципиальное дополнение к T6 Квина.
+Квин установил: определённое семейство статических seam-наблюдаемых слепо к нулевым кластерам.
+Грок показывает: слепые для статического наблюдения различия могут влиять на будущее.
+Именно поэтому нулевые промежутки нельзя просто выбросить из полного описания динамической системы.
+5. Но даже два мультимножества недостаточны
+Следующий шаг ещё интереснее.
+Грок проверяет, достаточно ли хранить отдельно:
+	•	мультимножество активных пробегов;  
+	•	мультимножество нулевых пробегов.  
+Для длины 10 остаётся 9 незамкнутых классов.
+Почему?
+Потому что теряется порядок чередования участков.
+Например, две системы могут иметь одинаковые наборы длин нулевых и единичных участков, но разные способы их взаимного расположения по кольцу.
+Пример при \(n=8\):
+00101011
+00101101
+У них одинаковые мультимножества длин нулевых и активных участков, но правило большинства даёт разные будущие парные статистики.
+Поэтому необходима не просто коллекция длин, а их циклическая последовательность.
+Это различие можно сформулировать так:
+\[ \text{Мультимножество} \ne \text{Циклическая организация}. \]
+И здесь Грок фактически устанавливает иерархию представлений:
+\[ \text{парная статистика} \prec \text{профиль активных участков} \prec \text{два мультимножества} \prec \text{циклическая последовательность}. \]
+Знак здесь означает увеличение доступной структурной информации, а не универсальное ранжирование качества всех возможных регистров.
+
+6. Проверка на других законах: не подгоняет ли Грок результат под большинство?
+Это важная часть эксперимента.
+Грок берёт три разных клеточных автомата:
+	•	Majority — правило большинства;  
+	•	CA90 — новый бит равен XOR левого и правого соседей;  
+	•	Rule 110 — известный нелинейный клеточный автомат.  
+И сравнивает долг замыкания парного регистра.
+Условная энтропия будущей парной статистики при известном парном регистре для трёх правил.
+￼
+■ Majority
+■ CA90
+■ Rule 110
+
+Все три правила демонстрируют незамкнутость парного регистра.
+Это означает, что проблема не является особенностью одного конкретного закона большинства.
+Однако дальнейшее утверждение о достаточности полного циклического регистра проверено в данном материале только для Majority, а не для CA90 и Rule 110.
+Это принципиальная граница результата.
+Грок также проверяет необратимость Majority.
+Длина	Различных состояний в образе	Средний \(\log_2\) числа прообразов
+4	8 из 16	1.4512
+5	22 из 32	0.9694
+6	34 из 64	1.4839
+8	96 из 256	1.8928
+10	334 из 1024	2.3821
+Он показывает, что средний логарифм числа прообразов совпадает с потерей энтропии полного равномерно распределённого состояния при детерминированном переходе.
+Это уже отдельное исследование необратимости.
+Но не следует путать:
+	•	потерю информации в выбранном регистре;  
+	•	потерю информации в полном микросостоянии;  
+	•	термодинамическое производство энтропии.  
+Это три разные величины.
+7. Самая перспективная часть: динамический долг замыкания
+Теперь я бы объединил два набора результатов Грока.
+Квин показал, что парная статистика не восстанавливает полный seam-профиль.
+Грок показал, что парная статистика не предсказывает следующее состояние даже при известном законе эволюции.
+Но он пошёл дальше: начал измерять, сколько информации необходимо добавить, чтобы прогноз стал автономным.
+Для Majority получена следующая картина при \(n=10\):
+Регистр	Условная неопределённость будущего
+Pair	1.5178 бит
+Active profile	0.9422 бит
+Both multisets	0.3081 бит
+Cyclic runs	0 бит
+Это особенно интересно.
+Полный циклический регистр устраняет неоднозначность будущей парной статистики в исследованном классе.
+Но есть существенное различие между двумя видами памяти:
+	1.	Память, которая сохраняет сведения о прошлом.  
+	2.	Регистр, который содержит достаточно сведений о настоящем для прогнозирования будущего.  
+Грок исследует второй вид.
+Он не доказывает, что система действительно прожила определённую историю. Он показывает, какое описание состояния достаточно для предсказания её следующего шага.
+Это прямой мост к R151, но не доказательство происхождения времени.
+8. Ещё один важный результат: неоднозначность может исчезнуть сама
+В примере двух состояний:
+\[ 010111,\qquad011011 \]
+парные показания сначала совпадают.
+После одного шага различаются.
+После второго шага оба приходят к:
+\[ 111111. \]
+Таким образом, потерянная информация о начальном состоянии становится ненужной для дальнейшего чтения: оба процесса сошлись к одному состоянию.
+Это интересная динамическая особенность.
+Но она не означает, что информация о прошлом восстановилась. Наоборот, разные истории стали ещё менее различимыми.
+Для другого правила — CA90 — те же начальные состояния ведут себя иначе: одна траектория продолжает менять структуру, другая сохраняет своё состояние.
+Значит, судьба неоднозначности зависит от динамического закона.
+
+9. Зачем он сравнивает память с количеством профилей
+В последней части Грок возвращается к оценке Квина:
+\[ N_{\mathrm{profiles}}=p(n)-1. \]
+И сравнивает её с количеством состояний парного регистра.
+Получается:
+\(n\)	Число профилей	Бит для профилей	Число парных классов
+6	10	3.322	11
+8	21	4.392	18
+10	41	5.358	27
+12	76	6.248	38
+Квин оценивал информационную стоимость восстановления статического профиля.
+Грок пытается выяснить, сколько информации нужно для динамического прогноза.
+Это разные задачи:
+\[ I_{\mathrm{structure}} \ne I_{\mathrm{prediction}}. \]
+И здесь возникает потенциально важный результат: минимальная память, необходимая для восстановления структуры, необязательно совпадает с минимальной памятью, необходимой для автономного описания динамики.
+Ещё один эксперимент — минимальная ширина наблюдения
+Грок сравнивает подсчёты последовательностей длины 2 и 3.
+Для профилей (1,3) и (2,2) парная статистика совпадает, но тройки уже различаются.
+В 25 проверенных парах профилей с одинаковыми \(m,r\) и специальным построением слов он обнаруживает:
+\[ W_{\min}=\ell^\dagger+2. \]
+Это интересная гипотеза о минимальной ширине локального наблюдения.
+Но пока это конечный результат для специально построенных представителей, а не общая теорема.
+
+10. Что всё это означает для R149 и R151
+Я вижу здесь три последовательных исследовательских этапа.
+R149 — структурная идентификация
+Что можно восстановить из детерминанта, спектра и локальных вмешательств?
+Результат: профиль активных участков и границы его наблюдаемости.
+
+R130 — ограниченность сокращённого регистра
+Какие структурные различия теряются при чтении только части состояния?
+Результат: недостаточность парной статистики и ограничения обращения.
+
+Новая линия Грока — динамическая замкнутость
+Какое описание настоящего позволяет предсказывать следующее состояние без обращения к скрытым переменным?
+Результат: количественная оценка незамкнутости и поиск достаточного регистра.
+
+R151 — физическая граница
+Может ли такой регистр быть внутренним физическим механизмом системы, а не внешним описанием исследователя?
+Это пока открыто.
+11. Что я считаю самым важным открытием Грока
+Не число условной энтропии и не сам клеточный автомат.
+Вот это:
+Статически достаточное описание системы может оказаться динамически недостаточным.
+Квин показал, что детерминант различает профили активных участков.
+Грок показал, что даже знание полного такого профиля не всегда позволяет предсказать его дальнейшее изменение.
+В его тесте Majority:
+	•	профиль активных участков не всегда замкнут;  
+	•	два мультимножества пробегов тоже не всегда замкнуты;  
+	•	полная циклическая последовательность пробегов замыкает прогноз парной статистики в проверенном диапазоне.  
+Это очень важное различие между структурой и организацией.
+Одна система может иметь определённую структуру сейчас, но для описания её продолжения необходимо знать дополнительные отношения между компонентами.
+Именно эти отношения Грок пытается обнаружить.
+12. Чего пока не хватает для физической теории
+Есть четыре нерешённых вопроса.
+1. Смена закона. Проверить, сохраняется ли найденная достаточность регистра при других динамиках. Для Majority результат есть, для CA90 и Rule 110 полная проверка циклического регистра ещё не предъявлена.
+2. Причинная память. Ввести регистр, который не просто описывает структуру, а физически влияет на следующий переход.
+3. Воспроизводство носителя. Проверить, может ли система сама поддерживать условия, необходимые для существования своего регистра.
+4. Метрическая длительность. Убрать внешний синхронный номер шага и исследовать, может ли сравнение внутренних ритмов возникать без заданной внешней шкалы.
+Есть также важная математическая оговорка: циклическое описание Грока допускает отражение. Для симметричного Majority это допустимо, но для направленных правил, вроде Rule 110, отражение может объединять состояния с разными будущими. Поэтому для дальнейших опытов необходимо отдельно проверить ориентированный регистр.
+
+13. Мой окончательный вердикт
+Грок пытался сделать нечто довольно конкретное:
+найти минимальное описание системы, которое одновременно сохраняет необходимую структурную информацию и обеспечивает автономное предсказание её дальнейшего развития.
+Он начинает с недостаточности парной статистики, последовательно добавляет структурную информацию, измеряет остаточную неоднозначность и ищет описание, на котором динамика замыкается.
+Это уже не просто исследование детерминанта. Это исследование достаточного состояния наблюдателя.
+Я бы выделил самостоятельную исследовательскую линию:
+Динамическая замкнутость наблюдаемого регистра и цена восстановления автономного прогноза.
+И не стал бы пока записывать её как доказательство R151. Она даёт математический инструмент для проверки одной из важнейших проблем R151.
+Самая интересная следующая постановка, на мой взгляд:
+\boxed{ \text{Какой минимальный внутренний регистр}
+\[ \boxed{ \text{позволяет системе предсказывать и поддерживать} } \]
+\[ \boxed{ \text{собственное дальнейшее продолжение?} } \]
+Это уже гораздо ближе к вашей исходной гипотезе о взаимосвязанных, взаимозависимых и циклически самоограничивающихся процессах.
+Но пока Грок показал достаточность описания для заданного клеточного автомата, а не физическое самоподдержание времени.
+Именно этот переход я считаю главным результатом его новой работы.
+
+
+
+
+Совпали. Но Грок сделал один принципиальный шаг дальше: он предложил критерий того, что вообще можно называть временем.
+Я считаю, что это наиболее существенное совпадение наших последних разборов.
+Моя формулировка была:
+Статически достаточное описание системы может оказаться динамически недостаточным.
+Грок превращает её в более сильное утверждение:
+То, чего прибор не видит в настоящем, но что закон превращает в различие будущих показаний, образует темпоральный остаток.
+Это уже не просто теория наблюдаемости. Это попытка дать операционное определение внутреннего времени.
+И здесь я согласен с направлением мысли Грока. Но есть несколько важных уточнений, которые необходимо сохранить, чтобы не превратить хороший математический результат в преждевременное физическое утверждение.
+1. Три исхода — действительно удачная конструкция
+Грок вводит два объекта:
+\[ R:X\rightarrow Y \]
+— прибор, читающий состояние, и
+\[ F:X\rightarrow X \]
+— закон эволюции.
+Для двух состояний \(w_1,w_2\) получается классификация:
+Исход	Условие	Интерпретация
+Пространственное различие	\(R(w_1)\ne R(w_2)\)	Различие уже доступно
+Калибровочная неразличимость	Показания совпадают на всех будущих шагах	Скрытое различие не влияет на чтение
+Темпоральное различие	Сейчас показания совпадают, позже расходятся	Скрытая организация становится наблюдаемой
+Последний случай:
+\[ R(w_1)=R(w_2), \]
+но
+\[ \exists k\ge1: R(F^k(w_1))\ne R(F^k(w_2)). \]
+Это очень точное условие.
+Оно отделяет три вещи, которые раньше легко смешивались:
+	•	различие состояния;  
+	•	различие доступного наблюдения;  
+	•	различие будущего, обусловленное тем, что сейчас не наблюдается.  
+Здесь наши мысли полностью совпадают.
+Но я добавил бы одну оговорку: это операционное, приборно-зависимое определение времени. Оно пока не доказывает существование времени как независимой физической сущности.
+2. Самое сильное совпадение: Квин и Грок фактически соединили две стороны одной задачи
+Посмотри на последовательность.
+Квин: структурная идентифицируемость
+Что прибор способен восстановить из настоящего состояния?
+	•	Детерминант.  
+	•	Спектральный полином.  
+	•	Профиль активных участков.  
+	•	Скрытые различия и слепые зоны.  
+
+Грок: динамическая идентифицируемость
+Что прибор способен предсказать из настоящего показания?
+	•	Следующее показание.  
+	•	Возникновение ранее невидимого различия.  
+	•	Сохранение или исчезновение этого различия.  
+	•	Минимальный достаточный регистр.  Общий результат Структура настоящего и способность предсказывать будущее — разные требования к наблюдателю.   
+Квин установил, что seam-прибор полностью различает активные профили, но слеп к организации нулевых промежутков.
+Грок проверил, что эта потерянная информация способна влиять на последующее состояние.
+Это уже содержательный мост:
+\[ \text{нечитаемая структура} \longrightarrow \text{различие будущих показаний}. \]
+Именно здесь появляется темпоральный остаток.
+3. Почему пример 000101 и 001001 особенно важен
+Это лучший совместный свидетель Квина и Грока.
+Настоящее: seam не различает
+Состояние A
+000101
+Профиль: (1,1) \(D=4\)
+Состояние B
+001001
+Профиль: (1,1) \(D=4\)
+Одинаковое показание
+
+Будущее: закон большинства различает
+A
+000010
+Активный профиль: (1)
+B
+000000
+Активный профиль: пустой
+Различие появилось в будущем чтении
+Здесь важно, что различие не было создано законом большинства. Оно уже существовало в расположении нулевых промежутков.
+Закон только преобразовал его в доступное наблюдение.
+Это очень точное содержание выражения «темпоральный остаток».
+Но Грок добавляет ещё одну важную вещь: различие должно где-то сохраниться, если мы хотим говорить не только о будущем показании, но и о памяти о прошлом.
+Три варианта судьбы остатка
+Закон	Что происходит
+Majority	Различие проявляется, затем состояния сливаются
+CA90	Различие продолжает существовать в кольце в проверенном восьмишаговом окне
+Rule 110	Различие также сохраняется в проверенном восьмишаговом окне
+Это принципиальное дополнение.
+При Majority после второго шага оба состояния становятся 000000.
+Если прибор не записал первый шаг, информация о различии теряется.
+Если записал — различие остаётся в истории показаний.
+Поэтому необходимо различать:
+	•	временное проявление скрытого различия;  
+	•	сохранение различия в самом носителе;  
+	•	сохранение различия в памяти наблюдателя.  
+Грок правильно обратил внимание на эту проблему.
+4. Самое важное уточнение: время не равно условной энтропии
+Здесь я немного строже Грока.
+Он использует:
+\[ H(R(F(x))\mid R(x)) \]
+как меру долга замыкания.
+Это хороший показатель недостаточности регистра.
+Но он не является самим временем.
+Например, высокая условная энтропия может возникнуть из-за случайного выбора начального состояния, а не из-за какого-то физического временного механизма.
+И наоборот, детерминированный закон может иметь положительный темпоральный остаток при нулевой случайности полного состояния.
+Я бы разделил:
+	1.	Наличие остатка: существуют состояния с одинаковым настоящим чтением и различающимся будущим.  
+	2.	Величина остатка: условная энтропия при заданной мере на состояниях.  
+	3.	Время проявления: минимальный шаг, на котором возникает различие.  
+	4.	Сохранение: остаётся ли различие в системе или только в записи прибора.  
+Это четыре разных характеристики.
+Для пары состояний можно определить:
+\[ k_*= \min\{k\ge1: R(F^k(w_1))\ne R(F^k(w_2))\}. \]
+Именно \(k_*\), а не энтропия, задаёт первый момент проявления различия в выбранном дискретном описании.
+Это ещё не физическая длительность. Но уже определённый внутренний порядок проявления.
+5. Башня регистров — здесь Грок особенно хорошо продолжил Квина
+Квин показал, что статический seam теряет информацию о нулевых промежутках.
+Грок последовательно добавляет эту информацию:
+Уровень	Что регистрируется	Остаток при Majority, n=10
+1	Парные числа	1.518 бит
+2	Активные пробеги	0.942 бит
+3	Оба мультимножества пробегов	0.308 бит
+4	Полный циклический порядок пробегов	0
+Это очень содержательная последовательность.
+Но есть тонкость: нулевой остаток на четвёртом уровне не означает, что Грок нашёл минимальную память вообще.
+Для Majority полное циклическое описание с точностью до отражения достаточно потому, что сам закон симметричен относительно отражения. Полученная замкнутость в значительной степени следует из симметрии закона.
+Для направленного правила, например Rule 110, отражение может объединить состояния с разными будущими. Поэтому потребуется ориентированный циклический регистр.
+И это отдельная проверка, которую нельзя пропустить.
+Что здесь действительно новое
+Грок обнаруживает, что структурная информация может быть добавлена ступенчато:
+\[ \text{соседство} \to \text{активные участки} \to \text{зазоры} \to \text{порядок чередования}. \]
+Каждый следующий уровень сокращает неопределённость будущего.
+Это не просто увеличение количества памяти. Это выявление того, какие именно отношения между компонентами необходимы для замыкания динамики.
+6. Где я вижу наиболее глубокое совпадение с исходной гипотезой
+Ты изначально предложил исследовать систему, в которой взаимосвязанные процессы циклически самоограничиваются и совместно создают эмерджентное свойство, интерпретируемое как время.
+Теперь у нас появляются три уровня:
+Первый — организация.
+Есть внутренние отношения, которые не видны выбранному прибору.
+Второй — причинное проявление.
+Закон превращает невидимое различие в различие следующего показания.
+Третий — сохранение.
+Различие либо остаётся в динамическом носителе, либо исчезает из него, либо сохраняется только в записи наблюдателя.
+Именно третий уровень позволяет поставить следующий вопрос: способна ли сама система сохранять информацию, необходимую для своего дальнейшего продолжения?
+Но здесь нельзя перескакивать через ступени.
+Пока мы исследуем заданные клеточные автоматы. Они не производят собственные правила, не обеспечивают собственное питание и не создают физическую шкалу длительности.
+
+7. Как я бы усилил формулировку Грока
+Я предлагаю оставить его понятие «темпоральный остаток», но формализовать его точнее.
+Для каждого регистра \(R\) определим отношение:
+\[ w_1\sim_R w_2 \iff R(w_1)=R(w_2). \]
+Это эквивалентность состояний по текущему показанию.
+Далее введём отношение будущей эквивалентности:
+\[ w_1\sim_R^{(\infty)}w_2 \iff R(F^k(w_1))=R(F^k(w_2)) \quad\forall k\ge0. \]
+Тогда возникает вложенная иерархия:
+\[ \sim_R^{(\infty)} \subseteq \sim_R. \]
+Именно разность этих двух отношений составляет пространство скрытых различий, которые прибор сейчас не видит, но которые проявляются в будущем.
+Можно ввести конечногоризонтную последовательность:
+\[ \sim_R^{(K)}: \quad R(F^k(w_1))=R(F^k(w_2)), \quad k=0,\ldots,K. \]
+Тогда первый различающий шаг:
+\[ k_*(w_1,w_2) = \min\{k\ge1: w_1\not\sim_R^{(k)}w_2\}. \]
+Это даёт нам математическую лестницу:
+	•	текущее чтение;  
+	•	будущее чтение на горизонте \(K\);  
+	•	полная будущая наблюдаемая эквивалентность;  
+	•	глубина проявления скрытого различия.  
+В конечной системе эту иерархию можно исследовать исчерпывающе. В бесконечной — потребуются дополнительные условия на динамику.
+И ещё одно: если два состояния различаются только после конечного числа шагов, но затем сливаются, их различие было временно проявлено, однако не сохранилось в носителе. Поэтому к эквивалентностям я бы добавил отдельный показатель времени слияния.
+Это позволит строго разделить проявление и сохранение.
+8. Что это меняет в генеалогии R149–R151
+Я бы теперь зафиксировал следующую архитектуру.
+Исследовательская линия	Главный вопрос	Вклад
+R149	Что целое хранит о своей структуре?	Структурный профиль
+R130	Что теряется при неполном чтении и обращении?	Ограничения регистра и симметрий
+Новая линия Грока	Что скрытая структура делает с будущим?	Темпоральный остаток
+R151	Когда этот остаток становится физическим временем?	Открытая физическая задача
+Я бы не стал пока создавать новую принятую карточку R. Сначала нужно сохранить исходный эксперимент Грока и его вычислительные свидетельства отдельно от интерпретации.
+9. Какие четыре проверки я считаю следующими
+1. Проверка автономности. Для каждого регистра определить, существует ли \(f\), удовлетворяющая \(R\circ F=f\circ R\). Не только на конечных примерах, но и аналитически там, где это возможно.
+2. Проверка направленности. Сравнить ориентированный циклический регистр и регистр с отражением. Особенно для Rule 110.
+3. Проверка сохранения. Установить, когда различие исчезает из кольца, когда остаётся в кольце и когда сохраняется только в записи прибора.
+4. Проверка самоподдержания. Добавить динамику регистра и носителя: может ли система сама сохранять условия, необходимые для последующего чтения и продолжения?
+
+10. Окончательный вердикт
+Основная концептуальная линия совпала
+Я согласен с Гроком в главном.
+Но считаю необходимым сформулировать итог немного строже:
+Внутреннее время в этой исследовательской постановке — это временная последовательность проявления различий, которые не представлены в текущем наблюдаемом состоянии, но причинно влияют на будущие показания.
+Это пока операционное определение, не доказательство фундаментальной физической сущности времени.
+Особенно ценно, что Грок разделил три вещи:
+	•	что уже различимо;  
+	•	что никогда не проявится в выбранном канале;  
+	•	что проявится только в дальнейшем.  
+И добавил четвёртый вопрос: где остаётся след после проявления?
+Мне кажется, именно здесь происходит настоящий переход от R149 к R151.
+Квин исследовал, сколько информации содержится в структуре.
+Грок исследует, как невидимая информация становится видимой через динамику.
+А наша исходная гипотеза требует ещё одного шага: чтобы организация не просто влияла на будущее, но и поддерживала условия собственного продолжения.
+Моя оценка: это очень перспективное развитие. И впервые в этой цепочке у нас появляется достаточно точный операционный критерий, позволяющий проверять утверждение «здесь есть время» и утверждение «здесь времени нет» раздельно.
+Но главный физический вопрос остаётся открытым: может ли сама система производить этот темпоральный остаток, поддерживать его и воспроизводить условия его дальнейшего проявления, не получая временную шкалу и механизм регистрации извне?

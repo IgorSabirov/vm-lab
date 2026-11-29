@@ -1,0 +1,243 @@
+{
+  "source_replay": [
+    {
+      "author": "Grok",
+      "code_lines": [
+        152,
+        229
+      ],
+      "captured_lines": 16,
+      "stdout_verbatim_match": true
+    },
+    {
+      "author": "Qwen ABC",
+      "code_lines": [
+        1260,
+        1330
+      ],
+      "captured_lines": 17,
+      "stdout_verbatim_match": true
+    },
+    {
+      "author": "Qwen DE",
+      "code_lines": [
+        1350,
+        1419
+      ],
+      "captured_lines": 18,
+      "stdout_verbatim_match": true
+    }
+  ],
+  "geometry": {
+    "homogeneous_ratios": {
+      "Sol": "9/10",
+      "S3": "1/2",
+      "H3": "1/2",
+      "S2xR": "3/5",
+      "H2xR": "3/5",
+      "Nil": "21/10"
+    },
+    "nil_sectionals": [
+      "-3/4",
+      "1/4",
+      "1/4"
+    ],
+    "ratios_from_archived_free_fits": {
+      "1": {
+        "baseline": 0.8915451704166591,
+        "lambda_4500": 0.8915391238851941,
+        "lambda_3000": 0.8519736038500868,
+        "lambda_1200": -23.824191878854833,
+        "P_400": -25.596526403538107,
+        "no_base": 0.002794072222358261,
+        "cubic": 0.8971156777214377,
+        "shifted": 0.8916831764881789,
+        "late": 13.751359576621901,
+        "h_024": 0.8915451716750356,
+        "h_040": 0.8915451722132113,
+        "L_4": 0.891545174691526
+      },
+      "2.25": {
+        "baseline": 0.8960814478050413,
+        "lambda_4500": 0.8960518776701949,
+        "lambda_3000": 0.6910906146169765,
+        "lambda_1200": -20.25243518066687,
+        "P_400": -21.540192746986285,
+        "no_base": 0.0005911329233215728,
+        "cubic": 0.8999851135723037,
+        "shifted": 0.8956490377388021,
+        "late": 9.174669708732308,
+        "h_024": 0.8960814389074316,
+        "h_040": 0.8750076913988056,
+        "L_4": 0.8960814460794528
+      },
+      "4": {
+        "baseline": 0.8977898763061605,
+        "lambda_4500": 0.8976927199170573,
+        "lambda_3000": 0.2617378140087988,
+        "lambda_1200": -19.34430631955674,
+        "P_400": -20.348168903662003,
+        "no_base": 0.00019167959889050603,
+        "cubic": 0.8999946006753513,
+        "shifted": 0.897545224977042,
+        "late": 20.658093986704877,
+        "h_024": 0.8977841259835759,
+        "h_040": -196.86449949800354,
+        "L_4": 0.8977898549435945
+      }
+    }
+  },
+  "memory": {
+    "original_cycles": [
+      18
+    ],
+    "qwen_cycles": [
+      1,
+      17
+    ],
+    "same_17_cycle_states": [
+      5,
+      11,
+      17
+    ],
+    "next_phases": [
+      0,
+      0,
+      1
+    ],
+    "conjugate_cycles": [
+      18
+    ],
+    "conjugate_lumpable": false,
+    "swaps": [
+      {
+        "lumpable": false,
+        "fixed_point": false,
+        "count": 117
+      },
+      {
+        "lumpable": false,
+        "fixed_point": true,
+        "count": 18
+      },
+      {
+        "lumpable": true,
+        "fixed_point": false,
+        "count": 18
+      }
+    ],
+    "causal_record_model": {
+      "TV_do_memory": 1,
+      "TV_after_reset": 0,
+      "same_written_and_implanted_bit_equal_readout": true
+    }
+  },
+  "register": {
+    "linear_parities_C_T": {
+      "(1, 1)": 8,
+      "(1, -1)": 4,
+      "(-1, 1)": 8,
+      "(-1, -1)": 4
+    },
+    "antiunitary_TK_parity_Jd": 1,
+    "means_J_d_Jd_in_correlated_mixture": [
+      0.0,
+      0.0,
+      0.8660254037844388
+    ]
+  },
+  "path_laws": [
+    {
+      "P": [
+        0.75,
+        0.25
+      ],
+      "Q": [
+        0.25,
+        0.75
+      ],
+      "mean_exp_minus_A": 1.0,
+      "KL": 0.5493061443340548
+    },
+    {
+      "P": [
+        1,
+        0
+      ],
+      "Q": [
+        0.5,
+        0.5
+      ],
+      "mean_exp_minus_A": 0.5,
+      "KL": 0.6931471805599453
+    },
+    {
+      "P": [
+        0.5,
+        0.5
+      ],
+      "Q": [
+        1,
+        0
+      ],
+      "mean_exp_minus_A": 1,
+      "KL": "infinity"
+    }
+  ],
+  "deformations": {
+    "Sol_brackets_a_minus1_0": [
+      [
+        0.5,
+        1.0333333333333334
+      ],
+      [
+        1,
+        0.8999999999999999
+      ],
+      [
+        1.5,
+        0.948
+      ],
+      [
+        2,
+        1.0333333333333334
+      ],
+      [
+        3,
+        1.2
+      ]
+    ],
+    "SU2_brackets_1_1_2_Ric": [
+      0.0,
+      0.0,
+      2.0
+    ],
+    "SU2_ratio": 0.8999999999999999
+  },
+  "clock_controls": {
+    "empty_output_only": {
+      "labels": [
+        "pending",
+        "in_transit",
+        "missed",
+        "impossible",
+        "erased"
+      ],
+      "uniform_best_accuracy": 0.2,
+      "two_balanced_causes_best_accuracy": 0.5,
+      "after_unique_delayed_ack_posterior_in_transit": 1
+    },
+    "two_clock_affine": {
+      "slope": 2.4999999999999996,
+      "offset": -0.499999999999997,
+      "holdout_max_error": 1.4210854715202004e-14,
+      "drift_holdout_max_error": 1.0800000000000125
+    },
+    "remote_radar": {
+      "emit": 2.0,
+      "receive": 8.0,
+      "reflection_radar_time": 5.0,
+      "reflection_shifted_coordinate": 5.6
+    }
+  }
+}
