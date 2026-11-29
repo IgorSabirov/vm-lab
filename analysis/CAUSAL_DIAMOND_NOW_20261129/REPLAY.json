@@ -1,0 +1,68 @@
+{
+  "upstream": "PhantasticUniverse/solve-quantum-gravity",
+  "ref": "0d9af0dde6605a65d5955d44fe0dc71d6f6284b2",
+  "method": "Imported each test_*.py and called all zero-argument test_* functions directly. Single-threaded NumPy/BLAS. Equivalent assertions; pytest runner not used.",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "python": {
+    "05-finite-cap-rim": {
+      "checks": {
+        "test_bulk_derivative_and_nonzero_corner_flux": "PASS",
+        "test_rim_changes_with_cap_boundary_condition": "PASS",
+        "test_polynomial_shear_solves_radial_focusing_constraint": "PASS",
+        "test_wave_is_curved_vacuum": "PASS",
+        "test_tilted_cut_charge_from_covariant_current": "PASS",
+        "test_common_displacement_cancels_after_frame_pullback": "PASS",
+        "test_induced_metric_matching_alone_leaves_translation_flux": "PASS",
+        "test_rosen_vacuum_and_improved_potential": "PASS",
+        "test_transverse_frame_change_supplies_endpoint_charge": "PASS",
+        "test_covariant_two_form_minus_displayed_cap_form": "PASS",
+        "test_first_order_potential_and_radial_lorentz_boost": "PASS",
+        "test_fixed_fraction_f15_rim_and_closure": "PASS",
+        "test_fixed_physical_cap_area_removes_shear_rim": "PASS",
+        "test_fixed_affine_cut_moves_in_area_coordinates": "PASS"
+      },
+      "files": {
+        "cap_pullback.py": "54f3c83eaeeba1baf53c7e9c5a8a73839b5255e47c8aea0b1eaa1948b13906f1",
+        "corner_gluing.py": "2946b460cc73045476c2de4db790514825413efbd7884479198ee7a4f58783dd",
+        "rim_current.py": "d9997e89b9e61b6f5623df70a0e611e7de3c1d40f54038d2010f01d970a0e1d1",
+        "rosen_pullback.py": "dd5a21010c9acd7125f9164328c6db2e0ab921dbbdf16cc0d94e9e835a90efb5",
+        "test_cap_pullback.py": "927795fc28d0cd9fe511618e45e77b9ebb542c0759a51152f9c5562c1870a2a0",
+        "test_corner_gluing.py": "aac69c92158339bd7299c38a909038c9df77321fc47e416a9df2394e8b8365ae",
+        "test_covariant_pullback.py": "141dd210d28c4e23cf20d440de66a38e5fd058683c3a600ad1f6644586a242b4",
+        "test_first_order.py": "35668b3ba5e792ff23977fc52863936634c00e0ed0bb0794de1afa6ba804be0e",
+        "test_rim_current.py": "be363ec096fcf9ce9209193c80667901df2b5c6a4c39ac22d0fa06f11abce573"
+      }
+    },
+    "08-nonlinear-clock-operator": {
+      "checks": {
+        "test_target_space_metric_curvature_and_symplectic_potential": "PASS",
+        "test_truncated_chiral_bracket_vacua_and_shale_growth": "PASS",
+        "test_flat_vacuum_xi_growth_exponent_area_scaling_and_eps_independence": "PASS",
+        "test_curved_target_factor_worsens_vacuum_growth": "PASS",
+        "test_orderings_weyl_positive_normal_ordered_unbounded_below_weyl_exp_threshold": "PASS",
+        "test_riccati_form_domain_matches_closed_form_and_single_xi_domain_cutoff": "PASS",
+        "test_lambda_min_diagnostic_on_audit02_anchor_pairs": "PASS",
+        "test_m2_flat_clock_hardy_threshold_and_lambda_min": "PASS",
+        "test_m2_curved_clock_widens_collapse_window": "PASS",
+        "test_dropped_nonlinear_cross_bracket_is_order_one": "PASS",
+        "test_flat_onset_moves_up_with_radial_cutoff_m4_vs_m2": "PASS"
+      },
+      "files": {
+        "nonlinear_clock.py": "c473c995f53cf6c3f698a09f8f016b10b297c8fb4d2f4599b6680bc8321a19a1",
+        "test_nonlinear_clock.py": "5505ae1e0cd0b20dfd4769e49059c74a62ba828cbef19d9b51dc64caf6883407"
+      }
+    }
+  },
+  "audit13": {
+    "primary": "audits/13-sec52-ads-thermal-trace-lean/AdSThermalAudit.lean",
+    "sha256": "dbd88e74ac6fe4834d6362e28610190484fdc95b624b2da018f0d0f63dd1967a",
+    "public_theorems": 24,
+    "private_auxiliary_theorems": 35,
+    "verification": "Read definitions, hypotheses, proof and status at fixed commit; no local Lean replay. External PR 24 reports toolchain Lean 4.36.0."
+  }
+}

@@ -129,6 +129,8 @@
 
 
 <!-- generated:review-card-construct-c002 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#closure); `operational_requirement`. Состояние S и внутренние условия Π могут развиваться при фиксированном законе L. Операциональное содержание второго перехода проверяется удалением процесса, сменой допуска и восстановлением деятельности. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c002).
+
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `operational_requirement`. Совместная регистрация доступных показаний требует локального акта; совпадение срезов не устанавливает актуальность одной истории. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c002).
 <!-- /generated:review-card-construct-c002 -->
 
@@ -160,6 +162,13 @@
 
 <a id="c004"></a>
 ### C004. Больцмановская флуктуация организованного целого
+
+
+
+<!-- generated:review-card-construct-c004 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#state); `scope_boundary`. Флуктуация согласованного целого может задавать полный допустимый класс на внутренней стадии. Уравнения ограничения дают совместимость; механизм актуализации, мера и факт внешнего прохождения требуют своих оснований. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c004).
+<!-- /generated:review-card-construct-c004 -->
+
 
 **Назначение:** Допустить возникновение на развитой внутренней стадии с самосогласованным причинным прошлым.
 
@@ -723,6 +732,8 @@
 <!-- generated:review-card-construct-c037 -->
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#mixed); `scope_boundary`. Один граф двух каналов не задаёт две независимые геометрии и не устанавливает релятивистский смысл часов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c037).
 
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#clock); `operational_requirement`. Уже заданная лоренцева геометрия даёт pΔu и зависимость от профиля сдвига. Композиция областей, синхронизация приборов и происхождение физической шкалы являются самостоятельными вопросами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c037).
+
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#clocks); `operational_requirement`. Проверять релятивистский смысл часов, причинный доступ и выбранную фолиацию; готовая FLRW-метрика не устанавливает физическое настоящее. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c037).
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `operational_requirement`. Локальное собственное время, синхронизация удалённых приборов и сопоставление альтернативных историй требуют отдельных процедур. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c037).
@@ -847,6 +858,8 @@
 <!-- generated:review-card-construct-c042 -->
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#mixed); `scope_boundary`. ADD→BH1 и метрический радиус требуют самостоятельного соответствия, не следуют из линейного роста. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c042).
 
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#state); `scope_boundary`. Один уголок допускает разные входящие профили даже при совпадающем чтении часов. Допустимый локальный срез не выделяет вселенское настоящее. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c042).
+
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#clocks); `operational_requirement`. Проверять релятивистский смысл часов, причинный доступ и выбранную фолиацию; готовая FLRW-метрика не устанавливает физическое настоящее. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c042).
 
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Релятивистская совместимость и происхождение причинной геометрии остаются разными требованиями. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c042).
@@ -905,6 +918,8 @@
 
 
 <!-- generated:review-card-result-r001 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#state); `scope_boundary`. Требование допустимости C[S]=0 не задаёт меру возникновения, механизм актуализации или факт исполнения до реализации. Вакуумный алмаз даёт кандидат на геометрические данные уже допустимого целого. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r001).
+
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#origin); `scope_boundary`. Действие, пространство состояний, потенциал и начальные условия остаются входами; это не происхождение основания из абсолютного ничего. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r001).
 
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Заданные мера, закон и геометрия не получают происхождения из тождества баланса. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r001).
@@ -994,6 +1009,8 @@
 
 
 <!-- generated:review-card-result-r006 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#state); `scope_boundary`. Генетический порядок задаёт отношение допустимого преемника. В алмазе ориентация конусов и тип граничных данных уже заданы. Инвариантное pΔu измеряет интервал на выбранном генераторе. Оно не выводит само отношение предшествования и механизм реализации следующего состояния. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r006).
+
 **Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#history); `scope_boundary`. Глубина проявления определена при заданном правиле преемника. Она задаёт порядок различения в модели. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r006).
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#order); `premise_context_not_evidence`. Обусловливание может предшествовать метрическому времени. Отдельно требуются наблюдаемые порядка, длительности и памяти. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r006).
@@ -2562,6 +2579,8 @@
 
 
 <!-- generated:review-card-result-r084 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#state); `scope_boundary`. Актуальность состояния, выбор сечения и показание прибора имеют разные критерии. Инвариант pΔu одного генератора не синхронизирует удалённые события и не выбирает глобальное настоящее. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r084).
+
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#clocks); `operational_requirement`. Проверять релятивистский смысл часов, причинный доступ и выбранную фолиацию; готовая FLRW-метрика не устанавливает физическое настоящее. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r084).
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `operational_requirement`. Различаются локальное собственное время, синхронизация удалённых событий и сопоставление событий двух историй. Привилегированное настоящее не получено. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r084).
@@ -2764,6 +2783,8 @@
 
 
 <!-- generated:review-card-result-r094 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#closure); `operational_requirement`. Перенос состояния допускает заданный канал. Для продолжения за счёт самой организации требуется воспроизводимое изменение внутреннего допуска Π, контроль удаления производящего процесса и восстановления функции границы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r094).
+
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Сохранение наблюдаемой не доказывает воспроизводство организованного процесса. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r094).
 <!-- /generated:review-card-result-r094 -->
 
@@ -2826,6 +2847,8 @@
 
 
 <!-- generated:review-card-result-r096 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#state); `scope_boundary`. Реализация на внутренней стадии может включать класс согласованных характеристических данных. При фиксированных ϱ_S,p концы, Ξ(1) и часы не идентифицируют профиль. Обе концевые метрики совпадают в исправленной знакопеременной паре, max|ΔΞ|≈0.380846. Согласованность данных оставляет открытым вопрос физического исполнения истории. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
+
 **Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#history); `scope_boundary`. Две десятиузельные подготовки различимы совместной активацией, но под правилом 110 уже через один шаг имеют общее микросостояние. После слияния кольцо одно не фиксирует выбранную предысторию. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `scope_boundary`. Согласованная запись и фактическое прохождение прошлого различимы только при разных доступных следствиях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
@@ -4171,6 +4194,22 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 | [result:R132](../REGISTRY_LINKS/INDEX.md#result-r132) | [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md) | `scope_boundary` | Для передачи спектральных параметров нужны обоснованный переход к МэВ и выбор нормировки. |
 | [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md) | `scope_boundary` | Эффективное G(a) Bojowald–Das–Scherrer задаёт внешний контроль; его происхождение из R133 открыто. |
 | [result:R134](../REGISTRY_LINKS/INDEX.md#result-r134) | [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md) | `operational_requirement` | Для позднего каскада нужны численность, время жизни и спектр распада реликта. |
+| [construct:C002](../REGISTRY_LINKS/INDEX.md#construct-c002) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Состояние S и внутренние условия Π могут развиваться при фиксированном законе L. Операциональное содержание второго перехода проверяется удалением процесса, сменой допуска и восстановлением деятельности. |
+| [construct:C004](../REGISTRY_LINKS/INDEX.md#construct-c004) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `scope_boundary` | Флуктуация согласованного целого может задавать полный допустимый класс на внутренней стадии. Уравнения ограничения дают совместимость; механизм актуализации, мера и факт внешнего прохождения требуют своих оснований. |
+| [construct:C037](../REGISTRY_LINKS/INDEX.md#construct-c037) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Уже заданная лоренцева геометрия даёт pΔu и зависимость от профиля сдвига. Композиция областей, синхронизация приборов и происхождение физической шкалы являются самостоятельными вопросами. |
+| [construct:C042](../REGISTRY_LINKS/INDEX.md#construct-c042) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `scope_boundary` | Один уголок допускает разные входящие профили даже при совпадающем чтении часов. Допустимый локальный срез не выделяет вселенское настоящее. |
+| [result:R001](../REGISTRY_LINKS/INDEX.md#result-r001) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `scope_boundary` | Требование допустимости C[S]=0 не задаёт меру возникновения, механизм актуализации или факт исполнения до реализации. Вакуумный алмаз даёт кандидат на геометрические данные уже допустимого целого. |
+| [result:R006](../REGISTRY_LINKS/INDEX.md#result-r006) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `scope_boundary` | Генетический порядок задаёт отношение допустимого преемника. В алмазе ориентация конусов и тип граничных данных уже заданы. Инвариантное pΔu измеряет интервал на выбранном генераторе. Оно не выводит само отношение предшествования и механизм реализации следующего состояния. |
+| [result:R084](../REGISTRY_LINKS/INDEX.md#result-r084) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `scope_boundary` | Актуальность состояния, выбор сечения и показание прибора имеют разные критерии. Инвариант pΔu одного генератора не синхронизирует удалённые события и не выбирает глобальное настоящее. |
+| [result:R094](../REGISTRY_LINKS/INDEX.md#result-r094) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Перенос состояния допускает заданный канал. Для продолжения за счёт самой организации требуется воспроизводимое изменение внутреннего допуска Π, контроль удаления производящего процесса и восстановления функции границы. |
+| [result:R096](../REGISTRY_LINKS/INDEX.md#result-r096) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `scope_boundary` | Реализация на внутренней стадии может включать класс согласованных характеристических данных. При фиксированных ϱ_S,p концы, Ξ(1) и часы не идентифицируют профиль. Обе концевые метрики совпадают в исправленной знакопеременной паре, max|ΔΞ|≈0.380846. Согласованность данных оставляет открытым вопрос физического исполнения истории. |
+| [result:R130](../REGISTRY_LINKS/INDEX.md#result-r130) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | C1 имеет две оценки роста Θ(√n) и Θ(n). При A=a₀N, независимом аффинном шаге и гладких степенных огибающих требуются 3/(2u²) и 2/u². Вторые разности из Θ не следуют. Минимум орбиты ненулевой площади и вершина конуса требуют разных граничных данных. |
+| [result:R132](../REGISTRY_LINKS/INDEX.md#result-r132) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `scope_boundary` | При фиксированном p растёт глобальная ln binom(2N,p), в фиксированных окнах возможны разрежение и спад. Знак изменения спектральной KMS-энтропии зависит от именованного состояния. При A=a₀N отношение глобальной комбинаторной энтропии к площади стремится к нулю. |
+| [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | При геометризации графа нужны независимые ϱ, конформная метрика и Σ. R_n=Δ²ϱ/Δu²+ϱΣ_n/8 допускает проверку сходимости; обращение того же равенства для определения Σ_n устраняет проверяемость. Внутренняя рёберная связность сама по себе не задаёт поляризации. |
+| [result:R135](../REGISTRY_LINKS/INDEX.md#result-r135) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Для фазовой границы X нужны свои законы согласования нормальных потоков и зарядов, собственная проверка мод и внутренняя шкала. +1/256, остаток 6τη и K=−1 относятся к определённым гравитационным моделям; температурные и космологические параметры X из них не следуют. |
+| [result:R139](../REGISTRY_LINKS/INDEX.md#result-r139) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Q₈ проверяет локальный перенос и возврат на образе. При Haar-подразбиении одного ребра в U(1) pullback изометричен, ортогональные моды m≠n на полном двухрёберном пространстве теряются при обратной проекции. При аппроксимации C_N надо контролировать алиасинг N|m. |
+| [result:R140](../REGISTRY_LINKS/INDEX.md#result-r140) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | Критерий склейки — совпадение амплитуды при допустимом подразбиении с суммой по полным физическим состояниям, согласовании рамок и компенсации внутренних зарядов. Отдельно проверяются мера, оба канала, нормировка, H3–H5 и сходимость; I₂=2 Re D(A,B) для непересекающихся событий. |
+| [result:R151](../REGISTRY_LINKS/INDEX.md#result-r151) | [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md) | `operational_requirement` | На одном конусе установлена инвариантность pΔu и зависимость от профиля. При совпадающих концах и Ξ(1)=1 знакопеременная ранняя/поздняя пара даёт 2.447355 и 1.419568 в единицах ϱ_S. Исправленная равночасовая пара имеет U≈2.42695128, max|ΔΞ|≈0.380846. Проектор, boost, межприборная калибровка, испытание записи W и производство внутреннего допуска проверяются раздельно. |
 | [construct:C001](../REGISTRY_LINKS/INDEX.md#construct-c001) | [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md) | `scope_boundary` | Действие, пространство состояний, потенциал и начальные условия остаются входами; это не происхождение основания из абсолютного ничего. |
 | [construct:C024](../REGISTRY_LINKS/INDEX.md#construct-c024) | [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md) | `clock_comparison` | Сопоставление разных условных конструкций часов. Координатная замена и скалярное поле не тождественны PW-условлению и не строят внутреннего читателя. |
 | [construct:C037](../REGISTRY_LINKS/INDEX.md#construct-c037) | [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md) | `operational_requirement` | Проверять релятивистский смысл часов, причинный доступ и выбранную фолиацию; готовая FLRW-метрика не устанавливает физическое настоящее. |
@@ -4461,6 +4500,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#bh1-epochs); `operational_requirement`. Шагу графа нужны физическое время, энергия и барионно-фотонный баланс. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#graph); `operational_requirement`. C1 имеет две оценки роста Θ(√n) и Θ(n). При A=a₀N, независимом аффинном шаге и гладких степенных огибающих требуются 3/(2u²) и 2/u². Вторые разности из Θ не следуют. Минимум орбиты ненулевой площади и вершина конуса требуют разных граничных данных. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
+
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `clock_comparison`. Полный редуцированный шаг на шести состояниях и возврат на трёх дают разные спектры H*. Оба оператора независимы от b. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#mod4); `scope_boundary`. Все матрицы F,T,C′ и заряд d согласованы с 12 единицами O/(4). [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
@@ -4657,6 +4698,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#microphysics); `scope_boundary`. Для передачи спектральных параметров нужны обоснованный переход к МэВ и выбор нормировки. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#entropy); `scope_boundary`. При фиксированном p растёт глобальная ln binom(2N,p), в фиксированных окнах возможны разрежение и спад. Знак изменения спектральной KMS-энтропии зависит от именованного состояния. При A=a₀N отношение глобальной комбинаторной энтропии к площади стремится к нулю. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
+
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer); `operational_requirement`. Вычислены глобальный и локальный эталоны. Для порта требуется трёхмерное вложение и геометрическая нормировка весов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#mod4); `scope_boundary`. d=ε и p=N(x) различены; q не спускается через прежний W. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
@@ -4741,6 +4784,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Центральный зна
 **Внешний разбор:** [ADD_SPECTRAL_SESSION_20261120](../../analysis/R133_LOOP_CONNES_20261120/entropy_block_review/REPORT.md#kms-length); `scope_boundary`. Энтропия по длине не различает такие перестройки. Для T3/T4 требуется перенести оператор или спинор. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [BBN_DONORS_TRANSFER_20261120](../../analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md#expansion-history); `scope_boundary`. Эффективное G(a) Bojowald–Das–Scherrer задаёт внешний контроль; его происхождение из R133 открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
+
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#graph); `operational_requirement`. При геометризации графа нужны независимые ϱ, конформная метрика и Σ. R_n=Δ²ϱ/Δu²+ϱΣ_n/8 допускает проверку сходимости; обращение того же равенства для определения Σ_n устраняет проверяемость. Внутренняя рёберная связность сама по себе не задаёт поляризации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#transfer); `joint_model_requirement`. Для переноса отмеченного наблюдателя из R133 на Sol нужны носитель, мера, оператор и совместимое уточнение. Сохранены частные результаты первого порядка. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
@@ -4843,6 +4888,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 
 <!-- generated:review-card-result-r135 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#sector-x); `operational_requirement`. Для фазовой границы X нужны свои законы согласования нормальных потоков и зарядов, собственная проверка мод и внутренняя шкала. +1/256, остаток 6τη и K=−1 относятся к определённым гравитационным моделям; температурные и космологические параметры X из них не следуют. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r135).
+
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r135); `scope_boundary`. Различены отражение, сопряжение и знак ориентационной пробы; однокопийный источник имеет условный нулевой средний контраст. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r135).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `scope_boundary`. C′-симметрия обнуляет нечётные средние, но допускает C′-чётную энергию и обмен с явно заданным резервуаром; источник X не выведен. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r135).
@@ -5540,6 +5587,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 
 <!-- generated:review-card-result-r139 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#composition); `operational_requirement`. Q₈ проверяет локальный перенос и возврат на образе. При Haar-подразбиении одного ребра в U(1) pullback изометричен, ортогональные моды m≠n на полном двухрёберном пространстве теряются при обратной проекции. При аппроксимации C_N надо контролировать алиасинг N|m. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r139).
+
 **Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#reconciliation); `scope_boundary`. После разреза статический шов слеп к фазе. Возврат фазового отклика требует её хранения и закона повторного замыкания. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r139).
 
 **Внешний разбор:** [J_MAJORITY_DELAY_20261129](../../analysis/J_MAJORITY_DELAY_20261129/REPORT.md#probes); `scope_boundary`. Перенос J сопрягает вмешательство и прибор, что проверяется равенством с D∘J и контрпримером34/5 для несопряжённого чтения; операторный перенос на перестройку графа остаётся отдельным. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r139).
@@ -5601,6 +5650,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 
 
 <!-- generated:review-card-result-r140 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#composition); `operational_requirement`. Критерий склейки — совпадение амплитуды при допустимом подразбиении с суммой по полным физическим состояниям, согласовании рамок и компенсации внутренних зарядов. Отдельно проверяются мера, оба канала, нормировка, H3–H5 и сходимость; I₂=2 Re D(A,B) для непересекающихся событий. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
+
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `scope_boundary`. Равенство средних сопряжённых наблюдаемых зависит от подготовки. Фазовое чтение и стрелу записей нужно задавать вместе с прибором. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#observer); `operational_requirement`. Старый опыт используется без повторного исполнения; управление, подготовка и прибор остаются входами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
@@ -5840,6 +5891,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Слияние двух сп�
 
 
 <!-- generated:review-card-result-r151 -->
+**Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#admission); `operational_requirement`. На одном конусе установлена инвариантность pΔu и зависимость от профиля. При совпадающих концах и Ξ(1)=1 знакопеременная ранняя/поздняя пара даёт 2.447355 и 1.419568 в единицах ϱ_S. Исправленная равночасовая пара имеет U≈2.42695128, max|ΔΞ|≈0.380846. Проектор, boost, межприборная калибровка, испытание записи W и производство внутреннего допуска проверяются раздельно. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r151).
+
 **Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#forecast); `operational_requirement`. Для правила 110 два мультимножества пробегов дают весь следующий нулевой профиль и соседние счётчики при любом размере. На двух шагах прогноз счётчиков впервые неоднозначен при семи узлах. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r151).
 
 **Внешний разбор:** [J_MAJORITY_DELAY_20261129](../../analysis/J_MAJORITY_DELAY_20261129/REPORT.md#delay); `operational_requirement`. Для синхронного majority и J-партнёров максимум конечной задержки парного чтения равен floor(n/4)-1 при чётных n≥6; n=6 требует включения τ=0. Доказаны верхняя граница и два достигающих семейства, различены чтение стадии, запись, причинное использование и физическая калибровка. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r151).
