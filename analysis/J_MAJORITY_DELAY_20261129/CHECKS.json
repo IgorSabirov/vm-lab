@@ -1,0 +1,2233 @@
+{
+  "schema_version": 1,
+  "base_commit": "f5afe7aaaf12f8569cd6b99eaf16d5c8797cef87",
+  "started_at_utc": "2026-11-29T08:52:49.372468+00:00",
+  "status": "PASS",
+  "scientific_acceptance": false,
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpus": 9,
+    "affinity_cpus": 9,
+    "cgroup": {
+      "/sys/fs/cgroup/cpu.max": null,
+      "/sys/fs/cgroup/memory.max": null
+    },
+    "algorithm_threads": 1,
+    "integer_arithmetic": "exact arbitrary precision",
+    "note": "Local finite mathematical verification; no physical VM job or dimensional calibration."
+  },
+  "code_sha256": "ba1c61e109054a67b92682cbbce4555664dddb557cbd043f26dab80339fea484",
+  "definition": {
+    "law": "synchronous majority, Wolfram rule 232, periodic ring",
+    "J": "reverse then bit complement",
+    "Q": [
+      "N00",
+      "N01",
+      "N10",
+      "N11"
+    ],
+    "tau": "first k >= 0 with Q(F^k w) != Q(F^k Jw)",
+    "infinity_certificate": "An actually repeated state while all prior balances were zero.",
+    "n6_note": "No positive finite delay among balanced words; maximum over all finite delays is 0 due to unbalanced preparations."
+  },
+  "forecast": {
+    "created_before_main_run_utc": "2026-11-29T08:52:49.381218+00:00",
+    "calibration_n": 14,
+    "calibration_wall_seconds": 0.00871594499949424,
+    "calibration_balanced_words": 3432,
+    "remaining_balanced_words": 247512,
+    "exhaustive_central_seconds": 0.6285842012572315,
+    "auxiliary_central_seconds": 8.0,
+    "total_central_seconds": 8.628584201257231,
+    "interval_seconds": [
+      0.18857526037716943,
+      32.514336805028925
+    ],
+    "basis": "Measured n=14 rate times exact balanced-word count; allowance for longer trajectories, source controls and eigensolver import. Bounds are forecasts, not stop limits."
+  },
+  "calibration": {
+    "n": 14,
+    "all_words": 16384,
+    "balanced_words": 3432,
+    "initially_distinguishable_words_tau_0": 12952,
+    "balanced_word_tau_histogram": {
+      "1": 1764,
+      "2": 196,
+      "infinity": 1472
+    },
+    "nontrivial_unordered_J_orbit_histogram": {
+      "0": 6476,
+      "1": 882,
+      "2": 98,
+      "infinity": 672
+    },
+    "J_fixed_words": 128,
+    "maximum_finite_tau_over_all_words": 2,
+    "positive_finite_tau_exists": true,
+    "witness_by_positive_tau": {
+      "1": "00000100111111",
+      "2": "00010100110111"
+    },
+    "infinite_word_cycle_period_histogram": {
+      "1": 1470,
+      "2": 2
+    },
+    "max_cycle_entry_of_infinite_words": 5,
+    "finite_hidden_transitions_wall_drop_at_least_4": 196,
+    "wall_seconds": 0.00871594499949424
+  },
+  "exhaustive": [
+    {
+      "n": 6,
+      "all_words": 64,
+      "balanced_words": 20,
+      "initially_distinguishable_words_tau_0": 44,
+      "balanced_word_tau_histogram": {
+        "infinity": 20
+      },
+      "nontrivial_unordered_J_orbit_histogram": {
+        "0": 22,
+        "infinity": 6
+      },
+      "J_fixed_words": 8,
+      "maximum_finite_tau_over_all_words": 0,
+      "positive_finite_tau_exists": false,
+      "witness_by_positive_tau": {},
+      "infinite_word_cycle_period_histogram": {
+        "1": 18,
+        "2": 2
+      },
+      "max_cycle_entry_of_infinite_words": 1,
+      "finite_hidden_transitions_wall_drop_at_least_4": 0,
+      "wall_seconds": 5.2088000302319415e-05
+    },
+    {
+      "n": 8,
+      "all_words": 256,
+      "balanced_words": 70,
+      "initially_distinguishable_words_tau_0": 186,
+      "balanced_word_tau_histogram": {
+        "1": 16,
+        "infinity": 54
+      },
+      "nontrivial_unordered_J_orbit_histogram": {
+        "0": 93,
+        "1": 8,
+        "infinity": 19
+      },
+      "J_fixed_words": 16,
+      "maximum_finite_tau_over_all_words": 1,
+      "positive_finite_tau_exists": true,
+      "witness_by_positive_tau": {
+        "1": "00100111"
+      },
+      "infinite_word_cycle_period_histogram": {
+        "1": 52,
+        "2": 2
+      },
+      "max_cycle_entry_of_infinite_words": 2,
+      "finite_hidden_transitions_wall_drop_at_least_4": 0,
+      "wall_seconds": 0.00011767499927373137
+    },
+    {
+      "n": 10,
+      "all_words": 1024,
+      "balanced_words": 252,
+      "initially_distinguishable_words_tau_0": 772,
+      "balanced_word_tau_histogram": {
+        "1": 100,
+        "infinity": 152
+      },
+      "nontrivial_unordered_J_orbit_histogram": {
+        "0": 386,
+        "1": 50,
+        "infinity": 60
+      },
+      "J_fixed_words": 32,
+      "maximum_finite_tau_over_all_words": 1,
+      "positive_finite_tau_exists": true,
+      "witness_by_positive_tau": {
+        "1": "0001001111"
+      },
+      "infinite_word_cycle_period_histogram": {
+        "1": 150,
+        "2": 2
+      },
+      "max_cycle_entry_of_infinite_words": 3,
+      "finite_hidden_transitions_wall_drop_at_least_4": 0,
+      "wall_seconds": 0.0005020770004193764
+    },
+    {
+      "n": 12,
+      "all_words": 4096,
+      "balanced_words": 924,
+      "initially_distinguishable_words_tau_0": 3172,
+      "balanced_word_tau_histogram": {
+        "1": 432,
+        "2": 24,
+        "infinity": 468
+      },
+      "nontrivial_unordered_J_orbit_histogram": {
+        "0": 1586,
+        "1": 216,
+        "2": 12,
+        "infinity": 202
+      },
+      "J_fixed_words": 64,
+      "maximum_finite_tau_over_all_words": 2,
+      "positive_finite_tau_exists": true,
+      "witness_by_positive_tau": {
+        "1": "000010011111",
+        "2": "001010011011"
+      },
+      "infinite_word_cycle_period_histogram": {
+        "1": 466,
+        "2": 2
+      },
+      "max_cycle_entry_of_infinite_words": 4,
+      "finite_hidden_transitions_wall_drop_at_least_4": 24,
+      "wall_seconds": 0.0019458719998510787
+    },
+    {
+      "n": 14,
+      "all_words": 16384,
+      "balanced_words": 3432,
+      "initially_distinguishable_words_tau_0": 12952,
+      "balanced_word_tau_histogram": {
+        "1": 1764,
+        "2": 196,
+        "infinity": 1472
+      },
+      "nontrivial_unordered_J_orbit_histogram": {
+        "0": 6476,
+        "1": 882,
+        "2": 98,
+        "infinity": 672
+      },
+      "J_fixed_words": 128,
+      "maximum_finite_tau_over_all_words": 2,
+      "positive_finite_tau_exists": true,
+      "witness_by_positive_tau": {
+        "1": "00000100111111",
+        "2": "00010100110111"
+      },
+      "infinite_word_cycle_period_histogram": {
+        "1": 1470,
+        "2": 2
+      },
+      "max_cycle_entry_of_infinite_words": 5,
+      "finite_hidden_transitions_wall_drop_at_least_4": 196,
+      "wall_seconds": 0.00871594499949424
+    },
+    {
+      "n": 16,
+      "all_words": 65536,
+      "balanced_words": 12870,
+      "initially_distinguishable_words_tau_0": 52666,
+      "balanced_word_tau_histogram": {
+        "1": 7184,
+        "2": 928,
+        "3": 32,
+        "infinity": 4726
+      },
+      "nontrivial_unordered_J_orbit_histogram": {
+        "0": 26333,
+        "1": 3592,
+        "2": 464,
+        "3": 16,
+        "infinity": 2235
+      },
+      "J_fixed_words": 256,
+      "maximum_finite_tau_over_all_words": 3,
+      "positive_finite_tau_exists": true,
+      "witness_by_positive_tau": {
+        "1": "0000001001111111",
+        "2": "0000101001101111",
+        "3": "0010101001101011"
+      },
+      "infinite_word_cycle_period_histogram": {
+        "1": 4724,
+        "2": 2
+      },
+      "max_cycle_entry_of_infinite_words": 6,
+      "finite_hidden_transitions_wall_drop_at_least_4": 992,
+      "wall_seconds": 0.028346188000796246
+    },
+    {
+      "n": 18,
+      "all_words": 262144,
+      "balanced_words": 48620,
+      "initially_distinguishable_words_tau_0": 213524,
+      "balanced_word_tau_histogram": {
+        "1": 28836,
+        "2": 3852,
+        "3": 252,
+        "infinity": 15680
+      },
+      "nontrivial_unordered_J_orbit_histogram": {
+        "0": 106762,
+        "1": 14418,
+        "2": 1926,
+        "3": 126,
+        "infinity": 7584
+      },
+      "J_fixed_words": 512,
+      "maximum_finite_tau_over_all_words": 3,
+      "positive_finite_tau_exists": true,
+      "witness_by_positive_tau": {
+        "1": "000000010011111111",
+        "2": "000001010011011111",
+        "3": "000101010011010111"
+      },
+      "infinite_word_cycle_period_histogram": {
+        "1": 15678,
+        "2": 2
+      },
+      "max_cycle_entry_of_infinite_words": 7,
+      "finite_hidden_transitions_wall_drop_at_least_4": 4356,
+      "wall_seconds": 0.10790132299916877
+    },
+    {
+      "n": 20,
+      "all_words": 1048576,
+      "balanced_words": 184756,
+      "initially_distinguishable_words_tau_0": 863820,
+      "balanced_word_tau_histogram": {
+        "1": 114300,
+        "2": 16080,
+        "3": 1160,
+        "4": 40,
+        "infinity": 53176
+      },
+      "nontrivial_unordered_J_orbit_histogram": {
+        "0": 431910,
+        "1": 57150,
+        "2": 8040,
+        "3": 580,
+        "4": 20,
+        "infinity": 26076
+      },
+      "J_fixed_words": 1024,
+      "maximum_finite_tau_over_all_words": 4,
+      "positive_finite_tau_exists": true,
+      "witness_by_positive_tau": {
+        "1": "00000000100111111111",
+        "2": "00000010100110111111",
+        "3": "00001010100110101111",
+        "4": "00101010100110101011"
+      },
+      "infinite_word_cycle_period_histogram": {
+        "1": 53174,
+        "2": 2
+      },
+      "max_cycle_entry_of_infinite_words": 8,
+      "finite_hidden_transitions_wall_drop_at_least_4": 18520,
+      "wall_seconds": 0.41035932100021455
+    }
+  ],
+  "identities": {
+    "n_range": [
+      3,
+      12
+    ],
+    "words": 8184,
+    "independent_integer_tuple_agreement": true,
+    "Q_balance_wall_and_covariance_identities": true,
+    "wall_local_rule": "e_i_new = e_i * (1 XOR e_(i-1) XOR e_(i+1))",
+    "wall_count_identity": "W_new = W - 2 * number(non-full wall runs of length >= 2)",
+    "singleton_balance_identity": true,
+    "even_component_balance_formula": "B(F^t w) = B(w) + 2 sum_j epsilon_j min(t, L_j/2) over even wall components",
+    "even_component_balance_formula_n_range": [
+      3,
+      10
+    ],
+    "even_component_balance_formula_words": 2032,
+    "even_component_balance_formula_time_checks": 10876,
+    "even_component_balance_formula_horizon": "0 <= t <= floor(n/2); full alternating rings excluded explicitly",
+    "D_J_gap_identity_n_max": 8,
+    "probe_word_conjugacy_cases": 764,
+    "probe_conjugacy_n_max": 7
+  },
+  "symmetries": {
+    "classes": {
+      "R": [
+        0,
+        1,
+        4,
+        5,
+        18,
+        19,
+        22,
+        23,
+        32,
+        33,
+        36,
+        37,
+        50,
+        51,
+        54,
+        55,
+        72,
+        73,
+        76,
+        77,
+        90,
+        91,
+        94,
+        95,
+        104,
+        105,
+        108,
+        109,
+        122,
+        123,
+        126,
+        127,
+        128,
+        129,
+        132,
+        133,
+        146,
+        147,
+        150,
+        151,
+        160,
+        161,
+        164,
+        165,
+        178,
+        179,
+        182,
+        183,
+        200,
+        201,
+        204,
+        205,
+        218,
+        219,
+        222,
+        223,
+        232,
+        233,
+        236,
+        237,
+        250,
+        251,
+        254,
+        255
+      ],
+      "I_equivariant": [
+        15,
+        23,
+        43,
+        51,
+        77,
+        85,
+        105,
+        113,
+        142,
+        150,
+        170,
+        178,
+        204,
+        212,
+        232,
+        240
+      ],
+      "J": [
+        23,
+        29,
+        51,
+        57,
+        71,
+        77,
+        99,
+        105,
+        150,
+        156,
+        178,
+        184,
+        198,
+        204,
+        226,
+        232
+      ],
+      "I_invariant": [
+        0,
+        24,
+        36,
+        60,
+        66,
+        90,
+        102,
+        126,
+        129,
+        153,
+        165,
+        189,
+        195,
+        219,
+        231,
+        255
+      ],
+      "all_three": [
+        23,
+        51,
+        77,
+        105,
+        150,
+        178,
+        204,
+        232
+      ],
+      "J_only": [
+        29,
+        57,
+        71,
+        99,
+        156,
+        184,
+        198,
+        226
+      ],
+      "I_only": [
+        15,
+        43,
+        85,
+        113,
+        142,
+        170,
+        212,
+        240
+      ],
+      "none_R_I_J": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        52,
+        53,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74,
+        75,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        92,
+        93,
+        96,
+        97,
+        98,
+        100,
+        101,
+        102,
+        103,
+        106,
+        107,
+        110,
+        111,
+        112,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        124,
+        125,
+        130,
+        131,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        143,
+        144,
+        145,
+        148,
+        149,
+        152,
+        153,
+        154,
+        155,
+        157,
+        158,
+        159,
+        162,
+        163,
+        166,
+        167,
+        168,
+        169,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        180,
+        181,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        199,
+        202,
+        203,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        213,
+        214,
+        215,
+        216,
+        217,
+        220,
+        221,
+        224,
+        225,
+        227,
+        228,
+        229,
+        230,
+        231,
+        234,
+        235,
+        238,
+        239,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        252,
+        253
+      ]
+    },
+    "counts": {
+      "R": 64,
+      "I_equivariant": 16,
+      "J": 16,
+      "I_invariant": 16,
+      "all_three": 8,
+      "J_only": 8,
+      "I_only": 8,
+      "none_R_I_J": 176
+    },
+    "local_global_J_mismatches_on_n_5_6_7": 0,
+    "note": "Centralizers of the rule, not the 88 orbits of rule tables."
+  },
+  "families": [
+    {
+      "q": 0,
+      "suffix": "",
+      "n": 8,
+      "word": "11011000",
+      "tau_pair": 1,
+      "tau_active_profile": 0,
+      "balance_trace": [
+        0,
+        2
+      ],
+      "wall_trace": [
+        4,
+        2
+      ],
+      "cycle_start": 1,
+      "period": 1,
+      "trajectory": [
+        "11011000",
+        "11111000"
+      ]
+    },
+    {
+      "q": 0,
+      "suffix": "01",
+      "n": 10,
+      "word": "1101100001",
+      "tau_pair": 1,
+      "tau_active_profile": 0,
+      "balance_trace": [
+        0,
+        2
+      ],
+      "wall_trace": [
+        4,
+        2
+      ],
+      "cycle_start": 1,
+      "period": 1,
+      "trajectory": [
+        "1101100001",
+        "1111100001"
+      ]
+    },
+    {
+      "q": 1,
+      "suffix": "",
+      "n": 12,
+      "word": "110101100100",
+      "tau_pair": 2,
+      "tau_active_profile": 1,
+      "balance_trace": [
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 2,
+      "period": 1,
+      "trajectory": [
+        "110101100100",
+        "111011100000",
+        "111111100000"
+      ]
+    },
+    {
+      "q": 1,
+      "suffix": "01",
+      "n": 14,
+      "word": "11010110010001",
+      "tau_pair": 2,
+      "tau_active_profile": 1,
+      "balance_trace": [
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 2,
+      "period": 1,
+      "trajectory": [
+        "11010110010001",
+        "11101110000001",
+        "11111110000001"
+      ]
+    },
+    {
+      "q": 2,
+      "suffix": "",
+      "n": 16,
+      "word": "1101010110010100",
+      "tau_pair": 3,
+      "tau_active_profile": 2,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 3,
+      "period": 1,
+      "trajectory": [
+        "1101010110010100",
+        "1110101110001000",
+        "1111011110000000",
+        "1111111110000000"
+      ]
+    },
+    {
+      "q": 2,
+      "suffix": "01",
+      "n": 18,
+      "word": "110101011001010001",
+      "tau_pair": 3,
+      "tau_active_profile": 2,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 3,
+      "period": 1,
+      "trajectory": [
+        "110101011001010001",
+        "111010111000100001",
+        "111101111000000001",
+        "111111111000000001"
+      ]
+    },
+    {
+      "q": 3,
+      "suffix": "",
+      "n": 20,
+      "word": "11010101011001010100",
+      "tau_pair": 4,
+      "tau_active_profile": 3,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 4,
+      "period": 1,
+      "trajectory": [
+        "11010101011001010100",
+        "11101010111000101000",
+        "11110101111000010000",
+        "11111011111000000000",
+        "11111111111000000000"
+      ]
+    },
+    {
+      "q": 3,
+      "suffix": "01",
+      "n": 22,
+      "word": "1101010101100101010001",
+      "tau_pair": 4,
+      "tau_active_profile": 3,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 4,
+      "period": 1,
+      "trajectory": [
+        "1101010101100101010001",
+        "1110101011100010100001",
+        "1111010111100001000001",
+        "1111101111100000000001",
+        "1111111111100000000001"
+      ]
+    },
+    {
+      "q": 4,
+      "suffix": "",
+      "n": 24,
+      "word": "110101010101100101010100",
+      "tau_pair": 5,
+      "tau_active_profile": 4,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        20,
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 5,
+      "period": 1,
+      "trajectory": [
+        "110101010101100101010100",
+        "111010101011100010101000",
+        "111101010111100001010000",
+        "111110101111100000100000",
+        "111111011111100000000000",
+        "111111111111100000000000"
+      ]
+    },
+    {
+      "q": 4,
+      "suffix": "01",
+      "n": 26,
+      "word": "11010101010110010101010001",
+      "tau_pair": 5,
+      "tau_active_profile": 4,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        20,
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 5,
+      "period": 1,
+      "trajectory": [
+        "11010101010110010101010001",
+        "11101010101110001010100001",
+        "11110101011110000101000001",
+        "11111010111110000010000001",
+        "11111101111110000000000001",
+        "11111111111110000000000001"
+      ]
+    },
+    {
+      "q": 5,
+      "suffix": "",
+      "n": 28,
+      "word": "1101010101010110010101010100",
+      "tau_pair": 6,
+      "tau_active_profile": 5,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        24,
+        20,
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 6,
+      "period": 1,
+      "trajectory": [
+        "1101010101010110010101010100",
+        "1110101010101110001010101000",
+        "1111010101011110000101010000",
+        "1111101010111110000010100000",
+        "1111110101111110000001000000",
+        "1111111011111110000000000000",
+        "1111111111111110000000000000"
+      ]
+    },
+    {
+      "q": 5,
+      "suffix": "01",
+      "n": 30,
+      "word": "110101010101011001010101010001",
+      "tau_pair": 6,
+      "tau_active_profile": 5,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        24,
+        20,
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 6,
+      "period": 1,
+      "trajectory": [
+        "110101010101011001010101010001",
+        "111010101010111000101010100001",
+        "111101010101111000010101000001",
+        "111110101011111000001010000001",
+        "111111010111111000000100000001",
+        "111111101111111000000000000001",
+        "111111111111111000000000000001"
+      ]
+    },
+    {
+      "q": 6,
+      "suffix": "",
+      "n": 32,
+      "word": "11010101010101011001010101010100",
+      "tau_pair": 7,
+      "tau_active_profile": 6,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        28,
+        24,
+        20,
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 7,
+      "period": 1,
+      "trajectory": [
+        "11010101010101011001010101010100",
+        "11101010101010111000101010101000",
+        "11110101010101111000010101010000",
+        "11111010101011111000001010100000",
+        "11111101010111111000000101000000",
+        "11111110101111111000000010000000",
+        "11111111011111111000000000000000",
+        "11111111111111111000000000000000"
+      ]
+    },
+    {
+      "q": 6,
+      "suffix": "01",
+      "n": 34,
+      "word": "1101010101010101100101010101010001",
+      "tau_pair": 7,
+      "tau_active_profile": 6,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        28,
+        24,
+        20,
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 7,
+      "period": 1,
+      "trajectory": [
+        "1101010101010101100101010101010001",
+        "1110101010101011100010101010100001",
+        "1111010101010111100001010101000001",
+        "1111101010101111100000101010000001",
+        "1111110101011111100000010100000001",
+        "1111111010111111100000001000000001",
+        "1111111101111111100000000000000001",
+        "1111111111111111100000000000000001"
+      ]
+    },
+    {
+      "q": 7,
+      "suffix": "",
+      "n": 36,
+      "word": "110101010101010101100101010101010100",
+      "tau_pair": 8,
+      "tau_active_profile": 7,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        32,
+        28,
+        24,
+        20,
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 8,
+      "period": 1,
+      "trajectory": [
+        "110101010101010101100101010101010100",
+        "111010101010101011100010101010101000",
+        "111101010101010111100001010101010000",
+        "111110101010101111100000101010100000",
+        "111111010101011111100000010101000000",
+        "111111101010111111100000001010000000",
+        "111111110101111111100000000100000000",
+        "111111111011111111100000000000000000",
+        "111111111111111111100000000000000000"
+      ]
+    },
+    {
+      "q": 7,
+      "suffix": "01",
+      "n": 38,
+      "word": "11010101010101010110010101010101010001",
+      "tau_pair": 8,
+      "tau_active_profile": 7,
+      "balance_trace": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "wall_trace": [
+        32,
+        28,
+        24,
+        20,
+        16,
+        12,
+        8,
+        4,
+        2
+      ],
+      "cycle_start": 8,
+      "period": 1,
+      "trajectory": [
+        "11010101010101010110010101010101010001",
+        "11101010101010101110001010101010100001",
+        "11110101010101011110000101010101000001",
+        "11111010101010111110000010101010000001",
+        "11111101010101111110000001010100000001",
+        "11111110101011111110000000101000000001",
+        "11111111010111111110000000010000000001",
+        "11111111101111111110000000000000000001",
+        "11111111111111111110000000000000000001"
+      ]
+    }
+  ],
+  "reader_comparisons": {
+    "mirror_orbit_readers": [
+      {
+        "n": 8,
+        "histograms": {
+          "profile": {
+            "0": 101,
+            "infinity": 19
+          },
+          "ordered_both": {
+            "0": 101,
+            "infinity": 19
+          },
+          "unordered_both": {
+            "infinity": 120
+          }
+        }
+      },
+      {
+        "n": 10,
+        "histograms": {
+          "profile": {
+            "0": 436,
+            "infinity": 60
+          },
+          "ordered_both": {
+            "0": 436,
+            "infinity": 60
+          },
+          "unordered_both": {
+            "infinity": 496
+          }
+        }
+      },
+      {
+        "n": 12,
+        "histograms": {
+          "profile": {
+            "0": 1814,
+            "infinity": 154,
+            "1": 48
+          },
+          "ordered_both": {
+            "0": 1814,
+            "infinity": 154,
+            "1": 48
+          },
+          "unordered_both": {
+            "infinity": 2016
+          }
+        }
+      }
+    ],
+    "odd_no_merge": [
+      {
+        "n": 5,
+        "nontrivial_J_orbits": 16,
+        "state_collisions": 0,
+        "all_tau_pair_zero": true
+      },
+      {
+        "n": 7,
+        "nontrivial_J_orbits": 64,
+        "state_collisions": 0,
+        "all_tau_pair_zero": true
+      },
+      {
+        "n": 9,
+        "nontrivial_J_orbits": 256,
+        "state_collisions": 0,
+        "all_tau_pair_zero": true
+      }
+    ],
+    "general_pair_quotient": [
+      {
+        "n": 6,
+        "depth": 1,
+        "class_counts": [
+          11,
+          13
+        ]
+      },
+      {
+        "n": 8,
+        "depth": 1,
+        "class_counts": [
+          18,
+          28
+        ]
+      },
+      {
+        "n": 10,
+        "depth": 2,
+        "class_counts": [
+          27,
+          60,
+          63
+        ]
+      },
+      {
+        "n": 12,
+        "depth": 3,
+        "class_counts": [
+          38,
+          118,
+          137,
+          138
+        ]
+      },
+      {
+        "n": 14,
+        "depth": 4,
+        "class_counts": [
+          51,
+          210,
+          280,
+          290,
+          291
+        ]
+      }
+    ]
+  },
+  "controls": {
+    "J_map_D_duality": [
+      {
+        "word": "000101",
+        "J": "010111",
+        "D": 4,
+        "D_J": 26,
+        "active_runs": [
+          1,
+          1
+        ],
+        "gaps": [
+          1,
+          3
+        ]
+      },
+      {
+        "word": "001001",
+        "J": "011011",
+        "D": 4,
+        "D_J": 25,
+        "active_runs": [
+          1,
+          1
+        ],
+        "gaps": [
+          2,
+          2
+        ]
+      },
+      {
+        "word": "010111",
+        "J": "000101",
+        "D": 26,
+        "D_J": 4,
+        "active_runs": [
+          1,
+          3
+        ],
+        "gaps": [
+          1,
+          1
+        ]
+      },
+      {
+        "word": "011011",
+        "J": "001001",
+        "D": 25,
+        "D_J": 4,
+        "active_runs": [
+          2,
+          2
+        ],
+        "gaps": [
+          1,
+          1
+        ]
+      }
+    ],
+    "probe_counterexample": {
+      "word": "000111",
+      "activate_index": 0,
+      "D_activation": 34,
+      "D_conjugate_deletion": 5,
+      "D_J_conjugate_deletion": 34
+    },
+    "activation_probes": [
+      {
+        "word": "000101",
+        "activation_D": [
+          8,
+          10,
+          10,
+          13
+        ]
+      },
+      {
+        "word": "001001",
+        "activation_D": [
+          10,
+          10,
+          10,
+          10
+        ]
+      }
+    ],
+    "n8_interleaving_fiber": [
+      {
+        "bracelet": "00101011",
+        "words": 16,
+        "J_fixed_words": 4,
+        "current_pairs": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "next_pairs": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "D": 20
+      },
+      {
+        "bracelet": "00101101",
+        "words": 8,
+        "J_fixed_words": 2,
+        "current_pairs": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "next_pairs": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "D": 20
+      }
+    ],
+    "n12_tau2_witness": [
+      {
+        "t": 0,
+        "word": "001001101011",
+        "J_word": "001010011011",
+        "pairs": [
+          2,
+          4,
+          4,
+          2
+        ],
+        "J_pairs": [
+          2,
+          4,
+          4,
+          2
+        ]
+      },
+      {
+        "t": 1,
+        "word": "000001110111",
+        "J_word": "000100011111",
+        "pairs": [
+          4,
+          2,
+          2,
+          4
+        ],
+        "J_pairs": [
+          4,
+          2,
+          2,
+          4
+        ]
+      },
+      {
+        "t": 2,
+        "word": "000001111111",
+        "J_word": "000000011111",
+        "pairs": [
+          4,
+          1,
+          1,
+          6
+        ],
+        "J_pairs": [
+          6,
+          1,
+          1,
+          4
+        ]
+      }
+    ],
+    "word_666": {
+      "word": "1010011010",
+      "J_fixed": true,
+      "pairs": [
+        1,
+        4,
+        4,
+        1
+      ],
+      "profile": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "cycles": {
+        "232": {
+          "cycle_start": 3,
+          "period": 1,
+          "trajectory": [
+            "1010011010",
+            "0100011101",
+            "1000011110",
+            "0000011111"
+          ]
+        },
+        "90": {
+          "cycle_start": 1,
+          "period": 6,
+          "trajectory": [
+            "1010011010",
+            "0001111000",
+            "0011001100",
+            "0111111110",
+            "1100000011",
+            "0110000110",
+            "1111001111"
+          ]
+        },
+        "110": {
+          "cycle_start": 4,
+          "period": 25,
+          "trajectory": [
+            "1010011010",
+            "1110111111",
+            "0011100000",
+            "0110100000",
+            "1111100000",
+            "1000100001",
+            "1001100011",
+            "1011100110",
+            "1110101111",
+            "0011111000",
+            "0110001000",
+            "1110011000",
+            "1010111001",
+            "1111101011",
+            "0000111110",
+            "0001100010",
+            "0011100110",
+            "0110101110",
+            "1111111010",
+            "1000001111",
+            "1000011000",
+            "1000111001",
+            "1001101011",
+            "1011111110",
+            "1110000011",
+            "0010000110",
+            "0110001110",
+            "1110011010",
+            "1010111111"
+          ]
+        }
+      }
+    },
+    "balanced_recursion": [
+      {
+        "k": 0,
+        "length": 1,
+        "balance": -1,
+        "word": "0",
+        "d_J_initial": 1,
+        "d_J_first_40": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "tau_pairs": 0
+      },
+      {
+        "k": 1,
+        "length": 3,
+        "balance": 1,
+        "word": "011",
+        "d_J_initial": 1,
+        "d_J_first_40": [
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "tau_pairs": 0
+      },
+      {
+        "k": 2,
+        "length": 7,
+        "balance": -1,
+        "word": "0110001",
+        "d_J_initial": 1,
+        "d_J_first_40": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "tau_pairs": 0
+      },
+      {
+        "k": 3,
+        "length": 15,
+        "balance": 1,
+        "word": "011000110111001",
+        "d_J_initial": 1,
+        "d_J_first_40": [
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "tau_pairs": 0
+      },
+      {
+        "k": 4,
+        "length": 31,
+        "balance": -1,
+        "word": "0110001101110010011000100111001",
+        "d_J_initial": 1,
+        "d_J_first_40": [
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "tau_pairs": 0
+      },
+      {
+        "k": 5,
+        "length": 63,
+        "balance": 1,
+        "word": "011000110111001001100010011100110110001101110011011000100111001",
+        "d_J_initial": 1,
+        "d_J_first_40": [
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "tau_pairs": 0
+      },
+      {
+        "k": 6,
+        "length": 127,
+        "balance": -1,
+        "word": "0110001101110010011000100111001101100011011100110110001001110010011000110111001001100010011100100110001101110011011000100111001",
+        "d_J_initial": 1,
+        "d_J_first_40": [
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "tau_pairs": 0
+      }
+    ],
+    "nearest_J_fixed_to_00101101": [
+      [
+        2,
+        "00001111"
+      ],
+      [
+        2,
+        "00101011"
+      ],
+      [
+        2,
+        "01001101"
+      ],
+      [
+        2,
+        "01101001"
+      ]
+    ],
+    "negative_padding_family": [
+      {
+        "k": 1,
+        "n": 10,
+        "word": "0100110101",
+        "tau_pair": null,
+        "tau_infinite": true,
+        "cycle_start": 3,
+        "period": 1,
+        "trajectory": [
+          "0100110101",
+          "1000111010",
+          "0000111101",
+          "0000111110"
+        ]
+      },
+      {
+        "k": 2,
+        "n": 12,
+        "word": "001001101011",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "001001101011",
+          "000001110111",
+          "000001111111"
+        ]
+      },
+      {
+        "k": 3,
+        "n": 14,
+        "word": "00010011010111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "00010011010111",
+          "00000011101111",
+          "00000011111111"
+        ]
+      },
+      {
+        "k": 4,
+        "n": 16,
+        "word": "0000100110101111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "0000100110101111",
+          "0000000111011111",
+          "0000000111111111"
+        ]
+      },
+      {
+        "k": 5,
+        "n": 18,
+        "word": "000001001101011111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "000001001101011111",
+          "000000001110111111",
+          "000000001111111111"
+        ]
+      },
+      {
+        "k": 6,
+        "n": 20,
+        "word": "00000010011010111111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "00000010011010111111",
+          "00000000011101111111",
+          "00000000011111111111"
+        ]
+      },
+      {
+        "k": 7,
+        "n": 22,
+        "word": "0000000100110101111111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "0000000100110101111111",
+          "0000000000111011111111",
+          "0000000000111111111111"
+        ]
+      },
+      {
+        "k": 8,
+        "n": 24,
+        "word": "000000001001101011111111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "000000001001101011111111",
+          "000000000001110111111111",
+          "000000000001111111111111"
+        ]
+      },
+      {
+        "k": 9,
+        "n": 26,
+        "word": "00000000010011010111111111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "00000000010011010111111111",
+          "00000000000011101111111111",
+          "00000000000011111111111111"
+        ]
+      },
+      {
+        "k": 10,
+        "n": 28,
+        "word": "0000000000100110101111111111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "0000000000100110101111111111",
+          "0000000000000111011111111111",
+          "0000000000000111111111111111"
+        ]
+      },
+      {
+        "k": 11,
+        "n": 30,
+        "word": "000000000001001101011111111111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "000000000001001101011111111111",
+          "000000000000001110111111111111",
+          "000000000000001111111111111111"
+        ]
+      },
+      {
+        "k": 12,
+        "n": 32,
+        "word": "00000000000010011010111111111111",
+        "tau_pair": 2,
+        "tau_infinite": false,
+        "cycle_start": 2,
+        "period": 1,
+        "trajectory": [
+          "00000000000010011010111111111111",
+          "00000000000000011101111111111111",
+          "00000000000000011111111111111111"
+        ]
+      }
+    ]
+  },
+  "graph13": {
+    "nodes": 13,
+    "edges": 14,
+    "port_vertex": 12,
+    "bipartition": [
+      [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12
+      ]
+    ],
+    "port_part_size": 7,
+    "laplacian_spectrum": [
+      2.0207182207389305e-15,
+      0.10878015128970707,
+      0.7856802566224652,
+      0.9999999999999991,
+      1.0000000000000004,
+      1.295375631232873,
+      1.9999999999999996,
+      2.9999999999999996,
+      3.000000000000001,
+      3.317430607980976,
+      3.539188872810888,
+      4.278413609496447,
+      4.675130870566647
+    ],
+    "trace": 28,
+    "adjacency_spectrum": [
+      -2.2360679774997894,
+      -1.9999999999999998,
+      -1.4142135623730956,
+      -1.0000000000000002,
+      -0.9999999999999999,
+      -0.9999999999999993,
+      0.0,
+      1.0000000000000002,
+      1.0000000000000004,
+      1.0000000000000007,
+      1.4142135623730958,
+      1.9999999999999982,
+      2.2360679774997894
+    ],
+    "adjacency_sign_symmetry": true,
+    "signless_laplacian_isospectral": true,
+    "shared_node_variant_nodes": 11,
+    "numerical_library": "numpy 2.3.5",
+    "regression_precision": 0.0005,
+    "boundary": "This explicit graph is not identified with the masked R149 operator."
+  },
+  "timing": {
+    "main_wall_seconds": 1.1390780940000695,
+    "calibration_wall_seconds": 0.00871594499949424,
+    "cpu_seconds_including_calibration": 1.640117326,
+    "total_wall_seconds_before_final_serialization": 1.1554033209995396,
+    "actual_over_forecast": 0.13201216647269892,
+    "inside_forecast_interval": true,
+    "note": "Code, checks and internal result construction measured; editorial preparation and publication excluded. Final JSON write follows timer."
+  },
+  "scope": {
+    "all_words_represented": 1398080,
+    "balanced_preparations_enumerated": 250944,
+    "positive_finite_preparations": 175196,
+    "exhaustive_even_lengths": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "family_q_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "claim": "Finite independent verification. General sharpness is proved separately, not inferred from these sizes."
+  }
+}

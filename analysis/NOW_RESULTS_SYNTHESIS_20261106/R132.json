@@ -108,7 +108,10 @@
     "analysis/R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/operator_identifiability_20261127/replay.py",
     "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/REPORT.md",
     "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/replay.py",
-    "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/RESULTS.json"
+    "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/RESULTS.json",
+    "analysis/J_MAJORITY_DELAY_20261129/REPORT.md",
+    "analysis/J_MAJORITY_DELAY_20261129/THEOREMS.md",
+    "analysis/J_MAJORITY_DELAY_20261129/CHECKS.json"
   ],
   "managed_sources": [
     "analysis/R132_ADD_YM_CCM_20261119/REPORT.md",
@@ -182,7 +185,10 @@
     "analysis/R150_R132_SPECTRAL_BRIDGE_20261126/scale_closure/operator_identifiability_20261127/replay.py",
     "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/REPORT.md",
     "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/replay.py",
-    "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/RESULTS.json"
+    "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/RESULTS.json",
+    "analysis/J_MAJORITY_DELAY_20261129/REPORT.md",
+    "analysis/J_MAJORITY_DELAY_20261129/THEOREMS.md",
+    "analysis/J_MAJORITY_DELAY_20261129/CHECKS.json"
   ],
   "genealogy_note": "R130 задаёт оператор, R131 — различение наблюдаемых и контрольные слова. CCM и теорема об энтропии служат внешними математическими основаниями.",
   "scientific_acceptance": false,
@@ -190,5 +196,13 @@
     "role": "target",
     "scope": "finite_model",
     "report": "analysis/R143_MASS_SECTOR_BRIDGE_20261128/port_interference/REPORT.md"
+  },
+  "model_review": "\n\n#### Контракт симметрии и физической шкалы: J-majority\n\nВ самостоятельном двоичном контроле нужно различать симметрию состояния $Jw=w$, эквивариантность закона $FJ=JF$ и инвариантность прибора $AJ=A$. Для majority и Q имеется точная ковариантность $QJ=\\sigma Q$, а $Q$ определяется балансом $B$ и стенами $W$. При $B=0$ зеркальный знак скрыт, хотя общий W меняется; на семействах длины $4q+8$/$4q+10$ знак проявляется на шаге $q+1$.\n\nСпиновая запись даёт $M=B$ и $H=-J_{\\rm ex}n+2J_{\\rm ex}W$ для назначенного ферромагнитного гамильтониана. Это точное отображение наблюдаемых данной модели. Значение $J_{\\rm ex}$, длина клетки и период обновления физически не выведены. Бинарные J-орбиты не отождествлены с калибровочными полями YM; условная энергия и число шагов не закрывают независимую энергетическую или временную калибровку R132.\n\n[Доказанные симметрии](../J_MAJORITY_DELAY_20261129/REPORT.md#symmetry) · [энергия и ограничения](../J_MAJORITY_DELAY_20261129/REPORT.md#physical).\n\n**Полная локальная классификация контрольного закона.** Для таблицы $f(a,b,c)$ условия имеют вид R: $f(a,b,c)=f(c,b,a)$; I: $f(1-a,1-b,1-c)=1-f(a,b,c)$; J: $f(1-c,1-b,1-a)=1-f(a,b,c)$. Среди 256 правил мощности равны64,16,16; любое попарное пересечение равно общему пересечению из 8 правил. Только J, без R/I, имеют 8 правил, в том числе184. Общий класс:23,51,77,105,150,178,204,232. Инвариантность $FI=F$ — отдельное свойство16 правил, включая 90, не пересекающееся с I-эквивариантностью. Такой контроль не отождествляет ECA-таблицы с собственным оператором R132.",
+  "j_majority_delay_20261129": {
+    "base_commit": "f5afe7aaaf12f8569cd6b99eaf16d5c8797cef87",
+    "report": "analysis/J_MAJORITY_DELAY_20261129/REPORT.md#physical",
+    "contribution": "Точное отображение B в намагниченность и W в энергию заданной Ising-модели не калибрует YM-оператор, размерную энергию или длительность.",
+    "independent_module": true,
+    "scientific_status_promoted": false
   }
 }

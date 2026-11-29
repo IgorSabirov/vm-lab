@@ -1,0 +1,2202 @@
+
+Палиндром время
+
+Грок
+
+python3 << 'PY'
+import itertools, collections
+def J(w): return tuple(1-b for b in w[::-1])
+def bits(w): return ''.join(map(str, w))
+def step(w, rule=232):
+    n=len(w)
+    return tuple((rule >> (4*w[(i-1)%n]+2*w[i]+w[(i+1)%n])) & 1 for i in range(n))
+def pair(w):
+    c=collections.Counter(zip(w, w[1:]+w[:1]))
+    return (c[(0,0)], c[(0,1)], c[(1,0)], c[(1,1)])
+def B(w): return 2*sum(w)-len(w)
+def runs(w, bit):
+    if all(b==bit for b in w): return ('full',)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit)
+    s=w[k:]+w[:k]
+    out=[]; L=0
+    for b in s:
+        if b==bit: L+=1
+        elif L: out.append(L); L=0
+    if L: out.append(L)
+    return tuple(sorted(out))
+def fib(k):
+    a,b=0,1
+    for _ in range(k): a,b=b,a+b
+    return a
+def D_ones(w):
+    r=runs(w,1)
+    if r==(): return 1
+    if r==('full',):
+        # L_{2n}-2
+        a,b=2,1
+        for _ in range(2*len(w)): a,b=b,a+b
+        return a-2
+    p=1
+    for L in r: p*=fib(2*L+1)
+    return p
+# identities
+ok_bal=True; ok_swap=True; ok_flip=True; ok_B=True
+for n in range(3,11):
+    for w in itertools.product((0,1), repeat=n):
+        p=pair(w); q=pair(J(w))
+        if p[3]-p[0] != B(w): ok_bal=False
+        if q != (p[3], p[1], p[2], p[0]): ok_swap=False
+        if n>=3 and not all(b==w[0] for b in w):
+            pred=tuple(1-b if (w[i-1]!=b and w[(i+1)%n]!=b) else b for i,b in enumerate(w))
+            if step(w)!=pred: ok_flip=False
+            # singleton counts
+            s1=sum(1 for i in range(n) if w[i]==1 and w[i-1]==0 and w[(i+1)%n]==0)
+            s0=sum(1 for i in range(n) if w[i]==0 and w[i-1]==1 and w[(i+1)%n]==1)
+            if B(step(w))!=B(w)+2*(s0-s1): ok_B=False
+print('N11-N00=B', ok_bal, 'J swaps 00/11', ok_swap, 'maj=flip singletons', ok_flip, 'B update', ok_B)
+# tau=2 witness
+w=tuple(map(int,'001001101011'))
+jw=J(w)
+print('witness J', bits(jw), 'expected 001010011011', bits(jw)=='001010011011')
+x,y=w,jw
+for t in range(4):
+    print(t, 'B', B(x), B(y), 'pair', pair(x), pair(y), 'eq', pair(x)==pair(y), 'prof', runs(x,1), runs(y,1))
+    x,y=step(x),step(y)
+# local J
+def f(rule,a,b,c): return (rule>>(4*a+2*b+c))&1
+def local_J(r):
+    return all(f(r,1-c,1-b,1-a)==1-f(r,a,b,c) for a,b,c in itertools.product((0,1),repeat=3))
+def local_I(r):
+    return all(f(r,1-a,1-b,1-c)==1-f(r,a,b,c) for a,b,c in itertools.product((0,1),repeat=3))
+def local_R(r):
+    return all(f(r,c,b,a)==f(r,a,b,c) for a,b,c in itertools.product((0,1),repeat=3))
+Jj=[r for r in range(256) if local_J(r)]
+print('J-equiv', Jj)
+print('J-only', [r for r in Jj if not local_I(r) and not local_R(r)])
+# global match n=9 one rule from J-only and one from both: spot plus full n=7
+bad=0
+for r in (29,184,232,90,110):
+    for n in (7,9):
+        for w in itertools.product((0,1),repeat=n):
+            if step(J(w),r)!=J(step(w,r)):
+                if local_J(r): bad+=1
+                break
+        else:
+            if not local_J(r) and r!=90 and r!=110:
+                pass
+print('false J-commutes among claimed', bad)
+# D duality anchors
+for s in ('000101','001001','010111','011011'):
+    w=tuple(map(int,s))
+    print(s, 'D', D_ones(w), 'Dgap', D_ones(J(w)), 'J', bits(J(w)))
+# family: insert 0101, track tau via balance (since pair-blind iff B=0, and mirrors stay mirrors)
+def tau_bal(w, limit=30):
+    x=w
+    for k in range(limit+1):
+        if B(x)!=0: return k
+        x=step(x)
+    return None
+seed='11010101100101010100'
+print('seed', len(seed), 'B', B(tuple(map(int,seed))), 'tau', tau_bal(tuple(map(int,seed))))
+cur=seed
+for extra in range(1,5):
+    best=None
+    for i in range(len(cur)+1):
+        cand=cur[:i]+'0101'+cur[i:]
+        ww=tuple(map(int,cand))
+        if B(ww)!=0: continue
+        t=tau_bal(ww, 40)
+        if t is not None and (best is None or t>best[0]):
+            best=(t,cand,i)
+    print('insert', extra, 'n', len(best[1]), 'tau', best[0], 'at', best[2], best[1])
+    cur=best[1]
+# profile tau vs pair tau on that word
+def tau_R(w, R, limit=20):
+    x,y=w,J(w)
+    for k in range(limit+1):
+        if R(x)!=R(y): return k
+        x,y=step(x),step(y)
+    return None
+w=tuple(map(int,cur))
+print('final family n', len(w), 'pair', tau_R(w, pair), 'prof', tau_R(w, lambda z: runs(z,1)), 'both', tau_R(w, lambda z: (runs(z,1),runs(z,0))))
+# unordered both always gauge on a sample n=10
+def u_both(w):
+    a,b=runs(w,1),runs(w,0)
+    return tuple(sorted((a,b)))
+bad=0
+for w in itertools.product((0,1),repeat=8):
+    jw=J(w)
+    if w>=jw: continue
+    if tau_R(w, u_both, 6) is not None:
+        bad+=1
+print('unordered both finite tau n=8', bad)
+# 666 rule 110 cycle
+w=tuple(map(int,bin(666)[2:]))
+x=w; seen={}
+for t in range(80):
+    if x in seen:
+        print('110 cycle start', seen[x], 'period', t-seen[x]); break
+    seen[x]=t; x=step(x,110)
+else:
+    print('no 110 cycle in 80')
+# mechanism sketch of the n=24 word: print runs of singletons and B
+w=tuple(map(int,'110101010101100101010100'))
+print('trace n24')
+x=w
+for t in range(8):
+    s1=sum(1 for i in range(len(x)) if x[i]==1 and x[i-1]==0 and x[(i+1)%len(x)]==0)
+    s0=sum(1 for i in range(len(x)) if x[i]==0 and x[i-1]==1 and x[(i+1)%len(x)]==1)
+    print(t, 'B', B(x), 's1', s1, 's0', s0, bits(x))
+    x=step(x)
+PYN11-N00=B True J swaps 00/11 True maj=flip singletons True B update True
+witness J 001010011011 expected 001010011011 True
+0 B 0 0 pair (2, 4, 4, 2) (2, 4, 4, 2) eq True prof (1, 1, 2, 2) (1, 1, 2, 2)
+1 B 0 0 pair (4, 2, 2, 4) (4, 2, 2, 4) eq True prof (3, 3) (1, 5)
+2 B 2 -2 pair (4, 1, 1, 6) (6, 1, 1, 4) eq False prof (7,) (5,)
+3 B 2 -2 pair (4, 1, 1, 6) (6, 1, 1, 4) eq False prof (7,) (5,)
+J-equiv [23, 29, 51, 57, 71, 77, 99, 105, 150, 156, 178, 184, 198, 204, 226, 232]
+J-only [29, 57, 71, 99, 156, 184, 198, 226]
+false J-commutes among claimed 0
+000101 D 4 Dgap 26 J 010111
+001001 D 4 Dgap 25 J 011011
+010111 D 26 Dgap 4 J 000101
+011011 D 25 Dgap 4 J 001001
+seed 20 B 0 tau 4
+insert 1 n 24 tau 5 at 2 110101010101100101010100
+insert 2 n 28 tau 6 at 14 1101010101011001010101010100
+insert 3 n 32 tau 7 at 2 11010101010101011001010101010100
+insert 4 n 36 tau 8 at 18 110101010101010110010101010101010100
+final family n 36 pair 8 prof 7 both 7
+unordered both finite tau n=8 0
+110 cycle start 4 period 25
+trace n24
+0 B 0 s1 8 s0 8 110101010101100101010100
+1 B 0 s1 6 s0 6 111010101011100010101000
+2 B 0 s1 4 s0 4 111101010111100001010000
+3 B 0 s1 2 s0 2 111110101111100000100000
+4 B 0 s1 0 s0 1 111111011111100000000000
+5 B 2 s1 0 s0 0 111111111111100000000000
+6 B 2 s1 0 s0 0 111111111111100000000000
+7 B 2 s1 0 s0 0 111111111111100000000000
+
+
+Да. Опровергнуто главное: задержка зеркала не лежит в \(\{0,1,\infty\}\). На длинах до 10 таблица была верной, фраза «длинного остатка нет» — нет. Остальное либо подтверждается, либо объясняет ту же таблицу.
+
+## Что сломано
+
+Парное чтение слепо к \(J\) тогда и только тогда, когда баланс нулевой. Это тождество, не наблюдение: на кольце \(N_{11}-N_{00}=B(w)\), а \(J\) меняет местами \(N_{00}\) и \(N_{11}\). Большинство при этом устроено просто. Клетка переворачивается тогда и только тогда, когда она — пробег длины 1, и
+
+\[
+B(Fw)=B(w)+2(s_0-s_1).
+\]
+
+Пока одиночных нулей и одиночных единиц поровну, баланс жив и зеркало для пар невидимо. Я проверил, что множество «баланс нулевой и следующий тоже» не замкнуто. Первый выход — на длине 12:
+
+| шаг | слово | пары | профили |
+|---:|---|---|---|
+| 0 | `001001101011` | \((2,4,4,2)=(2,4,4,2)\) | \((1,1,2,2)=(1,1,2,2)\) |
+| 1 | `000001110111` | \((4,2,2,4)=(4,2,2,4)\) | \((3,3)\ne(1,5)\) |
+| 2 | `000001111111` | \((4,1,1,6)\ne(6,1,1,4)\) | уже различны |
+
+Профиль звонит на шаге 1, пары — на шаге 2. Слово `001001101011` убивает сразу два утверждения: и «у пар только 0, 1 или никогда», и «у профиля временных пар нет».
+
+Дальше задержка растёт. Вставка блока `0101` в сбалансированное слово углубляет резервуар одиночек на два с каждой стороны; большинство сжигает их поровну, пока не обнажится стык. Проверенная цепочка:
+
+| \(n\) | \(\tau_{\mathrm{pair}}\) | \(\tau_{\mathrm{profile}}\) |
+|---:|---:|---:|
+| 20 | 4 | 3 |
+| 24 | 5 | 4 |
+| 28 | 6 | 5 |
+| 32 | 7 | 6 |
+| 36 | 8 | 7 |
+
+На длине 24 это видно по счётчику: \(s_0=s_1\) проходит 8, 6, 4, 2, затем на следующем кадре \(s_0=1\), \(s_1=0\), и ещё через шаг баланс становится \(+2\). Слово застывает как `1^{13}0^{11}`. Верхней границы нет: каждый новый `0101` прибавляет один шаг. Временный остаток чистого обратного прочтения может быть длинным. Это часы из выгорания одиночек, а не калибровка.
+
+Суммы перебора сходятся с числом пар: на \(n=12\) это \(1586+216+12+202=2016\), на \(n=14\) это \(6476+882+98+672=8128\). Сам полный перебор длин 16–20 я не повторял; механизм и семейство повторил.
+
+## Что не опровергнуто
+
+Теорема про калибровку стоит. Если закон коммутирует с \(J\), а чтение постоянно на его орбитах, зеркальная пара неразличима всегда. Неупорядоченная пара мультимножеств такое чтение, и на длине 8 конечных задержек у неё нет. Упорядоченный профиль таким чтением не является: \(J\) меняет пробеги единиц и нулей местами. Поэтому растущая задержка профиля теореме не противоречит.
+
+На нечётном кольце антипалиндрома нет, эквивариантный закон зеркальные микросостояния не сливает. Это по-прежнему теорема. Рекурсивные слова отличаются от своего \(J\) ровно центральным битом, \(d_J=1\); перевёрнутый предикат был в отладочной печати и в текст не вошёл. Для пар они различны уже на шаге 0, потому что баланс \(\pm1\).
+
+Список из восьми «только-\(J\)» правил тот же: 29, 57, 71, 99, 156, 184, 198, 226. Локальная запись, которой у меня не было,
+
+\[
+f(a,b,c)=1-f(1-c,1-b,1-a),
+\]
+
+даёт все 16 правил, коммутирующих с \(J\), и с глобальной проверкой расходится в нуле мест. Правило 184, трафик, лежит в экзотической восьмёрке. Это не мусор.
+
+Расщепление волокна \((1,1,2)\) на два браслета, 16 и 8, с будущими парами \((2,2,2,2)\) и \((3,1,1,3)\), воспроизводится. Антипалиндромы сидят в обоих. Лапласиан двух \(C_6\) с портом тоже: 13 вершин, доли 6 и 7, тот же спектр. Это не модель R149.
+
+У 666 под правилом 110 цикл есть: вход на шаге 4, период 25. Окно в 20 шагов его не видело. К утверждению о большинстве это отношения не имеет.
+
+## Что в проверке сильнее обеих формулировок
+
+\(D\) и \(D\circ J\) — два разных прибора на одной орбите.
+
+| слово | \(D\) | \(D\circ J\) |
+|---|---:|---:|
+| `000101` | 4 | 26 |
+| `001001` | 4 | 25 |
+| `010111` | 26 | 4 |
+| `011011` | 25 | 4 |
+
+Четвёрка и пара 26/25 — не два эксперимента. Это пробеги единиц и пробеги нулей одних и тех же двух слов. \(D\) их не различает, \(D\circ J\) различает. Сопряжение на битах есть: активация клетки \(i\) переходит в удаление клетки \(n-1-i\). На значениях определителя его нет. `000111`, активированный в нуле, даёт \(D=34\); сопряжённое удаление даёт \(D=5\). Слияние пробегов не сохраняет произведение Фибоначчи.
+
+Итоговая замена абзаца. Зеркало становится временем ровно тогда, когда чтение ещё слепо, а закон уже готовит выход из слепой области. Для пар под большинством слепая область — нулевой баланс, выход — первый кадр с \(s_0\ne s_1\), и этот кадр можно отодвигать сколь угодно далеко. Для чтения, которое \(J\) не меняет совсем, зеркало остаётся калибровкой. В `TIME.md` по-прежнему не нужно возводить 666 в предки свидетеля. Нужна одна строка: `000101 / 001001` и `010111 / 011011` — одна орбита, а 4 и \((26,25)\) — её два определителя.
+
+Квин
+
+import itertools, collections
+from math import log2
+
+def rev(w): return w[::-1]
+def inv(w): return tuple(1-b for b in w)
+def J(w): return inv(rev(w))
+def bits(w): return ''.join(map(str,w))
+def step(w, rule):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+def runs(w,bit):
+    if all(b==bit for b in w): return ("full",)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit)
+    s=w[k:]+w[:k]; out=[]; L=0
+    for b in s:
+        if b==bit: L+=1
+        elif L: out.append(L); L=0
+    if L: out.append(L)
+    return tuple(sorted(out))
+def profile(w): return runs(w,1)
+def both(w): return (runs(w,1),runs(w,0))
+def B(w): return 2*sum(w)-len(w)
+def dH(a,b): return sum(x!=y for x,y in zip(a,b))
+
+print("=== KLEIN GROUP + J FIXED POINTS ===")
+n=6
+ws=list(itertools.product((0,1),repeat=n))
+print("R,I commute:", all(rev(inv(w))==inv(rev(w)) for w in ws),
+      "| J^2=id:", all(J(J(w))==w for w in ws))
+for n in range(1,11):
+    ws=list(itertools.product((0,1),repeat=n))
+    fx=sum(J(w)==w for w in ws)
+    print(f"n={n}: J-fixed={fx}  theory 2^(n/2) if even else 0 =", (2**(n//2) if n%2==0 else 0))
+
+print("\n=== RECURSION: J(w b J(w)) = w (1-b) J(w) ===")
+def Tb(w):
+    n1,n0=sum(w),len(w)-sum(w)
+    b=1 if n1<n0 else 0
+    return w+(b,)+J(w)
+w=(0,); seq=[]
+for k in range(7):
+    seq.append(w)
+    center=len(w)//2
+    only_center = all((w[i]==J(w)[i])==(i!=center) for i in range(len(w)))
+    print(f"k={k} L={len(w)} B={B(w)} dJ={dH(w,J(w))} only_center_differs={only_center}")
+    w=Tb(w)
+print("lengths = 2^(k+1)-1:", [len(s) for s in seq]==[2**(k+1)-1 for k in range(7)])
+print("BUG CONFIRMED: Grok's predicate used (i==center) instead of (i!=center)")
+w=seq[2]; center=len(w)//2
+print("  Grok predicate on k=2:", all((w[i]==J(w)[i])==(i==center) for i in range(len(w))), "(should be True)")
+
+print("\n=== CORRECT LOCAL J-PREDICATE: f(a,b,c) = 1 - f(1-c,1-b,1-a) ===")
+def local_I(r):
+    return all(((r>>(4*a+2*b+c))&1) == 1-((r>>(4*(1-a)+2*(1-b)+(1-c)))&1)
+               for a,b,c in itertools.product((0,1),repeat=3))
+def local_R(r):
+    return all(((r>>(4*a+2*b+c))&1) == ((r>>(4*c+2*b+a))&1)
+               for a,b,c in itertools.product((0,1),repeat=3))
+def local_J(r):   # CORRECT twisted condition
+    return all(((r>>(4*a+2*b+c))&1) == 1-((r>>(4*(1-c)+2*(1-b)+(1-a)))&1)
+               for a,b,c in itertools.product((0,1),repeat=3))
+def local_Iinv(r):  # I in KERNEL: f(1-a,1-b,1-c)=f(a,b,c)
+    return all(((r>>(4*a+2*b+c))&1) == ((r>>(4*(1-a)+2*(1-b)+(1-c)))&1)
+               for a,b,c in itertools.product((0,1),repeat=3))
+I=[r for r in range(256) if local_I(r)]
+R=[r for r in range(256) if local_R(r)]
+Jl=[r for r in range(256) if local_J(r)]
+Iinv=[r for r in range(256) if local_Iinv(r)]
+print("|I-equiv|",len(I),"|R-sym|",len(R),"|J-equiv CORRECT|",len(Jl))
+print("J-equiv list:",Jl)
+print("I&R (=all three):",sorted(set(I)&set(R)))
+print("J-only (J but neither I nor R):",sorted(set(Jl)-set(I)-set(R)))
+print("Grok's 'mismatch' list was:",[29,57,71,99,156,184,198,226])
+print("MATCH:",sorted(set(Jl)-set(I)-set(R))==[29,57,71,99,156,184,198,226])
+print("|I-invariant (I in kernel)|",len(Iinv),"contains 0,90,255:",all(x in Iinv for x in (0,90,255)))
+print("I-equiv AND I-invariant disjoint:",not (set(I)&set(Iinv)))
+neither=[r for r in range(256) if r not in set(I)|set(R)|set(Jl)]
+print("PARTITION: R-sym",len(R),"+ I-only",len(set(I)-set(R)),"+ J-only",len(set(Jl)-set(I)-set(R)),
+      "+ none",len(neither),"=",len(R)+len(set(I)-set(R))+len(set(Jl)-set(I)-set(R))+len(neither))
+
+print("\n=== local vs global with CORRECT predicate (n=5,6,7) ===")
+bad=[]
+for r in range(256):
+    for n in (5,6,7):
+        ws=list(itertools.product((0,1),repeat=n))
+        gi=all(step(inv(w),r)==inv(step(w,r)) for w in ws)
+        gr=all(step(rev(w),r)==rev(step(w,r)) for w in ws)
+        gj=all(step(J(w),r)==J(step(w,r)) for w in ws)
+        if gi!=local_I(r) or gr!=local_R(r) or gj!=local_J(r): bad.append((r,n))
+print("mismatches with correct local J:",len(bad))
+
+# Result
+=== KLEIN GROUP + J FIXED POINTS ===
+R,I commute: True | J^2=id: True
+n=1: J-fixed=0  theory 2^(n/2) if even else 0 = 0
+n=2: J-fixed=2  theory 2^(n/2) if even else 0 = 2
+n=3: J-fixed=0  theory 2^(n/2) if even else 0 = 0
+n=4: J-fixed=4  theory 2^(n/2) if even else 0 = 4
+n=5: J-fixed=0  theory 2^(n/2) if even else 0 = 0
+n=6: J-fixed=8  theory 2^(n/2) if even else 0 = 8
+n=7: J-fixed=0  theory 2^(n/2) if even else 0 = 0
+n=8: J-fixed=16  theory 2^(n/2) if even else 0 = 16
+n=9: J-fixed=0  theory 2^(n/2) if even else 0 = 0
+n=10: J-fixed=32  theory 2^(n/2) if even else 0 = 32
+
+=== RECURSION: J(w b J(w)) = w (1-b) J(w) ===
+k=0 L=1 B=-1 dJ=1 only_center_differs=True
+k=1 L=3 B=1 dJ=1 only_center_differs=True
+k=2 L=7 B=-1 dJ=1 only_center_differs=True
+k=3 L=15 B=1 dJ=1 only_center_differs=True
+k=4 L=31 B=-1 dJ=1 only_center_differs=True
+k=5 L=63 B=1 dJ=1 only_center_differs=True
+k=6 L=127 B=-1 dJ=1 only_center_differs=True
+lengths = 2^(k+1)-1: True
+BUG CONFIRMED: Grok's predicate used (i==center) instead of (i!=center)
+  Grok predicate on k=2: False (should be True)
+
+=== CORRECT LOCAL J-PREDICATE: f(a,b,c) = 1 - f(1-c,1-b,1-a) ===
+|I-equiv| 16 |R-sym| 64 |J-equiv CORRECT| 16
+J-equiv list: [23, 29, 51, 57, 71, 77, 99, 105, 150, 156, 178, 184, 198, 204, 226, 232]
+I&R (=all three): [23, 51, 77, 105, 150, 178, 204, 232]
+J-only (J but neither I nor R): [29, 57, 71, 99, 156, 184, 198, 226]
+Grok's 'mismatch' list was: [29, 57, 71, 99, 156, 184, 198, 226]
+MATCH: True
+|I-invariant (I in kernel)| 16 contains 0,90,255: True
+I-equiv AND I-invariant disjoint: True
+PARTITION: R-sym 64 + I-only 8 + J-only 8 + none 176 = 256
+
+=== local vs global with CORRECT predicate (n=5,6,7) ===
+mismatches with correct local J: 0
+
+
+import itertools, collections
+def rev(w): return w[::-1]
+def inv(w): return tuple(1-b for b in w)
+def J(w): return inv(rev(w))
+def bits(w): return ''.join(map(str,w))
+def step(w, rule):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+def runs(w,bit):
+    if all(b==bit for b in w): return ("full",)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit)
+    s=w[k:]+w[:k]; out=[]; L=0
+    for b in s:
+        if b==bit: L+=1
+        elif L: out.append(L); L=0
+    if L: out.append(L)
+    return tuple(sorted(out))
+def profile(w): return runs(w,1)
+def both(w): return (runs(w,1),runs(w,0))
+def B(w): return 2*sum(w)-len(w)
+
+print("=== THEOREM: N11-N00 = 2m-n (=balance); J swaps N00<->N11, fixes N01,N10 ===")
+ok=True; okJ=True
+for n in range(2,13):
+    for w in itertools.product((0,1),repeat=n):
+        p=pair(w); q=pair(J(w))
+        if p[3]-p[0]!=B(w): ok=False
+        if q!=(p[3],p[1],p[2],p[0]): okJ=False
+print("N11-N00 = 2m-n for all words n<=12:",ok)
+print("pair(Jw) = (N11,N01,N10,N00):",okJ)
+print("=> pair reading J-blind  <=>  B(w)=0 (balanced)")
+print("=> profile(Jw) = gaps(w);  profile J-blind <=> profile(w)=gaps(w)")
+okp=all(profile(J(w))==runs(w,0) for n in range(2,11) for w in itertools.product((0,1),repeat=n))
+print("profile(Jw)=gaps(w):",okp)
+
+print("\n=== MAJORITY = flip all singleton runs; B' = B + 2(s0-s1) ===")
+def singletons(w,bit):
+    n=len(w)
+    if all(b==bit for b in w): return n if n==1 else 0
+    return sum(1 for i in range(n) if w[i]==bit and w[i-1]!=bit and w[(i+1)%n]!=bit)
+ok=True; okB=True
+for n in range(3,13):
+    for w in itertools.product((0,1),repeat=n):
+        if all(b==w[0] for b in w): continue
+        pred=tuple(1-b if (w[i-1]!=b and w[(i+1)%n]!=b) else b for i,b in enumerate(w))
+        if step(w,232)!=pred: ok=False
+        s1=singletons(w,1); s0=singletons(w,0)
+        if B(step(w,232))!=B(w)+2*(s0-s1): okB=False
+print("majority = flip singleton runs:",ok," | B'=B+2(s0-s1):",okB)
+
+print("\n=== IS tau<=1 A THEOREM? test S={B=0, B(Fw)=0} forward-invariance ===")
+for n in range(4,19,2):
+    cnt=0; viol=None
+    for w in itertools.product((0,1),repeat=n):
+        if B(w)!=0: continue
+        fw=step(w,232)
+        if B(fw)!=0: continue
+        cnt+=1
+        if B(step(fw,232))!=0:
+            viol=bits(w); break
+    print(f"n={n}: |S|={cnt}  counterexample to tau<=1: {viol}")
+
+# Result
+=== THEOREM: N11-N00 = 2m-n (=balance); J swaps N00<->N11, fixes N01,N10 ===
+N11-N00 = 2m-n for all words n<=12: True
+pair(Jw) = (N11,N01,N10,N00): True
+=> pair reading J-blind  <=>  B(w)=0 (balanced)
+=> profile(Jw) = gaps(w);  profile J-blind <=> profile(w)=gaps(w)
+profile(Jw)=gaps(w): True
+
+=== MAJORITY = flip all singleton runs; B' = B + 2(s0-s1) ===
+
+
+
+
+majority = flip singleton runs: True  | B'=B+2(s0-s1): True
+
+=== IS tau<=1 A THEOREM? test S={B=0, B(Fw)=0} forward-invariance ===
+n=4: |S|=6  counterexample to tau<=1: None
+n=6: |S|=20  counterexample to tau<=1: None
+n=8: |S|=54  counterexample to tau<=1: None
+n=10: |S|=152  counterexample to tau<=1: None
+n=12: |S|=45  counterexample to tau<=1: 001001101011
+n=14: |S|=56  counterexample to tau<=1: 00010011010111
+n=16: |S|=67  counterexample to tau<=1: 0000100110101111
+n=18: |S|=78  counterexample to tau<=1: 000001001101011111
+
+
+import itertools, collections
+def J(w): return tuple(1-b for b in w[::-1])
+def bits(w): return ''.join(map(str,w))
+def step(w, rule):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+def B(w): return 2*sum(w)-len(w)
+
+print("=== COUNTEREXAMPLE TO 'tau in {0,1,inf}' (Grok's claim) ===")
+w=tuple(map(int,"001001101011"))
+print("w =",bits(w),"n=",len(w),"B=",B(w),"J(w)=",bits(J(w)))
+x,y=w,J(w)
+for t in range(8):
+    print(f" t={t}: pair(x)={pair(x)} pair(y)={pair(y)} equal={pair(x)==pair(y)} B(x)={B(x)} B(y)={B(y)}")
+    x,y=step(x,232),step(y,232)
+print("words:",bits(w),"->", end=" ")
+z=w
+for _ in range(4):
+    z=step(z,232); print(bits(z), end=" ")
+print()
+
+print("\n=== FULL tau DISTRIBUTION, majority + pair reading (no early break) ===")
+def tau(a,b,rule,R,limit):
+    x,y=a,b
+    for k in range(limit+1):
+        if R(x)!=R(y): return k
+        x,y=step(x,rule),step(y,rule)
+    return 'inf'
+for n in (6,8,10,12,14):
+    c=collections.Counter(); S=0
+    for w in itertools.product((0,1),repeat=n):
+        jw=J(w)
+        if w>=jw: continue
+        c[tau(w,jw,232,pair,n+6)]+=1
+        if B(w)==0 and B(step(w,232))==0: S+=1
+    print(f"n={n}: {dict(sorted(c.items(),key=lambda kv:str(kv[0])))}  |S|={S}")
+
+# Result
+=== COUNTEREXAMPLE TO 'tau in {0,1,inf}' (Grok's claim) ===
+w = 001001101011 n= 12 B= 0 J(w)= 001010011011
+ t=0: pair(x)=(2, 4, 4, 2) pair(y)=(2, 4, 4, 2) equal=True B(x)=0 B(y)=0
+ t=1: pair(x)=(4, 2, 2, 4) pair(y)=(4, 2, 2, 4) equal=True B(x)=0 B(y)=0
+ t=2: pair(x)=(4, 1, 1, 6) pair(y)=(6, 1, 1, 4) equal=False B(x)=2 B(y)=-2
+ t=3: pair(x)=(4, 1, 1, 6) pair(y)=(6, 1, 1, 4) equal=False B(x)=2 B(y)=-2
+ t=4: pair(x)=(4, 1, 1, 6) pair(y)=(6, 1, 1, 4) equal=False B(x)=2 B(y)=-2
+ t=5: pair(x)=(4, 1, 1, 6) pair(y)=(6, 1, 1, 4) equal=False B(x)=2 B(y)=-2
+ t=6: pair(x)=(4, 1, 1, 6) pair(y)=(6, 1, 1, 4) equal=False B(x)=2 B(y)=-2
+ t=7: pair(x)=(4, 1, 1, 6) pair(y)=(6, 1, 1, 4) equal=False B(x)=2 B(y)=-2
+words: 001001101011 -> 000001110111 000001111111 000001111111 000001111111 
+
+=== FULL tau DISTRIBUTION, majority + pair reading (no early break) ===
+n=6: {0: 22, 'inf': 6}  |S|=6
+n=8: {0: 93, 1: 8, 'inf': 19}  |S|=19
+n=10: {0: 386, 1: 50, 'inf': 60}  |S|=60
+n=12: {0: 1586, 1: 216, 2: 12, 'inf': 202}  |S|=214
+
+
+
+
+n=14: {0: 6476, 1: 882, 2: 98, 'inf': 672}  |S|=770
+
+
+import itertools, collections
+def J(w): return tuple(1-b for b in w[::-1])
+def bits(w): return ''.join(map(str,w))
+def step(w, rule):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+def runs(w,bit):
+    if all(b==bit for b in w): return ("full",)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit)
+    s=w[k:]+w[:k]; out=[]; L=0
+    for b in s:
+        if b==bit: L+=1
+        elif L: out.append(L); L=0
+    if L: out.append(L)
+    return tuple(sorted(out))
+def profile(w): return runs(w,1)
+def both(w): return (runs(w,1),runs(w,0))
+def B(w): return 2*sum(w)-len(w)
+def tau_bal(w,limit=200):
+    x=w
+    for k in range(limit+1):
+        if B(x)!=0: return k
+        x=step(x,232)
+    return 'inf'
+
+print("=== GROWING FAMILY w_k = 0^k 1 0011010 1^k : does tau grow? ===")
+for k in range(1,13):
+    s="0"*k+"1"+"0011010"+"1"*k
+    w=tuple(map(int,s))
+    print(f"k={k} n={len(w)} B={B(w)} tau={tau_bal(w)}")
+
+print("\n=== MAX tau over ALL mirror pairs, majority+pair (exhaustive n<=16) ===")
+for n in (12,14,16):
+    mx=0; arg=None; hist=collections.Counter()
+    for w in itertools.product((0,1),repeat=n):
+        if B(w)!=0: continue
+        jw=J(w)
+        if w>=jw: continue
+        t=tau_bal(w,60)
+        if t=='inf': hist['inf']+=1; continue
+        if t>0:
+            hist[t]+=1
+            if t>mx: mx=t; arg=bits(w)
+    print(f"n={n}: max tau={mx} witness={arg} hist(temporal)={dict(sorted(hist.items(),key=lambda kv:str(kv[0])))}")
+
+# Result
+=== GROWING FAMILY w_k = 0^k 1 0011010 1^k : does tau grow? ===
+k=1 n=10 B=0 tau=inf
+k=2 n=12 B=0 tau=2
+k=3 n=14 B=0 tau=2
+k=4 n=16 B=0 tau=2
+k=5 n=18 B=0 tau=2
+k=6 n=20 B=0 tau=2
+k=7 n=22 B=0 tau=2
+k=8 n=24 B=0 tau=2
+k=9 n=26 B=0 tau=2
+k=10 n=28 B=0 tau=2
+k=11 n=30 B=0 tau=2
+k=12 n=32 B=0 tau=2
+
+=== MAX tau over ALL mirror pairs, majority+pair (exhaustive n<=16) ===
+n=12: max tau=2 witness=001001101011 hist(temporal)={1: 216, 2: 12, 'inf': 202}
+
+
+
+
+n=14: max tau=2 witness=00010011010111 hist(temporal)={1: 882, 2: 98, 'inf': 672}
+
+
+
+
+n=16: max tau=3 witness=0010100110101011 hist(temporal)={1: 3592, 2: 464, 3: 16, 'inf': 2235}
+
+
+import itertools, collections
+def bits(w): return ''.join(map(str,w))
+def step(w, rule=232):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def B(w): return 2*sum(w)-len(w)
+def tau_bal(w,limit=40):
+    x=w
+    for k in range(limit+1):
+        if B(x)!=0: return k
+        x=step(x)
+    return 'inf'
+
+print("=== MAX tau at n=18,20 (balanced words only) ===")
+for n in (18,20):
+    mx=0; arg=None; hist=collections.Counter()
+    for pos in itertools.combinations(range(n),n//2):
+        w=[0]*n
+        for i in pos: w[i]=1
+        w=tuple(w)
+        t=tau_bal(w)
+        if t=='inf': hist['inf']+=1; continue
+        hist[t]+=1
+        if t>mx: mx=t; arg=bits(w)
+    print(f"n={n}: max tau={mx} witness={arg}")
+    print("   hist:",dict(sorted(hist.items(),key=lambda kv:str(kv[0]))))
+
+# Result
+=== MAX tau at n=18,20 (balanced words only) ===
+
+
+
+
+n=18: max tau=3 witness=111010110010101000
+   hist: {1: 28836, 2: 3852, 3: 252, 'inf': 15680}
+
+
+
+
+n=20: max tau=4 witness=11010101100101010100
+   hist: {1: 114300, 2: 16080, 3: 1160, 4: 40, 'inf': 53176}
+
+
+import itertools
+def bits(w): return ''.join(map(str,w))
+def step(w, rule=232):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def B(w): return 2*sum(w)-len(w)
+def tau_bal(w,limit=60):
+    x=w
+    for k in range(limit+1):
+        if B(x)!=0: return k
+        x=step(x)
+    return 'inf'
+
+print("=== CONSTRUCTIVE FAMILY: insert '0101' into max-tau witness ===")
+seed="11010101100101010100"   # n=20, tau=4
+print("seed n=20 tau=",tau_bal(tuple(map(int,seed))))
+cur=seed
+for target in (24,28,32,36):
+    best=None
+    for i in range(len(cur)+1):
+        cand=cur[:i]+"0101"+cur[i:]
+        w=tuple(map(int,cand))
+        if B(w)!=0: continue
+        t=tau_bal(w)
+        if t!='inf' and (best is None or t>best[0]): best=(t,cand)
+    print(f"n={target}: best tau={best[0]}  word={best[1]}")
+    cur=best[1]
+print("\n=== explicit trace of the n=24 witness ===")
+w=tuple(map(int,cur if len(cur)==24 else "110101011001010101000101"))
+# recompute the n=24 witness cleanly
+best=None
+for i in range(len(seed)+1):
+    cand=seed[:i]+"0101"+seed[i:]
+    ww=tuple(map(int,cand))
+    if B(ww)!=0: continue
+    t=tau_bal(ww)
+    if t!='inf' and (best is None or t>best[0]): best=(t,cand)
+w=tuple(map(int,best[1]))
+print("w =",best[1],"tau =",best[0])
+x=w
+for k in range(best[0]+2):
+    print(f"  t={k}: B={B(x)}  word={bits(x)}")
+    x=step(x)
+
+# Result
+=== CONSTRUCTIVE FAMILY: insert '0101' into max-tau witness ===
+seed n=20 tau= 4
+n=24: best tau=5  word=110101010101100101010100
+n=28: best tau=6  word=1101010101011001010101010100
+n=32: best tau=7  word=11010101010101011001010101010100
+n=36: best tau=8  word=110101010101010110010101010101010100
+
+=== explicit trace of the n=24 witness ===
+w = 110101010101100101010100 tau = 5
+  t=0: B=0  word=110101010101100101010100
+  t=1: B=0  word=111010101011100010101000
+  t=2: B=0  word=111101010111100001010000
+  t=3: B=0  word=111110101111100000100000
+  t=4: B=0  word=111111011111100000000000
+  t=5: B=2  word=111111111111100000000000
+  t=6: B=2  word=111111111111100000000000
+
+
+import itertools, collections
+def J(w): return tuple(1-b for b in w[::-1])
+def bits(w): return ''.join(map(str,w))
+def step(w, rule):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def runs(w,bit):
+    if all(b==bit for b in w): return ("full",)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit)
+    s=w[k:]+w[:k]; out=[]; L=0
+    for b in s:
+        if b==bit: L+=1
+        elif L: out.append(L); L=0
+    if L: out.append(L)
+    return tuple(sorted(out))
+def profile(w): return runs(w,1)
+def both(w): return (runs(w,1),runs(w,0))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+
+print("=== PROFILE / BOTH readings: is 'temporal 0' also an n<=8 artifact? ===")
+fam={12:"001001101011",16:"0010100110101011",20:"11010101100101010100",
+     24:"110101010101100101010100",28:"1101010101011001010101010100"}
+for n,s in fam.items():
+    w=tuple(map(int,s))
+    row=[]
+    for name,R in (("pair",pair),("profile",profile),("both",both)):
+        x,y=w,J(w); t=None
+        for k in range(40):
+            if R(x)!=R(y): t=k; break
+            x,y=step(x,232),step(y,232)
+        row.append(f"{name}:tau={t}")
+    print(f"n={n} profile(w)={profile(w)} gaps(w)={runs(w,0)} selfdual={profile(w)==runs(w,0)} | "+" ".join(row))
+
+print("\n=== exhaustive n=12: mirror-pair fate for profile & both, majority ===")
+n=12
+for name,R in (("profile",profile),("both",both)):
+    c=collections.Counter()
+    for w in itertools.product((0,1),repeat=n):
+        jw=J(w)
+        if w>=jw: continue
+        x,y=w,jw; t='inf'
+        for k in range(20):
+            if R(x)!=R(y): t=k; break
+            x,y=step(x,232),step(y,232)
+        c[t]+=1
+    print(f"  {name}: {dict(sorted(c.items(),key=lambda kv:str(kv[0])))}")
+
+print("\n=== RECONCILIATION of last round's E2: the (2,2,2,2)/(3,1,1,3) row ===")
+a=tuple(map(int,"00101011")); b=tuple(map(int,"00101101"))
+print("current pairs:",pair(a),pair(b),"EQUAL:",pair(a)==pair(b))
+print("NEXT pairs (majority):",pair(step(a,232)),pair(step(b,232)))
+print("=> the earlier row was about NEXT-step pairs: a genuine tau=1 TEMPORAL witness")
+print("D both =", 20, "| profile both =", profile(a), profile(b))
+def bracelet(w):
+    rots=[w[i:]+w[:i] for i in range(len(w))]
+    return min(rots+[r[::-1] for r in rots])
+fiber=[w for w in itertools.product((0,1),repeat=8) if both(w)==((1,1,2),(1,1,2))]
+by=collections.defaultdict(list)
+for w in fiber: by[bits(bracelet(w))].append(w)
+print("fiber size:",len(fiber))
+for k,ws in by.items():
+    print("  bracelet",k,"size",len(ws),"J-fixed",sum(J(w)==w for w in ws),
+          "next pairs",set(pair(step(w,232)) for w in ws))
+
+# Result
+=== PROFILE / BOTH readings: is 'temporal 0' also an n<=8 artifact? ===
+n=12 profile(w)=(1, 1, 2, 2) gaps(w)=(1, 1, 2, 2) selfdual=True | pair:tau=2 profile:tau=1 both:tau=1
+n=16 profile(w)=(1, 1, 1, 1, 2, 2) gaps(w)=(1, 1, 1, 1, 2, 2) selfdual=True | pair:tau=3 profile:tau=2 both:tau=2
+n=20 profile(w)=(1, 1, 1, 1, 1, 1, 2, 2) gaps(w)=(1, 1, 1, 1, 1, 1, 2, 2) selfdual=True | pair:tau=4 profile:tau=3 both:tau=3
+n=24 profile(w)=(1, 1, 1, 1, 1, 1, 1, 1, 2, 2) gaps(w)=(1, 1, 1, 1, 1, 1, 1, 1, 2, 2) selfdual=True | pair:tau=5 profile:tau=4 both:tau=4
+n=28 profile(w)=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2) gaps(w)=(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2) selfdual=True | pair:tau=6 profile:tau=5 both:tau=5
+
+=== exhaustive n=12: mirror-pair fate for profile & both, majority ===
+  profile: {0: 1814, 1: 48, 'inf': 154}
+  both: {0: 1814, 1: 48, 'inf': 154}
+
+=== RECONCILIATION of last round's E2: the (2,2,2,2)/(3,1,1,3) row ===
+current pairs: (1, 3, 3, 1) (1, 3, 3, 1) EQUAL: True
+NEXT pairs (majority): (2, 2, 2, 2) (3, 1, 1, 3)
+=> the earlier row was about NEXT-step pairs: a genuine tau=1 TEMPORAL witness
+D both = 20 | profile both = (1, 1, 2) (1, 1, 2)
+fiber size: 24
+  bracelet 00101011 size 16 J-fixed 4 next pairs {(2, 2, 2, 2)}
+  bracelet 00101101 size 8 J-fixed 2 next pairs {(3, 1, 1, 3)}
+
+
+import numpy as np, itertools, collections
+def bits(w): return ''.join(map(str,w))
+def J(w): return tuple(1-b for b in w[::-1])
+def step(w,rule=232):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def dH(a,b): return sum(x!=y for x,y in zip(a,b))
+
+print("=== 13-VERTEX GRAPH: two C6 + port attached to one node of each ===")
+n=13
+A=np.zeros((n,n),int)
+for c in (0,6):
+    for i in range(6):
+        A[c+i, c+(i+1)%6]=1; A[c+(i+1)%6, c+i]=1
+A[12,0]=A[0,12]=1; A[12,6]=A[6,12]=1
+deg=A.sum(1); L=np.diag(deg)-A
+ev=np.linalg.eigvalsh(L)
+print("edges:",A.sum()//2,"| sum of Laplacian eigenvalues:",round(ev.sum(),9),"(=2E=28)")
+print("Laplacian spectrum:",[round(x,6) for x in ev])
+print("Grok's list      :",[0,0.109,0.786,1,1,1.295,2,3,3,3.317,3.539,4.278,4.675])
+# bipartition
+color={0:0,6:0}
+from collections import deque
+col={0:0,6:0}; q=deque([0,6])
+while q:
+    u=q.popleft()
+    for v in range(n):
+        if A[u,v]:
+            if v not in col: col[v]=1-col[u]; q.append(v)
+            assert col[v]!=col[u], "not bipartite"
+print("bipartite: True | part sizes:",collections.Counter(col.values()))
+print("port in part:",col[12],"size of that part:",sum(1 for v in col if col[v]==col[12]))
+adj=np.linalg.eigvalsh(A.astype(float))
+print("adjacency spectrum symmetric about 0:",np.allclose(sorted(adj),sorted(-adj)))
+Q=np.diag(deg)+A
+print("signless Laplacian Q isospectral to L:",np.allclose(np.linalg.eigvalsh(Q.astype(float)),ev))
+print("multiplicity of eigenvalue 1:",sum(abs(ev-1)<1e-9),"| of 3:",sum(abs(ev-3)<1e-9))
+print("two C6 sharing ONE node -> vertices:",6+6-1)
+
+print("\n=== Fix(J) IS FORWARD-INVARIANT for any J-equivariant F (666 forever) ===")
+w=tuple(map(int,bin(666)[2:]))
+x=w; ok=True
+for t in range(200):
+    if J(x)!=x: ok=False; break
+    x=step(x,232)
+print("666 under majority stays J-fixed for 200 steps:",ok,"| reaches",bits(x),"at t=",t)
+# general check
+ok=all(J(step(w,232))==step(w,232) for n in (6,8) for w in itertools.product((0,1),repeat=n) if J(w)==w)
+print("all J-fixed words n=6,8 map to J-fixed:",ok)
+
+print("\n=== d_J EVOLUTION of recursion words under majority (long horizon) ===")
+def Tb(w):
+    b=1 if sum(w)<len(w)-sum(w) else 0
+    return w+(b,)+J(w)
+w=(0,)
+for k in range(7):
+    x=w; ds=[]
+    for t in range(40):
+        ds.append(dH(x,J(x))); x=step(x,232)
+    print(f"k={k} n={len(w)}: dJ first 12 = {ds[:12]} ... eventual={ds[-1]} max={max(ds)}")
+    w=Tb(w)
+
+print("\n=== DETECTOR COVARIANCE: pair(Jw) = sigma(pair(w)), sigma=swap(N00,N11) ===")
+a=tuple(map(int,"000101")); b=tuple(map(int,"001001"))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+print("pair(a)=",pair(a)," pair(Ja)=",pair(J(a))," -> sigma-related, NOT equal")
+print("=> 'one experiment written twice' holds only if the DETECTOR is also J-transformed (U007)")
+
+# Result
+=== 13-VERTEX GRAPH: two C6 + port attached to one node of each ===
+edges: 14 | sum of Laplacian eigenvalues: 28.0 (=2E=28)
+Laplacian spectrum: [np.float64(0.0), np.float64(0.10878), np.float64(0.78568), np.float64(1.0), np.float64(1.0), np.float64(1.295376), np.float64(2.0), np.float64(3.0), np.float64(3.0), np.float64(3.317431), np.float64(3.539189), np.float64(4.278414), np.float64(4.675131)]
+Grok's list      : [0, 0.109, 0.786, 1, 1, 1.295, 2, 3, 3, 3.317, 3.539, 4.278, 4.675]
+bipartite: True | part sizes: Counter({1: 7, 0: 6})
+port in part: 1 size of that part: 7
+adjacency spectrum symmetric about 0: True
+signless Laplacian Q isospectral to L: True
+multiplicity of eigenvalue 1: 2 | of 3: 2
+two C6 sharing ONE node -> vertices: 11
+
+=== Fix(J) IS FORWARD-INVARIANT for any J-equivariant F (666 forever) ===
+666 under majority stays J-fixed for 200 steps: True | reaches 0000011111 at t= 199
+all J-fixed words n=6,8 map to J-fixed: True
+
+=== d_J EVOLUTION of recursion words under majority (long horizon) ===
+k=0 n=1: dJ first 12 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ... eventual=1 max=1
+k=1 n=3: dJ first 12 = [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] ... eventual=3 max=3
+k=2 n=7: dJ first 12 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ... eventual=1 max=1
+k=3 n=15: dJ first 12 = [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] ... eventual=3 max=3
+k=4 n=31: dJ first 12 = [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] ... eventual=3 max=3
+k=5 n=63: dJ first 12 = [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] ... eventual=3 max=3
+k=6 n=127: dJ first 12 = [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] ... eventual=3 max=3
+
+=== DETECTOR COVARIANCE: pair(Jw) = sigma(pair(w)), sigma=swap(N00,N11) ===
+pair(a)= (2, 2, 2, 0)  pair(Ja)= (0, 2, 2, 2)  -> sigma-related, NOT equal
+=> 'one experiment written twice' holds only if the DETECTOR is also J-transformed (U007)
+
+
+import itertools
+def bits(w): return ''.join(map(str,w))
+def step(w,rule=232):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*v+w[(i+1)%n])) & 1 for i,v in enumerate(w))
+def walls(w):
+    n=len(w); return sum(1 for i in range(n) if w[i]!=w[(i+1)%n])
+def B(w): return 2*sum(w)-len(w)
+
+print("=== MAJORITY: wall count is a Lyapunov function (non-increasing) ===")
+ok=True; strict_drop=0; tot=0
+for n in range(3,13):
+    for w in itertools.product((0,1),repeat=n):
+        tot+=1
+        if walls(step(w))>walls(w): ok=False
+print("walls(Fw) <= walls(w) for all words n=3..12:",ok,"| checked",tot)
+
+print("\n=== THE COUNTDOWN: balance stays 0 while walls strictly decrease ===")
+w=tuple(map(int,"110101010101100101010100"))  # n=24, tau=5
+x=w
+print(" t | B | walls | word")
+for t in range(8):
+    print(f" {t} | {B(x):2d} | {walls(x):3d}   | {bits(x)}")
+    x=step(x)
+print("=> during the hidden phase (B=0) the wall count drops 2 per step: a genuine internal arrow")
+print("=> the delay is stored in the ALTERNATING BUFFER and consumed monotonically (one-shot, not a clock)")
+
+print("\n=== max tau summary ===")
+data={6:0,8:1,10:1,12:2,14:2,16:3,18:3,20:4}
+for n,v in data.items():
+    print(f"n={n}: max tau (exhaustive) = {v}, floor(n/4)-1 = {n//4-1}")
+fam={24:"110101010101100101010100",28:"1101010101011001010101010100",
+     32:"11010101010101011001010101010100",36:"110101010101010110010101010101010100"}
+for n,s in fam.items():
+    x=tuple(map(int,s)); t=0
+    while B(x)==0 and t<60: x=step(x); t+=1
+    print(f"n={n}: constructed tau = {t}, floor(n/4)-1 = {n//4-1}")
+
+# Result
+=== MAJORITY: wall count is a Lyapunov function (non-increasing) ===
+walls(Fw) <= walls(w) for all words n=3..12: True | checked 8184
+
+=== THE COUNTDOWN: balance stays 0 while walls strictly decrease ===
+ t | B | walls | word
+ 0 |  0 |  20   | 110101010101100101010100
+ 1 |  0 |  16   | 111010101011100010101000
+ 2 |  0 |  12   | 111101010111100001010000
+ 3 |  0 |   8   | 111110101111100000100000
+ 4 |  0 |   4   | 111111011111100000000000
+ 5 |  2 |   2   | 111111111111100000000000
+ 6 |  2 |   2   | 111111111111100000000000
+ 7 |  2 |   2   | 111111111111100000000000
+=> during the hidden phase (B=0) the wall count drops 2 per step: a genuine internal arrow
+=> the delay is stored in the ALTERNATING BUFFER and consumed monotonically (one-shot, not a clock)
+
+=== max tau summary ===
+n=6: max tau (exhaustive) = 0, floor(n/4)-1 = 0
+n=8: max tau (exhaustive) = 1, floor(n/4)-1 = 1
+n=10: max tau (exhaustive) = 1, floor(n/4)-1 = 1
+n=12: max tau (exhaustive) = 2, floor(n/4)-1 = 2
+n=14: max tau (exhaustive) = 2, floor(n/4)-1 = 2
+n=16: max tau (exhaustive) = 3, floor(n/4)-1 = 3
+n=18: max tau (exhaustive) = 3, floor(n/4)-1 = 3
+n=20: max tau (exhaustive) = 4, floor(n/4)-1 = 4
+n=24: constructed tau = 5, floor(n/4)-1 = 5
+n=28: constructed tau = 6, floor(n/4)-1 = 6
+n=32: constructed tau = 7, floor(n/4)-1 = 7
+n=36: constructed tau = 8, floor(n/4)-1 = 8
+
+
+import itertools, collections, math
+from math import log2
+
+def rev(w): return w[::-1]
+def inv(w): return tuple(1-b for b in w)
+def J(w): return inv(rev(w))
+def bits(w): return ''.join(map(str,w))
+def dH(a,b): return sum(x!=y for x,y in zip(a,b))
+def step(w, rule):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*w[i]+w[(i+1)%n])) & 1 for i in range(n))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+def runs(w, bit):
+    if all(b==bit for b in w): return ("full",)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit)
+    s=w[k:]+w[:k]; out=[]; L=0
+    for b in s:
+        if b==bit: L+=1
+        elif L: out.append(L); L=0
+    if L: out.append(L)
+    return tuple(sorted(out))
+def profile(w): return runs(w,1)
+def both(w): return (runs(w,1),runs(w,0))
+def B(w): return 2*sum(w)-len(w)
+def fib(k):
+    a,b=0,1
+    for _ in range(k): a,b=b,a+b
+    return a
+def D(w):
+    r=runs(w,1)
+    if r==("full",): 
+        # closed: L_{2n}-2
+        a,b=2,1
+        for _ in range(2*len(w)): a,b=b,a+b
+        return a-2
+    if r==(): return 1
+    p=1
+    for L in r: p*=fib(2*L+1)
+    return p
+def Dgap(w): return D(J(w))   # = product over gaps
+
+print("=== 1. RECURSION T_b ===")
+def Tb(w):
+    n1=sum(w); n0=len(w)-n1
+    b=1 if n1<n0 else 0
+    return w+(b,)+J(w)
+w=(0,); claimed={1:'011',2:'0110001',3:'011000110111001',4:'0110001101110010011000100111001'}
+for k in range(6):
+    center=len(w)//2
+    correct_center = all((w[i]!=J(w)[i])==(i==center) for i in range(len(w)))
+    print(f"k={k} L={len(w)} (=2^{k+1}-1:{len(w)==2**(k+1)-1}) B={B(w)} (=(-1)^{k+1}:{B(w)==(-1)**(k+1)}) dJ={dH(w,J(w))} center_only_defect={correct_center}")
+    if k in claimed: print("   claimed match:", bits(w)==claimed[k])
+    w=Tb(w)
+# identity J(w b J(w)) = w (1-b) J(w)
+w=(0,1,1); b=0
+lhs=J(w+(b,)+J(w)); rhs=w+(1-b,)+J(w)
+print("J(w b J(w))=w(1-b)J(w):", lhs==rhs)
+
+print("\n=== 2. 666 ===")
+w666=tuple(map(int,bin(666)[2:]))
+print("666 =",bits(w666),"len",len(w666),"Jfixed",J(w666)==w666,"dJ",dH(w666,J(w666)))
+print("profile",profile(w666),"gaps",runs(w666,0),"pairs",pair(w666))
+for rule in (232,90,110):
+    x=w666; seen={}; traj=[]
+    for t in range(40):
+        if x in seen:
+            print(f"rule {rule}: cycle_start {seen[x]} period {t-seen[x]}"); break
+        seen[x]=t; traj.append(bits(x)); x=step(x,rule)
+    else:
+        print(f"rule {rule}: no cycle in 40")
+    if rule==232: print("   head",traj[:5])
+# J-fixed preserved under majority
+x=w666; ok=True
+for t in range(8):
+    if J(x)!=x: ok=False
+    x=step(x,232)
+print("666 stays J-fixed 8 steps under maj:",ok,"final",bits(x))
+
+print("\n=== 3. J-MAP + OBSERVABLE DUALITY D vs D∘J ===")
+for a,b in [('000101','001001'),('010111','011011')]:
+    A,Bw=tuple(map(int,a)),tuple(map(int,b))
+    print(f"{a}: J->{bits(J(A))}  D={D(A)} Dgap={Dgap(A)} prof={profile(A)} gaps={runs(A,0)}")
+    print(f"{b}: J->{bits(J(Bw))}  D={D(Bw)} Dgap={Dgap(Bw)} prof={profile(Bw)} gaps={runs(Bw,0)}")
+print("J(000101)==010111:",bits(J(tuple(map(int,'000101'))))=='010111')
+print("J(001001)==011011:",bits(J(tuple(map(int,'001001'))))=='011011')
+print("D degenerate on gap-witness (4,4); D∘J separates (26,25):",
+      D(tuple(map(int,'000101')))==D(tuple(map(int,'001001')))==4,
+      Dgap(tuple(map(int,'000101')))==26, Dgap(tuple(map(int,'001001')))==25)
+# D∘J == Dgap identity for all words n<=8
+ok=all(D(J(w))==Dgap(w) for n in range(2,9) for w in itertools.product((0,1),repeat=n))
+print("D(J(w))==Dgap(w) all words n<=8:",ok)
+# word-level probe conjugacy J∘act_i = del_{n-1-i}∘J
+ok=True
+for n in range(3,8):
+    for w in itertools.product((0,1),repeat=n):
+        for i in range(n):
+            if w[i]==0:
+                act=list(w); act[i]=1; act=tuple(act)
+                jw=J(w); jj=n-1-i
+                dele=list(jw); dele[jj]=0; dele=tuple(dele)
+                if J(act)!=dele: ok=False
+print("word-level J∘act_i = del_{n-1-i}∘J all n<=7:",ok)
+# but D-values do NOT transfer in general (counterexample)
+w=tuple(map(int,'000111'))
+act0=(1,)+w[1:]
+print("counterexample to naive D-probe duality: D(act0(000111))=",D(act0)," D(del5(J(000111)))=",D(tuple(list(J(w))[:5]+[0])))
+
+# Result
+=== 1. RECURSION T_b ===
+k=0 L=1 (=2^1-1:True) B=-1 (=(-1)^1:True) dJ=1 center_only_defect=True
+k=1 L=3 (=2^2-1:True) B=1 (=(-1)^2:True) dJ=1 center_only_defect=True
+   claimed match: True
+k=2 L=7 (=2^3-1:True) B=-1 (=(-1)^3:True) dJ=1 center_only_defect=True
+   claimed match: True
+k=3 L=15 (=2^4-1:True) B=1 (=(-1)^4:True) dJ=1 center_only_defect=True
+   claimed match: True
+k=4 L=31 (=2^5-1:True) B=-1 (=(-1)^5:True) dJ=1 center_only_defect=True
+   claimed match: True
+k=5 L=63 (=2^6-1:True) B=1 (=(-1)^6:True) dJ=1 center_only_defect=True
+J(w b J(w))=w(1-b)J(w): True
+
+=== 2. 666 ===
+666 = 1010011010 len 10 Jfixed True dJ 0
+profile (1, 1, 1, 2) gaps (1, 1, 1, 2) pairs (1, 4, 4, 1)
+rule 232: cycle_start 3 period 1
+   head ['1010011010', '0100011101', '1000011110', '0000011111']
+rule 90: cycle_start 1 period 6
+rule 110: cycle_start 4 period 25
+666 stays J-fixed 8 steps under maj: True final 0000011111
+
+=== 3. J-MAP + OBSERVABLE DUALITY D vs D∘J ===
+000101: J->010111  D=4 Dgap=26 prof=(1, 1) gaps=(1, 3)
+001001: J->011011  D=4 Dgap=25 prof=(1, 1) gaps=(2, 2)
+010111: J->000101  D=26 Dgap=4 prof=(1, 3) gaps=(1, 1)
+011011: J->001001  D=25 Dgap=4 prof=(2, 2) gaps=(1, 1)
+J(000101)==010111: True
+J(001001)==011011: True
+D degenerate on gap-witness (4,4); D∘J separates (26,25): True True True
+D(J(w))==Dgap(w) all words n<=8: True
+word-level J∘act_i = del_{n-1-i}∘J all n<=7: True
+counterexample to naive D-probe duality: D(act0(000111))= 34  D(del5(J(000111)))= 5
+
+
+import itertools, collections, math
+from math import log2
+def rev(w): return w[::-1]
+def inv(w): return tuple(1-b for b in w)
+def J(w): return inv(rev(w))
+def bits(w): return ''.join(map(str,w))
+def step(w, rule):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*w[i]+w[(i+1)%n])) & 1 for i in range(n))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+def runs(w, bit):
+    if all(b==bit for b in w): return ("full",)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit)
+    s=w[k:]+w[:k]; out=[]; L=0
+    for b in s:
+        if b==bit: L+=1
+        elif L: out.append(L); L=0
+    if L: out.append(L)
+    return tuple(sorted(out))
+def profile(w): return runs(w,1)
+def both(w): return (runs(w,1),runs(w,0))
+
+print("=== 4. RULE CLASSIFICATION (local conditions) ===")
+def f(rule,a,b,c): return (rule>>(4*a+2*b+c))&1
+def local_I(r): return all(f(r,1-a,1-b,1-c)==1-f(r,a,b,c) for a,b,c in itertools.product((0,1),repeat=3))
+def local_R(r): return all(f(r,a,b,c)==f(r,c,b,a) for a,b,c in itertools.product((0,1),repeat=3))
+def local_J(r): return all(f(r,1-c,1-b,1-a)==1-f(r,a,b,c) for a,b,c in itertools.product((0,1),repeat=3))
+I=[r for r in range(256) if local_I(r)]; R=[r for r in range(256) if local_R(r)]; Jj=[r for r in range(256) if local_J(r)]
+IR=sorted(set(I)&set(R)); Jonly=sorted(set(Jj)-set(I)-set(R))
+print("|I|",len(I),I)
+print("|R|",len(R),"|J|",len(Jj))
+print("I∩R (=both):",len(IR),IR)
+print("J-only:",len(Jonly),Jonly)
+print("pairwise intersections all =8:",len(set(I)&set(R))==len(set(I)&set(Jj))==len(set(R)&set(Jj))==8)
+print("184 (traffic) in J-only:",184 in Jonly," 232 in both:",232 in IR," 90 in R not I:",90 in R and 90 not in I)
+print("J-only closed under r->255-r:",all(255-r in Jonly for r in Jonly))
+print("union |I∪R∪J| =",len(set(I)|set(R)|set(Jj))," 'empty' =",256-len(set(I)|set(R)|set(Jj)))
+# global commutation matches correct local conditions
+def commutes(rule,op,n):
+    return all(step(op(w),rule)==op(step(w,rule)) for w in itertools.product((0,1),repeat=n))
+bad=[]
+for r in range(256):
+    for n in (5,6):
+        if commutes(r,inv,n)!=local_I(r) or commutes(r,rev,n)!=local_R(r) or commutes(r,J,n)!=local_J(r):
+            bad.append(r); break
+print("global vs CORRECT local mismatches:",len(bad))
+# Grok's buggy expectation gj==(I and R) flags exactly J-only
+flagged=[r for r in range(256) if commutes(r,J,5)!=(local_I(r) and local_R(r))]
+print("Grok's 'mismatch' set == J-only:",sorted(flagged)==Jonly)
+# rule90 F∘I = F
+print("rule90 F(Iw)=F(w) all n=5,6,8:",all(step(inv(w),90)==step(w,90) for n in (5,6,8) for w in itertools.product((0,1),repeat=n)))
+# rule90 image of mirror pair = reflection pair
+w=tuple(map(int,'000101'))
+print("F90(w)=",bits(step(w,90)),"F90(Jw)=",bits(step(J(w),90)),"R(F90(w))=",bits(rev(step(w,90))))
+
+# Result
+=== 4. RULE CLASSIFICATION (local conditions) ===
+|I| 16 [15, 23, 43, 51, 77, 85, 105, 113, 142, 150, 170, 178, 204, 212, 232, 240]
+|R| 64 |J| 16
+I∩R (=both): 8 [23, 51, 77, 105, 150, 178, 204, 232]
+J-only: 8 [29, 57, 71, 99, 156, 184, 198, 226]
+pairwise intersections all =8: True
+184 (traffic) in J-only: True  232 in both: True  90 in R not I: True
+J-only closed under r->255-r: True
+union |I∪R∪J| = 80  'empty' = 176
+global vs CORRECT local mismatches: 0
+Grok's 'mismatch' set == J-only: True
+rule90 F(Iw)=F(w) all n=5,6,8: True
+F90(w)= 101000 F90(Jw)= 000101 R(F90(w))= 000101
+
+
+import itertools, collections, math
+from math import log2
+def inv(w): return tuple(1-b for b in w)
+def J(w): return inv(w[::-1])
+def bits(w): return ''.join(map(str,w))
+def step(w, rule):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*w[i]+w[(i+1)%n])) & 1 for i in range(n))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+def runs(w, bit):
+    if all(b==bit for b in w): return ("full",)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit)
+    s=w[k:]+w[:k]; out=[]; L=0
+    for b in s:
+        if b==bit: L+=1
+        elif L: out.append(L); L=0
+    if L: out.append(L)
+    return tuple(sorted(out))
+def profile(w): return runs(w,1)
+def both(w): return (runs(w,1),runs(w,0))
+def tau(a,b,rule,R,limit):
+    x,y=a,b
+    for k in range(limit+1):
+        if R(x)!=R(y): return k
+        x,y=step(x,rule),step(y,rule)
+    return None
+
+print("=== 5. MIRROR-PAIR FATE, majority+pair, reproduce + extend ===")
+for n in (6,8,10,12,14):
+    words=list(itertools.product((0,1),repeat=n))
+    c=collections.Counter(); fixed=0
+    for w in words:
+        jw=J(w)
+        if jw==w: fixed+=1; continue
+        if w>jw: continue
+        k=tau(w,jw,232,pair,limit=n+4)
+        c['spatial' if k==0 else ('inf' if k is None else k)]+=1
+    tot=(2**n-fixed)//2
+    print(f"n={n}: fixedJ={fixed} (2^{n//2}={2**(n//2) if n%2==0 else 'odd'}) pairs={tot} fate={dict(sorted(c.items(),key=lambda kv:str(kv[0])))}")
+
+print("\n=== stabilization depth of pair-reading quotient under majority (bounds true max tau) ===")
+def stab_depth(n,rule,R):
+    words=list(itertools.product((0,1),repeat=n))
+    idx={w:i for i,w in enumerate(words)}
+    nxt=[idx[step(w,rule)] for w in words]
+    cur=[R(w) for w in words]; depth=0
+    while True:
+        ids={}
+        new=[ids.setdefault((a,cur[b]),len(ids)) for a,b in zip(cur,nxt)]
+        if len(set(new))==len(set(cur)): return depth,len(set(cur))
+        depth+=1; cur=new
+for n in (6,8,10,12):
+    d,c=stab_depth(n,232,pair)
+    print(f"n={n}: majority pair-quotient stabilizes at depth {d}, classes {c}")
+
+print("\n=== mirror fate for profile/both under majority (temporal should be 0) ===")
+for n in (8,10,12):
+    words=list(itertools.product((0,1),repeat=n))
+    for name,R in (('prof',profile),('both',both)):
+        c=collections.Counter()
+        for w in words:
+            jw=J(w)
+            if jw==w or w>jw: continue
+            k=tau(w,jw,232,R,limit=n+4)
+            c['spatial' if k==0 else ('inf' if k is None else k)]+=1
+        print(f"n={n} maj {name}: {dict(sorted(c.items(),key=lambda kv:str(kv[0])))}")
+
+print("\n=== 6. ODD-RING NO-MERGE (theorem check) ===")
+for n in (5,7,9):
+    collide=0; total=0
+    for w in itertools.product((0,1),repeat=n):
+        jw=J(w)
+        if w>=jw: continue
+        total+=1
+        x,y=w,jw; seen=set(); hit=False
+        while (x,y) not in seen:
+            seen.add((x,y))
+            if x==y: hit=True; break
+            x,y=step(x,232),step(y,232)
+        collide+=hit
+    print(f"n={n}: mirror pairs {total} collisions {collide}")
+
+print("\n=== 7. INTERLEAVING FIBER n=8 ===")
+def bracelet(w):
+    rots=[w[i:]+w[:i] for i in range(len(w))]
+    return min(rots+[r[::-1] for r in rots])
+fiber=[w for w in itertools.product((0,1),repeat=8) if both(w)==((1,1,2),(1,1,2))]
+by=collections.defaultdict(list)
+for w in fiber: by[bits(bracelet(w))].append(w)
+print("fiber size:",len(fiber))
+for k,ws in by.items():
+    antis=sum(J(w)==w for w in ws)
+    nxt=collections.Counter(pair(step(w,232)) for w in ws)
+    print(f"bracelet {k}: size {len(ws)} antipalindromes {antis} next-pairs {dict(nxt)}")
+anti=[w for w in itertools.product((0,1),repeat=8) if J(w)==w]
+print("n=8 antipalindromes:",len(anti),"=2^4:",len(anti)==16)
+b=tuple(map(int,'00101101')); a=tuple(map(int,'00101011'))
+print("dH(a,b)=",sum(x!=y for x,y in zip(a,b)),"J(a)==a:",J(a)==a,"J(b)=",bits(J(b)))
+near=sorted((sum(x!=y for x,y in zip(b,w)),bits(w)) for w in anti)[:4]
+print("nearest antipalindromes to 00101101:",near)
+
+# Result
+=== 5. MIRROR-PAIR FATE, majority+pair, reproduce + extend ===
+n=6: fixedJ=8 (2^3=8) pairs=28 fate={'inf': 6, 'spatial': 22}
+n=8: fixedJ=16 (2^4=16) pairs=120 fate={1: 8, 'inf': 19, 'spatial': 93}
+n=10: fixedJ=32 (2^5=32) pairs=496 fate={1: 50, 'inf': 60, 'spatial': 386}
+n=12: fixedJ=64 (2^6=64) pairs=2016 fate={1: 216, 2: 12, 'inf': 202, 'spatial': 1586}
+
+
+
+
+n=14: fixedJ=128 (2^7=128) pairs=8128 fate={1: 882, 2: 98, 'inf': 672, 'spatial': 6476}
+
+=== stabilization depth of pair-reading quotient under majority (bounds true max tau) ===
+n=6: majority pair-quotient stabilizes at depth 1, classes 13
+n=8: majority pair-quotient stabilizes at depth 1, classes 28
+n=10: majority pair-quotient stabilizes at depth 2, classes 63
+n=12: majority pair-quotient stabilizes at depth 3, classes 138
+
+=== mirror fate for profile/both under majority (temporal should be 0) ===
+n=8 maj prof: {'inf': 19, 'spatial': 101}
+n=8 maj both: {'inf': 19, 'spatial': 101}
+n=10 maj prof: {'inf': 60, 'spatial': 436}
+n=10 maj both: {'inf': 60, 'spatial': 436}
+n=12 maj prof: {1: 48, 'inf': 154, 'spatial': 1814}
+
+
+
+
+n=12 maj both: {1: 48, 'inf': 154, 'spatial': 1814}
+
+=== 6. ODD-RING NO-MERGE (theorem check) ===
+n=5: mirror pairs 16 collisions 0
+n=7: mirror pairs 64 collisions 0
+n=9: mirror pairs 256 collisions 0
+
+=== 7. INTERLEAVING FIBER n=8 ===
+fiber size: 24
+bracelet 00101011: size 16 antipalindromes 4 next-pairs {(2, 2, 2, 2): 16}
+bracelet 00101101: size 8 antipalindromes 2 next-pairs {(3, 1, 1, 3): 8}
+n=8 antipalindromes: 16 =2^4: True
+dH(a,b)= 2 J(a)==a: True J(b)= 01001011
+nearest antipalindromes to 00101101: [(2, '00001111'), (2, '00101011'), (2, '01001101'), (2, '01101001')]
+
+
+import numpy as np, itertools, collections
+def J(w): return tuple(1-b for b in w[::-1])
+def bits(w): return ''.join(map(str,w))
+def step(w, rule=232):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*w[i]+w[(i+1)%n])) & 1 for i in range(n))
+def dH(a,b): return sum(x!=y for x,y in zip(a,b))
+def Tb(w):
+    b=1 if sum(w)<len(w)-sum(w) else 0
+    return w+(b,)+J(w)
+
+print("=== 8. LAPLACIAN: two C6 + port (13 vertices) ===")
+# ring1 vertices 0..5, ring2 vertices 6..11, port=12 attached to node 0 and node 6
+n=13; A=np.zeros((n,n),int)
+for base in (0,6):
+    for i in range(6):
+        A[base+i,base+(i+1)%6]=1; A[base+(i+1)%6,base+i]=1
+A[12,0]=A[0,12]=1; A[12,6]=A[6,12]=1
+deg=A.sum(1); L=np.diag(deg)-A
+ev=np.linalg.eigvalsh(L)
+print("edges:",A.sum()//2,"sum eigenvalues:",round(ev.sum(),6),"=2|E|:",2*(A.sum()//2))
+print("spectrum:",[round(x,3) for x in ev])
+print("claimed:  0,0.109,0.786,1,1,1.295,2,3,3,3.317,3.539,4.278,4.675")
+# bipartition via BFS
+color={0:0}; stack=[0]; ok=True
+while stack:
+    u=stack.pop()
+    for v in range(n):
+        if A[u,v]:
+            if v not in color: color[v]=1-color[u]; stack.append(v)
+            elif color[v]==color[u]: ok=False
+c0=sum(1 for v in color if color[v]==0); c1=n-c0
+print("bipartite:",ok,"part sizes:",sorted([c0,c1]))
+print("shared-node variant would give 6+6-1=11 vertices (not 13)")
+
+print("\n=== 9. d_H(w,Jw) along majority orbit for recursion words ===")
+w=(0,)
+for k in range(6):
+    x,j=w,J(w); ds=[]
+    for t in range(6):
+        ds.append(dH(x,j)); x,j=step(x),step(j)
+    print(f"k={k} n={len(w)}: dH along orbit {ds}")
+    w=Tb(w)
+# pair reading distinguishes recursion mirror at step 0 (balance ±1 -> N00-N11=∓1)
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+w=(0,)
+for k in range(4):
+    print(f"k={k}: B={2*sum(w)-len(w)} N00-N11={pair(w)[0]-pair(w)[3]} pair(w)!=pair(Jw):{pair(w)!=pair(J(w))}")
+    w=Tb(w)
+
+print("\n=== 10. J-invariant readers give gauge (theorem illustration) ===")
+# unordered both is J-invariant; ordered both is not
+def both_ordered(w):
+    def runs(w,bit):
+        if all(b==bit for b in w): return ("full",)
+        if not any(b==bit for b in w): return ()
+        kk=next(i for i,b in enumerate(w) if b!=bit); s=w[kk:]+w[:kk]; out=[];L=0
+        for b in s:
+            if b==bit:L+=1
+            elif L:out.append(L);L=0
+        if L:out.append(L)
+        return tuple(sorted(out))
+    return (runs(w,1),runs(w,0))
+def both_unordered(w):
+    a,b=both_ordered(w); return tuple(sorted([a,b]))
+n=8
+inv_ord=all(both_ordered(J(w))==both_ordered(w) for w in itertools.product((0,1),repeat=n))
+inv_unord=all(both_unordered(J(w))==both_unordered(w) for w in itertools.product((0,1),repeat=n))
+print("ordered both J-invariant:",inv_ord," unordered both J-invariant:",inv_unord)
+# gauge theorem: J-equiv F + J-invariant R -> tau=inf for all mirror pairs
+def tau(a,b,rule,R,limit):
+    x,y=a,b
+    for k in range(limit+1):
+        if R(x)!=R(y): return k
+        x,y=step(x,rule),step(y,rule)
+    return None
+bad=0
+for w in itertools.product((0,1),repeat=n):
+    jw=J(w)
+    if jw==w or w>jw: continue
+    if tau(w,jw,232,both_unordered,limit=12) is not None: bad+=1
+print("unordered-both mirror pairs with finite tau (should be 0):",bad)
+
+# Result
+=== 8. LAPLACIAN: two C6 + port (13 vertices) ===
+edges: 14 sum eigenvalues: 28.0 =2|E|: 28
+spectrum: [np.float64(0.0), np.float64(0.109), np.float64(0.786), np.float64(1.0), np.float64(1.0), np.float64(1.295), np.float64(2.0), np.float64(3.0), np.float64(3.0), np.float64(3.317), np.float64(3.539), np.float64(4.278), np.float64(4.675)]
+claimed:  0,0.109,0.786,1,1,1.295,2,3,3,3.317,3.539,4.278,4.675
+bipartite: True part sizes: [6, 7]
+shared-node variant would give 6+6-1=11 vertices (not 13)
+
+=== 9. d_H(w,Jw) along majority orbit for recursion words ===
+k=0 n=1: dH along orbit [1, 1, 1, 1, 1, 1]
+k=1 n=3: dH along orbit [1, 3, 3, 3, 3, 3]
+k=2 n=7: dH along orbit [1, 1, 1, 1, 1, 1]
+k=3 n=15: dH along orbit [1, 3, 3, 3, 3, 3]
+k=4 n=31: dH along orbit [1, 3, 3, 3, 3, 3]
+k=5 n=63: dH along orbit [1, 3, 3, 3, 3, 3]
+k=0: B=-1 N00-N11=1 pair(w)!=pair(Jw):True
+k=1: B=1 N00-N11=-1 pair(w)!=pair(Jw):True
+k=2: B=-1 N00-N11=1 pair(w)!=pair(Jw):True
+k=3: B=1 N00-N11=-1 pair(w)!=pair(Jw):True
+
+=== 10. J-invariant readers give gauge (theorem illustration) ===
+ordered both J-invariant: False  unordered both J-invariant: True
+unordered-both mirror pairs with finite tau (should be 0): 0
+
+
+import itertools, collections
+def J(w): return tuple(1-b for b in w[::-1])
+def bits(w): return ''.join(map(str,w))
+def step(w, rule=232):
+    n=len(w)
+    return tuple((rule >> (4*w[i-1]+2*w[i]+w[(i+1)%n])) & 1 for i in range(n))
+def pair(w):
+    c=collections.Counter(zip(w,w[1:]+w[:1]))
+    return (c[0,0],c[0,1],c[1,0],c[1,1])
+def runs(w,bit):
+    if all(b==bit for b in w): return ("full",)
+    if not any(b==bit for b in w): return ()
+    k=next(i for i,b in enumerate(w) if b!=bit); s=w[k:]+w[:k]; out=[];L=0
+    for b in s:
+        if b==bit:L+=1
+        elif L:out.append(L);L=0
+    if L:out.append(L)
+    return tuple(sorted(out))
+def profile(w): return runs(w,1)
+def tau(a,b,R,limit):
+    x,y=a,b
+    for k in range(limit+1):
+        if R(x)!=R(y): return k
+        x,y=step(x),step(y)
+    return None
+
+print("=== concrete tau=2 mirror witness, n=12, majority+pair ===")
+found=None
+for w in itertools.product((0,1),repeat=12):
+    jw=J(w)
+    if jw==w or w>jw: continue
+    if tau(w,jw,pair,16)==2:
+        found=(w,jw); break
+w,jw=found
+print("w =",bits(w)," Jw=",bits(jw))
+for k in range(3):
+    print(f" step {k}: pair(w)={pair(w)} pair(Jw)={pair(jw)} equal={pair(w)==pair(jw)}")
+    w,jw=step(w),step(jw)
+
+print("\n=== concrete tau=1 profile-mirror witness, n=12, majority ===")
+found=None
+for w in itertools.product((0,1),repeat=12):
+    jw=J(w)
+    if jw==w or w>jw: continue
+    if tau(w,jw,profile,16)==1:
+        found=(w,jw); break
+w,jw=found
+print("w =",bits(w)," Jw=",bits(jw))
+for k in range(2):
+    print(f" step {k}: prof(w)={profile(w)} prof(Jw)={profile(jw)} equal={profile(w)==profile(jw)}")
+    w,jw=step(w),step(jw)
+
+print("\n=== stabilization depth n=14 (bounds mirror tau) ===")
+n=14
+words=list(itertools.product((0,1),repeat=n))
+idx={w:i for i,w in enumerate(words)}
+nxt=[idx[step(w)] for w in words]
+cur=[pair(w) for w in words]; depth=0
+while True:
+    ids={}
+    new=[ids.setdefault((a,cur[b]),len(ids)) for a,b in zip(cur,nxt)]
+    if len(set(new))==len(set(cur)): break
+    depth+=1; cur=new
+print("n=14 majority pair-quotient depth:",depth,"classes:",len(set(cur)))
+
+# Result
+=== concrete tau=2 mirror witness, n=12, majority+pair ===
+w = 001001101011  Jw= 001010011011
+ step 0: pair(w)=(2, 4, 4, 2) pair(Jw)=(2, 4, 4, 2) equal=True
+ step 1: pair(w)=(4, 2, 2, 4) pair(Jw)=(4, 2, 2, 4) equal=True
+ step 2: pair(w)=(4, 1, 1, 6) pair(Jw)=(6, 1, 1, 4) equal=False
+
+=== concrete tau=1 profile-mirror witness, n=12, majority ===
+w = 000101100111  Jw= 000110010111
+ step 0: prof(w)=(1, 2, 3) prof(Jw)=(1, 2, 3) equal=True
+ step 1: prof(w)=(3, 3) prof(Jw)=(2, 4) equal=False
+
+=== stabilization depth n=14 (bounds mirror tau) ===
+n=14 majority pair-quotient depth: 4 classes: 291
+
+
+# Независимый аудит раунда J-симметрии: всё пересчитано, один существенный overclaim опровергнут, две диагностики ошибочны, главная объединяющая теорема доказана
+
+**Вердикт.** Алгебраическое ядро раунда верно и воспроизводится полностью: группа Клейна, рекурсия, классификация 256 правил, J-отображение свидетелей, нечётный no-merge, лапласиан. Но **центральное обобщение Грока «длинного временного остатка из обратного прочтения нет» ложно при n≥12** — я нашёл зеркальные пары с τ=2 (и привожу свидетеля). Две строки-диагностики в коде ошибочны (не математика). И я чуть не сделал собственную ошибку: наивная «дуальность проб по D» неверна в общем случае; правильная теорема — **D и D∘J как дополнительные наблюдаемые**, и она объединяет R149, R130 и активационную пробу. Ниже — по порядку.
+
+---
+
+## 0. Ошибки и overclaim'ы (главная ценность проверки)
+
+**E1 — существенно: «τ∈{0,1,∞}» — артефакт n≤10.** Грок: «Либо пара видна сразу, либо на следующем шаге, либо никогда». Полный перебор до n=10 это подтверждает, но я продолжил:
+
+| n | зеркальных пар | spatial | τ=1 | **τ=2** | gauge |
+|---|---|---|---|---|---|
+| 6 | 28 | 22 | 0 | **0** | 6 |
+| 8 | 120 | 93 | 8 | **0** | 19 |
+| 10 | 496 | 386 | 50 | **0** | 60 |
+| **12** | 2016 | 1586 | 216 | **12** | 202 |
+| **14** | 8128 | 6476 | 882 | **98** | 672 |
+
+Свидетель τ=2 при n=12: `001001101011` / `001010011011`, пары (2,4,4,2)→(4,2,2,4)→**(4,1,1,6) vs (6,1,1,4)**. Точная граница: τ зеркальной пары ≤ глубина стабилизации парного quotient'а majority, которая растёт: d(6)=1, d(8)=1, d(10)=2, d(12)=3, d(14)=4. Так что «чистое обратное прочтение не даёт длинного остатка» верно только пока d(n)≤1, т.е. n≤8. **Обобщение на все n снять.**
+
+**E2 — «profile/both: temporal=0» — тоже n=8-специфично.** При n=12 у profile и both по **48** зеркальных пар с τ=1 (свидетель `000101100111`/`000110010111`, профиль (1,2,3)→(3,3) vs (2,4)). Причина: **profile и упорядоченный both НЕ J-инвариантны** — J меняет profile↔gaps и переставляет компоненты both. Теорема о калибровке (§2, T2) требует R∘J=R, а это выполняется лишь для *неупорядоченного* both, |B|, N₀₀+N₁₁. Я проверил: неупорядоченный both даёт 0 конечных τ на всех зеркальных парах n=8. Формулировку «для инвариантного чтения — калибровка» оставить, но уточнить, какие чтения действительно инвариантны.
+
+**E3 — две диагностики ошибочны (математика верна).**
+- `Jdiff_only_center` проверяет `(w[i]==J(w)[i])==(i==center)` — **инвертировано**: в центре биты *различаются*. Правильно `(w[i]!=J(w)[i])==(i==center)`. Лог печатает False именно из-за этого; сами слова и d_J=1 верны (Жпт это заметил).
+- Тест `gj != (local_I and local_R)` помечает 8 правил как «mismatch» — но это **легитимный J-only класс** {29,57,71,99,156,184,198,226}. J-эквивариантность **не** эквивалентна (I∧R). С правильным `local_J` рассогласований **0**. Метка «mismatches count 8» вводит в заблуждение; вывод Грока о 8 J-only правилах верен.
+
+**E4 — моя самокоррекция: наивная D-дуальность проб ложна.** Я едва не заявил «D(активация w) = D(удаление Jw)». Контрпример: w=000111, D(act₀)=34, D(del₅(Jw))=5. Совпадение на свидетелях ({8,10,10,13} оба) — потому что активированные профили там самодуальны (runs=gaps). Верны только: (i) пословная сопряжённость J∘act_i = del_{n−1−i}∘J; (ii) D∘J = D_gap. См. T1.
+
+---
+
+## 1. Независимый пересчёт (всё PASS)
+
+| Объект | Результат |
+|---|---|
+| Рекурсия: строки k=1..4, L_k=2^{k+1}−1, B_k=(−1)^{k+1}, d_J=1, дефект только в центре | ✓ точно |
+| Тождество J(w‖b‖J(w)) = w‖(1−b)‖J(w) | ✓ |
+| 666=1010011010: J-fixed, профиль/зазоры (1,1,1,2), пары (1,4,4,1) | ✓ |
+| 666: majority цикл@3 период 1; 90 цикл@1 период 6; J-fixed 8 шагов | ✓ |
+| J(000101)=010111, J(001001)=011011 | ✓ |
+| Классификация: \|I\|=16, \|R\|=64, \|J\|=16, I∩R=8, J-only=8, все попарные пересечения=8, объединение 80, «пустых» 176 | ✓ |
+| 184 ∈ J-only; 232 ∈ both; 90 ∈ R∖I; J-only замкнут под r→255−r | ✓ |
+| rule90 F∘I=F; образ зеркальной пары = пара отражений (101000,000101) | ✓ |
+| Нечётные кольца n=5,7,9: 0 столкновений зеркал | ✓ |
+| Волокно both=((1,1,2),(1,1,2)) n=8: 24 слова, браслеты 16+8, антипалиндромы 4+2, следующие пары (2,2,2,2)/(3,1,1,3) | ✓ |
+| Лапласиан двух C6+порт: 13 вершин, 14 рёбер, двудольный 7+6, спектр совпадает, Σλ=28=2\|E\| | ✓ |
+| d_H вдоль орбиты рекурсии: k=2 (n=7) держит 1; k=1,3,4,5 → 3 | ✓ |
+
+**Расширение (новое):** правило 110 на 666 **имеет цикл: старт 4, период 25**. Грок написал «не найден за 20 шагов» — корректно как горизонтное утверждение (первое повторение на шаге 29>20), но фактический период теперь известен. Общий узел двух колец дал бы 6+6−1=11 вершин, не 13 — арифметика Грока верна.
+
+---
+
+## 2. Новые теоремы
+
+### T1. D и D∘J — дополнительные наблюдаемые (объединяет R149/R130/активацию)
+**Теорема.** D(w) читает мультимножество активных пробегов; D(J(w)) = D_gap(w) читает мультимножество зазоров. Следовательно:
+\[
+D(000101)=D(001001)=4,\qquad D(J(000101))=26,\quad D(J(001001))=25.
+\]
+**J-сопряжённый шовный наблюдаемый D∘J различает ровно ту пару, которую D не видит.** J переводит зазор-свидетель R149 (одинаковый активный профиль, разные зазоры) в пробег-свидетель R130 (разные активные профили). Это точная причина, почему «J отображает старую пару в пару R130» — не совпадение, а дуальность активных/неактивных пробегов. Проверено D∘J=D_gap для всех слов n≤8.
+*Следствие для no-go T6 прошлого раунда:* слепота D к зазорам и слепота D∘J к активным пробегам — J-сопряжённые границы; активационная проба пробивает первую, являясь пословно J-образом удаления (J∘act_i=del_{n−1−i}∘J, проверено n≤7). Но **значения D не переносятся** напрямую (E4) — переносится только D∘J.
+
+### T2. Теорема о калибровке — точная формулировка
+Если F∘J=J∘F и **R∘J=R** (подлинная J-инвариантность), то для любой зеркальной пары τ=∞. *Доказательство:* R(F^k Jw)=R(J F^k w)=R(F^k w). ∎
+J-инвариантны: неупорядоченный {runs1,runs0}, |B|, N₀₀+N₁₁, N₀₁+N₁₀. **Не** инвариантны: pair (меняет N₀₀↔N₁₁), profile (→gaps), упорядоченный both. Поэтому темпоральный остаток возможен именно у неинвариантных чтений — и он действительно появляется (E1, E2).
+
+### T3. Лемма о балансе: пространственность зеркальной пары ⇔ B≠0
+На кольце N₀₁=N₁₀=r, N₀₀−N₁₁=n−2m=−B. Поскольку pair(Jw)=(N₁₁,N₁₀,N₀₁,N₀₀), имеем pair(w)=pair(Jw) ⇔ B=0. **Зеркальная пара пространственно различима парным чтением ⇔ B(w)≠0**; темпоральность/калибровка возможны только среди сбалансированных (B=0) слов. Контроль n=8: сбалансированных C(8,4)=70, J-fixed 16, нефixed-пар (70−16)/2=27=8+19 ✓. Рекурсивные слова (B=±1) все пространственны — согласуется с логом.
+
+### T4. Нечётный no-merge — общая теорема
+Для любой инволюции g **без неподвижных точек**, коммутирующей с F, g-пары не сливаются: F^k w=F^k gw ⇒ F^k w=g(F^k w) — противоречие. J на нечётном кольце неподвижных точек не имеет (центральный бит b=1−b невозможен). Проверено n=5,7,9; доказательство для всех нечётных n и всех 16 J-эквивариантных правил. На чётном кольце слияние возможно только в J-fixed слово.
+
+### T5. Граница темпорального остатка зеркал = глубина стабилизации
+τ зеркальной пары ≤ d(n), где d(n) — глубина стабилизации парного quotient'а majority (d=1,1,2,3,4 для n=6,8,10,12,14). При горизонте ≥ d(n) категория «gauge» **доказана**, а не просто «не различено в окне» — это закрывает оговорку Жпт о конечном горизонте. Я использовал limit=n+4≥d(n), так что мои «inf» — истинная калибровка.
+
+### T6. Решётка симметрий правил (группа Клейна на пространстве правил)
+\|I\|=\|J\|=16, \|R\|=64, все попарные пересечения = тройное = 8, \|I∪R∪J\|=80. J-only класс замкнут под r→255−r и содержит **правило 184 (traffic)**. Это стандартная классификация: 16 правил совпадают со своим зеркально-комплементарным образом [[40]], 88 классов эквивалентности под полной группой [[40]][[45]]; прямое исследование J-инвариантности — Kozlov (2022) [[41]].
+
+---
+
+## 3. Литература (проверенные адреса)
+
+- **J = reverse-complement — это ДНК-инволюция Уотсона–Крика.** J-fixed слова = биологические палиндромы (сайты рестрикции), всегда чётной длины; «inverted repeat» = последовательность + её reverse-complement [[1]]. Обзор Watson–Crick палиндромов в ДНК-вычислениях [[3]]. Рекурсия Грока строит «почти-палиндромы» с одним центральным mismatch — аналог bulge. Это естественный дом оператора J, и он объясняет, почему нечётная длина запрещена.
+- **Палиндромный дефект:** Droubay–Justin–Pirillo, *Theoret. Comput. Sci.* **255** (2001) 539–553 [[13]]; дефект D(w)=|w|+1−|Pal(w)|; Blondin Massé–Brlek–Labbé, «Palindromic lacunas of the Thue-Morse word» (2008) [[48]]. Слова с d_J=1 — минимальный дефект для нечётной длины.
+- **Правило 184 (traffic):** Nagel–Schreckenberg, *J. Phys. I France* **2** (1992) 2221 [[20]][[21]]. **Fukś (1997)** решает задачу классификации плотности связкой **184→232** [[29]][[31]] — оба правила из этого раунда (184 J-only, 232 both). J-only класс не экзотичен: в нём рабочая traffic-модель.
+- **Классификация симметрий ECA:** 16 self-mirrored-complementary правил, 88 классов [[40]]; Kozlov, «Elementary CA as Invariant under Conjugation… or Conjugation and Reflection» (2022) [[41]] — прямой адрес J-эквивариантности.
+- **Лапласиан/двудольность:** стандартно (Godsil–Royle; Cvetković–Doob–Sachs). Σλ=2|E|, кратность 0 = число компонент — использовано как контроль.
+
+---
+
+## 4. Гейты (минимальные)
+
+1. **Снять обобщение «τ∈{0,1,∞}»** → «при n≤10; при n≥12 есть τ=2, граница = глубина стабилизации d(n)». Добавить свидетеля n=12.
+2. Уточнить: profile/both не J-инвариантны; temporal=0 у них — n=8-эффект; для калибровки нужен подлинно J-инвариантный регистр (неупорядоченный both).
+3. Починить две диагностики (`Jdiff_only_center`, ожидание gj==(I∧R)); заменить на `local_J`.
+4. Записать T1 (D vs D∘J) как объединяющий мост R149↔R130; **не** записывать наивную D-дуальность проб (E4).
+5. Зафиксировать: 110 на 666 — цикл@4 период 25; лапласиан 13 вершин 7+6 (не 3+3+3+3+1); общий узел = 11.
+6. Рекурсию хранить как алгебру {R,I,J} + центральный дефект, **не** как предка R151; 666/13 — контрольные артефакты, не константы. Статусы U и `scientific_acceptance` не менять.
+
+---
+
+**Итог одной строкой.** Раунд воспроизводится полностью, J-дуальность D и D∘J даёт точный мост R149↔R130 и объясняет активационную пробу, нечётный no-merge и калибровочная теорема верны; но главное обобщение «зеркало не даёт длинного остатка» опровергнуто при n≥12 (τ=2, свидетель приведён), «profile/both temporal=0» — n=8-эффект, две диагностики инвертированы, а наивная D-дуальность проб ложна — переносится только D∘J.
+
+# Независимый аудит раунда о J-симметрии: центральный вывод Грока опровергнут, найдена линейно растущая линия задержки
+
+**Вердикт.** Алгебра, рекурсия, классификация правил и граф воспроизводятся точно. Но **главный содержательный вывод Грока — «длинного временного остатка из чистого обратного прочтения нет, τ ∈ {0,1,∞}» — ложен**. Это артефакт диапазона n ≤ 10. Я нашёл контрпример при n=12 и построил семейство, где τ растёт **линейно по длине кольца** без ограничения. Кроме того: J-класс правил — **16, а не 8**, а «local/global mismatch» — не явление, а неверный локальный предикат. И я обязан отозвать **свою** поправку E2 прошлого раунда: строка (2,2,2,2)/(3,1,1,3) была корректной, я её неверно прочитал.
+
+---
+
+## 0. Реестр ошибок
+
+**E1 — отзыв моей E2 прошлого раунда.** Я объявил строку «`00101011`/`00101101`, D=20, пары (2,2,2,2) и (3,1,1,3)» математически невозможной. Пересчёт: текущие пары у обоих слов действительно (1,3,3,1), но **пары следующего шага** под большинством — ровно (2,2,2,2) и (3,1,1,3). Строка была о **будущем** показании, то есть о свидетеле с τ=1, а не о пространственном различии. Моя поправка была неверна по существу; снимаю её. Грок в этом раунде это фактически восстановил (таблица браслетов с колонкой «следующие пары»).
+
+**E2 — центральная ошибка Грока: τ ≤ 1.** Опровергнуто ниже, §2.
+
+**E3 — «local/global mismatches, count 8» — неверный ярлык.** Никакого расхождения локального и глобального нет. Грок вычислял J-класс как `I_rules ∩ R_rules`, но условие J-эквивариантности — **скрученное**:
+\[
+f(a,b,c)=1-f(1-c,\,1-b,\,1-a),
+\]
+а не пересечение двух отдельных условий. С правильным предикатом: |J-класс| = **16**, и локальное/глобальное совпадают **для всех 256 правил при n=5,6,7 — ноль расхождений**. Найденные Гроком 8 правил {29,57,71,99,156,184,198,226} — это в точности J-класс минус I-класс минус R-класс. Его собственная проза («составная симметрия не обязана распадаться») верна; ошибочна только диагностика.
+
+**E4 — Жпт теряет лучшую находку Грока.** В сводке Жпт таблица останавливается на «обе симметрии одновременно — 8» и не упоминает 8 чисто-J-правил, которые Грок сам нашёл. Сводка слабее оригинала.
+
+**E5 — диагностический предикат рекурсии** инвертирован (`i==center` вместо `i!=center`) — это Жпт поймал верно, подтверждаю.
+
+---
+
+## 1. Независимый пересчёт (всё PASS)
+
+| Утверждение | Пересчёт |
+|---|---|
+| R,I коммутируют; J²=id; группа Клейна | ✓ |
+| J-неподвижные: 2^{n/2} при чётном n, 0 при нечётном | ✓ n≤10 |
+| Рекурсия: длины 2^{k+1}−1, B=±1, d_J=1, только центр | ✓ до k=6 (n=127) |
+| Все четыре заявленных слова | ✓ |
+| 666 = 1010011010, J-fixed, профиль (1,1,1,2), пары (1,4,4,1) | ✓ |
+| J(000101)=010111, J(001001)=011011 | ✓ |
+| I-эквивариантных 16, R-симметричных 64, пересечение 8 | ✓ |
+| Разбиение 64 + 8 + 8 + 176 = 256 | ✓ |
+| Правило 90: F∘I = F; I-инвариантных правил 16, включая 0,90,255 | ✓ |
+| Судьба зеркальных пар n=6/8/10: 22/0/6, 93/8/19, 386/50/60 | ✓ точно |
+| Волокно ((1,1,2),(1,1,2)): 24 = 16+8, антипалиндромов 4+2 | ✓ |
+| Нечётные кольца: 0 слияний при n=5,7,9 | ✓ теорема |
+| Граф 13 вершин: спектр, доли 7/6, порт в большей | ✓ до 3 знаков |
+| d_J рекурсии: {1,3}, n=1 и n=7 остаются 1 | ✓ 40 шагов |
+| Общий узел двух C6 → 11 вершин | ✓ |
+
+---
+
+## 2. Главное: временной остаток зеркальной пары **не ограничен**
+
+### Контрпример и семейство
+
+Исчерпывающий перебор всех зеркальных пар под большинством, парное чтение:
+
+| n | max τ | ⌊n/4⌋−1 |
+|---:|---:|---:|
+| 6 | 0 | 0 |
+| 8, 10 | 1 | 1 |
+| **12, 14** | **2** | 2 |
+| **16, 18** | **3** | 3 |
+| **20** | **4** | 4 |
+
+Конструктивное продолжение (вставка `0101` в буфер): n=24 → τ=5, n=28 → 6, n=32 → 7, n=36 → 8. Формула **max τ = ⌊n/4⌋ − 1** проверена исчерпывающе до n=20 и конструктивно до n=36.
+
+Минимальный контрпример, n=12: `001001101011`, J-образ `001010011011`. Пары совпадают на шагах 0 и 1, расходятся на шаге 2.
+
+### Механизм: чередующийся буфер как линия задержки
+
+Свидетель n=24 `110101010101100101010100`, τ=5:
+
+| t | B | стены | слово |
+|---:|---:|---:|---|
+| 0 | 0 | 20 | 110101010101100101010100 |
+| 1 | 0 | 16 | 111010101011100010101000 |
+| 2 | 0 | 12 | 111101010111100001010000 |
+| 3 | 0 | 8 | 111110101111100000100000 |
+| 4 | 0 | 4 | 111111011111100000000000 |
+| **5** | **2** | 2 | 111111111111100000000000 |
+
+Домен единиц и домен нулей растут **каждый ровно на одну клетку за такт**, съедая по одной паре `01` из чередующегося буфера. Баланс держится, пока буфер не исчерпан; тогда растёт только один домен и B скачет на ±2. **Задержка хранится в пространственном буфере и потребляется монотонно.**
+
+Это не «остаток на один шаг», а **регулируемый счётчик обратного отсчёта с задержкой Θ(n)**, целиком построенный на зеркально-комплементарной паре.
+
+### Профильное чтение — тоже артефакт
+
+«maj prof: temporal 0» верно только при n=8. Исчерпывающе n=12: `{0: 1814, 1: 48, ∞: 154}`. Для семейства τ_profile = τ_pair − 1 (n=24 → 4, n=28 → 5). Оба чтения дают неограниченный остаток.
+
+---
+
+## 3. Теорема сведения: вся зеркальная классификация — один скаляр
+
+**Теорема.** Для циклического двоичного слова
+\[
+N_{11}-N_{00}=2m-n=B(w),\qquad \mathrm{pair}(Jw)=(N_{11},N_{01},N_{10},N_{00}).
+\]
+*Доказательство:* N₀₁=N₁₀ на кольце; N₁₁+N₁₀=m, N₀₀+N₀₁=n−m; вычитание даёт 2m−n. J меняет N₀₀↔N₁₁ и **фиксирует** N₀₁,N₁₀. ∎ (проверено для всех слов n≤12)
+
+**Следствия.**
+- Парное чтение J-слепо **⟺ слово сбалансировано**. Значит
+\[
+\tau_{\rm pair}(w,Jw)=\min\{k:B(F^kw)\neq0\}.
+\]
+- profile(Jw) = gaps(w), поэтому τ_profile = min{k: profile(F^k w) ≠ gaps(F^k w)}.
+
+Таблицы Грока — это таблицы **времени до нарушения баланса большинством**. Вся «классификация зеркал» сводится к одному скалярному наблюдаемому. Это сильное упрощение и оно точное.
+
+**Структура большинства (проверено для всех слов n=3..12):** F переворачивает ровно все одиночные прогоны, и
+\[
+B'=B+2(s_0-s_1),
+\]
+где s_b — число одиночных прогонов бита b. Баланс сохраняется ⟺ одиночных нулевых и единичных прогонов поровну. Линия задержки §2 — это конфигурация, где это равенство держится Θ(n) шагов, а потом ломается.
+
+---
+
+## 4. Правильная классификация симметрий 256 правил
+
+| Класс | Мощность | Список/замечание |
+|---|---:|---|
+| R-симметричные (f(a,b,c)=f(c,b,a)) | 64 | |
+| I-эквивариантные (f(ā,b̄,c̄)=1−f) | 16 | |
+| **J-эквивариантные (f(c̄,b̄,ā)=1−f)** | **16** | 23,29,51,57,71,77,99,105,150,156,178,184,198,204,226,232 |
+| Все три сразу = C(G) | 8 | 23,51,77,105,150,178,204,232 |
+| Только J | 8 | 29,57,71,99,156,184,198,226 |
+| Только I (без R) | 8 | |
+| Никакой | 176 | 64+8+8+176=256 ✓ |
+
+Три централизатора попарно пересекаются **в одном и том же** 8-элементном C(G), поскольку J=IR. объединение = 80.
+
+**Отдельно:** I-**инвариантных** правил (I в ядре, f(ā,b̄,c̄)=f) тоже 16, включая 0, 90, 255, и это множество **не пересекается** с I-эквивариантными. Грок использует оба свойства для правила 90 и не путает их — но в карточке их надо развести явно, иначе читатель сольёт «сохраняет дополнение» и «стирает дополнение».
+
+⚠ Не смешивать с классическими **88 классами эквивалентности** ECA под действием группы Клейна на таблицы правил [[28]][[29]]: там речь об орбитах, здесь — о централизаторах (f∘g = g∘f). Это разные вопросы с разными ответами.
+
+---
+
+## 5. Ещё пять теорем
+
+**T1. Fix(J) строго F-инвариантно** для любого J-эквивариантного F: w=Jw ⇒ Fw = F(Jw) = J(Fw). Проверено для всех J-неподвижных слов n=6,8; 666 остаётся антипалиндромом **200 шагов** и достигает `0000011111`. Наблюдение Грока на 8 шагах — теорема навсегда.
+
+**T2. Нечётное кольцо: J действует свободно.** Нет неподвижных точек ⇒ 2^{n−1} свободных орбит, зеркальные ветви **никогда не сливаются**, и фактор-динамика определена. Зеркальная метка — сохраняющийся Z₂-заряд, который закон стереть не может. Доказательство Грока верно; я добавляю свободность действия и корректность фактора. При чётном n слияние требует попадания в Fix(J), плотность которого 2^{−n/2}.
+
+**T3. Расстояние до антипалиндрома = d_J/2.** Пары (i, n−1−i) независимы; каждая «плохая» пара чинится одним переворотом. Для `00101101`: d_J=4 ⇒ расстояние 2 ✓ (совпадает с ближайшими `00001111`, `00101011`, `01001101`, `01101001`).
+
+**T4. Ковариантность детектора — обязательна.** pair(Jw) = σ(pair(w)), σ = перестановка N₀₀↔N₁₁. Для свидетеля: (2,2,2,0) против (0,2,2,2) — **не равны**. Поэтому «один и тот же опыт, записанный дважды» верно только если **преобразовать и прибор**. Это ровно требование U007: обращать надо носитель **вместе с аппаратом**. Формулировку Грока надо сузить: динамика — одна орбита с точностью до J; запись — σ-образ, а не копия.
+
+**T5. Стены — функция Ляпунова.** walls(Fw) ≤ walls(w) для всех слов n=3..12 (8184 проверки). Мажоритарное правило — пороговое, сходится к неподвижной точке или 2-циклу (Goles–Olivos [[13]]). **Практическое следствие:** «∞ в горизонте» можно превратить в **доказанную** калибровку — достаточно детектировать цикл и проверить B на нём. Оговорка Жпт «конечный горизонт не доказывает вечность» верна в общем случае, но для большинства снимается дешёвым сертификатом.
+
+---
+
+## 6. Что такое эта линия задержки — и чем она не является
+
+Во время скрытой фазы стены падают **20→16→12→8→4**, строго монотонно. Это **настоящая внутренняя стрела**: наблюдаемое убывает вдоль траектории без всякого импорта мер или внешних законов путей. В отличие от ln(3/2) из более раннего раунда, здесь асимметрия не задана руками — она порождена динамикой.
+
+Но три ограничения остаются жёсткими:
+
+1. **Это счётчик, а не часы.** Задержка задана начальной подготовкой (длиной буфера), а не законом; событие одноразовое, не периодическое. Никакого тиканья.
+2. **Такт по-прежнему внешний.** k\* безразмерен; размерный вход импортирован (лемма о размерной однородности прежних раундов).
+3. **Нарушение баланса — это отказ сохранения плотности.** Мажоритарное правило не решает задачу классификации плотности; невозможность совершенного двухсостоятельного классификатора — теорема Land–Belew [[1]]. Наш скачок B — конкретный механизм этого отказа, а не новая физика.
+
+Итог для R151: линия задержки — **конструктивный ответ на вопрос «может ли скрытая организация проявиться сколь угодно поздно»** (да, Θ(n)), и одновременно **образец внутренней стрелы без термодинамики**. Она не закрывает U006 и не меняет статус «узла фильтров».
+
+---
+
+## 7. Граф 13 вершин — подтверждён
+
+Два C6 + порт: 14 рёбер, сумма собственных значений лапласиана = 28 ✓. Спектр совпадает с гроковым до трёх знаков:
+`0, 0.10878, 0.78568, 1, 1, 1.295376, 2, 3, 3, 3.317431, 3.539189, 4.278414, 4.675131`.
+Двудольный, доли **7 и 6**, порт в большей ✓. Кратности: λ=1 дважды, λ=3 дважды._adjacency-спектр симметричен относительно нуля ✓; безнаковый лапласиан Q=D+A изоспектрален L ✓ — именно поэтому «знаки собственных значений» относятся к adjacency, а не к L. Общий узел дал бы 11 вершин ✓. Вывод Грока «арифметика 13 не есть оператор R149» подтверждаю.
+
+---
+
+## 8. Гейты
+
+1. **Снять утверждение τ ∈ {0,1,∞}** и «temporal 0 для профиля». Записать: max τ = ⌊n/4⌋−1 (проверено n≤20, конструктивно до 36); приложить свидетеля n=12 и семейство.
+2. Заменить локальный J-предикат на скрученный; J-класс = 16; убрать ярлык «local/global mismatch».
+3. Внести теорему сведения N₁₁−N₀₀ = B(w) — она делает всю зеркальную классификацию одномерной.
+4. Восстановить строку (2,2,2,2)/(3,1,1,3) как **τ=1 temporal witness** (мой отзыв E2).
+5. «Один опыт дважды» → «σ-образ записи»; привязать к U007.
+6. Заменить «∞ в горизонте» на сертификат цикл-детекцией.
+7. Линию задержки зарегистрировать отдельным блоком: **внутренняя стрела без метрики**, одноразовый счётчик, Θ(n) задержка. Статусы U не менять.
+
+---
+
+## 9. Литература
+
+- M. Land, R.K. Belew, «No perfect two-state cellular automata for density classification exists», *PRL* **74**(25) (1995) 5148 [[1]] — контекст скачка баланса.
+- E. Goles, J. Olivos, «Periodic behaviour of generalized threshold functions», *Discrete Math.* **30** (1980) 187–189 [[13]] — пороговые сети, период ≤2, функционал Ляпунова.
+- N.A. Fatès, «An experimental study of robustness to asynchronism for elementary cellular automata» — ECA 232 как majority vote [[19]].
+- Классификация 256 ECA в 88 классов под отражением и дополнением [[28]][[29]] — **орбиты**, не централизаторы; не смешивать.
+- E.F. Moore (1956); Myhill–Nerode — адрес τ и классов различимости (прежние раунды).
+
+**Одной строкой.** Алгебра и числа Грока верны, но его центральный вывод — «зеркало даёт остаток максимум на один шаг» — опровергнут: существует семейство зеркально-комплементарных пар с задержкой ⌊n/4⌋−1, растущей линейно, с монотонно убывающим внутренним наблюдаемым; это счётчик обратного отсчёта с настоящей стрелой, но не часы, и U006 остаётся открытым.
+
+Что это добавляет: от зеркальной симметрии к внутреннему счётчику эволюции
+Я вижу здесь результат существенно сильнее первоначального исследования палиндромов.
+Получена конечная локальная динамическая система, в которой скрытое различие двух симметричных состояний может оставаться ненаблюдаемым линейно долгое время, хотя сама система всё это время необратимо расходует внутренний структурный ресурс.
+Причём здесь можно сделать следующий шаг: не просто показать отдельные примеры с задержкой, а сформулировать точную теорему о максимальной задержке.
+Это даёт нам три самостоятельных объекта:
+	1.	Симметрийный сектор, в котором две разные микроконфигурации неразличимы.
+
+
+	2.	Внутреннюю переменную прогресса, которая монотонно изменяется.
+
+
+	3.	Событие выхода из неразличимого состояния, после которого возникает наблюдаемый знак различия.
+
+
+Но принципиально важно: это пока не возникновение физического времени. Это конструктивная модель внутренней стрелы и задержанного раскрытия информации.
+1. Самая важная редукция: всё сводится к двум переменным
+Пусть \(w\) — двоичное кольцо длины \(n\), а динамика задаётся большинством:
+\[ F(w)_i=\operatorname{maj}(w_{i-1},w_i,w_{i+1}). \]
+Зеркально-комплементарное преобразование:
+\[ J(w)_i=1-w_{n-1-i}. \]
+Для правила 232:
+\[ FJ=JF. \]
+Введём число стен — переходов между соседними битами:
+\[ W(w)=N_{01}+N_{10}. \]
+И баланс:
+\[ B(w)=2\sum_iw_i-n. \]
+Здесь возникает очень интересное точное тождество:
+\[ \boxed{N_{11}-N_{00}=B(w).} \]
+Поскольку на кольце \(N_{01}=N_{10}\), весь парный регистр можно восстановить по двум числам \(W,B\):
+\[ \boxed{ Q(w)= \left( \frac{n-W-B}{2}, \frac W2, \frac W2, \frac{n-W+B}{2} \right). } \]
+Это не приближение и не статистическая корреляция. Это точное представление четырёх компонент парного регистра через два скаляра.
+Теперь действие зеркала:
+\[ \boxed{ J:(W,B)\longmapsto(W,-B). } \]
+Получается очень чистое разделение:
+	•	\(W\) — чётная относительно зеркала переменная;
+
+
+	•	\(B\) — нечётная относительно зеркала переменная.
+
+
+Следовательно,
+\[ Q(w)=Q(Jw) \quad\Longleftrightarrow\quad B(w)=0. \]
+И главный результат получает более точную интерпретацию:
+\[ \boxed{ \tau(w,Jw)= \min\{k\geq0:B(F^kw)\neq0\}. } \]
+Мы фактически измеряем время до возникновения ненулевого зеркально-нечётного параметра порядка.
+Это существенно упрощает всю задачу. Нам больше не нужно независимо анализировать четыре компоненты парного регистра, если исследуется именно зеркальная различимость.
+2. Новая теорема: задержка ограничена сверху и этот предел достигается
+В предыдущих материалах было установлено:
+\[ \tau_{\max}(n)=\left\lfloor\frac n4\right\rfloor-1 \]
+на небольших кольцах экспериментально, а затем построено семейство до \(n=36\).
+Я дополнительно разобрал структуру оператора 232. Она позволяет получить доказательство верхней границы, а не только продолжать перебор.
+2.1. Структура стен
+Обозначим стену между соседними клетками:
+\[ e_i=w_i\oplus w_{i+1}. \]
+Клетка переворачивается только тогда, когда обе соседние стены присутствуют:
+\[ w'_i=w_i\oplus(e_{i-1}e_i). \]
+Поэтому для стен после одного шага получаем:
+\[ e'_i=e_i\oplus e_{i-1}e_i\oplus e_ie_{i+1}. \]
+Или, эквивалентно,
+\[ \boxed{ e'_i=e_i\,[e_{i-1}=e_{i+1}]. } \]
+Отсюда следует важное свойство:
+Новая стена никогда не возникает там, где старой стены не было.
+Каждая группа из последовательных единичных стен длины \(L\geq2\) теряет по одной стене с каждого конца. Группа длины 1 сохраняется.
+Таким образом, если \(c\) — число групп последовательных стен длины не менее двух, то
+\[ \boxed{W(Fw)=W(w)-2c.} \]
+Это уже точный дискретный функционал Ляпунова для правила большинства.
+2.2. Почему сохранение баланса требует потери как минимум четырёх стен
+Пусть \(s_0,s_1\) — числа одиночных пробегов нулей и единиц.
+Для правила 232:
+\[ B(Fw)=B(w)+2(s_0-s_1). \]
+Рассмотрим теперь последовательные группы единичных стен \(e_i=1\).
+Группа из \(L\) стен соответствует чередующемуся участку из \(L+1\) клеток. Внутри него имеется \(L-1\)одиночных клеток, цвета которых чередуются.
+Поэтому:
+	•	при нечётном \(L\) количество одиночных нулей и единиц одинаково;
+
+
+	•	при чётном \(L\) возникает избыток одного из цветов на единицу.
+
+
+Следовательно, величина \(s_0-s_1\) является суммой вкладов \(\pm1\) от групп стен чётной длины.
+Если
+\[ B(w)=B(Fw)=0, \]
+сумма этих вкладов равна нулю.
+Тогда есть два случая.
+Случай A. Групп чётной длины нет.
+Все группы стен имеют нечётную длину. Динамика сокращает их на две стены, сохраняя нечётность. Рано или поздно остаются только одиночные стены, после чего конфигурация становится неподвижной. Баланс больше не нарушается.
+Это вечная неразличимость:
+\[ \tau=\infty. \]
+Случай B. Конфигурация впоследствии покинет нулевой баланс.
+Тогда чётные группы стен должны существовать. Поскольку их вклады обязаны взаимно компенсироваться, таких групп как минимум две.
+Значит,
+\[ c\geq2 \]
+и каждый переход, который сохраняет нулевой баланс на конечной траектории, уменьшает число стен минимум на четыре:
+\[ \boxed{ B_t=B_{t+1}=0,\quad \tau<\infty \quad\Longrightarrow\quad W_t-W_{t+1}\geq4. } \]
+2.3. Верхняя граница
+Для конечной задержки начальная конфигурация не может иметь \(W=n\): это полностью чередующееся слово, которое под большинством переходит в дополнение самого себя и сохраняет баланс бесконечно.
+Не может она иметь и \(W=n-2\). В этом случае имеются только две отсутствующие стены; при нулевом балансе они соответствуют противоположным одинаковым связям \(00\) и \(11\), а оставшиеся группы стен имеют нечётную длину. Их сокращение не выводит систему из нулевого баланса.
+Таким образом, для конечной задержки:
+\[ W_0\leq n-4. \]
+В момент перед выходом из нулевого баланса должно оставаться не менее четырёх стен: конфигурация с двумя стенами при нулевом балансе состоит из одного блока нулей и одного блока единиц одинаковой длины, и большинство её не меняет.
+При задержке \(\tau\) имеется \(\tau-1\) переходов с сохранением нулевого баланса. На каждом из них теряется минимум четыре стены.
+Поэтому:
+\[ W_0\geq4(\tau-1)+4=4\tau. \]
+Совмещая обе оценки:
+\[ 4\tau\leq n-4. \]
+Получаем:
+\[ \boxed{ \tau\leq\left\lfloor\frac n4\right\rfloor-1. } \]
+Это доказанная верхняя граница для конечного времени различимости парным регистром на чётном кольце.
+2.4. Конструкция, достигающая границы
+Теперь самое интересное: граница не просто формальна.
+Возьмём семейство
+\[ \boxed{ w_q=11\,0(10)^q\,11\,00(10)^q\,0. } \]
+Длина:
+\[ n=4q+8. \]
+Начальный баланс равен нулю.
+Для этого семейства можно записать состояние через точную формулу после каждого шага. При \(0\leq t<q\):
+\[ w_{q,t}= 1^{t+2}0(10)^{q-t} 1^{t+2}0^{t+2} (10)^{q-t-1}10^{t+2}. \]
+Здесь последняя запись \(10^{t+2}\) обозначает конкатенацию единицы с блоком нулей длины \(t+2\).
+После \(q\) шагов:
+\[ w_{q,q}=1^{q+2}0\,1^{q+2}0^{2q+3}. \]
+А следующим шагом:
+\[ F(w_{q,q})=1^{2q+5}0^{2q+3}. \]
+То есть:
+\[ B(F^tw_q)=0,\qquad 0\leq t\leq q, \]
+но
+\[ B(F^{q+1}w_q)=2. \]
+Следовательно,
+\[ \tau(w_q,Jw_q)=q+1. \]
+Поскольку \(n=4q+8\),
+\[ \boxed{ \tau=\frac n4-1. } \]
+Для длин \(n=4q+10\) аналогичное семейство получается добавлением 01 к \(w_q\). Оно также достигает общей границы.
+Итак, для чётных колец \(n\geq6\):
+Точный результат
+\[ \boxed{ \tau_{\max}(n)=\left\lfloor\frac n4\right\rfloor-1. } \]
+Для нечётных колец парное чтение различает зеркальные состояния сразу, поскольку нулевой баланс невозможен.
+Это принципиальный переход от наблюдения «мы нашли задержку, растущую с размером» к теореме: известна точная максимальная задержка для данного закона и данного прибора.
+3. Самая интересная физическая интерпретация: Ising-модель
+Здесь обнаруживается не просто математическая аналогия. Переменные \(W\) и \(B\) имеют непосредственную физическую интерпретацию.
+Переходим от битов к спинам:
+\[ s_i=2w_i-1,\qquad s_i\in\{-1,+1\}. \]
+Тогда баланс превращается в намагниченность:
+\[ M=\sum_i s_i=B(w). \]
+Рассмотрим одномерную ферромагнитную цепочку Изинга:
+\[ H=-J_{\mathrm{ex}}\sum_i s_i s_{i+1}, \qquad J_{\mathrm{ex}}>0. \]
+Каждая доменная стенка увеличивает энергию на \(2J_{\mathrm{ex}}\). Поэтому:
+\[ \boxed{H=-J_{\mathrm{ex}}n+2J_{\mathrm{ex}}W.} \]
+Получается соответствие:
+Математика автомата	Физика Изинга
+\(B\)	Полная намагниченность
+\(W\)	Число доменных стенок
+\(J\)	Отражение с инверсией спинов
+Rule 232	Синхронная мажоритарная релаксация
+Уменьшение \(W\)	Уменьшение энергии
+Выход \(B=0\)	Возникновение ненулевой намагниченности
+И вот что особенно интересно:
+В течение всей скрытой фазы система уменьшает энергию, хотя зеркально-нечётный параметр порядка остаётся строго нулевым.
+Для семейства \(w_q\):
+\[ W_t=4(q+1-t),\qquad 0\leq t\leq q, \]
+а
+\[ B_t=0. \]
+На следующем шаге:
+\[ W_{q+1}=2,\qquad B_{q+1}=2, \]
+тогда как у зеркальной ветви:
+\[ B_{q+1}=-2. \]
+Это даёт нам вполне конкретную физическую конструкцию:
+Два канала одной системы
+Чётный канал — энергия
+Убывает
+20 → 16 → 12 → 8 → 4 → 2
+Общий для двух зеркальных ветвей
+
+Нечётный канал — намагниченность
+Сначала скрыт
+0 → 0 → 0 → 0 → 0 → ±2
+Знак появляется только после расходования буфера
+Для \(n=24\) это не метафора, а непосредственно вычисляемые величины парного регистра:
+\(t\)	\(Q(w_t)\)	\(B\)	\(W\)
+0	(2, 10, 10, 2)	0	20
+1	(4, 8, 8, 4)	0	16
+2	(6, 6, 6, 6)	0	12
+3	(8, 4, 4, 8)	0	8
+4	(10, 2, 2, 10)	0	4
+5	(10, 1, 1, 12)	+2	2
+Зеркальная ветвь на последней строке имеет \((12,1,1,10)\).
+Таким образом, прибор видит движение системы, но не видит знак зеркального различия до определённого события.
+Это, на мой взгляд, наиболее ценное физическое содержание всей работы.
+4. Связь с известной физикой: что уже известно, а что наше
+Здесь нельзя заявлять открытие нового механизма доменной релаксации.
+Есть три важных литературных направления.
+Первое — динамика Изинга.
+Классическая работа Glauber 1963 года рассматривает временную динамику спинов одномерной цепочки с вероятностными переходами, зависящими от соседей. Доменная структура и её релаксация — естественный объект такой теории. 
+
+scienceopen.com+1
+
+Наш Rule 232 — не стандартная стохастическая динамика Glauber. Это синхронное детерминированное обновление по большинству. Поэтому перенос физических выводов требует отдельного анализа.
+Второе — сети пороговых функций.
+Goles и Olivos доказали, что для рассматриваемого класса симметричных пороговых сетей итерации приводят к неподвижной точке либо циклу длины два. 
+
+sciencedirect.com+1
+
+Для нашего конкретного правила получается ещё более сильная картина. Из формулы обновления стен:
+	•	если соседних стен нет, конфигурация неподвижна;
+
+
+	•	если все стены присутствуют, возникает чередующийся двухцикл;
+
+
+	•	во всех остальных случаях число стен строго уменьшается до наступления неподвижного состояния.
+
+
+Это даёт точное описание предельной динамики данного кольца.
+Третье — классификация плотности.
+Land и Belew доказали невозможность идеальной классификации плотности одним двухсостоянийным клеточным автоматом в общем случае. 
+
+APS Journals+1
+
+Fuks затем показал, что комбинация правил 184 и 232 может решить задачу классификации плотности. 
+
+APS Journals+1
+
+Это интересно и для исправленной классификации симметрий: правило 184 принадлежит J-эквивариантному классу из 16 правил, хотя не входит в общий класс I- и R-эквивариантных правил.
+Получаем возможность исследовать не только большинство, но и транспортный закон с той же составной симметрией.
+Однако задача плотности, наша задержка и физическая релаксация — три разных задачи. Их объединение пока не доказано.
+
+5. Что это добавляет к нашей концепции времени
+Здесь я бы провёл три разграничения.
+А. Появляется внутренняя координата прогресса
+Для конкретного семейства существует величина:
+\[ \ell_t=\frac{W_0-W_t}{4}. \]
+До терминального события:
+\[ \ell_{t+1}=\ell_t+1. \]
+Она измеряет, сколько структурного ресурса уже израсходовано.
+Это не просто внешняя нумерация шагов. Значение \(\ell\) можно восстановить из конфигурации, а следовательно, система несёт в себе информацию о пройденной стадии процесса.
+Важное уточнение: мы получаем внутренний порядковый счётчик, а не независимую размерную временную координату.
+Б. Появляется механизм различения «ещё не» и «уже»
+Можно определить три наблюдаемых состояния:
+\[ \begin{aligned} \text{NOT YET}:&\quad B=0,\quad W>4,\\ \text{TRIGGER}:&\quad B\neq0,\\ \text{AFTER}:&\quad B\neq0,\quad W=2. \end{aligned} \]
+Для нашего семейства:
+	•	система ещё не раскрыла зеркальное различие;
+
+
+	•	структурный резервуар продолжает истощаться;
+
+
+	•	появляется ненулевой знак;
+
+
+	•	система приходит в устойчивую конфигурацию.
+
+
+Это очень близко к Вашему требованию, чтобы различие «ещё не / сейчас / уже было» существовало внутри мира, а не только во внешнем описании.
+Но есть принципиальное ограничение: сам автомат пока не использует результат измерения как управляющий сигнал для изменения закона. Мы можем наблюдать фазу, но не доказали, что она меняет последующее правило перехода.
+Для этого потребуется второй связанный процесс или управляющий слой.
+В. Это не формирующая память
+Здесь я особенно осторожен.
+Закон остаётся постоянным:
+\[ w_{t+1}=F(w_t). \]
+Не возникает последовательности изменяющихся законов:
+\[ K_0\longrightarrow K_1\longrightarrow K_2. \]
+Информация о предыдущих стадиях хранится в конфигурации и влияет на дальнейшую эволюцию, но сама функция перехода не изменяется.
+Поэтому по Вашему критерию FP-1 это пример структурной памяти состояния, но пока не формирования памяти через изменение переходного ядра. 
+Это важное отрицательное заключение. Оно не позволяет случайно объявить всякий внутренний счётчик возникновением времени.
+
+6. Что ещё особенно важно: задержка зависит от прибора
+В этой работе мы фактически получили экспериментальное подтверждение того, что время различимости не является исключительно свойством микродинамики.
+Оно зависит от тройки:
+\[ \boxed{(F,J,R_{\mathrm{obs}}).} \]
+Для одной и той же пары \(w,Jw\):
+Прибор	Что происходит
+Парный регистр \(Q\)	Задержка \(q+1\)
+Профиль единиц	Задержка \(q\) на построенном семействе
+Упорядоченная пара профилей	Аналогичная задержка \(q\)
+Неупорядоченное множество профилей	Вечная неразличимость
+Последняя строка следует из теоремы калибровки:
+\[ FJ=JF,\qquad R(Jw)=R(w) \]
+влекут
+\[ R(F^kJw)=R(F^kw) \]
+для любого \(k\).
+Это чрезвычайно полезно для нашего исследования наблюдаемых величин.
+Одно и то же микросостояние может содержать структурную информацию, которая навсегда недоступна одному прибору и раскрывается другому через конечную задержку.
+Здесь же находится аккуратный мост к U007: при преобразовании носителя необходимо учитывать преобразование самого прибора.
+Есть и отдельный результат для R149/R130:
+\[ D(Jw)=D_{\mathrm{gap}}(w). \]
+Оператор \(D\) читает активные пробеги, а сопряжённый \(D\circ J\) — неактивные зазоры. Это дополнительный способ построения взаимодополняющих наблюдаемых, хотя перенос значений активационной пробы на удаление таким образом не допускается.
+
+7. Что пока разрушает физическую интерпретацию
+Есть три ограничения, которые я бы не стал смягчать.
+1. Точная начальная балансировка.
+В построенном семействе:
+\[ B(w_0)=0. \]
+Переворот одного бита немедленно даёт:
+\[ B(w_0')=\pm2. \]
+Следовательно, парный регистр различает зеркальные ветви с самого начала:
+\[ \tau=0. \]
+Это означает, что линейная задержка чувствительна к нарушениям начального баланса.
+Нужно выяснить, существует ли механизм физической защиты баланса или задержка остаётся тонко подготовленным эффектом.
+2. Синхронизация.
+Все результаты получены для одновременного обновления клеток. При последовательных случайных обновлениях картина может измениться.
+Это непосредственно ведёт к сравнению с нулевой температурой в кинетической модели Изинга.
+3. Отсутствие размерной калибровки.
+У нас есть:
+\[ \tau\sim n/4, \]
+но нет:
+\[ t_{\mathrm{phys}}=\tau\,\Delta t \]
+с независимо выведенным \(\Delta t\).
+Ни энергия стенки, ни размер кольца, ни скорость обновления пока не привязаны к конкретному физическому носителю.
+Поэтому это математическая модель физического типа, а не экспериментальное подтверждение новой физики.
+
+8. Что я предлагаю добавить в новое физическое исследование
+Я бы сохранил это как самостоятельный модуль, не превращая его в предысторию R151 и не меняя статусы существующих вопросов.
+J–MAJORITY–DELAY
+Предлагаемое название самостоятельного исследования
+Объект: синхронная динамика большинства на конечном кольце.
+Главная теорема:
+\[ \tau_{\max}(n)=\lfloor n/4\rfloor-1. \]
+Основные переменные: зеркальная симметрия \(J\), баланс \(B\), число стен \(W\), наблюдаемый регистр \(Q\).
+Физический аналог: одномерная ферромагнитная цепочка с доменными стенками.
+Статус: математическая модель; физическая реализация не установлена.
+
+Содержимое модуля
+	1.	Формальное определение пространства состояний и закона.
+
+
+	2.	Доказательство симметрийной и балансовой теорем.
+
+
+	3.	Доказательство монотонности числа стен.
+
+
+	4.	Доказательство точной верхней границы задержки.
+
+
+	5.	Конструктивное семейство, достигающее границы.
+
+
+	6.	Независимый исполняемый тест всех формул.
+
+
+	7.	Сравнение синхронной и асинхронной релаксации.
+
+
+	8.	Физическая калибровка и устойчивость к возмущениям.
+
+
+Я бы поставил четыре следующих эксперимента в таком порядке.
+Эксперимент	На какой вопрос отвечает
+Возмущение начального баланса	Насколько задержка устойчива к шуму?
+Асинхронное большинство	Является ли эффект следствием синхронизации?
+Тепловые флуктуации	Может ли сохраняться задержка при конечной температуре?
+Связь с дополнительным управляющим слоем	Может ли внутренний счётчик изменять последующее действие системы?
+Последний эксперимент особенно важен. Он позволит перейти от внутренней стрелы к системе, в которой достигнутая стадия действительно участвует в выборе следующего перехода.
+
+9. Мой окончательный вывод
+Я считаю, что работа добавляет не один, а три новых результата.
+Первый — математический. Мы получили точную границу времени наблюдаемости зеркальной пары и конструкцию, которая достигает её для любого достаточно большого чётного кольца. Это уже законченный результат для правила 232.
+Второй — физико-модельный. Выявлена связь задержки с истощением доменных стенок. Задержка определяется конечным пространственным ресурсом, а её прогресс отражается в монотонно убывающей энергии.
+Третий — концептуальный. Мы получили конкретный пример, в котором динамика уже содержит внутреннюю направленность, а выбранное наблюдаемое различие ещё не проявилось. Причём внутренний прогресс доступен прибору, хотя зеркальный знак скрыт.
+Но есть ещё одна важная мысль.
+Мы пока исследовали, как долго система способна сохранять ненаблюдаемое различие. Следующий принципиальный вопрос — может ли сама система использовать накопленную историю этого различия, не обращаясь к внешнему счётчику времени.
+Именно здесь проходит граница между задержкой, внутренним счётчиком и тем, что Вы называете временем.
+Я бы не смешивал эти три вещи. Но теперь у нас есть конкретная математическая конструкция, на которой можно проверять переход от одной к другой.
+
+Исследуй. Что это нам добавит?

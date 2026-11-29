@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "package": "J_MAJORITY_DELAY_20261129",
+  "base_commit": "f5afe7aaaf12f8569cd6b99eaf16d5c8797cef87",
+  "base_pr": 225,
+  "base_branch": "research/compact-sol-spectrum-gr-20261128",
+  "work_branch": "research/j-majority-delay-20261129",
+  "date": "2026-11-29",
+  "scientific_acceptance": false,
+  "task": "Продолжить перенос J-majority-delay отдельным зависимым PR от актуального HEAD #225, расширив существующую R151 и сохранив различие исследовательских постановок.",
+  "before": "R151 уже существует и содержит орбиты 232/90/110, T11–T15 и ограничения регистрации. Самостоятельный пакет точной максимальной задержки J-пары в HEAD отсутствует.",
+  "intended_change": "Перенести доказательство общей границы, конструктивное достижение, воспроизводимые конечные проверки, контрпримеры и все содержательные мосты непосредственно в целевые R.",
+  "source_policy": "Оригиналы архивированы побайтово; splitlines/LF копии используются лишь для устойчивых строк. Атрибуция и хеши в SOURCES.md, полный учёт в SOURCE_MAP.md.",
+  "events": [
+    {
+      "id": "JMD-01",
+      "kind": "DOCUMENTED",
+      "source": "user-current-turn",
+      "decision": "Отдельная ветка и зависимый PR от актуального HEAD #225; не создавать вторую R151."
+    },
+    {
+      "id": "JMD-02",
+      "kind": "REPRODUCED",
+      "source": "analysis/J_MAJORITY_DELAY_20261129/CHECKS.json",
+      "decision": "Перебор ранее известных исходов — воспроизведение, не предварительно слепое подтверждающее исследование. Прогноз времени сохранён до исполнения, source уже содержит ожидаемые числа."
+    },
+    {
+      "id": "JMD-03",
+      "kind": "DERIVED_AND_CORRECTED",
+      "source": "analysis/J_MAJORITY_DELAY_20261129/THEOREMS.md",
+      "decision": "Разделены finite-max, n6, all-wall exception, стационарные слова, последний шаг потери2 и скрытые шаги потери4; снята необоснованная сохраняющаяся Z2-метка."
+    },
+    {
+      "id": "JMD-04",
+      "kind": "INTEGRATED",
+      "targets": [
+        "R151",
+        "R149",
+        "R130",
+        "R141",
+        "R140",
+        "R148",
+        "R132",
+        "R139",
+        "U005",
+        "U006",
+        "U007",
+        "U010"
+      ],
+      "decision": "Содержательные вставки в карточки и JSON, типизированные ссылки, сохранение прежних статусов."
+    }
+  ],
+  "quantity_roles": {
+    "F232,J,Q": "INPUT_ASSIGNED — заданная модель и прибор",
+    "w_q,w_q01": "INPUT_DERIVED — конструктивная подготовка",
+    "n6..20": "SCAN_AXIS — область конечного воспроизведения, не область доказательства",
+    "tau_max": "PREDICTED_OUTPUT_FROM_PROOF_AND_REGRESSION_REFERENCE",
+    "histograms": "COMPUTED_OUTPUT",
+    "J_ex,delta_t": "OPEN — независимая физическая калибровка отсутствует",
+    "g_k": "NEGATIVE_CONTROL — удлинение другого семейства не даёт проверенного роста задержки"
+  },
+  "target_cards": {
+    "R151": "analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md",
+    "R149": "analysis/NOW_RESULTS_SYNTHESIS_20261106/R149.md",
+    "R130": "analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md",
+    "R141": "analysis/NOW_RESULTS_SYNTHESIS_20261106/R141.md",
+    "R140": "analysis/NOW_RESULTS_SYNTHESIS_20261106/R140.md",
+    "R148": "analysis/NOW_RESULTS_SYNTHESIS_20261106/R148.md",
+    "R132": "analysis/NOW_RESULTS_SYNTHESIS_20261106/R132.md",
+    "R139": "analysis/NOW_RESULTS_SYNTHESIS_20261106/R139.md"
+  },
+  "new_result_ids": [],
+  "preserved_record_counts": {
+    "results": 151,
+    "constructs": 42,
+    "open_links": 10
+  },
+  "physical_followup": "Асинхронность, конечная температура и связанный управляющий слой сохранены как открытые направления, не исполнены и не приняты молча."
+}
