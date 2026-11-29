@@ -35,6 +35,8 @@
 <!-- generated:review-card-question-u002 -->
 **Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#horizon); `operational_requirement`. Смена горизонта 1→2 обнаруживает зависимость от скрытого чередования. Для способности продолжения нужен собственный выход. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
 
+**Внешний разбор:** [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#t12); `operational_requirement`. Минимальный автомат классифицирует подготовку по будущим выходам. Для способности продолжать действие нужен заданный физический выход. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
+
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#record); `operational_requirement`. При совпадающих маргинальных состояниях возвращение корреляции даёт разные действия; при полном совпадении различение исчезает. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#tower); `operational_requirement`. При фиксированном парном чтении показана зависимость будущего от скрытого порядка пробегов. Перенос на способность продолжения требует собственного выходного теста. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
@@ -107,6 +109,8 @@
 
 **Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#history); `joint_model_requirement`. Стирание, подмена и холостой контроль при одинаковом остальном состоянии проверяют обратную роль записи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
+**Внешний разбор:** [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#t15); `joint_model_requirement`. Даже различимые ветви не предъявляют причинное действие регистрации: требуются контроль со стиранием и подменой следа. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
+
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `joint_model_requirement`. Смена внутренней записи условно задерживает локальный переход, а обрывы обратных связей гасят ритм; физическая реализация открыта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `joint_model_requirement`. Причинное действие записи на последующий переход проверяется стиранием и подменой при фиксированной остальной подготовке. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
@@ -170,6 +174,8 @@
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#limits); `joint_model_requirement`. Для переноса на физический порт нужны независимый словарь операторов и энергетическая шкала. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#next); `joint_model_requirement`. Нужны явные карты носителей, физический K/контакт и геометрический транспорт; структурные аналоги не закрывают происхождение геометрии. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
+**Внешний разбор:** [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#t14); `scope_boundary`. Для циклического возврата расстояние между концевыми состояниями нуль при двух выполненных переходах; длительность требует дополнительного счётчика и калибровки. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#review); `operational_requirement`. Голономия цикла зависит от того, что считается одной геометрией. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
@@ -243,6 +249,8 @@
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#reversal); `scope_boundary`. У T=IεR проверяется TFT⁻¹=F⁻¹; коммутирующее C′ и обращение носителя не реализуют обращение аппарата, среды и записи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `joint_model_requirement`. Для X требуется источник/резервуар, объём, энергия и динамика; C′-симметрия сама не является запретом C′-чётного источника. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
+
+**Внешний разбор:** [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#t15); `scope_boundary`. Четыре предобраза каждого образа правила 90 на шести узлах задают проверку информации для обращения. Возвращение всей установки с аппаратом остаётся отдельной задачей. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#arrow); `operational_requirement`. На трёх состояниях даны явные прямой и обратный ансамбли; для термодинамики нужен баланс аппарата и среды. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
@@ -371,6 +379,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#limits); `operational_requirement`. Ранг чтения зависит от заданного класса состояний, фазовой опоры и детекторов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability); `operational_requirement`. Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
+**Внешний разбор:** [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#t15); `joint_model_requirement`. Восстановимость подготовки требует указанного множества допустимых входов. Воспроизводство регистра следующим носителем требует собственного теста. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#tests); `scope_boundary`. Перенос спинора через слияние сам по себе не даёт функционального наследования. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
@@ -588,6 +598,11 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `joint_model_requirement` | Нужны явные карты носителей, физический K/контакт и геометрический транспорт; структурные аналоги не закрывают происхождение геометрии. |
 | [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `joint_model_requirement` | Для X требуется источник/резервуар, объём, энергия и динамика; C′-симметрия сама не является запретом C′-чётного источника. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него. |
+| [question:U002](../REGISTRY_LINKS/INDEX.md#question-u002) | [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `operational_requirement` | Минимальный автомат классифицирует подготовку по будущим выходам. Для способности продолжать действие нужен заданный физический выход. |
+| [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `joint_model_requirement` | Даже различимые ветви не предъявляют причинное действие регистрации: требуются контроль со стиранием и подменой следа. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `scope_boundary` | Для циклического возврата расстояние между концевыми состояниями нуль при двух выполненных переходах; длительность требует дополнительного счётчика и калибровки. |
+| [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `scope_boundary` | Четыре предобраза каждого образа правила 90 на шести узлах задают проверку информации для обращения. Возвращение всей установки с аппаратом остаётся отдельной задачей. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `joint_model_requirement` | Восстановимость подготовки требует указанного множества допустимых входов. Воспроизводство регистра следующим носителем требует собственного теста. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `operational_requirement` | Голономия цикла зависит от того, что считается одной геометрией. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `scope_boundary` | Перенос спинора через слияние сам по себе не даёт функционального наследования. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R149_QUINN_SEAM_TOMOGRAPHY_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md) | `scope_boundary` | След-3 определяет спектральный рост и скрученный определитель. Вывод причинной или метрической структуры остаётся открытым. |
