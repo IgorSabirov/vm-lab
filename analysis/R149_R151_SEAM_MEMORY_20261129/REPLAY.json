@@ -1,0 +1,281 @@
+{
+  "grok": [
+    {
+      "source_lines": [
+        2,
+        283
+      ],
+      "output_lines": [
+        284,
+        358
+      ],
+      "returncode": 0,
+      "exact_stdout": true,
+      "stdout_sha256": "58db73797c822cca8991e51e2b75cb658b378f8130f6f8461cce635cc5ace084",
+      "diagnostics": []
+    },
+    {
+      "source_lines": [
+        361,
+        612
+      ],
+      "output_lines": [
+        613,
+        679
+      ],
+      "returncode": 0,
+      "exact_stdout": true,
+      "stdout_sha256": "1884c0786be32b1b10089384060cb54189f9e8497b5969160eb91fc661586610",
+      "diagnostics": []
+    },
+    {
+      "source_lines": [
+        682,
+        770
+      ],
+      "output_lines": [
+        771,
+        805
+      ],
+      "returncode": 0,
+      "exact_stdout": true,
+      "stdout_sha256": "6742e476378a5a8ee307110e8f7e49eef8a4ce5cb569eb5d99f0dedc044b220a",
+      "diagnostics": []
+    }
+  ],
+  "quinn": [
+    {
+      "source_lines": [
+        1148,
+        1268
+      ],
+      "output_lines": [
+        1270,
+        1297
+      ],
+      "returncode": 0,
+      "exact_stdout": false,
+      "stdout_sha256": "8578e3efbbb753a48f0c381df8c259bfd1812687b9746efd43cb217627d48a9d",
+      "diagnostics": [
+        "closed eigenproduct PASS",
+        "path spectrum + det PASS",
+        "det(I+tK)=M_{2l}(t) PASS l=1..7",
+        "trace-norm closed+cut PASS",
+        "FAIL 4 2",
+        "FAIL 6 3",
+        "FAIL 8 4",
+        "FAIL 10 5",
+        "FAIL 12 6",
+        "FAIL 14 7",
+        "FAIL 16 8",
+        "FAIL 18 9",
+        "FAIL",
+        "min/max bounds PASS"
+      ],
+      "differences": [
+        {
+          "type": "delete",
+          "expected": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "obtained": []
+        }
+      ]
+    },
+    {
+      "source_lines": [
+        1301,
+        1462
+      ],
+      "output_lines": [
+        1464,
+        1464
+      ],
+      "returncode": 1,
+      "exact_stdout": false,
+      "stdout_sha256": "2ba681c045e2753b62393a20593227b601a7974c7e9e2ff06ee115201c6e0ea7",
+      "diagnostics": [
+        "distance identity PASS (signed F at boundary)",
+        "tomography PASS n=2..8",
+        "strict unimodal response PASS L=2..14"
+      ],
+      "differences": [
+        {
+          "type": "replace",
+          "expected": [
+            "execute error"
+          ],
+          "obtained": [
+            "=== DISTANCE IDENTITY with signed F, d=1..floor(n/2) ===",
+            "distance identity PASS (signed F at boundary)",
+            "n=6: D1,D2,D3 = [34, 26, 25] diffs [8, 1]",
+            "=== TOMOGRAPHY D(w)-D(w\\i)=D_other*F_{2a+2}F_{2b+2} ===",
+            "tomography PASS n=2..8",
+            "=== response monotone toward run center (strict) ===",
+            "strict unimodal response PASS L=2..14",
+            "L=7 responses: [377, 432, 440, 441, 440, 432, 377]",
+            "=== AVERAGING n=6, two defects, exact ===",
+            "ensemble sizes: all 15 d>=2 9"
+          ]
+        }
+      ],
+      "exception": "TypeError: unsupported operand type(s) for +: 'int' and 'MutableDenseMatrix'"
+    },
+    {
+      "source_lines": [
+        1467,
+        1597
+      ],
+      "output_lines": [
+        1599,
+        1633
+      ],
+      "returncode": 0,
+      "exact_stdout": true,
+      "stdout_sha256": "4debcaff341f8da5bc3d1d965800d339141962ce5f3a44a87c9311e78894de39",
+      "diagnostics": [
+        "formula FAIL (1, 1)",
+        "formula FAIL (1, 1)",
+        "formula FAIL (1, 1)",
+        "formula FAIL (1, 1)",
+        "formula FAIL (1, 1)",
+        "formula FAIL (1, 1)",
+        "formula FAIL (1, 1)",
+        "FAIL",
+        "|det(A^n-e^{i phi}I)| = L_{2n}-2cos(phi) PASS",
+        "trace-3 non-symmetric SL2 gives same D: PASS (blind to eigenvectors)"
+      ]
+    },
+    {
+      "source_lines": [
+        1651,
+        1762
+      ],
+      "output_lines": [
+        1764,
+        1764
+      ],
+      "returncode": 1,
+      "exact_stdout": false,
+      "stdout_sha256": "18096c108a23f7a9908788e315d7845f4af1ca5916a7f326206b57c80d2eede3",
+      "diagnostics": [
+        "=> posted snippet closed-sector FAILS anchors 320/323; cut-sector (fib) is correct",
+        "FAIL (1, 1) {1} set() 1 0",
+        "FAIL (1, 1) {1} set() 1 0",
+        "FAIL (1, 1) {1} set() 1 0",
+        "FAIL (1, 1) {1} set() 1 0",
+        "FAIL (1, 1) {1} set() 1 0",
+        "FAIL (1, 1) {1} set() 1 0",
+        "FAIL (1, 1) {1} set() 1 0",
+        "FAIL (1, 1) {1} set() 1 0"
+      ],
+      "differences": [
+        {
+          "type": "replace",
+          "expected": [
+            "execute error"
+          ],
+          "obtained": [
+            "=== BUG HUNT: posted Python lucas has off-by-one ===",
+            "posted lucas(12) = 199  true L12 = 322",
+            "posted lucas(2*6)-2 = 197  vs published anchor 320",
+            "posted 'L76' = 4721424167835364  true L76 = 7639424778862807  true L75 = 4721424167835364",
+            "posted 'L78' = 12360848946698171  true L78 = 20000273725560978  true L77 = 12360848946698171",
+            "=> posted snippet closed-sector FAILS anchors 320/323; cut-sector (fib) is correct",
+            "=> symmetry-only exhaustive check cannot detect this; TS module (node log) is correct",
+            "=== tr K_l^3 exact fit ===",
+            "trK^3, l=1..8: [1, 18, 38, 58, 78, 98, 118, 138]",
+            "fit: -4.973799150320701e-15 20.00000000000004 -22.000000000000075",
+            "check l=1..8: [-2, 18, 38, 58, 78, 98, 118, 138] match: [False, True, True, True, True, True, True, True]",
+            "trK: [1, 3, 5, 7, 9, 11, 13, 15]  trK^2: [1, 7, 13, 19, 25, 31, 37, 43]",
+            "=== e2 boundary convention fix ===",
+            "FAIL (1, 1) {1} set() 1 0",
+            "FAIL (1, 1) {1} set() 1 0",
+            "FAIL (1, 1) {1} set() 1 0",
+            "FAIL (1, 1) {1} set() 1 0",
+            "FAIL (1, 1) {1} set() 1 0",
+            "FAIL (1, 1) {1} set() 1 0",
+            "FAIL (1, 1) {1} set() 1 0",
+            "FAIL (1, 1) {1} set() 1 0",
+            "e1=2m-r, e2=(2m-r)^2/2-3m+5r/2, all (m,r), n<=10: False",
+            "=== rotation-averaged K is a function of pair statistics (m,r) only ===",
+            "rotavg K identical across profiles with same (m,r): True",
+            "n=6 (1,3) vs (2,2) rotavgK equal: True"
+          ]
+        }
+      ],
+      "exception": "TypeError: tuple expected at most 1 argument, got 2"
+    },
+    {
+      "source_lines": [
+        1767,
+        1914
+      ],
+      "output_lines": [
+        1916,
+        1951
+      ],
+      "returncode": 0,
+      "exact_stdout": false,
+      "stdout_sha256": "bb9d837b7ac04ee33001f6778251c5cbe4fcaa3ceb7d57a7da751ba8d517bd22",
+      "diagnostics": [
+        "U(m) closed+cut (seam active, ring cut) PASS",
+        "FAIL TN 2 4 0.6344872973882084 0.5277849934568688",
+        "FAIL TN 2 6 0.6351771550773687 0.5945700111218111",
+        "FAIL TN 3 4 0.6441953912342157 0.5340488986950824",
+        "FAIL TN 3 6 0.6373409916405461 0.6146514524214459",
+        "FAIL"
+      ],
+      "differences": [
+        {
+          "type": "replace",
+          "expected": [
+            "FAIL TN 3 6 0.6373409916405461 0.614651452421446"
+          ],
+          "obtained": [
+            "FAIL TN 3 6 0.6373409916405461 0.6146514524214459"
+          ]
+        },
+        {
+          "type": "replace",
+          "expected": [
+            "Weyl quadrature E|tr|^2 = 1.0000000000000002  (Schur: 1)",
+            "flat E|tr|^2 = 2.9999999999999996  (=N_c=3)"
+          ],
+          "obtained": [
+            "Weyl quadrature E|tr|^2 = 1.0  (Schur: 1)",
+            "flat E|tr|^2 = 3.0  (=N_c=3)"
+          ]
+        }
+      ]
+    },
+    {
+      "source_lines": [
+        1954,
+        2048
+      ],
+      "output_lines": [
+        2050,
+        2074
+      ],
+      "returncode": 0,
+      "exact_stdout": true,
+      "stdout_sha256": "206e01ae4c51fc5ea5d18e445b62c0e02533f6d54a3b58f57606e4f3855a32fd",
+      "diagnostics": [
+        "(1, 3) vs (2, 2): ell_dagger=1, predicted k*=3, actual k*=3, gap=1 PASS",
+        "(2, 5) vs (3, 4): ell_dagger=2, predicted k*=5, actual k*=5, gap=1 PASS",
+        "(3, 5) vs (4, 4): ell_dagger=3, predicted k*=7, actual k*=7, gap=1 PASS",
+        "(1, 1, 4) vs (1, 2, 3): ell_dagger=1, predicted k*=3, actual k*=3, gap=1 PASS",
+        "(2, 2, 4) vs (2, 3, 3): ell_dagger=2, predicted k*=5, actual k*=5, gap=1 PASS",
+        "(1, 4) vs (2, 3): ell_dagger=1, predicted k*=3, actual k*=3, gap=1 PASS",
+        "(2, 2, 2) vs (2, 3, 1): ell_dagger=1, predicted k*=3, actual k*=3, gap=-1 PASS",
+        "(3, 3, 3) vs (3, 4, 2): ell_dagger=2, predicted k*=5, actual k*=5, gap=-1 PASS",
+        "(1, 1, 1, 3) vs (1, 1, 2, 2): ell_dagger=1, predicted k*=3, actual k*=3, gap=1 PASS",
+        "multichannel TN = mean over eigenphases (mod 2pi) PASS"
+      ]
+    }
+  ]
+}

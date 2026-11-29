@@ -34,6 +34,8 @@
 
 <!-- generated:review-card-question-u002 -->
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#record); `operational_requirement`. При совпадающих маргинальных состояниях возвращение корреляции даёт разные действия; при полном совпадении различение исчезает. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
+
+**Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#tower); `operational_requirement`. При фиксированном парном чтении показана зависимость будущего от скрытого порядка пробегов. Перенос на способность продолжения требует собственного выходного теста. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
 <!-- /generated:review-card-question-u002 -->
 
 
@@ -103,6 +105,8 @@
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `joint_model_requirement`. Смена внутренней записи условно задерживает локальный переход, а обрывы обратных связей гасят ритм; физическая реализация открыта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
+**Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `joint_model_requirement`. Причинное действие записи на последующий переход проверяется стиранием и подменой при фиксированной остальной подготовке. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#dynamics); `joint_model_requirement`. Эталон ОТО показывает спектральный отклик на изменение давления при равной начальной плотности. Получение тензора источника из корпуса открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 <!-- /generated:review-card-question-u005 -->
 
@@ -163,7 +167,11 @@
 
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#review); `operational_requirement`. Голономия цикла зависит от того, что считается одной геометрией. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
+**Внешний разбор:** [R149_QUINN_SEAM_TOMOGRAPHY_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md#geometry); `scope_boundary`. След-3 определяет спектральный рост и скрученный определитель. Вывод причинной или метрической структуры остаётся открытым. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#duration); `joint_model_requirement`. Получена относительная калибровка в событийной модели при заданных задержках. Происхождение физической метрической структуры открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
+**Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#residue); `scope_boundary`. Первый различающий шаг ставит операционный критерий порядка проявления. Внутренний метрический масштаб и калибровка длительности открыты. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#protocols); `joint_model_requirement`. Пять протоколов разграничивают генетический порядок, длительность и сопоставление событий двух историй. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 <!-- /generated:review-card-question-u006 -->
@@ -229,6 +237,8 @@
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `joint_model_requirement`. Для X требуется источник/резервуар, объём, энергия и динамика; C′-симметрия сама не является запретом C′-чётного источника. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#arrow); `operational_requirement`. На трёх состояниях даны явные прямой и обратный ансамбли; для термодинамики нужен баланс аппарата и среды. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
+
+**Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `scope_boundary`. Судьба различия установлена по полным орбитам трёх правил. Физическое обращение всей установки с записью требует контроля аппарата. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#path); `operational_requirement`. Для интегрального равенства нужны обратный ансамбль, обращение аппарата и соответствующая поддержка. В трёх конечных примерах условия разделены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 <!-- /generated:review-card-question-u007 -->
@@ -355,6 +365,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#tests); `scope_boundary`. Перенос спинора через слияние сам по себе не даёт функционального наследования. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#record); `operational_requirement`. Причинный след проверен на одной достижимой орбите с памятью. Перенос между физическими носителями требует отдельной реализации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
+**Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `joint_model_requirement`. Автономное уточнение показаний вычисляется из микросостояния. Необходима реализация регистра и воспроизводства условий следующего действия. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md#memory); `operational_requirement`. Смена записи при фиксированном быстром чтении меняет допустимое продолжение в обратимом регистре. Указаны проверки происхождения и подмены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 <!-- /generated:review-card-question-u010 -->
@@ -563,11 +575,17 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `operational_requirement` | Достаточность фактора проверяется для заданной алгебры источника и прибора; потеря q не запрещает спуск всех функций от него. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `operational_requirement` | Голономия цикла зависит от того, что считается одной геометрией. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `scope_boundary` | Перенос спинора через слияние сам по себе не даёт функционального наследования. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R149_QUINN_SEAM_TOMOGRAPHY_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md) | `scope_boundary` | След-3 определяет спектральный рост и скрученный определитель. Вывод причинной или метрической структуры остаётся открытым. |
 | [question:U002](../REGISTRY_LINKS/INDEX.md#question-u002) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | При совпадающих маргинальных состояниях возвращение корреляции даёт разные действия; при полном совпадении различение исчезает. |
 | [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `joint_model_requirement` | Смена внутренней записи условно задерживает локальный переход, а обрывы обратных связей гасят ритм; физическая реализация открыта. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `joint_model_requirement` | Получена относительная калибровка в событийной модели при заданных задержках. Происхождение физической метрической структуры открыто. |
 | [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | На трёх состояниях даны явные прямой и обратный ансамбли; для термодинамики нужен баланс аппарата и среды. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Причинный след проверен на одной достижимой орбите с памятью. Перенос между физическими носителями требует отдельной реализации. |
+| [question:U002](../REGISTRY_LINKS/INDEX.md#question-u002) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `operational_requirement` | При фиксированном парном чтении показана зависимость будущего от скрытого порядка пробегов. Перенос на способность продолжения требует собственного выходного теста. |
+| [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `joint_model_requirement` | Причинное действие записи на последующий переход проверяется стиранием и подменой при фиксированной остальной подготовке. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `scope_boundary` | Первый различающий шаг ставит операционный критерий порядка проявления. Внутренний метрический масштаб и калибровка длительности открыты. |
+| [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `scope_boundary` | Судьба различия установлена по полным орбитам трёх правил. Физическое обращение всей установки с записью требует контроля аппарата. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `joint_model_requirement` | Автономное уточнение показаний вычисляется из микросостояния. Необходима реализация регистра и воспроизводства условий следующего действия. |
 | [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `joint_model_requirement` | Эталон ОТО показывает спектральный отклик на изменение давления при равной начальной плотности. Получение тензора источника из корпуса открыто. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `joint_model_requirement` | Пять протоколов разграничивают генетический порядок, длительность и сопоставление событий двух историй. |
 | [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `operational_requirement` | Для интегрального равенства нужны обратный ансамбль, обращение аппарата и соответствующая поддержка. В трёх конечных примерах условия разделены. |
