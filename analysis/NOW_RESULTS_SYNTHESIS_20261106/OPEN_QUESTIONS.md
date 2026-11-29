@@ -33,6 +33,8 @@
 
 
 <!-- generated:review-card-question-u002 -->
+**Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#horizon); `operational_requirement`. Смена горизонта 1→2 обнаруживает зависимость от скрытого чередования. Для способности продолжения нужен собственный выход. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
+
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#record); `operational_requirement`. При совпадающих маргинальных состояниях возвращение корреляции даёт разные действия; при полном совпадении различение исчезает. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#tower); `operational_requirement`. При фиксированном парном чтении показана зависимость будущего от скрытого порядка пробегов. Перенос на способность продолжения требует собственного выходного теста. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
@@ -103,6 +105,8 @@
 
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#dynamics); `premise_context_not_evidence`. Имеется внешний эталон обратной связи в ОТО при одинаковых начальных геометрических данных. Вопрос о влиянии организации на носитель требует своего закона. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
+**Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#history); `joint_model_requirement`. Стирание, подмена и холостой контроль при одинаковом остальном состоянии проверяют обратную роль записи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
+
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `joint_model_requirement`. Смена внутренней записи условно задерживает локальный переход, а обрывы обратных связей гасят ритм; физическая реализация открыта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `joint_model_requirement`. Причинное действие записи на последующий переход проверяется стиранием и подменой при фиксированной остальной подготовке. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
@@ -146,6 +150,8 @@
 **Внешний разбор:** [CORPUS_RECONCILIATION_20261115](../../analysis/CORPUS_RECONCILIATION_20261115/REPORT.md#bbn); `scope_boundary`. COR02: Следующий PASS не переписывает исходный FAIL.; COR15: reliable=true/ambiguous=false не восстанавливают исходную точность.; COR16: Космологическое отображение/кинетика не определены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#scope); `joint_model_requirement`. Сложение кольца, локальность, энергетический оператор и физическое время остаются отдельными интерфейсами. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
+**Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#history); `scope_boundary`. Разные шаги первого различения не задают физической шкалы. Нужны внутренний компаратор двух ритмов и контроль дрейфа. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `joint_model_requirement`. Переход от порядка и часов к общей причинной и метрической структуре требует наблюдаемого правила сопоставления событий. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
@@ -229,6 +235,8 @@
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#c2); `scope_boundary`. Обращение носителя C2 не реализует обращение аппарата, ресурсов, отходов и среды. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#clocks); `clock_comparison`. Геометрическое зеркало и обратный процесс с подготовкой прибора используются для разных проверок. Для стрелы нужны два определённых ансамбля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
+
+**Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#history); `scope_boundary`. Отложенная различимость и слияние при фиксированном законе не определяют обратимость полного прибора и среды. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `operational_requirement`. У отношения вероятностей историй должны быть заданы обратный опыт, его ансамбль и чтение памяти. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
@@ -341,6 +349,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [EXTERNAL_20261112](../../infra/reviews/EXTERNAL_20261112/REPORT.md#science); `scope_boundary`. Автоматизация не производит аппарат и не закрывает вопрос возникновения. Статус карточки сохранён. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md#observer); `operational_requirement`. Равенства операторов сохраняют согласованные вероятности, но не выводят закон приготовления. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
+**Внешний разбор:** [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md#history); `joint_model_requirement`. Стабильное разбиение микросостояний задаёт эталон прогноза. Для переноса требуются формирование регистра и восстановление условий дальнейшего действия. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `operational_requirement`. Вмешательство в память с контролем следующего действия даёт возможное испытание передачи продолжения, не вывод физического времени. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
@@ -551,6 +561,11 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [EXTERNAL_20261112](../../infra/reviews/EXTERNAL_20261112/REPORT.md) | `scope_boundary` | Автоматизация не производит аппарат и не закрывает вопрос возникновения. Статус карточки сохранён. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md) | `joint_model_requirement` | Сложение кольца, локальность, энергетический оператор и физическое время остаются отдельными интерфейсами. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [GALOIS_FULL_MIRROR_BRIDGE_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/galois_bridge/REPORT.md) | `operational_requirement` | Равенства операторов сохраняют согласованные вероятности, но не выводят закон приготовления. |
+| [question:U002](../REGISTRY_LINKS/INDEX.md#question-u002) | [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md) | `operational_requirement` | Смена горизонта 1→2 обнаруживает зависимость от скрытого чередования. Для способности продолжения нужен собственный выход. |
+| [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md) | `joint_model_requirement` | Стирание, подмена и холостой контроль при одинаковом остальном состоянии проверяют обратную роль записи. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md) | `scope_boundary` | Разные шаги первого различения не задают физической шкалы. Нужны внутренний компаратор двух ритмов и контроль дрейфа. |
+| [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md) | `scope_boundary` | Отложенная различимость и слияние при фиксированном законе не определяют обратимость полного прибора и среды. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [GROK_R149_R151_PROBE_AND_PREDICTION_REVIEW_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/grok_review/REPORT.md) | `joint_model_requirement` | Стабильное разбиение микросостояний задаёт эталон прогноза. Для переноса требуются формирование регистра и восстановление условий дальнейшего действия. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `joint_model_requirement` | Переход от порядка и часов к общей причинной и метрической структуре требует наблюдаемого правила сопоставления событий. |
 | [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `operational_requirement` | У отношения вероятностей историй должны быть заданы обратный опыт, его ансамбль и чтение памяти. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md) | `operational_requirement` | Вмешательство в память с контролем следующего действия даёт возможное испытание передачи продолжения, не вывод физического времени. |
