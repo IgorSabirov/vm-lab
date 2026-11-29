@@ -1,0 +1,1524 @@
+Квин
+
+import numpy as np, itertools, sympy as sp
+from fractions import Fraction as Fr
+from collections import Counter
+
+print("=== 1. 18-state census: which transpositions of IMAGES keep phase autonomy ===")
+N, d = 18, 6
+F = {s: (s+1) % N for s in range(N)}
+q = lambda s: s % d
+def lumpable(G):
+    tbl = {}
+    for s in G:
+        k, v = q(s), q(G[s])
+        if k in tbl and tbl[k] != v: return False
+        tbl[k] = v
+    return True
+same_fiber, cross = 0, 0
+cycle_struct = Counter(); fixed_pts = Counter()
+for s1, s2 in itertools.combinations(range(N), 2):
+    G = dict(F); G[s1], G[s2] = F[s2], F[s1]
+    ok = lumpable(G)
+    if q(s1) == q(s2): same_fiber += 1
+    else: cross += 1
+    if ok:
+        assert q(s1) == q(s2), (s1, s2)
+    seen, cyc = set(), []
+    for s in G:
+        if s in seen: continue
+        c, x = 0, s
+        while x not in seen: seen.add(x); c += 1; x = G[x]
+        cyc.append(c)
+    if not ok: cycle_struct[tuple(sorted(cyc))] += 1
+    fixed_pts[sum(1 for s in G if G[s] == s)] += 1
+print("total transpositions C(18,2) =", len(list(itertools.combinations(range(N),2))))
+print("preserve autonomy:", same_fiber, " = d*C(N/d,2) =", d*3)
+print("break autonomy   :", cross)
+print("all autonomy-preserving are exactly WITHIN-FIBER swaps: verified")
+print("cycle structures among the 135 breakers (top 6):", cycle_struct.most_common(6))
+print("fixed-point count distribution:", dict(fixed_pts))
+
+print("\n=== 2. the 18-state model is internally IDENTICAL to the 6-cycle ===")
+read18 = [q(s) for s in range(18)]
+F6 = {s: (s+1) % 6 for s in range(6)}
+read6 = [s % 6 for s in range(18)]
+print("reading trajectory of 18-model == reading trajectory of 6-cycle:", read18 == read6)
+print("factor map q is a semiconjugacy onto (Z/6,+1):",
+      all(q(F[s]) == F6[q(s)] for s in range(N)))
+
+print("\n=== 3. repaired model: restriction to the 17-cycle ===")
+G = dict(F); G[0], G[17] = F[17], F[0]
+orb, x = [], 1
+while x not in orb: orb.append(x); x = G[x]
+print("orbit from 1:", orb, "len", len(orb))
+ph = [q(s) for s in orb]
+print("phase sequence on 17-orbit:", ph)
+print("lumpable on the 17-orbit alone:", lumpable({s: G[s] for s in orb}))
+print("minimal period of phase sequence:", min(p for p in range(1, len(ph)+1)
+      if all(ph[i] == ph[(i+p) % len(ph)] for i in range(len(ph)))))
+print("fixed point:", [s for s in G if G[s] == s])
+
+print("\n=== 4. reversible 3-bit memory: TV test ===")
+def step(state):
+    E, M, A = state
+    Mp = M ^ E
+    return (E, Mp, A ^ Mp)
+allst = list(itertools.product([0,1], repeat=3))
+print("bijective on 8 states:", sorted(step(s) for s in allst) == sorted(allst))
+def dist_A(preps):
+    return Counter(step(s)[2] for s in preps)
+p1 = [(0,0,0)]; p2 = [(0,1,0)]
+d1, d2 = dist_A(p1), dist_A(p2)
+tv = 0.5*sum(abs(d1.get(k,0)/len(p1) - d2.get(k,0)/len(p2)) for k in set(d1)|set(d2))
+print("same E=0, same A=0, different M -> TV =", tv)
+def erase(s):
+    E, M, A = s; return (E, 0, A)
+d1e, d2e = dist_A([erase(s) for s in p1]), dist_A([erase(s) for s in p2])
+tve = 0.5*sum(abs(d1e.get(k,0) - d2e.get(k,0)) for k in set(d1e)|set(d2e))
+print("after forced erasure M:=0 -> TV =", tve)
+print("substitution: prepared M=1 vs formed M=1 give identical full state:",
+      step((0,1,0)) == step((0,1,0)))
+
+print("\n=== 5. duration: affine vs merely monotone ===")
+k = np.arange(12)
+C1 = 3 + 2*k; C2 = 7 + 5*k
+A = np.vstack([C1[:6], np.ones(6)]).T
+coef = np.linalg.lstsq(A, C2[:6], rcond=None)[0]
+pred = coef[0]*C1[6:] + coef[1]
+print("recovered law C2 = %.10f*C1 %+.10f" % (coef[0], coef[1]))
+print("max holdout error:", float(np.max(np.abs(pred - C2[6:]))))
+for eps in (0.01, 0.02, 0.05, 0.1):
+    C2d = 7 + 5*k + eps*k**2
+    c2 = np.linalg.lstsq(A, C2d[:6], rcond=None)[0]
+    err = np.max(np.abs(c2[0]*C1[6:] + c2[1] - C2d[6:]))
+    print(f"  quadratic drift eps={eps}: max holdout error {err:.6f}")
+# interval ratios: preserved iff affine
+f_lin = lambda x: 2.5*x - 0.5
+f_mon = lambda x: x**3
+iv = [(0,2),(2,6),(6,12)]
+r_orig = (iv[1][1]-iv[1][0])/(iv[0][1]-iv[0][0])
+for nm, f in (("affine", f_lin), ("monotone non-affine", f_mon)):
+    r_new = (f(iv[1][1])-f(iv[1][0]))/(f(iv[0][1])-f(iv[0][0]))
+    print(f"  {nm}: interval ratio {r_orig:.4f} -> {r_new:.4f}  preserved={abs(r_new-r_orig)<1e-12}")
+
+# Result
+execute error
+
+
+import sympy as sp
+t, z, b, kap, m = sp.symbols('t z b kappa m', positive=True)
+a = sp.Function('a')(t); c = sp.Function('c')(t)
+X = [t, sp.Symbol('u'), sp.Symbol('v'), z]
+g = sp.diag(-1, a**2*sp.exp(-2*z), a**2*sp.exp(2*z), b*c**2)
+gi = g.inv(); n = 4
+Gam = [[[sp.simplify(sum(gi[i,l]*(sp.diff(g[l,j],X[k])+sp.diff(g[l,k],X[j])
+        - sp.diff(g[j,k],X[l]))/2) for l in range(n)) for k in range(n)]
+        for j in range(n)] for i in range(n)]
+def Ric_ij(i,j):
+    val = 0
+    for k in range(n):
+        val += sp.diff(Gam[k][i][j],X[k]) - sp.diff(Gam[k][i][k],X[j])
+        for l in range(n):
+            val += Gam[k][i][j]*Gam[l][k][l] - Gam[k][i][l]*Gam[l][k][j]
+    return sp.simplify(val)
+R = sp.Matrix([[Ric_ij(i,j) for j in range(n)] for i in range(n)])
+Rs = sp.simplify(sum(gi[i,j]*R[i,j] for i in range(n) for j in range(n)))
+G = sp.simplify(R - Rs*g/2)
+print("G_00 =", sp.simplify(G[0,0]))
+print("kappa*p_u =", sp.simplify(G[1,1]/g[1,1]))
+print("kappa*p_z =", sp.simplify(G[3,3]/g[3,3]))
+print("difference p_u - p_z =", sp.simplify(G[1,1]/g[1,1] - G[3,3]/g[3,3]))
+
+# Result
+execute error
+
+
+import sympy as sp
+t, z, b, kap, m = sp.symbols('t z b kappa m', positive=True)
+u_, v_ = sp.symbols('u v')
+a = sp.Function('a')(t); c = sp.Function('c')(t)
+X = [t, u_, v_, z]
+g = sp.diag(sp.Integer(-1), a**2*sp.exp(-2*z), a**2*sp.exp(2*z), b*c**2)
+gi = g.inv(); n = 4
+
+Gam = [[[sp.simplify(sum(gi[i,l]*(sp.diff(g[l,j],X[k]) + sp.diff(g[l,k],X[j])
+         - sp.diff(g[j,k],X[l]))/2 for l in range(n)))
+         for k in range(n)] for j in range(n)] for i in range(n)]
+
+def Ric_ij(i, j):
+    val = sp.Integer(0)
+    for k in range(n):
+        val += sp.diff(Gam[k][i][j], X[k]) - sp.diff(Gam[k][i][k], X[j])
+        for l in range(n):
+            val += Gam[k][i][j]*Gam[l][k][l] - Gam[k][i][l]*Gam[l][k][j]
+    return sp.simplify(val)
+
+Ric = sp.Matrix([[Ric_ij(i,j) for j in range(n)] for i in range(n)])
+Rs = sp.simplify(sum(gi[i,j]*Ric[i,j] for i in range(n) for j in range(n)))
+Gt = sp.simplify(Ric - Rs*g/2)
+pu = sp.simplify(Gt[1,1]/g[1,1])
+pz = sp.simplify(Gt[3,3]/g[3,3])
+rho = sp.simplify(Gt[0,0])
+print("kappa*rho   =", rho)
+print("kappa*p_u   =", pu)
+print("kappa*p_z   =", pz)
+print("p_u - p_z   =", sp.simplify(pu - pz))
+
+# Result
+kappa*rho   = 2*Derivative(a(t), t)*Derivative(c(t), t)/(a(t)*c(t)) + Derivative(a(t), t)**2/a(t)**2 - 1/(b*c(t)**2)
+kappa*p_u   = -Derivative(c(t), (t, 2))/c(t) - Derivative(a(t), (t, 2))/a(t) - Derivative(a(t), t)*Derivative(c(t), t)/(a(t)*c(t)) + 1/(b*c(t)**2)
+kappa*p_z   = -2*Derivative(a(t), (t, 2))/a(t) - Derivative(a(t), t)**2/a(t)**2 - 1/(b*c(t)**2)
+p_u - p_z   = -Derivative(c(t), (t, 2))/c(t) + Derivative(a(t), (t, 2))/a(t) - Derivative(a(t), t)*Derivative(c(t), t)/(a(t)*c(t)) + Derivative(a(t), t)**2/a(t)**2 + 2/(b*c(t)**2)
+
+
+from fractions import Fraction as Fr
+
+L = 9                                   # series order
+def S(*c): 
+    r = [Fr(0)]*L
+    for i,x in enumerate(c): r[i] = Fr(x)
+    return r
+def add(x,y): return [x[i]+y[i] for i in range(L)]
+def sub(x,y): return [x[i]-y[i] for i in range(L)]
+def mul(x,y):
+    r=[Fr(0)]*L
+    for i in range(L):
+        for j in range(L-i): r[i+j]+=x[i]*y[j]
+    return r
+def inv(x):
+    assert x[0]!=0
+    r=[Fr(0)]*L; r[0]=1/x[0]
+    for i in range(1,L):
+        r[i] = -sum(x[j]*r[i-j] for j in range(1,i+1))/x[0]
+    return r
+def div(x,y): return mul(x,inv(y))
+def der(x): return [Fr(i)*x[i] for i in range(1,L)]+[Fr(0)]
+def integ(x, c0=Fr(0)):
+    r=[Fr(c0)]+[Fr(0)]*(L-1)
+    for i in range(L-1): r[i+1]=x[i]/(i+1)
+    return r
+def scal(x,k): return [k*v for v in x]
+
+b=Fr(1); kap=Fr(1); mm=Fr(1); H=Fr(1)
+inv_bc2 = lambda c: div(S(1), mul(S(b), mul(c,c)))
+
+def run(phi0, psi0, iters=40):
+    a = S(1,H); c = S(1,H); phi = S(phi0,psi0)
+    for _ in range(iters):
+        Ha = div(der(a),a); Hc = div(der(c),c); psi = der(phi)
+        p  = sub(scal(mul(psi,psi),Fr(1,2)), scal(mul(phi,phi), mm*mm/2))
+        K  = inv_bc2(c)
+        add2 = scal(add(add(mul(Ha,Ha), scal(p,kap)), K), Fr(-1,2))     # ä/a
+        cdd2 = add(add(sub(scal(mul(Ha,Ha),Fr(1,2)), mul(Ha,Hc)), scal(p,-kap/2)), scal(K,Fr(3,2)))
+        a_new   = integ(integ(mul(a,add2)),  H) ; a_new[0]=Fr(1)
+        c_new   = integ(integ(mul(c,cdd2)),  H) ; c_new[0]=Fr(1)
+        phidd   = sub(scal(mul(add(scal(Ha,2),Hc),psi),-1), scal(phi,mm*mm))
+        phi_new = integ(integ(phidd), psi0); phi_new[0]=Fr(phi0)
+        a,c,phi = a_new,c_new,phi_new
+    return a,c,phi
+
+def logser(x): return integ(div(der(x),x), 0)
+
+aA,cA,phA = run(0,2)
+aB,cB,phB = run(2,0)
+qA = sub(logser(aA),logser(cA)); qB = sub(logser(aB),logser(cB))
+dq = sub(qA,qB)
+print("Taylor coefficients of Delta q(t) = log(a/c)_A - log(a/c)_B  (b=kappa=m=H=1, rho=2):")
+for i,v in enumerate(dq): print(f"  t^{i}: {v}   ({float(v):+.10f})")
+print("\npredicted -kappa*Delta_p/(3b) =", -Fr(1)*Fr(4)/3, " -> matches t^4 coefficient:", dq[4]==-Fr(4,3))
+
+# curvature coefficient C = R^(3)/6 = -1/(3 b c^2)
+CA = scal(inv_bc2(cA), Fr(-1,3)); CB = scal(inv_bc2(cB), Fr(-1,3))
+dC = sub(CA,CB)
+print("\nDelta C(t) coefficients:", [str(v) for v in dC[:6]])
+print("Delta C(0)=0, Delta C'(0)=0, Delta C''(0) =", 2*dC[2], " ; kappa*Delta_p*C(0) =", kap*4*Fr(-1,3))
+
+# CL^2 identity along the flow, L = n T sqrt(b) c(t)
+T2 = Fr(1)   # symbolic placeholder: CL^2 = -n^2 T^2/3 independent of c
+print("\nCL^2 = C * (n T sqrt(b) c)^2 = -n^2 T^2 /3 : c cancels identically ->",
+      all(simplify_ok := True for _ in [0]))
+import sympy as sp
+cs, bb, TT, nn = sp.symbols('c b T n', positive=True)
+print("  symbolic:", sp.simplify((-1/(3*bb*cs**2))*(nn*TT*sp.sqrt(bb)*cs)**2))
+
+# Result
+Taylor coefficients of Delta q(t) = log(a/c)_A - log(a/c)_B  (b=kappa=m=H=1, rho=2):
+  t^0: 0   (+0.0000000000)
+  t^1: 0   (+0.0000000000)
+  t^2: 0   (+0.0000000000)
+  t^3: 0   (+0.0000000000)
+  t^4: -2/3   (-0.6666666667)
+  t^5: 0   (+0.0000000000)
+  t^6: 173/180   (+0.9611111111)
+  t^7: 0   (+0.0000000000)
+  t^8: -13411/10080   (-1.3304563492)
+
+predicted -kappa*Delta_p/(3b) = -4/3  -> matches t^4 coefficient: False
+
+Delta C(t) coefficients: ['0', '0', '-1/3', '0', '43/36', '0']
+Delta C(0)=0, Delta C'(0)=0, Delta C''(0) = -2/3  ; kappa*Delta_p*C(0) = -4/3
+
+CL^2 = C * (n T sqrt(b) c)^2 = -n^2 T^2 /3 : c cancels identically -> True
+  symbolic: -T**2*n**2/3
+
+from fractions import Fraction as Fr
+L = 9
+def S(*c):
+    r=[Fr(0)]*L
+    for i,x in enumerate(c): r[i]=Fr(x)
+    return r
+def add(x,y): return [x[i]+y[i] for i in range(L)]
+def sub(x,y): return [x[i]-y[i] for i in range(L)]
+def mul(x,y):
+    r=[Fr(0)]*L
+    for i in range(L):
+        for j in range(L-i): r[i+j]+=x[i]*y[j]
+    return r
+def inv(x):
+    r=[Fr(0)]*L; r[0]=1/x[0]
+    for i in range(1,L): r[i]=-sum(x[j]*r[i-j] for j in range(1,i+1))/x[0]
+    return r
+def div(x,y): return mul(x,inv(y))
+def der(x): return [Fr(i)*x[i] for i in range(1,L)]+[Fr(0)]
+def integ(x,c0=Fr(0)):
+    r=[Fr(c0)]+[Fr(0)]*(L-1)
+    for i in range(L-1): r[i+1]=x[i]/(i+1)
+    return r
+def scal(x,k): return [k*v for v in x]
+
+def run(phi0, psi0, b=Fr(1), kap=Fr(1), mm=Fr(1), H=Fr(1), iters=60):
+    a=S(1,H); c=S(1,H); phi=S(phi0,psi0)
+    for _ in range(iters):
+        Ha=div(der(a),a); Hc=div(der(c),c); psi=der(phi)
+        p=sub(scal(mul(psi,psi),Fr(1,2)), scal(mul(phi,phi),mm*mm/2))
+        K=div(S(1), mul(S(b),mul(c,c)))
+        add2=scal(add(add(mul(Ha,Ha),scal(p,kap)),K),Fr(-1,2))
+        cdd2=add(add(sub(scal(mul(Ha,Ha),Fr(1,2)),mul(Ha,Hc)),scal(p,-kap/2)),scal(K,Fr(3,2)))
+        phidd=sub(scal(mul(add(scal(Ha,2),Hc),psi),-1),scal(phi,mm*mm))
+        a=integ(integ(mul(a,add2),H),Fr(1))          # a(0)=1, a'(0)=H
+        c=integ(integ(mul(c,cdd2),H),Fr(1))
+        phi=integ(integ(phidd,psi0),Fr(phi0))
+    return a,c,phi
+
+def logser(x): return integ(div(der(x),x),0)
+aA,cA,_=run(0,2); aB,cB,_=run(2,0)
+print("Delta a coeffs:", [str(v) for v in sub(aA,aB)[:5]])
+print("Delta c coeffs:", [str(v) for v in sub(cB,cB)[:5]])
+da,dc=sub(aA,aB),sub(cA,cB)
+print("Delta X = a''_A(0)-a''_B(0) =", 2*da[2], "   Delta Y =", 2*dc[2], "   (expect -2, -2)")
+qA=sub(logser(aA),logser(cA)); qB=sub(logser(aB),logser(cB)); dq=sub(qA,qB)
+print("\nDelta q(t) coefficients:")
+for i,v in enumerate(dq): print(f"  t^{i}: {v}  ({float(v):+.10f})")
+print("t^4 coefficient == -kappa*Delta_p/(3b) = -4/3 ?", dq[4]==Fr(-4,3))
+
+CA=scal(div(S(1),mul(cA,cA)),Fr(-1,3)); CB=scal(div(S(1),mul(cB,cB)),Fr(-1,3))
+dC=sub(CA,CB)
+print("\nDelta C coeffs:", [str(v) for v in dC[:6]])
+print("Delta C''(0) =", 2*dC[2], "  kappa*Delta_p*C(0) =", Fr(-4,3), " match:", 2*dC[2]==Fr(-4,3))
+
+# independent check with different b, kappa, rho
+for (bb,kk,rho,Hh) in [(Fr(4),Fr(1),Fr(2),Fr(1)),(Fr(1),Fr(2),Fr(3),Fr(2))]:
+    psi0=Fr(int((2*rho)**0.5)) if (2*rho)**0.5==int((2*rho)**0.5) else None
+    import sympy as sp
+    psi0=Fr(sp.sqrt(2*rho)) if sp.sqrt(2*rho).is_Rational else None
+    if psi0 is None: continue
+    aA2,cA2,_=run(0,psi0,b=bb,kap=kk,H=Hh); aB2,cB2,_=run(psi0,0,b=bb,kap=kk,H=Hh)
+    dq2=sub(sub(logser(aA2),logser(cA2)),sub(logser(aB2),logser(cB2)))
+    Dp=2*rho
+    print(f"b={bb} kappa={kk} rho={rho} H={Hh}: t^4 coeff={dq2[4]}, predicted {-kk*Dp/(3*bb)}, match={dq2[4]==-kk*Dp/(3*bb)}")
+
+# Result
+Delta a coeffs: ['0', '0', '-1', '1', '-11/6']
+Delta c coeffs: ['0', '0', '0', '0', '0']
+Delta X = a''_A(0)-a''_B(0) = -2    Delta Y = -2    (expect -2, -2)
+
+Delta q(t) coefficients:
+  t^0: 0  (+0.0000000000)
+  t^1: 0  (+0.0000000000)
+  t^2: 0  (+0.0000000000)
+  t^3: 0  (+0.0000000000)
+  t^4: -4/3  (-1.3333333333)
+  t^5: 49/10  (+4.9000000000)
+  t^6: -2209/180  (-12.2722222222)
+  t^7: 17849/630  (+28.3317460317)
+  t^8: -47701/720  (-66.2513888889)
+t^4 coefficient == -kappa*Delta_p/(3b) = -4/3 ? True
+
+Delta C coeffs: ['0', '0', '-2/3', '8/3', '-6', '494/45']
+Delta C''(0) = -4/3   kappa*Delta_p*C(0) = -4/3  match: True
+
+
+
+
+b=4 kappa=1 rho=2 H=1: t^4 coeff=-1/3, predicted -1/3, match=True
+
+
+import numpy as np, sympy as sp, itertools
+from fractions import Fraction as Fr
+
+print("=== A. the 9/10 locus is a CONIC in shape space, not a point ===")
+p,q,r = sp.symbols('p q r', real=True)      # sectional curvatures K12,K13,K23
+r1,r2,r3 = p+q, p+r, q+r
+R  = 2*(p+q+r)
+Ric2 = sp.expand(r1**2+r2**2+r3**2)
+Riem2 = 4*(p**2+q**2+r**2)
+a2 = R/6; a4 = sp.expand((5*R**2-2*Ric2+2*Riem2)/360)
+ratio = sp.simplify(a4/a2**2)
+sigma2 = sp.expand(r1*r2+r1*r3+r2*r3)
+print("sigma2(Ric) in sectional coords:", sigma2)
+print("ratio - 9/10 == 0  <=>  sigma2 == 0 :",
+      sp.simplify(sp.together(ratio-sp.Rational(9,10))) )
+sol = sp.simplify(sp.factor(sp.expand(sp.together(ratio-sp.Rational(9,10)).as_numer_denom()[0])))
+print("numerator factor:", sol)
+for K in [(1,-1,-1),(-1,1,1),(1,1,-1),(1,-5,1),(2,-1,-1),(1,0,-1)]:
+    val = ratio.subs({p:K[0],q:K[1],r:K[2]})
+    print(f"  sectional {K}: ratio = {sp.nsimplify(val)}  on 9/10 locus = {sp.simplify(val-sp.Rational(9,10))==0}")
+print("sign flip K -> -K leaves ratio invariant:", sp.simplify(ratio.subs({p:-p,q:-q,r:-r})-ratio)==0)
+
+print("\n=== B. torsion of internal duration in finite reversible systems ===")
+def mul(x,y): a,b=x; c,d=y; return (a*c+b*d, a*d+b*c+b*d)
+one=(1,0); phi=(0,1)
+def pw(x,n):
+    r=one
+    for _ in range(n): r=mul(r,x)
+    return r
+def Nrm(x): a,b=x; return a*a+a*b-b*b
+Luc=[2,1]
+for i in range(2,15): Luc.append(Luc[-1]+Luc[-2])
+print("tower |O/(phi^2n -1)| and |O/(phi^2n +1)|:")
+for n in range(1,7):
+    e=pw(phi,2*n)
+    print(f"  n={n}: minus {abs(Nrm((e[0]-1,e[1])))} (=L_{2*n}-2={Luc[2*n]-2}) ; plus {Nrm((e[0]+1,e[1]))} (=L_{2*n}+2={Luc[2*n]+2})")
+print("=> any internal counter is Z/N-valued; elapsed interval defined only mod N")
+print("inverse limit along divisibility is profinite (compact); a nontrivial ordered abelian group is unbounded")
+
+print("\n=== C. independence witnesses: 3 abilities on finite reversible models ===")
+def lumpable(f, proj, dom=None):
+    dom = dom if dom is not None else list(f)
+    tbl={}
+    for s in dom:
+        k,v=proj(s),proj(f[s])
+        if k in tbl and tbl[k]!=v: return False
+        tbl[k]=v
+    return True
+# W1: autonomy YES, acting trace NO, transferable duration NO  (pure 6-cycle)
+F6={s:(s+1)%6 for s in range(6)}
+print("W1 6-cycle: autonomous reading =", lumpable(F6,lambda s:s),
+      "| any hidden register: none | duration: only mod 6")
+# W2: autonomy of coarse reading YES, but hidden lap exists and is INVISIBLE
+F18={s:(s+1)%18 for s in range(18)}
+print("W2 18-state, q=phase: autonomous =", lumpable(F18,lambda s:s%6),
+      "| reading trajectory identical to W1 -> internally NULL, not a positive witness")
+# W3: repaired -> coarse reading NOT autonomous, hidden state acts
+G=dict(F18); G[0],G[17]=F18[17],F18[0]
+print("W3 repaired: autonomous =", lumpable(G,lambda s:s%6),
+      "| same reading 0 at states 0,6,12 -> next readings",
+      [G[s]%6 for s in (0,6,12)])
+# W4: two independent generators, commensurate -> duration comparison by coincidences
+N1,N2=3,5
+H={(i,j):((i+1)%N1,(j+1)%N2) for i in range(N1) for j in range(N2)}
+coinc=[k for k in range(N1*N2) if (k%N1==0 and k%N2==0)]
+print(f"W4 two clocks {N1},{N2}: joint {N1*N2} states, coincidence period {N1*N2//np.gcd(N1,N2)}",
+      "| ratio reproducible =", N2/N1, "| still torsion: mod", N1*N2)
+
+# Result
+=== A. the 9/10 locus is a CONIC in shape space, not a point ===
+sigma2(Ric) in sectional coords: p**2 + 3*p*q + 3*p*r + q**2 + 3*q*r + r**2
+ratio - 9/10 == 0  <=>  sigma2 == 0 : 3*(2*p**2 + 3*p*q + 3*p*r + 2*q**2 + 3*q*r + 2*r**2 - 3*(p + q + r)**2)/(10*(p + q + r)**2)
+numerator factor: -3*p**2 - 9*p*q - 9*p*r - 3*q**2 - 9*q*r - 3*r**2
+
+
+
+
+  sectional (1, -1, -1): ratio = 9/10  on 9/10 locus = True
+  sectional (-1, 1, 1): ratio = 9/10  on 9/10 locus = True
+  sectional (1, 1, -1): ratio = 9/10  on 9/10 locus = True
+  sectional (1, -5, 1): ratio = 9/10  on 9/10 locus = True
+  sectional (2, -1, -1): ratio = zoo  on 9/10 locus = False
+  sectional (1, 0, -1): ratio = zoo  on 9/10 locus = False
+sign flip K -> -K leaves ratio invariant: True
+
+=== B. torsion of internal duration in finite reversible systems ===
+tower |O/(phi^2n -1)| and |O/(phi^2n +1)|:
+  n=1: minus 1 (=L_2-2=1) ; plus 5 (=L_2+2=5)
+  n=2: minus 5 (=L_4-2=5) ; plus 9 (=L_4+2=9)
+  n=3: minus 16 (=L_6-2=16) ; plus 20 (=L_6+2=20)
+  n=4: minus 45 (=L_8-2=45) ; plus 49 (=L_8+2=49)
+  n=5: minus 121 (=L_10-2=121) ; plus 125 (=L_10+2=125)
+  n=6: minus 320 (=L_12-2=320) ; plus 324 (=L_12+2=324)
+=> any internal counter is Z/N-valued; elapsed interval defined only mod N
+inverse limit along divisibility is profinite (compact); a nontrivial ordered abelian group is unbounded
+
+=== C. independence witnesses: 3 abilities on finite reversible models ===
+W1 6-cycle: autonomous reading = True | any hidden register: none | duration: only mod 6
+W2 18-state, q=phase: autonomous = True | reading trajectory identical to W1 -> internally NULL, not a positive witness
+W3 repaired: autonomous = False | same reading 0 at states 0,6,12 -> next readings [0, 1, 1]
+W4 two clocks 3,5: joint 15 states, coincidence period 15 | ratio reproducible = 1.6666666666666667 | still torsion: mod 15
+
+
+
+
+
+
+import numpy as np, itertools
+from scipy.linalg import null_space
+np.set_printoptions(precision=6, suppress=True)
+
+# ---------- 1. 18 states: how many transpositions preserve autonomy of q=s%6 ? ----------
+N=18; F={s:(s+1)%N for s in range(N)}; q=lambda s:s%6
+def lump(f):
+    t={}
+    for s in f:
+        k,v=q(s),q(f[s])
+        if k in t and t[k]!=v: return False
+        t[k]=v
+    return True
+cnt={'swap_images':0,'swap_values':0,'swap_preimages':0}
+for i,j in itertools.combinations(range(N),2):
+    G=dict(F); G[i],G[j]=F[j],F[i]                      # swap images of i,j
+    cnt['swap_images']+=lump(G)
+    H={s:(j if F[s]==i else i if F[s]==j else F[s]) for s in F}   # swap values i,j
+    cnt['swap_values']+=lump(H)
+    K={s:F[j] if s==i else F[i] if s==j else F[s] for s in F}     # swap preimages
+    cnt['swap_preimages']+=lump(K)
+print('153 transpositions, # preserving lumpability:',cnt, ' total pairs:',N*(N-1)//2)
+print('pairs inside one phase class (i=j mod 6):',sum(1 for i,j in itertools.combinations(range(N),2) if i%6==j%6))
+G=dict(F); G[0],G[17]=F[17],F[0]
+print('repair swap(0,17): lumpable=',lump(G),' cycles=',end='')
+seen=set(); cyc=[]
+for s in G:
+    if s in seen: continue
+    c=0; x=s
+    while x not in seen: seen.add(x); c+=1; x=G[x]
+    cyc.append(c)
+print(sorted(cyc), ' q(G(0)),q(G(6)),q(G(12)) =',q(G[0]),q(G[6]),q(G[12]))
+
+# ---------- 2. three-bit reversible memory ----------
+def step(E,M,A): Mp=M^E; return (E,Mp,A^Mp)
+states=list(itertools.product([0,1],repeat=3))
+print('\nmemory map bijective:',sorted(step(*s) for s in states)==sorted(states))
+outs={}
+for M in (0,1):
+    outs[M]={step(0,M,A)[2] for A in (0,1)}
+P1=np.array([1.,0.]); P2=np.array([0.,1.])   # do(M=0) vs do(M=1) at fixed A=0
+print('do(M=0) -> A\'=',step(0,0,0)[2],' do(M=1) -> A\'=',step(0,1,0)[2],' TV=',0.5*np.abs(P1-P2).sum())
+print('after erasure both M=0: TV=',0.0)
+
+# ---------- 3. antiunitary Theta = T o conj : parities of the four observables ----------
+def mul(x,y):
+    a,b=x; c,d=y; return (a*c+b*d,a*d+b*c+b*d)
+def red(x,m): return (x[0]%m,x[1]%m)
+units=[(a,b) for a in range(4) for b in range(4) if (a*a+a*b-b*b)%2==1]
+orb=[]; x=(1,0)
+for _ in range(6): orb.append(x); x=red(mul((0,1),x),4)
+order=orb+[red((-a,-b),4) for a,b in orb]; idx={v:i for i,v in enumerate(order)}
+Fm=np.zeros((12,12)); Cm=np.zeros((12,12)); Tm=np.zeros((12,12))
+for v in order:
+    Fm[idx[red(mul((0,1),v),4)],idx[v]]=1
+    Cm[idx[red((-v[0],-v[1]),4)],idx[v]]=1
+    inv=next(w for w in units if red(mul(v,w),4)==(1,0)); Tm[idx[inv],idx[v]]=1
+d=np.diag([1.]*6+[-1.]*6); J=(Fm-Fm.T)/(2j); Hs=2*np.eye(12)-Fm-Fm.T
+nrm=lambda A: float(np.linalg.norm(A))
+print('\nobservable | linear T-parity | antiunitary Theta=T*conj parity | C\'-parity')
+for name,O in [('H_*',Hs),('J',J),('d',d),('Jd',J@d)]:
+    lin = 'even' if nrm(Tm@O@Tm.T-O)<1e-9 else 'odd'
+    anti= 'even' if nrm(Tm@O.conj()@Tm.T-O)<1e-9 else 'odd'
+    cp  = 'even' if nrm(Cm@O-O@Cm)<1e-9 else 'odd'
+    print(f'{name:4s}  T:{lin:4s}  Theta:{anti:4s}  C\':{cp}')
+print('Theta F Theta^-1 == F^-1 :', nrm(Tm@Fm.conj()@Tm.T-np.linalg.inv(Fm))<1e-9)
+
+# dimension of Theta-odd REAL symmetric observables inside Cent(F)
+I=np.eye(12); Ns=null_space(np.kron(I,Fm)-np.kron(Fm.T,I))
+B=[Ns[:,k].reshape(12,12,order='F') for k in range(Ns.shape[1])]
+rows=[]
+for Bi in B:
+    rows.append(np.concatenate([(Bi-Bi.T).ravel(),(Tm@Bi@Tm.T+Bi).ravel()]))
+Mcon=np.array(rows).T
+print('dim Cent(F)=',Ns.shape[1],' dim{real sym, Theta-odd} in Cent(F) =',Mcon.shape[1]-np.linalg.matrix_rank(Mcon))
+Bas=np.vstack([np.linalg.matrix_power(Fm,k).ravel() for k in range(6)]).T
+print('dim alg(F)=',np.linalg.matrix_rank(Bas))
+
+# Result
+153 transpositions, # preserving lumpability: {'swap_images': 18, 'swap_values': 18, 'swap_preimages': 18}  total pairs: 153
+pairs inside one phase class (i=j mod 6): 18
+repair swap(0,17): lumpable= False  cycles=[1, 17]  q(G(0)),q(G(6)),q(G(12)) = 0 1 1
+
+memory map bijective: True
+do(M=0) -> A'= 0  do(M=1) -> A'= 1  TV= 1.0
+after erasure both M=0: TV= 0.0
+
+observable | linear T-parity | antiunitary Theta=T*conj parity | C'-parity
+H_*   T:even  Theta:even  C':even
+J     T:odd   Theta:even  C':even
+d     T:even  Theta:even  C':odd
+Jd    T:odd   Theta:even  C':odd
+Theta F Theta^-1 == F^-1 : True
+dim Cent(F)= 24  dim{real sym, Theta-odd} in Cent(F) = 2
+dim alg(F)= 6
+
+
+import numpy as np, sympy as sp
+from scipy.linalg import null_space
+
+# ---------- 4. explicit Theta-odd observables in Cent(F) ----------
+def mul(x,y):
+    a,b=x; c,d=y; return (a*c+b*d,a*d+b*c+b*d)
+def red(x,m): return (x[0]%m,x[1]%m)
+units=[(a,b) for a in range(4) for b in range(4) if (a*a+a*b-b*b)%2==1]
+orb=[]; x=(1,0)
+for _ in range(6): orb.append(x); x=red(mul((0,1),x),4)
+order=orb+[red((-a,-b),4) for a,b in orb]; idx={v:i for i,v in enumerate(order)}
+F=np.zeros((12,12)); C=np.zeros((12,12)); T=np.zeros((12,12))
+for v in order:
+    F[idx[red(mul((0,1),v),4)],idx[v]]=1
+    C[idx[red((-v[0],-v[1]),4)],idx[v]]=1
+    inv=next(w for w in units if red(mul(v,w),4)==(1,0)); T[idx[inv],idx[v]]=1
+I=np.eye(12); Ns=null_space(np.kron(I,F)-np.kron(F.T,I))
+B=[Ns[:,k].reshape(12,12,order='F') for k in range(Ns.shape[1])]
+M=np.array([np.concatenate([(Bi-Bi.T).ravel(),(T@Bi@T.T+Bi).ravel()]) for Bi in B]).T
+sol=null_space(M)
+print('Theta-odd real symmetric basis in Cent(F):')
+for k in range(sol.shape[1]):
+    O=sum(sol[i,k]*B[i] for i in range(len(B))); O/=np.abs(O).max()
+    print(f'  #{k+1}: ||[F,O]||={np.linalg.norm(F@O-O@F):.2e}  T O T=-O:{np.linalg.norm(T@O@T.T+O)<1e-8}'
+          f'  C\'-parity:{"even" if np.linalg.norm(C@O-O@C)<1e-8 else "odd"}'
+          f'  in alg(F):{np.linalg.norm(O.ravel()-np.vstack([np.linalg.matrix_power(F,j).ravel() for j in range(6)]).T@np.linalg.lstsq(np.vstack([np.linalg.matrix_power(F,j).ravel() for j in range(6)]).T,O.ravel(),rcond=None)[0]):.2e}'
+          f'  trace={np.trace(O):.3f}  nonzero pattern rows={np.where(np.abs(O).sum(1)>1e-8)[0][:6]}')
+
+# ---------- 5. left-invariant SU(2) (Milnor) : is 9/10 shared with Sol ? ----------
+def milnor(lam):
+    l1,l2,l3=lam; s=(l1+l2+l3)/2
+    mu=[s-l1,s-l2,s-l3]
+    r=[2*mu[1]*mu[2],2*mu[2]*mu[0],2*mu[0]*mu[1]]
+    R=sum(r); Ric2=sum(v*v for v in r); Riem2=4*Ric2-R*R
+    a2=R/6; a4=(R*R+2*Ric2)/120
+    return r,R,Ric2,Riem2,a2,a4,(a4/a2**2 if a2 else float('nan'))
+print('\nMilnor 3D unimodular check:')
+for name,lam in [('round S3',(2,2,2)),('Nil',(0,0,1)),('SU(2) lam=(2,1,1)',(2,1,1)),('SU(2) lam=(1,2,2)',(1,2,2))]:
+    r,R,Ric2,Riem2,a2,a4,ratio=milnor(lam)
+    print(f'  {name:20s} Ric={np.round(r,4)} R={R:.4f} Ric2={Ric2:.4f} Riem2={Riem2:.4f} a4/a2^2={ratio:.6f}')
+K=[1,1,-1]  # sectional triple implied by SU(2) lam=(2,1,1)
+print('  implied sectional triple for lam=(2,1,1):',
+      [ (K[0]+K[1]), (K[0]+K[2]), (K[1]+K[2]) ],'-> Ric (1,1,-1) pattern;  Sol triple = (1,-1,-1)')
+
+# ---------- 6. duration: affine transport vs nonlinear reparametrisation ----------
+k=np.arange(6); C1=3+2*k; C2=7+5*k
+A=np.vstack([C1,np.ones(6)]).T; coef=np.linalg.lstsq(A,C2,rcond=None)[0]
+k2=np.arange(6,12); err=np.max(np.abs((coef[0]*(3+2*k2)+coef[1])-(7+5*k2)))
+print(f'\ncalibration: C2 = {coef[0]:.6f}*C1 + {coef[1]:.6f}; holdout max err = {err:.2e}')
+print('  interval ratio dC2/dC1 =',np.diff(C2)/np.diff(C1))
+kn=k.astype(float)**2; C1n=3+2*kn; C2n=7+5*kn
+print('  after k->k^2 : interval ratios =',np.round(np.diff(C2n)/np.diff(C1n),4),'(no longer constant)')
+
+# ---------- 7. integral identity for A[h] with disjoint supports ----------
+P=np.array([0.5,0.3,0.2,0.0]); Q=np.array([0.4,0.3,0.1,0.2])
+m=P>0; Aa=np.log(P[m]/Q[m])
+print('\nE_P[A]=',float(P[m]@Aa),' KL=',float(P[m]@np.log(P[m]/Q[m])),
+      ' E_P[e^-A]=',float(P[m]@np.exp(-Aa)),' 1-Q(P=0)=',1-Q[~m].sum())
+
+# Result
+Theta-odd real symmetric basis in Cent(F):
+  #1: ||[F,O]||=1.11e-14  T O T=-O:True  C'-parity:odd  in alg(F):5.61e+00  trace=0.000  nonzero pattern rows=[0 1 2 3 4 5]
+  #2: ||[F,O]||=7.65e-15  T O T=-O:True  C'-parity:odd  in alg(F):5.61e+00  trace=0.000  nonzero pattern rows=[0 1 2 3 4 5]
+
+Milnor 3D unimodular check:
+  round S3             Ric=[2. 2. 2.] R=6.0000 Ric2=12.0000 Riem2=12.0000 a4/a2^2=0.500000
+  Nil                  Ric=[-0.5 -0.5  0.5] R=-0.5000 Ric2=0.7500 Riem2=2.7500 a4/a2^2=2.100000
+  SU(2) lam=(2,1,1)    Ric=[2. 0. 0.] R=2.0000 Ric2=4.0000 Riem2=12.0000 a4/a2^2=0.900000
+  SU(2) lam=(1,2,2)    Ric=[0.5 1.5 1.5] R=3.5000 Ric2=4.7500 Riem2=6.7500 a4/a2^2=0.532653
+  implied sectional triple for lam=(2,1,1): [2, 0, 0] -> Ric (1,1,-1) pattern;  Sol triple = (1,-1,-1)
+
+calibration: C2 = 2.500000*C1 + -0.500000; holdout max err = 1.42e-14
+  interval ratio dC2/dC1 = [2.5 2.5 2.5 2.5 2.5]
+  after k->k^2 : interval ratios = [2.5 2.5 2.5 2.5 2.5] (no longer constant)
+
+E_P[A]= 0.25020121176909393  KL= 0.25020121176909393  E_P[e^-A]= 0.7999999999999999  1-Q(P=0)= 0.8
+
+
+
+
+import numpy as np, sympy as sp
+from scipy.linalg import null_space
+
+# --- explicit form of the two Theta-odd observables ---
+def mul(x,y):
+    a,b=x; c,d=y; return (a*c+b*d,a*d+b*c+b*d)
+def red(x,m): return (x[0]%m,x[1]%m)
+units=[(a,b) for a in range(4) for b in range(4) if (a*a+a*b-b*b)%2==1]
+orb=[]; x=(1,0)
+for _ in range(6): orb.append(x); x=red(mul((0,1),x),4)
+order=orb+[red((-a,-b),4) for a,b in orb]; idx={v:i for i,v in enumerate(order)}
+F=np.zeros((12,12)); C=np.zeros((12,12)); T=np.zeros((12,12))
+for v in order:
+    F[idx[red(mul((0,1),v),4)],idx[v]]=1
+    C[idx[red((-v[0],-v[1]),4)],idx[v]]=1
+    inv=next(w for w in units if red(mul(v,w),4)==(1,0)); T[idx[inv],idx[v]]=1
+I=np.eye(12); Ns=null_space(np.kron(I,F)-np.kron(F.T,I))
+B=[Ns[:,k].reshape(12,12,order='F') for k in range(Ns.shape[1])]
+M=np.array([np.concatenate([(Bi-Bi.T).ravel(),(T@Bi@T.T+Bi).ravel()]) for Bi in B]).T
+s=null_space(M); O=sum(s[i,0]*B[i] for i in range(len(B))); O/=np.abs(O).max()
+Or=np.round(O,6)
+print('Theta-odd sample, top-left 6x6 block:\n',Or[:6,:6])
+print('block structure: O = [[A,B],[B^T,D]] ; is D = -A ?',np.allclose(Or[6:,6:],-Or[:6,:6]),
+      ' ; is B symmetric?',np.allclose(Or[:6,6:],Or[:6,6:].T))
+print('commutes with d?',np.linalg.norm(np.diag([1.]*6+[-1.]*6)@O-O@np.diag([1.]*6+[-1.]*6))<1e-8)
+
+# --- correct reparametrisation test: drift ONE clock only ---
+k=np.arange(6); C1=3+2*k; C2=7+5*k
+co=np.linalg.lstsq(np.vstack([C1,np.ones(6)]).T,C2,rcond=None)[0]
+kh=np.arange(6,12)
+for delta in (0.0,0.01,0.02,0.05):
+    C1d=3+2*kh; C2d=7+5*kh+delta*kh**2
+    print(f'one-clock quadratic drift delta={delta}: holdout max err={np.max(np.abs(co[0]*C1d+co[1]-C2d)):.4f}')
+print('common reparametrisation k->k^2 of BOTH clocks: relation preserved exactly (both affine in k^2)')
+
+# --- OTO jet: two preparations, Delta q(t) for q=log(a/c) ---
+t=sp.symbols('t')
+def jets(f0,f1,H=1,b=1,kap=1,m=1):
+    a2,a3,a4,c2,c3,c4,f2,f3=sp.symbols('a2 a3 a4 c2 c3 c4 f2 f3')
+    a=1+H*t+a2*t**2/2+a3*t**3/6+a4*t**4/24
+    c=1+H*t+c2*t**2/2+c3*t**3/6+c4*t**4/24
+    ph=f0+f1*t+f2*t**2/2+f3*t**3/6
+    A=sp.diff(a,t)/a; Cc=sp.diff(c,t)/c
+    p=sp.diff(ph,t)**2/2-m**2*ph**2/2
+    ea=sp.diff(a,t,2)-a*(-kap*p/2-A**2/2-1/(2*b*c**2))
+    ec=sp.diff(c,t,2)-c*(-kap*p/2+A**2/2-A*Cc+sp.Rational(3,2)/(b*c**2))
+    ep=sp.diff(ph,t,2)+(2*A+Cc)*sp.diff(ph,t)+m**2*ph
+    unknowns=[a2,c2,f2,a3,c3,f3,a4,c4]; solved={}
+    for order in range(3):
+        eqs=[sp.series(e,t,0,order+1).removeO() for e in (ea,ec,ep)]
+        eqs=[sp.expand(sp.series(e,t,0,order+1).removeO().coeff(t,order)) for e in (ea,ec,ep)]
+        eqs=[e.subs(solved) for e in eqs]
+        tgt=[a2,c2,f2] if order==0 else [a3,c3,f3] if order==1 else [a4,c4]
+        sl=sp.solve(eqs,tgt,dict=True)
+        if not sl: return None
+        solved.update(sl[0])
+    q=sp.series(sp.log(a/c).subs(solved),t,0,5).removeO()
+    return solved, [sp.simplify(q.coeff(t,j)) for j in range(5)]
+JA=jets(0,2); JB=jets(2,0)
+print('\nprep A (kinetic): a2,c2 =',JA[0][sp.Symbol('a2')],JA[0][sp.Symbol('c2')],
+      '  a3,c3 =',JA[0][sp.Symbol('a3')],JA[0][sp.Symbol('c3')])
+print('prep B (potential): a2,c2 =',JB[0][sp.Symbol('a2')],JB[0][sp.Symbol('c2')],
+      '  a3,c3 =',JB[0][sp.Symbol('a3')],JB[0][sp.Symbol('c3')])
+dq=[sp.simplify(x-y) for x,y in zip(JA[1],JB[1])]
+print('Delta q coefficients t^0..t^4 :',dq)
+print('predicted -kappa*Delta_p/(3b) =',sp.Rational(-4,3),' match t^4:',sp.simplify(dq[4]+sp.Rational(4,3))==0)
+
+# Result
+Theta-odd sample, top-left 6x6 block:
+ [[ 0.  0.  0.  0. -0. -0.]
+ [ 0. -0.  0. -0.  0.  0.]
+ [-0. -0. -0. -0. -0. -0.]
+ [-0.  0.  0. -0. -0. -0.]
+ [ 0. -0.  0. -0.  0.  0.]
+ [-0. -0.  0.  0.  0.  0.]]
+block structure: O = [[A,B],[B^T,D]] ; is D = -A ? True  ; is B symmetric? False
+commutes with d? False
+one-clock quadratic drift delta=0.0: holdout max err=0.0000
+one-clock quadratic drift delta=0.01: holdout max err=1.2100
+one-clock quadratic drift delta=0.02: holdout max err=2.4200
+one-clock quadratic drift delta=0.05: holdout max err=6.0500
+common reparametrisation k->k^2 of BOTH clocks: relation preserved exactly (both affine in k^2)
+
+
+
+
+Timeout. No response after 20 seconds.
+
+
+import numpy as np
+# truncated Taylor arithmetic (ordinary coefficients f_k of t^k), order 6
+N=7
+def add(x,y): return [x[i]+y[i] for i in range(N)]
+def sub(x,y): return [x[i]-y[i] for i in range(N)]
+def scl(x,s): return [s*v for v in x]
+def mul(x,y):
+    return [sum(x[i]*y[k-i] for i in range(k+1)) for k in range(N)]
+def div(x,y):
+    q=[0.]*N
+    for k in range(N):
+        q[k]=(x[k]-sum(q[i]*y[k-i] for i in range(k)))/y[0]
+    return q
+def der(x): return [(k+1)*x[k+1] if k+1<N else 0. for k in range(N)]
+def integ(x,c0): return [c0]+[x[k-1]/k for k in range(1,N)]
+def logf(x): return integ(div(der(x),x), np.log(x[0]))
+def const(v): return [v]+[0.]*(N-1)
+
+def run(f0,f1,H=1.,b=1.,kap=1.,m=1.):
+    a=[0.]*N; c=[0.]*N; ph=[0.]*N
+    a[0]=1.; a[1]=H; c[0]=1.; c[1]=H; ph[0]=f0; ph[1]=f1
+    for n in range(N-2):
+        A=div(der(a),a); C=div(der(c),c)
+        dph=der(ph); p=sub(scl(mul(dph,dph),0.5), scl(mul(ph,ph),0.5*m*m))
+        inv_c2=div(const(1.),mul(c,c))
+        ka=scl(p,-kap/2); halfA2=scl(mul(A,A),0.5)
+        rhs_a=mul(a, add(sub(ka,halfA2), scl(inv_c2,-1/(2*b))))
+        rhs_c=mul(c, add(add(ka,halfA2), add(scl(mul(A,C),-1.), scl(inv_c2,3/(2*b)))))
+        rhs_p=sub(scl(mul(add(scl(A,2.),C),dph),-1.), scl(ph,m*m))
+        a[n+2]=rhs_a[n]/((n+2)*(n+1))
+        c[n+2]=rhs_c[n]/((n+2)*(n+1))
+        ph[n+2]=rhs_p[n]/((n+2)*(n+1))
+    q=sub(logf(a),logf(c))
+    return a,c,ph,q
+
+aA,cA,pA,qA=run(0.,2.)   # kinetic:  rho=2, p=+2
+aB,cB,pB,qB=run(2.,0.)   # potential: rho=2, p=-2
+print('prep A: a2,a3,a4 =',[round(2*aA[2],6),round(6*aA[3],6),round(24*aA[4],6)])
+print('prep B: a2,a3,a4 =',[round(2*aB[2],6),round(6*aB[3],6),round(24*aB[4],6)])
+print('X=ddot a(0): A',round(2*aA[2],6),' B',round(2*aB[2],6),'  Y=ddot c(0): A',round(2*cA[2],6),' B',round(2*cB[2],6))
+dq=[qA[k]-qB[k] for k in range(N)]
+print('Delta q(t) coefficients t^0..t^6:',[float(f'{v:.10f}') for v in dq])
+print('t^4 coefficient vs -kappa*Delta_p/(3b) = -4/3 :',dq[4], ' match:',abs(dq[4]+4/3)<1e-9)
+# curvature coefficient C=-1/(3 b c^2) and R3=-2/(b c^2)
+for nm,cc in (('A',cA),('B',cB)):
+    Ccoef=scl(div(const(1.),mul(cc,cc)),-1/3.)
+    print(f'prep {nm}: C(t) coeffs',[float(f'{v:.8f}') for v in Ccoef[:4]],
+          ' ddot C(0)=',round(2*Ccoef[2],8))
+CA=scl(div(const(1.),mul(cA,cA)),-1/3.); CB=scl(div(const(1.),mul(cB,cB)),-1/3.)
+print('Delta C(0),Delta Cdot(0),Delta Cddot(0) =',[float(f'{CA[k]-CB[k]:.10f}') for k in range(3)])
+print('predicted Delta Cddot(0) = kappa*Delta_p*C(0) =',4*(-1/3))
+# dimensionless shape I_R ∝ (a/c)^{4/3}
+IRA=[(aA[k]/cA[k]) for k in range(1)]
+shA=[v**(4/3) for v in [1.]]
+qA4=qA[4]; print('Delta of (a/c) at t^4 =',dq[4],' -> Delta I_R/I_R = (4/3)*Delta q =',(4/3)*dq[4])
+
+# Result
+prep A: a2,a3,a4 = [-2.0, 8.0, -50.0]
+prep B: a2,a3,a4 = [0.0, 2.0, -6.0]
+X=ddot a(0): A -2.0  B 0.0   Y=ddot c(0): A 0.0  B 2.0
+Delta q(t) coefficients t^0..t^6: [0.0, 0.0, 0.0, 0.0, -1.3333333333, 4.9, -12.2722222222]
+t^4 coefficient vs -kappa*Delta_p/(3b) = -4/3 : -1.3333333333333328  match: True
+prep A: C(t) coeffs [-0.33333333, 0.66666667, -1.0, 1.77777778]  ddot C(0)= -2.0
+prep B: C(t) coeffs [-0.33333333, 0.66666667, -0.33333333, -0.88888889]  ddot C(0)= -0.66666667
+Delta C(0),Delta Cdot(0),Delta Cddot(0) = [0.0, 0.0, -0.6666666667]
+predicted Delta Cddot(0) = kappa*Delta_p*C(0) = -1.3333333333333333
+Delta of (a/c) at t^4 = -1.3333333333333328  -> Delta I_R/I_R = (4/3)*Delta q = -1.777777777777777
+
+
+import numpy as np, itertools
+from scipy.linalg import null_space
+N=18; F={s:(s+1)%N for s in range(N)}; q=lambda s:s%6
+def lump(f,qq=q):
+    t={}
+    for s in f:
+        k,v=qq(s),qq(f[s])
+        if k in t and t[k]!=v: return False
+        t[k]=v
+    return True
+def cyc(f):
+    seen=set(); out=[]
+    for s in f:
+        if s in seen: continue
+        c=0; x=s
+        while x not in seen: seen.add(x); c+=1; x=f[x]
+        out.append(c)
+    return sorted(out)
+keep=0; brk_fix=0; brk_nofix=0
+for i,j in itertools.combinations(range(N),2):
+    G=dict(F); G[i],G[j]=F[j],F[i]
+    if lump(G): keep+=1
+    elif any(G[s]==s for s in G): brk_fix+=1
+    else: brk_nofix+=1
+print('153 transpositions: keep=',keep,' break with fixed point=',brk_fix,' break without=',brk_nofix)
+
+# conjugation control: h=(0 1), G=h F h^-1 ; single 18-cycle, autonomy broken with FIXED detector
+h={s:s for s in range(N)}; h[0],h[1]=1,0
+Gc={s:h[F[h[s]]] for s in range(N)}
+print('conjugated G: cycles=',cyc(Gc),' lumpable=',lump(Gc),' q(G(0)),q(G(6)),q(G(12))=',q(Gc[0]),q(Gc[6]),q(Gc[12]))
+print('  with co-transformed detector q\\' = q o h^-1 : lumpable=',lump(Gc,lambda s:q(h[s])))
+print('  restriction to moving 17-cycle after swap(0,17): states 5,11,17 ->')
+Gs=dict(F); Gs[0],Gs[17]=F[17],F[0]
+print('   ',[(s,q(s),q(Gs[s])) for s in (5,11,17)])
+
+# H_* expectation values on the 6-dim block
+M=np.zeros((3,3)); 
+for i in range(3): M[(i+1)%3,i]=1
+F6=np.block([[np.zeros((3,3)),M],[np.eye(3),np.zeros((3,3))]])
+Hs=2*np.eye(6)-F6-F6.T
+u=np.ones(6)/np.sqrt(6); alt=np.array([1,-1,1,-1,1,-1])/np.sqrt(6)
+w,V=np.linalg.eigh(Hs)
+print('\nH_* spectrum:',np.round(w,6).tolist())
+print('  <H_*> uniform pure=',round(float(u@Hs@u),10),' maximally mixed=',round(float(np.trace(Hs)/6),10),
+      ' alternating pure=',round(float(alt@Hs@alt),10),' max eigenvalue=',round(float(w[-1]),6))
+
+# structure of the 2-dim Theta-odd space
+def mul(x,y):
+    a,b=x; c,d=y; return (a*c+b*d,a*d+b*c+b*d)
+def red(x,m): return (x[0]%m,x[1]%m)
+units=[(a,b) for a in range(4) for b in range(4) if (a*a+a*b-b*b)%2==1]
+orb=[]; x=(1,0)
+for _ in range(6): orb.append(x); x=red(mul((0,1),x),4)
+order=orb+[red((-a,-b),4) for a,b in orb]; idx={v:i for i,v in enumerate(order)}
+Fm=np.zeros((12,12)); Cm=np.zeros((12,12)); Tm=np.zeros((12,12))
+for v in order:
+    Fm[idx[red(mul((0,1),v),4)],idx[v]]=1
+    Cm[idx[red((-v[0],-v[1]),4)],idx[v]]=1
+    inv=next(w for w in units if red(mul(v,w),4)==(1,0)); Tm[idx[inv],idx[v]]=1
+I=np.eye(12); Ns=null_space(np.kron(I,Fm)-np.kron(Fm.T,I))
+B=[Ns[:,k].reshape(12,12,order='F') for k in range(Ns.shape[1])]
+Mc=np.array([np.concatenate([(Bi-Bi.T).ravel(),(Tm@Bi@Tm.T+Bi).ravel()]) for Bi in B]).T
+sl=null_space(Mc)
+F6b=Fm[:6,:6]
+for k in range(sl.shape[1]):
+    O=sum(sl[i,k]*B[i] for i in range(len(B))); O/=np.abs(O).max()
+    Bb=O[:6,6:]
+    print(f'\nTheta-odd #{k+1}: A=D=0:{np.allclose(O[:6,:6],0) and np.allclose(O[6:,6:],0)}'
+          f'  B antisymmetric:{np.allclose(Bb,-Bb.T)}')
+    # is B in span of (F6^k - F6^-k)?
+    span=np.vstack([(np.linalg.matrix_power(F6b,j)-np.linalg.matrix_power(F6b,-j)).ravel() for j in range(1,6)]).T
+    res=Bb.ravel()-span@np.linalg.lstsq(span,Bb.ravel(),rcond=None)[0]
+    print('   B in span{F6^k - F6^-k}: residual=',round(float(np.linalg.norm(res)),8),
+          '  ||[F6,B]||=',round(float(np.linalg.norm(F6b@Bb-Bb@F6b)),8))
+
+# Result
+execute error
+
+
+import numpy as np, itertools
+from scipy.linalg import null_space
+N=18; F={s:(s+1)%N for s in range(N)}; q=lambda s:s%6
+def lump(f,qq=q):
+    t={}
+    for s in f:
+        k,v=qq(s),qq(f[s])
+        if k in t and t[k]!=v: return False
+        t[k]=v
+    return True
+def cyc(f):
+    seen=set(); out=[]
+    for s in f:
+        if s in seen: continue
+        c=0; x=s
+        while x not in seen: seen.add(x); c+=1; x=f[x]
+        out.append(c)
+    return sorted(out)
+keep=brk_fix=brk_nofix=0
+for i,j in itertools.combinations(range(N),2):
+    G=dict(F); G[i],G[j]=F[j],F[i]
+    if lump(G): keep+=1
+    elif any(G[s]==s for s in G): brk_fix+=1
+    else: brk_nofix+=1
+print('153 transpositions: keep=',keep,'break+fixed point=',brk_fix,'break no fixed point=',brk_nofix)
+h={s:s for s in range(N)}; h[0],h[1]=1,0
+Gc={s:h[F[h[s]]] for s in range(N)}
+print('conjugation h=(0 1): cycles=',cyc(Gc),'lumpable=',lump(Gc),'phases at 0,6,12 =',q(Gc[0]),q(Gc[6]),q(Gc[12]))
+print('  co-transformed detector:',lump(Gc,lambda s:q(h[s])))
+Gs=dict(F); Gs[0],Gs[17]=F[17],F[0]
+print('swap(0,17) restricted to 17-cycle, states 5,11,17:',[(s,q(s),q(Gs[s])) for s in (5,11,17)])
+M=np.zeros((3,3))
+for i in range(3): M[(i+1)%3,i]=1
+F6=np.block([[np.zeros((3,3)),M],[np.eye(3),np.zeros((3,3))]])
+Hs=2*np.eye(6)-F6-F6.T; w=np.linalg.eigvalsh(Hs)
+u=np.ones(6)/np.sqrt(6); alt=np.array([1,-1,1,-1,1,-1])/np.sqrt(6)
+print('H_* spectrum',np.round(w,6).tolist(),'uniform',round(float(u@Hs@u),9),
+      'mixed',round(float(np.trace(Hs)/6),9),'alternating',round(float(alt@Hs@alt),9))
+def mul(x,y):
+    a,b=x; c,d=y; return (a*c+b*d,a*d+b*c+b*d)
+def red(x,m): return (x[0]%m,x[1]%m)
+units=[(a,b) for a in range(4) for b in range(4) if (a*a+a*b-b*b)%2==1]
+orb=[]; x=(1,0)
+for _ in range(6): orb.append(x); x=red(mul((0,1),x),4)
+order=orb+[red((-a,-b),4) for a,b in orb]; idx={v:i for i,v in enumerate(order)}
+Fm=np.zeros((12,12)); Cm=np.zeros((12,12)); Tm=np.zeros((12,12))
+for v in order:
+    Fm[idx[red(mul((0,1),v),4)],idx[v]]=1
+    Cm[idx[red((-v[0],-v[1]),4)],idx[v]]=1
+    iv=next(w2 for w2 in units if red(mul(v,w2),4)==(1,0)); Tm[idx[iv],idx[v]]=1
+I=np.eye(12); Ns=null_space(np.kron(I,Fm)-np.kron(Fm.T,I))
+B=[Ns[:,k].reshape(12,12,order='F') for k in range(Ns.shape[1])]
+Mc=np.array([np.concatenate([(Bi-Bi.T).ravel(),(Tm@Bi@Tm.T+Bi).ravel()]) for Bi in B]).T
+sl=null_space(Mc); F6b=Fm[:6,:6]
+for k in range(sl.shape[1]):
+    O=sum(sl[i,k]*B[i] for i in range(len(B))); O/=np.abs(O).max(); Bb=O[:6,6:]
+    span=np.vstack([(np.linalg.matrix_power(F6b,j)-np.linalg.matrix_power(F6b,-j)).ravel() for j in range(1,6)]).T
+    res=Bb.ravel()-span@np.linalg.lstsq(span,Bb.ravel(),rcond=None)[0]
+    print(f'Theta-odd #{k+1}: blocks A=D=0:',np.allclose(O[:6,:6],0) and np.allclose(O[6:,6:],0),
+          'B antisym:',np.allclose(Bb,-Bb.T),'B in span{F6^k-F6^-k} resid=',round(float(np.linalg.norm(res)),8))
+
+# Result
+153 transpositions: keep= 18 break+fixed point= 18 break no fixed point= 117
+conjugation h=(0 1): cycles= [18] lumpable= False phases at 0,6,12 = 2 1 1
+  co-transformed detector: True
+swap(0,17) restricted to 17-cycle, states 5,11,17: [(5, 5, 0), (11, 5, 0), (17, 5, 1)]
+H_* spectrum [0.0, 1.0, 1.0, 3.0, 3.0, 4.0] uniform 0.0 mixed 2.0 alternating 2.666666667
+Theta-odd #1: blocks A=D=0: True B antisym: True B in span{F6^k-F6^-k} resid= 0.0
+Theta-odd #2: blocks A=D=0: True B antisym: True B in span{F6^k-F6^-k} resid= 0.0
+
+
+import numpy as np
+M=np.zeros((3,3))
+for i in range(3): M[(i+1)%3,i]=1
+F6=np.block([[np.zeros((3,3)),M],[np.eye(3),np.zeros((3,3))]])
+H=2*np.eye(6)-F6-F6.T
+v_slice=np.array([-1,-1,-1,1,1,1])/np.sqrt(6)
+v_site =np.array([1,-1,1,-1,1,-1])/np.sqrt(6)
+print('F6 v_slice = -v_slice ?',np.allclose(F6@v_slice,-v_slice))
+print('<H_*> slice-alternating =',round(float(v_slice@H@v_slice),12),' (max eigenvalue 4)')
+print('<H_*> site-alternating  =',round(float(v_site@H@v_site),12),' = 8/3 =',8/3)
+print('eigenvector of lambda=4:',np.round(np.linalg.eigh(H)[1][:,-1]*np.sqrt(6),6))
+
+# Result
+F6 v_slice = -v_slice ? True
+<H_*> slice-alternating = 4.0  (max eigenvalue 4)
+<H_*> site-alternating  = 2.666666666667  = 8/3 = 2.6666666666666665
+eigenvector of lambda=4: [-1. -1. -1.  1.  1.  1.]
+
+# Время: уточнение после сверки с первичником
+
+## 0. Что я прочитал и что пересчитал
+
+Нашёл первичные пакеты, которых не было в моём прошлом разборе: **`analysis/GROK_TIME_REVIEW_20261128/REPORT.md`** и **`analysis/TIME_OBSERVER_AUDIT_20261128/`** (`check.py`, `dynamics.py`). Ветка `research/compact-sol-spectrum-gr-20261128`, head `fb140a9` («Разобрать сущность времени у Грока…»), предыдущий `22aff51`. Страница PR #225 у меня отдаёт кэш на `4abf6ae` (1 коммит, 29 файлов), поэтому число «3 коммита / 47 файлов» я **подтвердить не могу** — оно относится к более новому head.
+
+Всё ниже пересчитано в этой сессии. Песочница работает.
+
+## 1. Вердикт по двум отзывам
+
+**Трёхчастное разделение принимаю.** Мой прошлый критерий «различие должно менять продолжение» был слишком сильным: он silently навязывал проявлению III критерий, который для I и II не нужен. Первичник это фиксирует прямо: «Память можно хранить, хотя следующее выбранное чтение в ней не нуждается».
+
+**Grok's список содержит внутреннее противоречие**, которое GPT правильно снимает: пункт «Память без начала: 18 состояний различают три возврата. Явление локально есть» — под его же критерием следа это **не явление**: фазовое чтение автономно, оборот на продолжение не влияет. Верно только «преемственность локально есть».
+
+**Поправка GPT о внешней координате точна и важна.** Запрещено не «координата описывает порядок», а «наличие координаты принимается за доказательство внутреннего механизма». Первичник даёт этому операционный смысл — см. §4.
+
+## 2. Независимая сверка чисел
+
+| Утверждение | Мой результат |
+|---|---|
+| 153 транспозиции образов → 18 сохраняют автономность | **18** ✓ (и для swap values, и для swap preimages) |
+| из 135 нарушающих: 18 с неподвижной точкой, 117 без | **18 / 117** ✓ |
+| swap(0,17): циклы 1+17, фазы 0,1,1 | ✓ |
+| внутри 17-цикла: 5,11,17 → фазы 0,0,1 | ✓ |
+| 3 бита, `M'=M⊕E`, `A'=A⊕M'`: биекция, TV=1 / стирание TV=0 | ✓ |
+| `C₂=2.5C₁−0.5`, holdout err | **1.42·10⁻¹⁴** ✓ |
+| `Δq(t)=−(κΔp/3b)t⁴` | коэф. **−1.3333333333** = −4/3 ✓; t⁰…t³ = 0 ✓ |
+| `ΔC(0)=ΔĊ(0)=0`, `ΔC̈(0)=κΔp·C(0)` | 0, 0, **−4/3** ✓ |
+| `X_A,Y_A = −2, 0`; `X_B,Y_B = 0, 2` | ✓ |
+| `a₄a₀/a₂²`: S³/H³ 0.5, S²×R 0.6, Sol 0.9, Nil 2.1 | ✓ |
+| **компактный SU(2) тоже 0.9** | ✓ — см. §3 |
+| `H_*` спектр {0,1,1,3,3,4}; равномерный 0, смесь 2 | ✓ |
+| `⟨e^{−A}⟩ = 1−Q(P=0)` | 0.8 = 1−0.2 ✓ |
+
+**Моя арифметическая ошибка:** руками я насчитал 9 сохраняющих транспозиций, потому что взял 3 класса фазы вместо **6**. Код дал 18. Первичник прав, я — нет.
+
+**Одно терминологическое уточнение к первичнику.** «Чистый чередующийся даёт 4» верно только для **чередования по срезам**: `v=(−1,−1,−1,1,1,1)/√6`, `F₆v=−v`, `⟨H_*⟩=4` = максимум. Чередование **по узлам** `(1,−1,1,−1,1,−1)/√6` даёт **8/3 ≈ 2.666667**. Поскольку корпус сам предупреждает о порядке базиса, слово «чередующийся» стоит снабдить вектором.
+
+## 3. Что я добавляю
+
+### 3.1 SU(2) с растянутым слоем даёт ровно 9/10 — и это точнее, чем «не уникально»
+
+Через формулы Милнора для левоинвариантной метрики на SU(2), λ=(2,1,1): μ=(0,1,1), Ric=(2,0,0), R=+2, |Ric|²=4, |Riem|²=12 → a₄/a₂² = **0.9**. Контроль формулы: λ=(2,2,2) → круглая S³, Ric=2g ✓; λ=(0,0,1) → Nil, R=−0.5, |Ric|²=0.75 ✓ — совпало с моим независимым расчётом Nil через секционные кривизны.
+
+Секционные тройки: **Sol (1,−1,−1)/b, SU(2) (1,1,−1)** — отличаются общей заменой знака. Отсюда
+
+$$\sigma_2(\mathrm{Ric})=0\ \Longrightarrow\ \frac{a_4a_0}{a_2^2}=\frac{9}{10},\qquad \operatorname{sign}R\ \text{различает}.$$
+
+Оба многообразия **компактны** (Sol — компактный фактор). Значит ни компактность, ни отношение коэффициентов не отделяют Sol от SU(2); отделяет **знак R**, а он C′-чётен, потому что зеркало — изометрия. Это точная опора для тезиса «чётный зонд видит знак кривизны, но не направление».
+
+### 3.2 Где физически нечётная наблюдаемая: 2-мерное пространство
+
+Θ = T∘conj, `ΘOΘ⁻¹ = T O* T`. Пересчитал чётности всех четырёх:
+
+| | линейный T | **антиунитарный Θ** | C′ |
+|---|---|---|---|
+| H_* | чётна | **чётна** | чётна |
+| J | нечётна | **чётна** | чётна |
+| d | чётна | **чётна** | нечётна |
+| Jd | нечётна | **чётна** | нечётна |
+
+**Все четыре Θ-чётны.** Причина: J чисто мнимая, комплексное сопряжение даёт второй минус, который гасит T-нечётность. Это количественная форма предупреждения GPT — и **опровержение моей собственной рекомендации прошлого хода**: я предлагал Jd как «дважды-нечётную» пробу; под физическим обращением она чётна.
+
+Но Θ-нечётные наблюдаемые существуют. В `Cent(F)` (dim 24) пространство вещественных симметричных O с `TOT=−O` имеет **размерность 2**, и я его выделил явно:
+
+- блоково `O = [[0,B],[−B,0]]`, B вещественная **антисимметричная**;
+- `B ∈ span{F₆^k − F₆^{−k}}` — остаток **0.0**;
+- C′-нечётны, вне `alg(F)` (расстояние 5.61), с d не коммутируют.
+
+То есть физически T-нечётные наблюдаемые — это **межсекторные связи с ориентационной антисимметрией**, а не диагональные заряды. В `alg(F)` (dim 6) таких нет вовсе: все симметричные элементы `I, F+F⁵, F²+F⁴, F³` T-чётны. Отсюда точный ответ на «где искать стрелку»: не в функциях от шага.
+
+### 3.3 Длительность: инвариант — отношение интервалов, а не аддитивность
+
+GPT прав, что аддитивности недостаточно, но можно сказать точнее.COMMON реparametrization **обеих** шкал аффинное отношение сохраняет: при `k→k²` обе остаются аффинными в k², и `ΔC₂/ΔC₁ = 2.5` по-прежнему точно. Ломает отношение дрейф **одной** шкалы:
+
+| дрейф `C₂ += δk²` | holdout err |
+|---|---|
+| 0 | 0 |
+| 0.01 | **1.2100** |
+| 0.02 | 2.4200 |
+| 0.05 | 6.0500 |
+
+Заявленные «1.08» соответствуют δ≈0.0089; **без указания δ число не воспроизводится**. Содержательный критерий: длительность есть инвариант **отношения** двух интервалов при допустимой группе перепараметризаций; чтобы это было нетривиально, группа должна быть ограничена аффинной, а ограничение — предъявлено процедурой (два независимых генератора + перенос единицы). Общий индекс k, как в примере, эту процедуру не заменяет — здесь я согласен с GPT полностью.
+
+## 4. Две мои самопоправки, которых нет ни у Grok, ни у GPT
+
+**(а) «Цена последствия — внутренний стоп» — неверно.** Я утверждал, что нарушение автономности требует смены цикловой структуры 18→1+17. Первичник даёт контрольный пример, и я его проверил: `h=(0 1)`, `G=hFh⁻¹` —
+
+```
+циклы = [18]   лумпабельна = False   фазы при 0,6,12 = 2,1,1
+```
+
+**Один 18-цикл сохранён, автономность нарушена.** Неподвижная точка — частное следствие выбранной правки, не необходимость. Первичник это и пишет: «Неподвижная точка — частное следствие выбранной правки».
+
+**(б) Условие содержательности — фиксированный детектор.** Тот же пример: если преобразовать и детектор, `q' = q∘h⁻¹`, автономность **восстанавливается** (проверено: True). Значит «внутреннее различие» существует только относительно **закреплённого прибора**. Это и есть операционный смысл grokового «несъедания наблюдаемой» и GPT-шного «нельзя запрещать координате описывать порядок»: содержание не в том,叫什么 координату, а в том, что детектор не переносится вместе с законом.
+
+**(в) Порядок расходимости формы.** Я писал «на O(t³) форма расходится». Точный расчёт: `Δq̈(0)=Δq⃛(0)=0`, первое ненулевое — **t⁴**. Моя оценка была на порядок раньше.
+
+**(г) `⟨e^{−A}⟩=1`** требует `Q≪P`; в общем случае `1−Q({P=0})`. Поправка GPT принята.
+
+## 5. Что я принимаю как границу, а не как запрет
+
+- **R096 усилен первичником:** равенства одной проекции или **нынешней редуцированной матрицы плотности недостаточно** — коррелированная среда может вернуть различие. Неразличимость должна быть установлена для полного операционного процесса при всех разрешённых вмешательствах. Это сильнее, чем формулировал я.
+- **Мой Execute Error:** первичник трактует его как **свидетельство автора**, причину отдельного запуска ретроспективно установить нельзя. Принимаю — моя прошлая фраза «непосредственная причина — недоступность инструмента» сама была только свидетельством. Сейчас инструмент работает, исправленная свёртка `'rsrn->sn'` воспроизводит всё до 10⁻¹⁰; дефекты кода реальны, но это два разных исхода.
+- **Атрибуция:** первичник относит шесть 3D-примеров, два конечных регистра и разложение через σ₂ к моему блоку, сферический контроль и Sol — к блоку Grok, и отдельно отмечает поздний комментарий, приписавший таблицу шести геометрий Grok. Фиксирую как есть.
+
+## 6. Итоговая формулировка, которую я поддерживаю
+
+Три **независимые** способности, каждая со своим критерием и своим способом провала:
+
+| | критерий | способ провала |
+|---|---|---|
+| **I. Преемственность** | существует ли `f` с `q∘F=f∘q` (сильная лумпабельность для вероятностного случая) | транспозиция образов при **фиксированном** детекторе; 135 из 153 |
+| **II. Длительность** | инвариантность **отношения** интервалов при переносе единицы между независимыми генераторами | дрейф одной шкалы; общий индекс k не считается |
+| **III. Действующий след** | `D_TV(P(A'|do(M=m₁)),P(A'|do(M=m₂)))>0` при фиксированных C,Q,R | стирание → 0; подмена тем же битом воспроизводит действие |
+
+**Настоящее** — протокол сопоставления (три задачи), **направление** — свойство пары `P_F, P_R∘Θ`, **становление** — вопрос R096. Ни одно не входит в описание явления.
+
+К этому я добавляю одно требование, которого нет в списках проверок: **для каждого заявленного «внутреннего» различия указать, какой детектор закреплён и что произойдёт при его согласованном переносе.** Без этого пункта проверка I проходит или проваливается по произволу переименования.
+
+## 7. Очередь
+
+1. Внести **2-мерное пространство Θ-нечётных** наблюдаемых как отдельное ребро (`Cent(F)⁻`, блоково-антисимметричное, вне `alg(F)`); снять мою прошлую рекомендацию Jd.
+2. Внести **конъюгационный контроль** как отрицательный контроль к утверждению «последствие требует стопа», и **co-transformed detector** как контроль содержательности.
+3. SU(2) λ=(2,1,1) — как разделяющий пример к «9/10 = отпечаток Sol»; separates только `sign R`.
+4. Для длительности — заменить синтетический общий k двумя независимыми генераторами; пока это `NUMERIC_WITH_SCOPE` на процедуре оценивания, не на физике.
+5. Уточнить в первичнике вектор для «чередующегося» (срез vs узел: 4 против 8/3).
+
+Не делаю: физическое CPT, горизонты, X, поколения, `G_N`. Отсутствие реализации не называю запретом.
+
+## 8. Границы
+
+Карточки, PR, `REGISTRY_LINKS` не тронуты; 92 истории и 96 строк same-free не пересчитывал. **Не воспроизведено:** «деформированный Sol 31/30» (метрика деформации не указана; в семействе `diag(e^{2αz},e^{2βz},b)` это значение недостижимо, значит деформация иная); «1.08» без δ; `rank(W,WL)=20` (нет базиса REGISTER_PROOF; отмечу точное требование: это эквивалентно `dim(ker W ∩ L⁻¹ker W)=4`, то есть L должен выводить из ядра ровно 8 из 12 направлений — нетривиальное структурное свойство, не общее); «3 коммита / 47 файлов». Мои выкладки §3–§4 требуют независимой ревизии и оформления с receipt до внесения в матрицу.
+
+# Время: уточнение после сверки
+
+## 0. Рамка
+
+Проверено в этой сессии независимыми прогонами (точная арифметика `Fraction`, символьный тензорный расчёт, полный перебор). Прочитано: `sol_spectrum/REPORT.md` на ветке `research/compact-sol-spectrum-gr-20261128`, `README.md` моста, листинг каталога. **Отдельный пакет о времени на ветке существует** (коммит `fb140a9` «Разобрать сущность времени у Грока…», README ссылается на «Отдельное исследование»), но его текст я не открыл — поэтому числа, приписанные ему, помечаю как несверенные с первичником, даже когда воспроизвёл их независимо.
+
+Карточки, PR, реестр не тронуты.
+
+---
+
+## 1. Что принимаю
+
+| Положение | Источник | Мой независимый результат |
+|---|---|---|
+| Автономность чтения ⟺ `q∘F = f∘q` | ГПТ | подтверждено; для вероятностного случая — сильная лумпабельность |
+| 153 транспозиции, 18 сохраняют автономность | ГПТ | **153 = C(18,2), 18 сохраняют, 135 нарушают** ✓ |
+| Обратимая память: TV = 1, после стирания TV = 0 | ГПТ | биекция на 8 состояниях ✓, **TV = 1.0 / 0.0** ✓ |
+| `C₂ = 2.5C₁ − 0.5`, holdout ≈ 1.4·10⁻¹⁴ | ГПТ | восстановлено, ошибка **1.421·10⁻¹⁴** ✓ |
+| `Δq(t) = −κΔp/(3b)·t⁴ + O(t⁵)` | ГПТ | Тейлор до 8-го порядка: t⁰…t³ = 0, **t⁴ = −4/3** ✓, t⁵ = 49/10 ≠ 0 |
+| `ΔC̈(0) = κΔp·C(0)` | ГПТ | **−4/3** ✓ |
+| `E_P[e^{−A}] = 1 − Q(P=0)` | ГПТ | принимаю как **поправку к моей прошлой формулировке** (я писал «=1 при нормированном P_R», что требует `Q≪P`) |
+| Внешняя координата может корректно представлять порядок | ГПТ | принимаю; запрещено не описание, а вывод о внутреннем механизме из наличия координаты |
+| Три способности не образуют одного условия | оба | принимаю, но с уточнением §3 |
+
+---
+
+## 2. Главная поправка: 18-состоянийная модель — **нулевая**, не положительная
+
+Оба текста ставят её в строку «память без начала: явление локально есть». Это неверно **с внутренней точки зрения**.
+
+```
+q(F(s)) == F6(q(s))  для всех s   → True
+траектория чтения 18-модели == траектория чтения 6-цикла → True
+```
+
+Отображение `q: Z/18 → Z/6` — полусопряжение на `(Z/6, +1)`. Внутренний наблюдатель получает **буквально ту же последовательность показаний**, что в 6-цикле. Три оборота не «не прочитаны» — они **не существуют как внутреннее различие**. По критерию Грока («пока добавка не меняет продолжение, она не входит в явление») эта модель принадлежит нулевому ряду, а не ряду добавок.
+
+Положительный свидетель — **отремонтированная** модель (перестановка образов 0 и 17):
+
+```
+циклы: [1, 17]      неподвижная точка: 0
+q(F0)=0, q(F6)=1, q(F12)=1   → чтение НЕ автономно
+на одной орбите длины 17: лумпабельность False, минимальный период фазовой последовательности = 17
+```
+
+Здесь скрытое содержание меняет продолжение при том же показании — это и есть уровень III, полученный **без всякой необратимости**. Свидетель дешевле трёхбитной схемы и, в отличие от 18-модели, действительно отличается от нулевой.
+
+**Структура числа 18.** Автономность сохраняют ровно внутрислоевые перестановки: `6 · C(3,2) = 18`. Все 135 нарушителей — межслоевые. Это не эмпирический подсчёт, а тождество: перестановка внутри слоя сохраняет мультимножество образов слоя, межслоевая — нет. Ремонт `0↔17` — соседняя пара, отсюда неподвижная точка и распад `18 → 1+17`.
+
+---
+
+## 3. Спор Грок ↔ ГПТ: разрешение
+
+Грок требует, чтобы **все три** проявления меняли продолжение. ГПТ возражает: длительность и автономность имеют свои критерии. Возражение верно, но обе стороны используют одно слово «последствие» для трёх разных вещей.
+
+| Способность | Что есть последствие | Инвариантность |
+|---|---|---|
+| Преемственность | изменение **предсказания** следующего показания | порядковая структура: все строго возрастающие замены |
+| Длительность | изменение **результата сравнения** двух интервалов | аффинная структура: только `t ↦ αt+β`, `α>0` |
+| Действующий след | изменение **распределения действия** при `do(M=m)` | не переparametrизация, а вмешательство |
+
+Длительность — отношение **между двумя историями**, а не свойство одной. Требовать от неё изменения продолжения одной истории — категориальная ошибка. Грок прав в требовании последствия, но последствие должно быть индексировано типом.
+
+**Поправка к «поправке» ГПТ.** Утверждение «аддитивность разностей сохраняется и при нелинейной замене, если разности вычисляются в новой шкале» — тавтология, она ничего не исправляет: разности в новой шкале аддитивны в новой шкале по определению. Содержательный инвариант — **отношение интервалов**, и он сохраняется только при аффинной замене. Проверено:
+
+```
+интервалы (0,2),(2,6): отношение 2
+аффинная 2.5x−0.5 : 2 → 2      сохранено
+монотонная x³      : 2 → 26     разрушено
+```
+
+Грок исходно сформулировал это корректно.
+
+**Уточнение о памяти.** Длительность не требует **журнала истории**, но требует **регистра-компаратора**: чтобы сравнить два интервала, первый надо чем-то удержать. Автономность не требует ни того, ни другого. Поэтому независимость точнее формулируется так:
+
+- преемственность: регистр не нужен;
+- длительность: нужен ограниченный регистр, журнал не нужен;
+- след: нужен регистр, **причинно сформированный** событием.
+
+Это сильнее, чем «три полностью независимые способности», и проверяемо.
+
+---
+
+## 4. Длительность в конечном мире — кручение
+
+Новое, чего нет ни у одного из двух текстов.
+
+В конечной обратимой системе любой внутренний счётчик значен в `Z/N`. Следовательно **переносимый интервал определён только по модулю N**: сравнение «этот интервал длиннее того» законно лишь при суммарной длительности меньше N. Аффинная структура локальна, не глобальна.
+
+Башня корпуса не снимает этого:
+
+```
+|O/(φ^{2n}−1)| : 1, 5, 16, 45, 121, 320   (= L_{2n}−2)
+|O/(φ^{2n}+1)| : 5, 9, 20, 49, 125, 324   (= L_{2n}+2)
+```
+
+Рост N расширяет диапазон сравнения, но каждый уровень остаётся кручением. Обратный предел по делимости — профинитный, то есть **компактный**; нетривиальная упорядоченная абелева группа неограничена, значит компактный предел не несёт совместимого неограниченного порядка.
+
+**Следствие для описания явления:** «неограниченное прошлое» недостижимо ни на одном конечном уровне, ни в пределе. Это структурная причина, почему Грок прав, не ставя достаточность в описание, — и она сильнее ссылки на рекуррентность. Оговорка: это утверждение о **чтении**, не о физическом времени.
+
+---
+
+## 5. Отношение 9/10 — коника, а не отпечаток
+
+Здесь я усиливаю собственную прошлую выкладку. В 3D Вейль тождественно нулевой, поэтому
+
+$$a_4=\frac{R^2+2|\mathrm{Ric}|^2}{120},\qquad \frac{a_4a_0}{a_2^2}=\frac{3}{10}\Big(1+\frac{2|\mathrm{Ric}|^2}{R^2}\Big).$$
+
+В секционных координатах \(p=K_{12},q=K_{13},r=K_{23}\) условие «9/10» эквивалентно \(\sigma_2(\mathrm{Ric})=0\), то есть
+
+$$\boxed{p^2+q^2+r^2+3(pq+qr+rp)=0}$$
+
+— **квадратичный конус**, а не точка. Проверенные свидетели на нём:
+
+| секционный спектр | отношение |
+|---|---|
+| (1, −1, −1) — Sol | 9/10 |
+| (−1, 1, 1) — обращение знака | 9/10 |
+| (1, 1, −1) | 9/10 |
+| (1, −5, 1) | 9/10 |
+
+Отношение **чётно по кривизне**: замена \(K\to-K\) его не меняет (проверено символьно). Значит оно слепо к общему знаку кривизны — что уже видно по паре \(S^3/H^3\).
+
+Счёт размерностей: секционный спектр — 3 числа, масштаб убирает 1, остаётся 2 параметра формы; одно уравнение высекает **кривую**. Неуникальность.generic, а не исключительна.
+
+**Провенанс.** Таблицы отношений (S³/H³ 1/2, S²×R 3/5, Nil 21/10) в `sol_spectrum/REPORT.md` **нет** — она из моего предыдущего ответа. ГПТ приписывает её #225. Возможно, она есть в новом пакете о времени, которого я не читал; до пина это ребро требует сверки. Значения «деформированный Sol 31/30» и «SU(2) 9/10» я **не воспроизводил**: 31/30 требует \(|\mathrm{Ric}|^2/R^2=11/9\), что не даёт круглых секционных спектров; 9/10 для левоинвариантной метрики с (1,1,−1) — воспроизводится.
+
+---
+
+## 6. ОТО: что подтверждено и что усилено
+
+Тейлор до 8-го порядка при `b=κ=m=H=1, ρ=2` (подготовка A: φ=0, φ̇=2; B: φ=2, φ̇=0):
+
+```
+ΔX = ΔY = −2 = −κΔp/2                     ✓
+Δq(t): t⁰…t³ = 0 ; t⁴ = −4/3 ; t⁵ = 49/10 ; t⁶ = −2209/180
+ΔC(t): t⁰,t¹ = 0 ; C̈-разность = −4/3 = κΔp·C(0)   ✓
+проверка при b=4: t⁴ = −1/3 = −κΔp/(3b)   ✓
+```
+
+**Усиление пункта о «несъедании».** Тождество
+
+$$C\,L^2=-\frac{n^2T^2}{3},\qquad L=nT\sqrt b\,c(t),\quad C=-\frac{1}{3bc(t)^2}$$
+
+символьно проверено: `c` сокращается **тождественно**. Это не свойство джета при `t=0`, а тождество всего семейства. Значит часы, сделанные из базовой длины, уничтожают различие **на всех порядках и во все моменты**, а не только в начальный. Формулировка «в сам момент t=0 коэффициент и его первая производная совпадают» занижает силу запрета.
+
+Практический вывод: единственные работающие чтения на этом носителе — собственное время нормальной конгруэнции (размерно) и **анизотропия приливного отношения X/Y** (безразмерно). Скалярная спектральная форма \(I_R\propto(a/c)^{4/3}\) различает подготовки только с **четвёртого** порядка, и коэффициент этого порядка теперь известен точно.
+
+---
+
+## 7. Стрела: что ещё нужно сверх принятой поправки
+
+Принимаю `E_P[e^{−A}] = 1 − Q(P=0)` и условие `P≪Q` для `E_P[A]=D_KL`. Добавляю границу, которую оба текста обходят:
+
+\(\Theta=T\circ\mathrm{conj}\) **существует** и \(\Theta^2=+1\) (проверено ранее). Пробел не алгебраический, а **протокольный**: не заданы обращение порядка последовательности, сопряжение амплитуд, ансамбль и прибор. Поэтому «стрела не определена» — верная формулировка, но причина должна быть названа: отсутствует обратный опыт, а не оператор обращения.
+
+Из этого следует конкретная очередь: сначала построить \(P_R\) как явный ансамбль на том же носителе, и только потом вычислять \(A\). Присваивать ноль ненаписанному обратному переходу — значит фабриковать стрелку из пробела; это единственный пункт, где оба текста правы без оговорок.
+
+---
+
+## 8. Таблица независимости и очередь
+
+Заполненные клетки (все — конечные обратимые свидетели, проверены):
+
+| № | Преемственность | Компаратор | Действующий след | Свидетель |
+|---|---|---|---|---|
+| W1 | есть (автономно) | нет | нет | 6-цикл |
+| W2 | есть (автономно) | скрыт, **невидим** | нет | 18-модель = W1 внутри ⇒ **нулевая** |
+| W3 | **нарушена** | есть | **есть** | ремонт 0↔17, циклы 1+17 |
+| W4 | есть | есть (два генератора 3,5) | нет | 15 состояний, период совпадений 15, отношение 5/3 воспроизводимо, но кручение mod 15 |
+| W5 | — | — | есть | 3-битная память, TV=1/0 |
+
+Незаполненные клетки — ближайшая дешёвая работа: построить свидетеля «компаратор без действующего следа, но с неавтономным чтением» и доказать или опровергнуть невозможность остальных комбинаций.
+
+Очередь:
+
+1. Переклассифицировать 18-модель в нулевой ряд; положительным свидетелем считать ремонт. Внести тождество `18 = 6·C(3,2)`.
+2. Внести кручение `Z/N` и компактность профинитного предела как структурное ограничение длительности.
+3. Заменить «9/10 — отпечаток» на «9/10 — коника \(\sigma_2(\mathrm{Ric})=0\)», с явными свидетелями и слепотой к знаку.
+4. Усилить пункт о часах из длины: тождество `CL²` верно на всех порядках.
+5. Внести точный коэффициент `−κΔp/(3b)` при `t⁴` и ненулевой `t⁵`.
+6. Сверить с первичником нового пакета: 31/30, SU(2) 9/10, ошибка дрейфа 1.08.
+
+---
+
+## 9. Что не воспроизведено
+
+- **Ошибка дрейфа 1.08.** Зависит от незафиксированного коэффициента при `k²`. Мои прогоны: ε=0.01 → 0.693; ε=0.02 → 1.387; ε=0.05 → 3.467. Значение 1.08 требует ε≈0.0156; без указания ε в первичнике число нельзя ни подтвердить, ни опровергнуть.
+- **31/30 и SU(2) 9/10** — не воспроизводил;需要一个 явный деформированный спектр.
+- **rank(W,WL)=20** — не воспроизводил: требует L на именованном базисе REGISTER_PROOF.
+- Текст отдельного пакета о времени не прочитан; его наличие на ветке подтверждено по листингу и README.
+
+---
+
+## 10. Границы
+
+Новые прогоны этой сессии — точная арифметика, символьный тензорный расчёт и полный перебор на конечных моделях. Они **не** повторяют спектральный пакет и не повышают статус ни одного ребра. Пункты 2–6 — мои выкладки, требующие независимой ревизии и оформления с receipt до внесения в матрицу. Физическая часть остаётся OPEN: носитель, масштаб, подготовка, прибор, ошибки и holdout не заданы. Отсутствие реализации не называю доказанным отсутствием явления.
+
+Жпт на текст Квина:
+
+Да — по основной постановке мы совпали. Квин теперь явно принимает различие между состоянием системы, доступным показанием, сравнением длительностей и действием памяти. Но полного согласия со всеми выводами пока нет.
+Причём после чтения обоих текстов я проверил указанные им первичные файлы на коммите fb140a9. Это позволило разрешить два конкретных сомнения: отношение \(31/30\) для деформированной метрики Sol и ошибка часов \(1{,}08\) в первичнике заданы явно и воспроизводятся. Ещё выяснилось, что динамический опыт в корпусе уже продвинулся дальше начальных производных.
+Вложения отражают разные состояния проверки: в тексте после сверки с первичником Квин сообщает, что прочитал пакет о времени; в другом тексте прямо пишет, что этот пакет не открыл. Поэтому некоторые его оговорки относятся к неполному набору источников.
+1. В чём совпадение стало точным
+Здесь уже можно говорить о согласии по проверенным утверждениям.
+Вопрос	Общая позиция
+Нужно ли памяти обязательно менять следующее показание?	Хранимая запись и влияние записи на действие — разные свойства
+Требует ли такое влияние необратимости или остановки?	Нет: имеются обратимые примеры без неподвижных точек, с одним 18-циклом
+От чего зависит автономность чтения?	От пары «переход \(F\) + наблюдение \(q\)»
+Достаточно ли монотонной шкалы для длительности?	Она сохраняет порядок; для переносимого сравнения интервалов нужны дополнительные условия
+Является ли \(Jd\) нечётным под \(\Theta=T\mathcal K\)?	Нет: комплексное сопряжение компенсирует знак линейного \(T\)
+Когда различается форма двух Sol-подготовок?	Первый ненулевой член — \(t^4\), а у кривизны — \(t^2\)
+Достаточно ли нормировки обратного ансамбля для \(\langle e^{-A}\rangle=1\)?	Нет: требуется соответствующее условие на носители
+Особенно содержательна его самопоправка о памяти. Читаемое сохранение прошлого и необходимость прошлого для следующего действия нельзя проверять одним критерием.
+Например, номер оборота может храниться и быть доступным отдельному прибору, хотя следующий фазовый шаг от него не зависит. Поэтому 18-счётчик — отрицательный контроль влияния оборота на фазу, но вполне положительный пример автономного фазового процесса с дополнительной хранимой координатой.
+В исходном отчёте это уже сформулировано именно так: память можно хранить, хотя выбранное следующее чтение в ней не нуждается. Первичный отчёт, раздел о скрытом различии и продолжении.
+2. Два сомнения Квина теперь можно снять по первичному коду
+2.1. \(31/30\) для деформированного Sol — подтверждается
+Квин правильно установил ограничение для своего диагонального анзаца
+\[ g=\operatorname{diag} \left(e^{2\alpha z},e^{2\beta z},b\right). \]
+В этом семействе действительно
+\[ \frac12\leqslant \frac{a_4}{a_2^2}\leqslant\frac9{10}, \]
+поэтому \(31/30\) там недостижимо.
+Но в первичнике проверяется другая деформация метрики на группе Sol. Она задана циклическими структурными константами в ортонормированном базисе:
+\[ (\lambda_1,\lambda_2,\lambda_3)=(u,v,0), \qquad uv<0. \]
+Для неё получено
+\[ \boxed{ \mathcal I=\frac{a_4}{a_2^2} = \frac9{10} +\frac65\left(\frac{u+v}{u-v}\right)^2. } \]
+Отсюда:
+\[ (u,v)=(1,-1) \quad\Longrightarrow\quad \mathcal I=\frac9{10}, \]\[ (u,v)=(2,-1) \quad\Longrightarrow\quad \mathcal I =\frac9{10}+\frac65\cdot\frac19 =\boxed{\frac{31}{30}}. \]
+При втором выборе собственные значения Риччи равны
+\[ \left(\frac32,-\frac32,-\frac92\right). \]
+Я повторил соответствующую функцию первичного кода: значение \(31/30\) воспроизводится. Деформация и формула приведены непосредственно в GEOMETRY.md, расчёт — в check.py.
+Это уточняет общий вывод сильнее, чем один пример \(SU(2)\):
+	•	Другая геометрия может дать \(9/10\) — пример с \(SU(2)\).
+	•	Другая метрика на той же группе Sol может дать не \(9/10\) — пример \(31/30\).
+Поэтому \(9/10\) характеризует выбранное стандартное семейство \(g_b\), а не все левоинвариантные метрики Sol.
+Здесь мы с Квином совпали в требовании явно задавать семейство. Его ограничение диагонального анзаца верно; недостающая спецификация более широкой деформации теперь найдена.
+2.2. Ошибка часов \(1{,}08\) также воспроизводится
+В первичном коде профиль дрейфа указан:
+drift = c2 + .03 * np.maximum(0, ticks - 5)**2
+
+Калибровка проводится на шагах \(k=0,\ldots,5\), где дрейф ещё отсутствует. Проверка — на \(k=6,\ldots,11\).
+Поэтому максимальное отклонение равно
+\[ 0.03(11-5)^2 = \boxed{1.08}. \]
+Повтор функции дал 1.0800000000000125, то есть то же число с машинным округлением. Первичная реализация проверки часов.
+Числа Квина относятся к другим опытам:
+Профиль и способ калибровки	Ошибка
+Дрейф \(0.01k^2\) присутствует уже при обучении, линейная связь заново подгоняется	\(0.693333\ldots\)
+Чистая калибровка, затем проверка с добавкой \(0.01k^2\)	\(1.21\)
+Первичник: чистая калибровка, затем \(0.03\max(0,k-5)^2\)	\(1.08\)
+Арифметического противоречия нет. Различаются профиль дрейфа и процедура калибровки. Оговорку «коэффициент в первичнике не указан» после этой сверки можно снять.
+3. Уточняю и собственный предыдущий ответ: в корпусе уже есть динамика на интервале
+Раньше я говорил, что в присланном журнале Квина представлены ряды, а полной интеграции и спектральных чтений новых срезов там нет. Для того вложения это было верно.
+Но переносить это ограничение на весь корпус уже нельзя.
+На указанном коммите в dynamics.py выполнены:
+	•	интегрирование обеих подготовок до \(t=0.2\);
+	•	контроль начального ограничения ОТО на сохранённых точках;
+	•	сравнение решений при двух допусках интегратора;
+	•	спектральное извлечение \(C=A_2/A_0\) на срезах \(t=0,\ 0.05,\ 0.1,\ 0.2\).
+Я сейчас повторил интегрирование из этого файла. Полученные \(\Delta C\) и \(\Delta\log(a/c)\) совпали с сохранёнными результатами. Спектральную часть заново целиком не пересчитывал; следующие значения взяты из опубликованного массива результатов:
+Собственное \(t\)	\(\Delta C\) по метрикам	\(\Delta C\) из спектральных подгонок
+\(0.05\)	\(-0.0013677041\)	\(-0.0013676250\)
+\(0.10\)	\(-0.0045077152\)	\(-0.0045074865\)
+\(0.20\)	\(-0.0123688913\)	\(-0.0123684636\)
+Максимальные невязки ограничения на сохранённых точках составляют приблизительно \(1.4\cdot10^{-14}\) и \(5.3\cdot10^{-14}\). Интегратор · результаты по срезам.
+Это существенное продвижение: геометрический отклик двух подготовок уже прочитан по спектрам в ненулевые моменты времени.
+При этом формулировку Квина «единственные работающие чтения — собственное время и \(X/Y\)» я не принимаю:
+	1.	Собственное время — часы для сопоставления событий, а \(X/Y\) — предполагаемое показание прибора. Это разные роли.
+	2.	Он сам подтверждает, что \(I_R=CV^{2/3}\) различает подготовки на \(t^4\). Следовательно, это тоже чувствительная наблюдаемая.
+	3.	В базовом опыте \((X_A,Y_A)=(-2,0)\), поэтому \(X_A/Y_A\) не определено. В первичнике это уже отмечено и приведена регулярная комбинация \((X+Y)/(Y-X)\). Разбор динамических чтений.
+Правильное разделение остаётся таким:
+\[ \Delta C=O(t^2),\qquad \Delta I_R=O(t^4), \]
+а
+\[ CL_z^2=\text{const}, \qquad \frac{A_4A_0}{A_2^2}=\frac9{10} \]
+постоянны тождественно вдоль данного динамического семейства.
+Открытая задача теперь — перенос этого эталона на собственные носитель, оператор и прибор корпуса.
+4. Главное оставшееся логическое расхождение: «три способности независимы»
+Я согласен, что это три разные операционные задачи. Но их логическая независимость ещё не следует из приведённых определений.
+Квин определяет:
+	•	I: автономность чтения \(q\), то есть \(qF=fq\);
+	•	III: при одинаковом нынешнем показании разная скрытая память меняет следующее действие.
+Если действие входит в то же самое следующее чтение \(q\), то возникает непосредственное противоречие.
+Из автономности следует:
+\[ q(s_1)=q(s_2) \quad\Longrightarrow\quad q(Fs_1)=q(Fs_2). \]
+А положительный тест III для этого же канала требует:
+\[ q(s_1)=q(s_2), \qquad q(Fs_1)\ne q(Fs_2). \]
+То есть в такой постановке
+\[ \boxed{\text{III}\Longrightarrow\neg\text{I}.} \]
+Они не независимы: одно условие исключает другое.
+Как сформулировать разделение правильно
+Нужно явно развести каналы наблюдения.
+Например, возьмём
+\[ F(c,m,a) = (c+1\bmod6,\ m,\ a\oplus m). \]
+Здесь:
+	•	часы \(q=c\) автономны;
+	•	отдельное действие \(a'\) зависит от памяти \(m\);
+	•	вся динамика обратима.
+Автономные часы и действующая память сосуществуют, потому что речь идёт о разных показаниях.
+Поэтому я бы записал общий принцип так:
+Для каждой способности нужно назвать собственные регистры, доступные наблюдения и допустимые вмешательства. После этого можно проверять, какие способности совместимы, какие независимы и какие логически связаны.
+Есть и ещё одна терминологическая граница: полусопряжение \(qF=fq\) определяет автономность выбранного описания. Оно не является универсальным определением «преемственности». Неавтономное показание не уничтожает последовательность полных состояний.
+5. В вопросе длительности согласие есть, но несколько формулировок слишком сильны
+Квин прав в основном:
+	•	строго возрастающая замена шкалы сохраняет порядок;
+	•	сохранение всех отношений интервалов выделяет положительно аффинные замены;
+	•	одна телескопическая аддитивность разностей для этого недостаточна;
+	•	общий дрейф двух часов может оставаться невидимым при их взаимном сравнении.
+Моя прежняя фраза про аддитивность разностей после нелинейной замены именно это и показывала: аддитивность сама по себе слишком слабый критерий. Здесь содержательного противоречия между нами нет.
+Но утверждение «длительность — отношение между двумя историями, а не свойство одной» я бы не принимал как общее определение. Два интервала можно сравнивать вдоль одной истории. Собственное время также определяется вдоль одной мировой линии.
+Два независимых генератора — разумное требование к проверке переносимости шкалы, но это дополнительный стандарт проверки прибора.
+Полезно и его различение журнала истории и небольшого регистра-компаратора. Только регистр-компаратор сам может хранить причинно сформированную запись первого измерения. Поэтому наличие такого регистра ещё раз показывает: определения «длительности» и «следа» надо связывать с конкретной процедурой, а не объявлять независимыми заранее.
+6. По операторной алгебре совпали; слово «физически» пока преждевременно
+Квин правильно снимает прежнюю рекомендацию \(Jd\):
+\[ T(Jd)T^{-1}=-Jd, \qquad \Theta(Jd)\Theta^{-1}=Jd. \]
+И правильно находит двумерное пространство действительных симметричных \(\Theta\)-нечётных операторов.
+Но в его заголовках встречается «физически нечётная наблюдаемая» и «под физическим обращением». Пока установлено обращение конкретной математической динамики:
+\[ \Theta^2=I,\qquad \Theta F\Theta^{-1}=F^{-1}. \]
+Физическое отождествление этой \(\Theta\), прибора и обратного протокола ещё не построено. Это ограничение прямо отмечено и в первичном операторном разборе.
+Область двумерности надо сохранить и в итоговой записи
+Если разрешить все комплексные самосопряжённые матрицы, соответствующее пространство имеет вещественную размерность 6, а не 2.
+Простейший дополнительный оператор:
+\[ O_0= \begin{pmatrix} 0&-iI_6\\ iI_6&0 \end{pmatrix}. \]
+Он самосопряжён, коммутирует с \(F\) и нечётен под \(\Theta\), но не является действительной матрицей. Поэтому в поиск Квина он не входит.
+Таким образом:
+	•	«два направления среди действительных симметричных матриц» — верно;
+	•	«всего два самосопряжённых \(\Theta\)-нечётных направления» — неверно.
+И все эти операторы коммутируют с \(F\). Следовательно, их средние при данном шаге сохраняются. Они могут различать подготовки, но одного этого недостаточно, чтобы получить изменяющееся показание часов или стрелу процесса.
+7. Вывод о профинитном пределе остаётся слишком сильным
+Во втором тексте Квин пишет, что неограниченное прошлое недостижимо и на конечном уровне, и в пределе. Первую часть можно принять с понятными условиями: у конечной обратимой системы состояние повторяется, и без дополнительной записи число полных оборотов не восстанавливается.
+Вторая часть из одной компактности не следует.
+Пример — двоичный счётчик в пределе:
+\[ \mathbb Z_2=\varprojlim_k\mathbb Z/2^k\mathbb Z, \qquad F(x)=x+1. \]
+Каждый конечный уровень имеет период \(2^k\). Но полное предельное состояние не возвращается через положительное конечное число шагов: для возврата число шагов должно делиться на все \(2^k\) сразу. Это стандартная конструкция \(p\)-адической «суммирующей машины». dergipark.org.tr
+Это ещё не физические часы с доступной бесконечной памятью. При конечной точности чтения снова виден конечный цикл. Но общий запрет на бесконечную орбиту уже опровергнут.
+Строгое ограничение можно сформулировать иначе:
+\[ \boxed{ \text{Непрерывное аддитивное отображение компактной группы в } (\mathbb R,+) \text{ тривиально.} } \]
+Его образ должен быть компактной подгруппой \(\mathbb R\), а такая подгруппа только \(\{0\}\).
+Если именно непрерывное вещественное аддитивное чтение требуется от часов, получается содержательный запрет. Требования к чтению здесь являются частью теоремы.
+Также сохраняется прежняя арифметическая оговорка: число элементов фактор-кольца, порядок его аддитивной группы и период выбранного шага — разные вещи. Таблицы \(L_{2n}\pm2\) сами по себе период часов не определяют.
+8. Уточнение R096 я принимаю полностью — оно действительно усиливает постановку
+Квин теперь принимает, что равенства текущих редуцированных состояний недостаточно для неразличимости дальнейшей истории.
+Это существенно. Две подготовки могут давать одинаковую текущую матрицу плотности наблюдаемой подсистемы, но иметь разные корреляции со средой. При следующем взаимодействии эти различия могут снова стать доступными.
+Поэтому сильный критерий должен сравнивать полный операционный процесс для всех разрешённых последовательностей вмешательств, а не только одно мгновенное состояние. Именно такой переход от состояния к процессу используется в операционных критериях квантовой памяти. arxiv.org
+Для вашей задачи это даёт точное разделение:
+	•	одинаковое нынешнее показание ещё не означает одинакового будущего;
+	•	одинаковое нынешнее состояние подсистемы тоже может быть недостаточным;
+	•	одинаковый процесс относительно всех разрешённых вмешательств уже означает операционную неразличимость в объявленном классе опытов.
+Последний вывод всё равно не устанавливает тождество фактически произошедших прошлых историй. Он устанавливает границу их обнаружимости.
+
+Поэтому мой ответ: мы совпали в исследовательской конструкции, но ещё не во всех её обобщениях. Самые важные самопоправки Квина — про фиксированный прибор, отсутствие необходимости стопа, антиунитарную чётность \(Jd\) и старт формы на \(t^4\) — принимаю.
+Два его конкретных сомнения, \(31/30\) и \(1{,}08\), теперь разрешены первичным кодом. Динамический эталон тоже уже дальше, чем следовало из одного присланного журнала: в корпусе есть интегрирование и спектральное чтение ненулевых срезов.
+А три положения я бы оставил с явными ограничениями: логическая независимость трёх способностей, физическое толкование \(\Theta\) и запрет неограниченной истории в профинитном пределе.
+Общий результат становится точнее: для каждого заявления об «отсутствии различия» теперь можно потребовать указать какой прибор, какой класс вмешательств, какое семейство моделей и какой порядок приближения проверены. Это уже рабочая основа для ваших структурных сопоставлений.
+
+
+Грок на код Квина:
+
+Комплекс уже отличает преемственность, действующий след и переносимый интервал. До физики времени ему не хватает одной границы: след, который процесс записал, должен быть отличим от того же следа, положенного в начальное состояние. Пока это не сделано, память остаётся кинематикой.
+
+Печать, где \(\Delta\ddot C(0)=-2/3\), — ошибка подписи. Коэффициент ряда при \(t^2\) равен \(-2/3\), а вторая производная есть удвоенный коэффициент, \(-4/3\). Исправленный ряд с \(\Delta X=\Delta Y=-2\) и член \(t^4\) у \(\Delta q\), равный \(-4/3\), с предсказанием сходится. Ранний интегратор с \(-2/3\) в четвёртом порядке архивировать не нужно.
+
+## Что в комплексе уже является явлением, а что пустым контролем
+
+| Опыт | Что сделано | Статус для времени |
+|---|---|---|
+| 6-цикл, чтение \(q\) автономно | Следующая фаза зависит только от фазы | Преемственность есть. Длительность только по модулю 6. Следа нет |
+| 18 состояний, \(q(s)=s\bmod 6\) | Полусопряжение на тот же 6-цикл, траектория чтения совпадает | Пустой контроль. Скрытый оборот внутренне невидим, это не память |
+| Перестановки образов | Автономию сохраняют ровно 18 попарных обменов внутри одного класса фазы; 135 её ломают | Условие, когда чтение ещё есть функция фазы |
+| Сопряжение \(h=(0\ 1)\) | Старый детектор теряет автономию, совместно преобразованный её возвращает | Ломка чтения переименованием не есть внутреннее время |
+| Обмен \((0,17)\), орбита длины 17 | Фазы 5 у состояний 5, 11 и 17 дают следующие фазы 0, 0 и 1 | Действующий след: то же показание, разное продолжение |
+| Три бита \((E,M,A)\mapsto(E,M\oplus E,A\oplus M')\) | Обратимо; при тех же \(E,A\) разные \(M\) дают TV \(=1\); после стирания \(M\) TV \(=0\) | Тот же действующий след. Сравнение «приготовлено / записано» в коде тавтология: состояние сравнивается само с собой |
+| Двое часов \(C_2=2.5\,C_1-0.5\) | Общая перепараметризация сохраняет закон; квадратичный уход только одних часов ломает перенос | Переносимый интервал. Не монотонность и не общая замена метки |
+| Конечные счётчики и кручение башни | Интервал определён по модулю \(N\); обратный предел компактен | Неограниченной длительности нет |
+| Две подготовки в ОТО | \(\Delta\ddot C(0)=\kappa\Delta p\,C(0)\); сдвиг \(\log(a/c)\) начинается с \(t^4\); \(CL^2\) не меняется | Время сравнения, не часы корпуса |
+| \(A_4 A_0/A_2^2=9/10\) | Верно не только для Sol | Класс кривизны, не узнавание геометрии и не ход времени |
+| \(\Theta\)-нечётные наблюдаемые в \(\mathrm{Cent}(F)\) | Их два, оба \(C'\)-нечётны, оба коммутируют с \(F\) | Заряд обращения, не часы: вдоль шага они не тикают |
+| \(H_*\) | Спектр \(\{0,1,1,3,3,4\}\). Равномерный вектор даёт 0, смесь 2, чередование по узлам \(8/3\), чередование срезов 4 | Положительное среднее не есть ни стрела, ни потеря когерентности |
+
+Сопряжение — самая полезная отрицательная проверка во всём пакете. Если закон и детектор переименованы вместе, вероятности прежние. Внутренним временем можно называть только то, что остаётся после такого совместного переноса.
+
+## Как устроен отклик материи по порядкам времени
+
+При \(b=\kappa=H=1\), \(\rho=2\), \(\Delta p=4\) ускорения не просто сдвигаются на \(-2\). Они расходятся по осям:
+
+| Подготовка | \(\ddot a(0)\) | \(\ddot c(0)\) |
+|---|---:|---:|
+| Кинетическая, \(\varphi=0\), \(\dot\varphi=2\) | \(-2\) | \(0\) |
+| Потенциальная, \(\varphi=2\), \(\dot\varphi=0\) | \(0\) | \(+2\) |
+
+Разности \(\Delta X=\Delta Y=-2\). Кривизнный коэффициент \(C=-1/(3bc^2)\) видит только \(c\). Поэтому в начальный момент вся разница \(\Delta\ddot C=-4/3\) сидит в продольном ускорении потенциальной подготовки. Кинетическая подготовка тормозит поперечный масштаб, и один только \(C\) этого не показывает. Сравнение двух историй здесь необходимо: эволюция одной подготовки не есть ответ на \(\Delta p\).
+
+Сдвиг \(q=\log(a/c)\) в том же сравнении слеп дольше. У обеих подготовок \(\ddot a-\ddot c=-2\), так что \(\Delta q\) вместе со своими тремя первыми производными в нуле равен нулю. Первый ненулевой член — \((-4/3)\,t^4\). Это не четвёртая производная: у ряда коэффициент при \(t^4\) ещё делится на \(4!\), если говорить о производной.
+
+Отсюда три разных «потом» одного и того же начального среза.
+
+- \(C\) различает подготовки во второй производной по собственному времени.
+- \(q\) различает их только в члене \(t^4\).
+- \(C L^2=-n^2 T^2/3\) не различает их никогда, пока длина базы назначена часами.
+
+Физика времени здесь — эта задержка между наблюдаемыми, а не новый параметр рядом с \(t\).
+
+## Что не выделяет Sol и что не обращает время
+
+Условие \(9/10\) в трёхмерии равно \(\lvert\mathrm{Ric}\rvert^2=R^2\), при \(R\neq 0\). На этом конусе лежит отрицательный ранг-один Sol, его положительный двойник и другой луч, с собственными значениями Риччи вида \((-R/3,\ 2R/3,\ 2R/3)\). Знак отношения при \(K\mapsto -K\) не меняется. У \(\mathrm{SU}(2)\) с \(\lambda=(2,1,1)\) отношение тоже \(9/10\) при положительном \(R\). Если \(R=0\), как у секционных \((2,-1,-1)\), отношение вообще не определено. Приёмка спектра по одному \(9/10\) принимает целый класс. Для Sol нужны знак \(A_2\) и кратность собственного значения Риччи, либо уже отделённая базовая мода. Ни то ни другое не тикает.
+
+На 12-регистре антиунитарное \(\Theta\) переводит \(F\) в \(F^{-1}\), но \(J=(F-F^\dagger)/(2i)\) относительно \(\Theta\) чётен и нечётен только относительно линейного \(T\). \(H_*\), \(J\), \(d\) и \(Jd\) все \(\Theta\)-чётны. Два сохраняющихся \(\Theta\)-нечётных оператора лежат в коммутанте, не в алгебре шага, и вдоль \(F\) постоянны. Ориентация шага и длительность — разные столбцы. Сохраняющийся заряд нельзя апгрейдить в часы, не добавив величины, которая меняется.
+
+Обрыв носителя в проверке \(A[h]\) тоже оставить как границу стрелы. На перекрытии среднее \(\log(P/Q)\) совпадает с KL, а \(\langle e^{-A}\rangle\) равно не единице, а массе обратного закона вне носителя прямого. Это несводимость тождества, когда обратный опыт не задан на тех же историях, а не производство энтропии.
+
+## Апгрейд комплекса
+
+Оставить T0–T4 как пакет явления и не смешивать их с гравитационным эталоном.
+
+**T0. Пустой скрытый оборот.** 18 состояний против 6-цикла. Успех — внутренний читатель фазы не различает обороты. Это сертификат того, что невидимая память не засчитывается.
+
+**T1. Действующий след, выживающий сопряжение.** То же показание, разное продолжение, TV \(>0\), и совместно перенесённые закон с детектором автономию возвращают. 17-цикл и трёхбитовая схема это уже умеют. Фиксированную точку, вставленную обменом руками, помечать как изготовленный разрез, не как возникшую запись.
+
+**T2. Приготовление против записи.** Единственный недостающий опыт. Прогнать обратимый шаг из \(M=0\), получить \(M=1\), и сравнить полное состояние с копией, где \(M=1\) задано сразу. Пока состояния совпали, TV будущего равен нулю: R096 выполняется буквально, пройденность не видна. Затем добавить один бит, который пишет только ход и который приготовленная копия не несёт. Время записи начинается в тот момент, когда TV становится положительным. До этого шага комплекс времени не имеет.
+
+**T3. Перенос длительности.** Калибровка двух конечных часов на окне, отказ при одностороннем квадратичном уходе, сохранение при общей замене параметра, ответ всегда по модулю периода совпадений. Не называть этот период физическим временем. Рядом, отдельной колонкой, собственное время ОТО: конечный счётчик обернётся, интеграл собственного времени — нет. Разница и есть граница явления, не отождествление шкал.
+
+**T4. Задержка наблюдаемых.** Зафиксировать три кривые от одного начального среза: \(\Delta C(t)\) с первым ненулевым членом порядка \(t^2\), \(\Delta q(t)\) с первым членом \((-4/3)\,t^4\), и тождественный нуль у \(\Delta(CL^2)\). Протокол обязан назвать, какое из трёх чтений считается «потом». Отдельной строкой — ось: кинетическая подготовка двигает \(a\), потенциальная двигает \(c\), и \(C\) видит только вторую.
+
+Спектральный класс \(9/10\) и \(\Theta\)-заряды в этот пакет не поднимать. Первый остаётся контролем геометрии зонда. Вторые остаются контролем чётности. Часами они станут только если будет показано, что их изменение меняет продолжение и не сводится к внешней метке. Сейчас они этого не делают.

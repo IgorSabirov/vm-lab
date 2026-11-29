@@ -126,6 +126,13 @@
 <a id="c002"></a>
 ### C002. «Причинность 2»: целое «сейчас»
 
+
+
+<!-- generated:review-card-construct-c002 -->
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `operational_requirement`. Совместная регистрация доступных показаний требует локального акта; совпадение срезов не устанавливает актуальность одной истории. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c002).
+<!-- /generated:review-card-construct-c002 -->
+
+
 **Назначение:** Организация настоящего должна содержать отношения, наблюдение и условия продолжения без внешнего архива.
 
 **Состояние:** Рабочая рамка. **Граница:** Единого сквозного исполнения нет; отсутствие внешнего архива не означает запрета внутренних следов.
@@ -170,6 +177,13 @@
 
 <a id="c005"></a>
 ### C005. Пуск → организация → продолжение
+
+
+
+<!-- generated:review-card-construct-c005 -->
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `operational_requirement`. Локальный пуск, остановка и возобновление проверены независимо от простого повторения фаз. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c005).
+<!-- /generated:review-card-construct-c005 -->
+
 
 **Назначение:** Разделить причину возникновения и условия дальнейшего существования.
 
@@ -391,6 +405,13 @@
 <a id="c022"></a>
 ### C022. Биология и замыкание поддерживающих ограничений
 
+
+
+<!-- generated:review-card-construct-c022 -->
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `scope_boundary`. Выключение трёх каналов проверяет функциональную зависимость ритма, воспроизводство самих ограничений остаётся самостоятельным вопросом. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c022).
+<!-- /generated:review-card-construct-c022 -->
+
+
 **Продолжение 11 ноября:** [R129 — динамические контакты и ёмкость](../G3_CONTACT_CAPACITY_20261111/REPORT.md). Условное уточнение; статус этой исходной карточки не повышен.
 
 **Назначение:** Выделить взаимное поддержание условий организации и проверить перенос на целое.
@@ -462,6 +483,13 @@
 
 <a id="c026"></a>
 ### C026. Прогноз «сейчас»: ранги, фильтры, три времени
+
+
+
+<!-- generated:review-card-construct-c026 -->
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `operational_requirement`. Условно достаточное состояние для прогноза и выход компаратора различаются. Различимость «ещё не» требует внутреннего ожидания и модели пропуска. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c026).
+<!-- /generated:review-card-construct-c026 -->
+
 
 **Назначение:** Установить достаточные различия для свободного прогноза и для заданных вмешательств.
 
@@ -618,6 +646,8 @@
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `scope_boundary`. Обратимый конечный счётчик различает несколько оборотов. Ориентация истории и термодинамическая стрела требуют разных условий. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#arrow); `scope_boundary`. В обратимом испытании два ансамбля могут дать направленный функционал при разных начальных весах. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#path); `scope_boundary`. Обратимый регистр допускает запись с последствием. Статистическая стрела и термодинамическое производство энтропии проверяются отдельно. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
 <!-- /generated:review-card-construct-c035 -->
 
@@ -646,6 +676,8 @@
 <!-- generated:review-card-construct-c036 -->
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#order); `premise_context_not_evidence`. Отношение обусловливания может дать порядок событий. Назначенный преемник F уже вносит отношение и не объясняет его происхождение. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c036).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `premise_context_not_evidence`. Генетический допуск является входом для следующего события; фазовая динамика ещё не выводит происхождение порядка. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c036).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md#memory); `premise_context_not_evidence`. Разделены возможность перехода, реализованная история и измеримая зависимость следующего действия от записи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c036).
 <!-- /generated:review-card-construct-c036 -->
 
@@ -671,6 +703,8 @@
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#mixed); `scope_boundary`. Один граф двух каналов не задаёт две независимые геометрии и не устанавливает релятивистский смысл часов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c037).
 
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#clocks); `operational_requirement`. Проверять релятивистский смысл часов, причинный доступ и выбранную фолиацию; готовая FLRW-метрика не устанавливает физическое настоящее. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c037).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `operational_requirement`. Локальное собственное время, синхронизация удалённых приборов и сопоставление альтернативных историй требуют отдельных процедур. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c037).
 <!-- /generated:review-card-construct-c037 -->
 
 
@@ -738,6 +772,8 @@
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Контрпример ограничивает кандидата G, не опровергает условную спецификацию полного профиля продолжения. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
 
 **Внешний разбор:** [METHOD_20261112](../../infra/reviews/GITHUB_20261112/METHOD_ASSESSMENT.md#literature); `scope_boundary`. Литературное сопоставление необходимо до заявления новизны. Научный статус не изменяется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#record); `operational_requirement`. Запись должна возникнуть, сохраниться и изменить доступное действие. Проверена доступность следа и полный обходной контроль. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#protocols); `operational_requirement`. Происхождение, удержание и вмешательство в запись проверены на обратимой схеме. Стоимость и физическая передача продолжения остаются открыты. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
 <!-- /generated:review-card-construct-c041 -->
@@ -923,6 +959,8 @@
 
 <!-- generated:review-card-result-r006 -->
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#order); `premise_context_not_evidence`. Обусловливание может предшествовать метрическому времени. Отдельно требуются наблюдаемые порядка, длительности и памяти. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r006).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `premise_context_not_evidence`. Генетическое разрешение, фактическое событие и автономность фазового выхода требуют разных проверок. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r006).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md#memory); `premise_context_not_evidence`. При одном отношении преемства от выбора быстрого чтения зависит, нужна ли скрытая история для прогноза. Проверены два одноцикловых контроля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r006).
 <!-- /generated:review-card-result-r006 -->
@@ -1651,6 +1689,8 @@
 
 **Внешний разбор:** [MIRROR_PARTNERS_REVIEW_20261128](../../analysis/MIRROR_PARTNERS_REVIEW_20261128/REPORT.md#pw-clock); `clock_comparison`. Согласованная спектральная опора, чтение часов и подготовка остаются входами; общий параметр сам не выводит термодинамическую стрелу. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `clock_comparison`. Условное чтение в стационарном целом зависит от разбиения и подготовки; сравнение периодов требует компаратора и опоры единицы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#protocols); `clock_comparison`. Условное чтение P(O|C) требует устройства и различимых стадий. Период, запись оборота и длительность проверяются отдельно. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r047).
 <!-- /generated:review-card-result-r047 -->
 
@@ -1891,6 +1931,8 @@
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#spectral-scope); `scope_boundary`. Инерция Gram-формы, PSD-метрика отклика и физическая лоренцева метрика не отождествлены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#gravity); `scope_boundary`. Порядок отклика рассчитан в заданной лоренцевой динамике, включая начальные ограничения обеих подготовок. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#dynamics); `scope_boundary`. Уравнения ОТО и нормальная конгруэнция дают внешний лоренцев эталон сравнения двух материальных подготовок. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r058).
 <!-- /generated:review-card-result-r058 -->
 
@@ -2003,6 +2045,8 @@
 
 <!-- generated:review-card-result-r064 -->
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Сохранение одной энергии не устанавливает замкнутость множества способных продолжаться состояний. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r064).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `joint_model_requirement`. Доказана замкнутость шестисостоянийной орбиты и проверено угасание ритма при разрыве каждого из трёх каналов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r064).
 <!-- /generated:review-card-result-r064 -->
 
 
@@ -2095,6 +2139,13 @@
 <a id="r068"></a>
 ### R068. Шестнадцатиморфизмовый свидетель: строгий цикл готовности
 
+
+
+<!-- generated:review-card-result-r068 -->
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `clock_comparison`. Возврат готовности и возврат полного состояния разделены: в расширенном кольце фаза возвращается за оборот, полный цикл занимает два оборота. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r068).
+<!-- /generated:review-card-result-r068 -->
+
+
 **Статус:** АНАЛИТИКА.
 
 **Результат.** Категория всех функций между двумя двухэлементными объектами строго ассоциативна. i_P→a→e возвращает полный профиль готовности при изменённом состоянии; повторение возможно.
@@ -2174,6 +2225,13 @@
 
 <a id="r073"></a>
 ### R073. Групповой семенной цикл не означает полноты наблюдения
+
+
+
+<!-- generated:review-card-result-r073 -->
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#witnesses); `scope_boundary`. Наличие цикла и различимость его внутренних возвратов разделены сравнением W1 и W2 при одном фазовом детекторе. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r073).
+<!-- /generated:review-card-result-r073 -->
+
 
 **Статус:** АНАЛИТИКА.
 
@@ -2279,6 +2337,8 @@
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `scope_boundary`. Обратимый конечный регистр с памятью считает обороты до возврата и не создаёт вечного монотонного времени целого. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r077).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#finite); `scope_boundary`. Конечная орбита ограничивает точность счёта оборотов. Компактный одометр допускает бесконечную орбиту и исключает непрерывную вещественную аддитивную шкалу. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r077).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md#memory); `scope_boundary`. Причинное использование памяти совместимо с обратимостью полного шага и с повторением всех состояний одного цикла. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r077).
 <!-- /generated:review-card-result-r077 -->
 
@@ -2307,6 +2367,8 @@
 **Внешний разбор:** [ADD_NEIGHBOR_20261117](../../analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md#genealogy); `scope_boundary`. Обратимость, инволюция обращения, асимптотика отдельной истории и типичность ансамбля разделены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r078).
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#arrow); `scope_boundary`. Отдельная ориентированная история совместима с симметричным ансамблем. Для отношения вероятностей нужны определённые прямой и обратный законы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r078).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#arrow); `scope_boundary`. Закреплены два закона путей на биективном цикле и условия носителей. Статистическое направление зависит от подготовки обратного ансамбля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r078).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#path); `scope_boundary`. Ориентация истории, среднее нечётного оператора и асимметрия двух мер требуют разных проверок. У интегрального тождества есть условие на носители. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r078).
 <!-- /generated:review-card-result-r078 -->
@@ -2443,6 +2505,8 @@
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `operational_requirement`. Различаются локальное собственное время, синхронизация удалённых событий и сопоставление событий двух историй. Привилегированное настоящее не получено. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r084).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `operational_requirement`. Локальное чтение, удалённая синхронизация и сопоставление событий альтернативных историй требуют отдельных протоколов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r084).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#protocols); `operational_requirement`. Локальное показание, удалённая синхронизация и сопоставление альтернативных историй различены на явных протоколах. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r084).
 <!-- /generated:review-card-result-r084 -->
 
@@ -2473,6 +2537,8 @@
 **Внешний разбор:** [CCC_TL_20261112](../../analysis/CCC_TL_REVIEW_20261112/REPORT.md#geometry); `scope_boundary`. CCC/CBST начинают с заданной геометрии; динамика на ней не выводит причинную и метрическую структуру из организации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r085).
 
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#clock); `clock_comparison`. Модульный поток и условные часы имеют разные входы. Классификация часов не доказывает исключительность одного механизма. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r085).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `clock_comparison`. Внешняя координата и поток состояния допустимы как описания. Для внутренней регистрации нужен физически доступный меняющийся выход. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r085).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md#time); `clock_comparison`. Модульный поток зависит от алгебры и состояния, условные часы R047 — от разбиения и подготовки. Аппарат чтения требуется в обоих случаях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r085).
 <!-- /generated:review-card-result-r085 -->
@@ -2702,6 +2768,8 @@
 **Внешний разбор:** [GROK_TIME_ORDER_CLOCK_NOW_ARROW_20261128](../../analysis/GROK_TIME_REVIEW_20261128/REPORT.md#now); `scope_boundary`. Согласованная запись и фактическое прохождение прошлого различимы только при разных доступных следствиях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
 
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Баланс частей не создаёт самосогласованную историю или происхождение целого. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#record); `operational_requirement`. Тест приготовленной копии и реального события дал TV 0, 1 и снова 0 при расширении наблюдения и копировании всего свидетеля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md#memory); `scope_boundary`. Проверка записи отделяет реально сформированный след от имплантированного. При совпадении всех будущих операциональных законов происхождения неразличимы. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r096).
 <!-- /generated:review-card-result-r096 -->
@@ -3268,6 +3336,8 @@
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Одинаковый G допускает разные скорости и Q; одного скаляра недостаточно для равенства Π. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r120).
 
 **Внешний разбор:** [METHOD_20261112](../../infra/reviews/GITHUB_20261112/METHOD_ASSESSMENT.md#levels); `scope_boundary`. Спецификация профиля не является универсальным инвариантом. Научный статус не изменяется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r120).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#record); `operational_requirement`. Реальная запись меняет следующее действие, а при том же видимом состоянии дополнительный след может различать способы подготовки. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r120).
 <!-- /generated:review-card-result-r120 -->
 
 
@@ -3858,6 +3928,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. Фазовая организация на заданной мере не закрывает происхождение меры или соответствия. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r128).
 
 **Внешний разбор:** [METHOD_20261112](../../infra/reviews/GITHUB_20261112/METHOD_ASSESSMENT.md#profile); `scope_boundary`. Различимость не доказывает происхождение соответствия. Научный статус не изменяется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r128).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `joint_model_requirement`. Циклический запуск локальных процессов отделён от производства их носителей, правил и ресурсов. Пассивный сценарий различается вмешательством. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r128).
 <!-- /generated:review-card-result-r128 -->
 
 
@@ -4189,6 +4261,36 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 | [result:R149](../REGISTRY_LINKS/INDEX.md#result-r149) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `joint_model_requirement` | Шов→Regge остаётся кандидатом с необходимой картой реперов/геометрии; единственность R149 как источника кривизны опровергнута Sol-примером. |
 | [result:R150](../REGISTRY_LINKS/INDEX.md#result-r150) | [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md) | `scope_boundary` | Нормированная прямая сумма и два объекта с аддитивным H дают разные энергии; физический источник, плотность, поколения и SCALE-09–12 остаются открытыми. |
 | [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md) | `scope_boundary` | Цикл требует явного транспорта имён, связностей и рамок. |
+| [construct:C002](../REGISTRY_LINKS/INDEX.md#construct-c002) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Совместная регистрация доступных показаний требует локального акта; совпадение срезов не устанавливает актуальность одной истории. |
+| [construct:C005](../REGISTRY_LINKS/INDEX.md#construct-c005) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Локальный пуск, остановка и возобновление проверены независимо от простого повторения фаз. |
+| [construct:C022](../REGISTRY_LINKS/INDEX.md#construct-c022) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | Выключение трёх каналов проверяет функциональную зависимость ритма, воспроизводство самих ограничений остаётся самостоятельным вопросом. |
+| [construct:C026](../REGISTRY_LINKS/INDEX.md#construct-c026) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Условно достаточное состояние для прогноза и выход компаратора различаются. Различимость «ещё не» требует внутреннего ожидания и модели пропуска. |
+| [construct:C035](../REGISTRY_LINKS/INDEX.md#construct-c035) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | В обратимом испытании два ансамбля могут дать направленный функционал при разных начальных весах. |
+| [construct:C036](../REGISTRY_LINKS/INDEX.md#construct-c036) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `premise_context_not_evidence` | Генетический допуск является входом для следующего события; фазовая динамика ещё не выводит происхождение порядка. |
+| [construct:C037](../REGISTRY_LINKS/INDEX.md#construct-c037) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Локальное собственное время, синхронизация удалённых приборов и сопоставление альтернативных историй требуют отдельных процедур. |
+| [construct:C041](../REGISTRY_LINKS/INDEX.md#construct-c041) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Запись должна возникнуть, сохраниться и изменить доступное действие. Проверена доступность следа и полный обходной контроль. |
+| [result:R006](../REGISTRY_LINKS/INDEX.md#result-r006) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `premise_context_not_evidence` | Генетическое разрешение, фактическое событие и автономность фазового выхода требуют разных проверок. |
+| [result:R047](../REGISTRY_LINKS/INDEX.md#result-r047) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `clock_comparison` | Условное чтение в стационарном целом зависит от разбиения и подготовки; сравнение периодов требует компаратора и опоры единицы. |
+| [result:R058](../REGISTRY_LINKS/INDEX.md#result-r058) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | Порядок отклика рассчитан в заданной лоренцевой динамике, включая начальные ограничения обеих подготовок. |
+| [result:R064](../REGISTRY_LINKS/INDEX.md#result-r064) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `joint_model_requirement` | Доказана замкнутость шестисостоянийной орбиты и проверено угасание ритма при разрыве каждого из трёх каналов. |
+| [result:R068](../REGISTRY_LINKS/INDEX.md#result-r068) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `clock_comparison` | Возврат готовности и возврат полного состояния разделены: в расширенном кольце фаза возвращается за оборот, полный цикл занимает два оборота. |
+| [result:R073](../REGISTRY_LINKS/INDEX.md#result-r073) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | Наличие цикла и различимость его внутренних возвратов разделены сравнением W1 и W2 при одном фазовом детекторе. |
+| [result:R077](../REGISTRY_LINKS/INDEX.md#result-r077) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | Конечная орбита ограничивает точность счёта оборотов. Компактный одометр допускает бесконечную орбиту и исключает непрерывную вещественную аддитивную шкалу. |
+| [result:R078](../REGISTRY_LINKS/INDEX.md#result-r078) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | Закреплены два закона путей на биективном цикле и условия носителей. Статистическое направление зависит от подготовки обратного ансамбля. |
+| [result:R084](../REGISTRY_LINKS/INDEX.md#result-r084) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Локальное чтение, удалённая синхронизация и сопоставление событий альтернативных историй требуют отдельных протоколов. |
+| [result:R085](../REGISTRY_LINKS/INDEX.md#result-r085) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `clock_comparison` | Внешняя координата и поток состояния допустимы как описания. Для внутренней регистрации нужен физически доступный меняющийся выход. |
+| [result:R096](../REGISTRY_LINKS/INDEX.md#result-r096) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Тест приготовленной копии и реального события дал TV 0, 1 и снова 0 при расширении наблюдения и копировании всего свидетеля. |
+| [result:R120](../REGISTRY_LINKS/INDEX.md#result-r120) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Реальная запись меняет следующее действие, а при том же видимом состоянии дополнительный след может различать способы подготовки. |
+| [result:R128](../REGISTRY_LINKS/INDEX.md#result-r128) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `joint_model_requirement` | Циклический запуск локальных процессов отделён от производства их носителей, правил и ресурсов. Пассивный сценарий различается вмешательством. |
+| [result:R130](../REGISTRY_LINKS/INDEX.md#result-r130) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `clock_comparison` | Установлены инвариантность при совместном переносе детектора, 17-орбитный свидетель и различие фазы и невидимого оборота. |
+| [result:R132](../REGISTRY_LINKS/INDEX.md#result-r132) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | На 12 именах точная размерность Θ-нечётного пространства 2 для вещественных симметричных и 6 для всех эрмитовых матриц. |
+| [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | Скорость диффузии, геометрическое чтение и собственное время различаются. Соответствие физическому порту остаётся открытым. |
+| [result:R140](../REGISTRY_LINKS/INDEX.md#result-r140) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | Линейная и антиунитарная инверсии дают разные чётности Jd. У именованного H6 явные векторы дают 4 и 8/3. |
+| [result:R141](../REGISTRY_LINKS/INDEX.md#result-r141) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | На именованном носителе повторно получены ранги 12, 20, 24 для W и добавочных чтений; показано, сколько скрытых направлений они различают. |
+| [result:R142](../REGISTRY_LINKS/INDEX.md#result-r142) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `classification_only` | Коника 9/10 ограничивает спектр кривизны; она не идентифицирует Sol и не калибрует часы. Указаны класс и знаковый контроль. |
+| [result:R146](../REGISTRY_LINKS/INDEX.md#result-r146) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `clock_comparison` | Различия двух допустимых историй появляются в C со второго, в форме с четвёртого порядка; при равном L кривизна совпадает точно. |
+| [result:R150](../REGISTRY_LINKS/INDEX.md#result-r150) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `scope_boundary` | Локальные фазовые ритмы и перенос отношения периодов требуют заданной опоры задержек. Абсолютный такт и связь с физическим сектором открыты. |
+| [result:R151](../REGISTRY_LINKS/INDEX.md#result-r151) | [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md) | `operational_requirement` | Собраны ограничения определения и регистрации, авторская эмергентная гипотеза, различающие опыты и границы переноса на физическую систему. |
 | [construct:C035](../REGISTRY_LINKS/INDEX.md#construct-c035) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `scope_boundary` | Обратимый регистр допускает запись с последствием. Статистическая стрела и термодинамическое производство энтропии проверяются отдельно. |
 | [construct:C036](../REGISTRY_LINKS/INDEX.md#construct-c036) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `premise_context_not_evidence` | Разделены возможность перехода, реализованная история и измеримая зависимость следующего действия от записи. |
 | [construct:C041](../REGISTRY_LINKS/INDEX.md#construct-c041) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `operational_requirement` | Происхождение, удержание и вмешательство в запись проверены на обратимой схеме. Стоимость и физическая передача продолжения остаются открыты. |
@@ -4247,6 +4349,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r130); `operational_requirement`. Именованный битовый такт и его контактная компрессия заданы на конкретных срезах. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#agreement); `operational_requirement`. Сохранён словарь именованного F, листа и заряда; LF=FL не выводит физическую стрелу времени. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#witnesses); `clock_comparison`. Установлены инвариантность при совместном переносе детектора, 17-орбитный свидетель и различие фазы и невидимого оборота. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REGISTER.md#operators); `clock_comparison`. В регистре двенадцати имён шаг F, его фазовая ориентация J и сектор d дают четыре чётности. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 <!-- /generated:review-card-result-r130 -->
@@ -4394,6 +4498,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-descent); `operational_requirement`. На буквальном регистре q не спускается через W, но q² и непостоянная H*=2I−F−F† спускаются; физическая алгебра источника остаётся открытой. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#operators); `operational_requirement`. На 12 именах точная размерность Θ-нечётного пространства 2 для вещественных симметричных и 6 для всех эрмитовых матриц. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REGISTER.md#operators); `operational_requirement`. Построен полный эрмитов коммутант F в двенадцатимерном представлении. Jd различает корреляцию сектора и ориентации. Физическое чтение требует порта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 <!-- /generated:review-card-result-r132 -->
 
@@ -4456,6 +4562,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Центральный зна
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#r133); `scope_boundary`. Сохранены уже полученные частные результаты первого порядка и SU(2)-переноса; общий перенос отметки и спинора через исчезающую вершину открыт. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [R133_LOOP_NEIGHBOR_20261120](../../analysis/R133_LOOP_CONNES_20261120/REPORT.md#tests); `scope_boundary`. Цикл требует явного транспорта имён, связностей и рамок. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#geometry); `scope_boundary`. Скорость диффузии, геометрическое чтение и собственное время различаются. Соответствие физическому порту остаётся открытым. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#heat); `scope_boundary`. Свободные спектральные оценки проверены против точного коэффициента и деформаций. Для переноса геометрического зонда нужны мера, порт и сходимость корпусного оператора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 <!-- /generated:review-card-result-r133 -->
@@ -4596,6 +4704,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic); `classification_only`. Период 2 ln φ вынужден при заданной нормировке монодромии. Выбор решётки и абсолютной единицы имеет отдельное происхождение. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r142); `classification_only`. Вырождения и происхождение инварианта ограничивают смысл термина «партнёр». [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#geometry); `classification_only`. Коника 9/10 ограничивает спектр кривизны; она не идентифицирует Sol и не калибрует часы. Указаны класс и знаковый контроль. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#scale); `scope_boundary`. Тождество коэффициентов, условное значение 9/10 и введённый коволюм получают разное происхождение по собственной классификации R142. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
 <!-- /generated:review-card-result-r142 -->
@@ -4748,6 +4858,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r141); `operational_requirement`. Классифицированы заданные генераторы на одночастичном носителе; L даёт дополнительное чтение после W. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#agreement); `scope_boundary`. Подтверждены L, mod-4/mod-2 редукция и периодический счёт; число листов не задаёт спектральную или KO-размерность. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#rank); `operational_requirement`. На именованном носителе повторно получены ранги 12, 20, 24 для W и добавочных чтений; показано, сколько скрытых направлений они различают. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
 <!-- /generated:review-card-result-r141 -->
 
 
@@ -4922,6 +5034,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `scope_boundary`. Галуа-действие и естественные редукции двух башен проверены в заданных конвенциях. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#sol-curvature); `operational_requirement`. Точно вычислены Ric=diag(0,0,−2), R=−2/b и Ricci flow; Sol уже даёт кривизну без добавления швов R149. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
+
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#gravity); `clock_comparison`. Различия двух допустимых историй появляются в C со второго, в форме с четвёртого порядка; при равном L кривизна совпадает точно. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#dynamics); `clock_comparison`. На компактных срезах Sol прослежены обе траектории. Давление разделяет кривизну со второго порядка, форму с четвёртого. Равная длина скрывает ответ кривизны. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 <!-- /generated:review-card-result-r146 -->
@@ -5240,6 +5354,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#observability); `operational_requirement`. Фазы, запись сектора и согласованный перенос прибора различаются; гравитационная диффеоинвариантность из конечной ковариантности не выведена. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#operators); `scope_boundary`. Линейная и антиунитарная инверсии дают разные чётности Jd. У именованного H6 явные векторы дают 4 и 8/3. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#path); `scope_boundary`. Две чётности и законы прямых и обратных историй требуют отдельных ансамблей и правил измерения. Расчёт интерференции в R140 не заменяет положительной меры путей. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 <!-- /generated:review-card-result-r140 -->
 
@@ -5360,6 +5476,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `scope_boundary`. Нормированная прямая сумма и два объекта с аддитивным H дают разные энергии; физический источник, плотность, поколения и SCALE-09–12 остаются открытыми. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#duration); `scope_boundary`. Локальные фазовые ритмы и перенос отношения периодов требуют заданной опоры задержек. Абсолютный такт и связь с физическим сектором открыты. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#scale); `scope_boundary`. Объёмная нормировка чувствительна к относительному масштабу при введённом коволюме решётки. Для SCALE продолжает требоваться независимая размерная калибровка. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 <!-- /generated:review-card-result-r150 -->
 
@@ -5400,3 +5518,32 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Слияние двух сп�
 
 **Предпосылки:** ; [реестр 66 условий](../FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.md).
 <!-- /generated:R150 -->
+
+<!-- generated:R151 -->
+<a id="r151"></a>
+
+### R151. Ограничения на определения и регистрацию времени
+
+
+
+<!-- generated:review-card-result-r151 -->
+**Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `operational_requirement`. Собраны ограничения определения и регистрации, авторская эмергентная гипотеза, различающие опыты и границы переноса на физическую систему. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r151).
+<!-- /generated:review-card-result-r151 -->
+
+
+**Статус:** ПОСТАНОВКА И ОПЕРАЦИОНАЛЬНЫЕ ОГРАНИЧЕНИЯ; ТОЧНЫЕ КОНЕЧНЫЕ СВИДЕТЕЛИ
+
+**Результат.** Взаимное ограничение и возобновление трёх локальных процессов дают общую фазу, которая исчезает при каждом разрыве связи. Разделены преемство, автономность чтения, переносимый интервал, использование следа, сравнение событий и статистическая стрела. Границы проверены вмешательствами, сменой детектора, двумя материальными подготовками ОТО и подменой происхождения записи.
+
+**Условия.** Локальные правила и доступные детекторы, инициализация, условия активации и задержек, класс вмешательств, опора калибровки и явные прямой и обратный протоколы.
+
+**Граница.** Эмержентное происхождение физического времени остаётся гипотезой автора. Для реального носителя открыты самоподдержание аппарата, размерная единица, независимые часы, устойчивость и баланс ресурсов.
+
+**Место в рамке.** Ограничения на определения и регистрацию сущности «время». Связывает авторскую постановку, исследование Грока и результаты Квина с целевыми вопросами корпуса.
+
+**Родители:** R006, R047, R058, R064, R068, R073, R077, R078, R084, R085, R096, R120, R128, R130, R132, R133, R140, R141, R142, R146, R150. **Конструкции:** C005, C022, C035, C036, C041, C002, C026, C037. **Вопросы:** U002, U005, U006, U007, U010.
+
+**Источники:** [R151.md](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md); [EXPERIMENTS.md](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md); [AUDIT.md](../../analysis/R151_TIME_REGISTRATION/AUDIT.md); [SOURCES.md](../../analysis/R151_TIME_REGISTRATION/SOURCES.md); [CHECKS.json](../../analysis/R151_TIME_REGISTRATION/CHECKS.json); [PROCESS_RESULTS.json](../../analysis/R151_TIME_REGISTRATION/PROCESS_RESULTS.json).
+
+**Предпосылки:** ; [реестр 66 условий](../FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.md).
+<!-- /generated:R151 -->
