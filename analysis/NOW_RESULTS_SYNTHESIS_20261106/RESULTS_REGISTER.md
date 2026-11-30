@@ -167,6 +167,8 @@
 
 <!-- generated:review-card-construct-c004 -->
 **Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#state); `scope_boundary`. Флуктуация согласованного целого может задавать полный допустимый класс на внутренней стадии. Уравнения ограничения дают совместимость; механизм актуализации, мера и факт внешнего прохождения требуют своих оснований. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c004).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cycles); `operational_requirement`. В модели точного возвращения начальная низкая макроэнтропия допускает повторяемую энтропийную экскурсию. Состояние целого и возникновение различимой записи требуют разных критериев. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c004).
 <!-- /generated:review-card-construct-c004 -->
 
 
@@ -318,6 +320,13 @@
 
 <a id="c014"></a>
 ### C014. Факторизация и подсистемы
+
+
+
+<!-- generated:review-card-construct-c014 -->
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#rank); `scope_boundary`. Гравитационная склейка задаёт векторизацию N в H⊗H*. Размерность 36 при d=6 и критерий одноканальной передачи rank N≤1 задают тест для предполагаемой редукции размерности 13. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c014).
+<!-- /generated:review-card-construct-c014 -->
+
 
 **Назначение:** Выяснить, когда данные доступа и взаимодействия определяют разбиение.
 
@@ -616,6 +625,8 @@
 **Внешний разбор:** [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#t15); `scope_boundary`. Различимость двух заданных подготовок, единственность предобраза в ансамбле и действующая запись имеют разные проверки. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c033).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `operational_requirement`. Слияние колец отделяет запись события внешним прибором от сохранения различия в самом кольце. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c033).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cycles); `operational_requirement`. Для записи различают конкретные подготовки ρ_M^h, Holevo χ и вмешательство do(M). У фиксированного controlled-X запись может быть прочитана и распутана при полном возврате. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c033).
 <!-- /generated:review-card-construct-c033 -->
 
 
@@ -677,6 +688,8 @@
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#arrow); `scope_boundary`. В обратимом испытании два ансамбля могут дать направленный функционал при разных начальных весах. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `scope_boundary`. Детерминированное сжатие множества образов, прогнозная неопределённость и термодинамическая стрела различены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cycles); `operational_requirement`. На поддержке состояния соизмеримые разности энергий дают точный период T*=2π/ω*. При возвращении полной матрицы плотности возвращаются все её редукции и функционалы; видимая геометрия отдельно допускает скрытую смену состояния. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#path); `scope_boundary`. Обратимый регистр допускает запись с последствием. Статистическая стрела и термодинамическое производство энтропии проверяются отдельно. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c035).
 <!-- /generated:review-card-construct-c035 -->
@@ -822,6 +835,8 @@
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `joint_model_requirement`. Нужен тест передачи и воспроизводства носителя с разрывом поддерживающей связи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
 
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cycles); `operational_requirement`. Различный отклик при одинаковой геометрии измеряет передачу влияния, изменение заранее определённой поддержки переходов проверяет операционное M₃. Нужна проверка восстановления способности к следующему действию. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#protocols); `operational_requirement`. Происхождение, удержание и вмешательство в запись проверены на обратимой схеме. Стоимость и физическая передача продолжения остаются открыты. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c041).
 <!-- /generated:review-card-construct-c041 -->
 
@@ -867,6 +882,8 @@
 **Внешний разбор:** [NEIGHBOR_CERN_20261118](../../analysis/NEIGHBOR_CERN_REVIEW_20261118/REPORT.md#clock-energy); `joint_model_requirement`. Частоты взаимодействий и закон энергии нужны для часов и совместной проверки BBN/CERN; X не задан. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c042).
 
 **Внешний разбор:** [NEUTRINO_GW_ARCHITECTURE_20261118](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md#scope); `joint_model_requirement`. Причинная совместимость остаётся требованием, не термодинамическим доказательством. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c042).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#port); `operational_requirement`. Относительное чтение на факторе определено в текущем состоянии без локализации абсолютного индекса накрытия. Его обратимая изменчивость сама по себе не устанавливает постулат о хранении прошлого. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#construct-c042).
 <!-- /generated:review-card-construct-c042 -->
 
 
@@ -3669,6 +3686,8 @@
 **Внешний разбор:** [HP_BRANCH_BALANCE_20261115](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/LINEAGE.md#corpus); `scope_boundary`. ADD_F2 сохраняет собственный оператор; знак Q не отождествлён со стрелой ADD. Статус существующей записи сохраняется. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r126).
 
 **Внешний разбор:** [NEIGHBOR_CERN_20261118](../../analysis/NEIGHBOR_CERN_REVIEW_20261118/REPORT.md#operators); `scope_boundary`. Старое ядро в приложении сохраняется отдельно от текущей именованной реализации R130. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r126).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#detectors); `operational_requirement`. Проверка CFC=F проверяет партнёра с прямым ходом. В двухканальном R130 именно T=I₂R обращает F; подмена одного другим меняет проверяемый закон. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r126).
 <!-- /generated:review-card-result-r126 -->
 
 
@@ -4465,6 +4484,31 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 | [result:R131](../REGISTRY_LINKS/INDEX.md#result-r131) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `operational_requirement` | Совпадение соседних счётчиков в двух исходных словах совместимо с расхождением длины на четвёртом именованном шаге. |
 | [result:R149](../REGISTRY_LINKS/INDEX.md#result-r149) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `operational_requirement` | Одинаковые активные профили и даже два мультимножества могут иметь разные будущие выходы. Приведены слова-свидетели и точные размеры слоёв. |
 | [result:R151](../REGISTRY_LINKS/INDEX.md#result-r151) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `operational_requirement` | Момент первого расхождения фиксирует отложенную наблюдаемость. На конечном носителе стабилизация разбиения даёт минимальное автономное уточнение выбранного чтения. На периодическом кольце длины 6 при синхронном обновлении пары 000101 и 001001 большинство (232) даёт слияние на шаге 2 в 000000. При правиле 90 упорядоченная пара входит в цикл на шаге 1 с периодом 2, при правиле 110 — на шаге 3 с периодом 9. В обоих циклах слова остаются различными. Подготовка считается шагом 0. |
+| [construct:C004](../REGISTRY_LINKS/INDEX.md#construct-c004) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | В модели точного возвращения начальная низкая макроэнтропия допускает повторяемую энтропийную экскурсию. Состояние целого и возникновение различимой записи требуют разных критериев. |
+| [construct:C014](../REGISTRY_LINKS/INDEX.md#construct-c014) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Гравитационная склейка задаёт векторизацию N в H⊗H*. Размерность 36 при d=6 и критерий одноканальной передачи rank N≤1 задают тест для предполагаемой редукции размерности 13. |
+| [construct:C033](../REGISTRY_LINKS/INDEX.md#construct-c033) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Для записи различают конкретные подготовки ρ_M^h, Holevo χ и вмешательство do(M). У фиксированного controlled-X запись может быть прочитана и распутана при полном возврате. |
+| [construct:C035](../REGISTRY_LINKS/INDEX.md#construct-c035) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | На поддержке состояния соизмеримые разности энергий дают точный период T*=2π/ω*. При возвращении полной матрицы плотности возвращаются все её редукции и функционалы; видимая геометрия отдельно допускает скрытую смену состояния. |
+| [construct:C041](../REGISTRY_LINKS/INDEX.md#construct-c041) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Различный отклик при одинаковой геометрии измеряет передачу влияния, изменение заранее определённой поддержки переходов проверяет операционное M₃. Нужна проверка восстановления способности к следующему действию. |
+| [construct:C042](../REGISTRY_LINKS/INDEX.md#construct-c042) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Относительное чтение на факторе определено в текущем состоянии без локализации абсолютного индекса накрытия. Его обратимая изменчивость сама по себе не устанавливает постулат о хранении прошлого. |
+| [result:R126](../REGISTRY_LINKS/INDEX.md#result-r126) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Проверка CFC=F проверяет партнёра с прямым ходом. В двухканальном R130 именно T=I₂R обращает F; подмена одного другим меняет проверяемый закон. |
+| [result:R130](../REGISTRY_LINKS/INDEX.md#result-r130) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | T при ε=(+1,−1) переводит одноузловую метку 12 в именованную пару (1,2), сохраняет нулевую метку и возвращает обе конфигурации при T². Для закреплённого c получены перекрытие ½ и веса чётности ¾, ¼. Проверки C1 дали 5440 совпадений прямого закона и 5428 нарушений обратного. |
+| [result:R132](../REGISTRY_LINKS/INDEX.md#result-r132) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Для B=P(S−I)P, K=BB†, S eⱼ=eⱼ₊₁ и фиксированного порта e₁ слово 010111 имеет единственную видимую энергию 1; у 011011 видны (3±√5)/2 с весами (1∓1/√5)/2. Усреднение K по вращениям уничтожает это различие. |
+| [result:R133](../REGISTRY_LINKS/INDEX.md#result-r133) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Для факторизации при подразделении требуются F†G₂F=G₁ и согласованность генераторов по модулю ядра. Сжатие каждой вставки по отдельности отбрасывает PXQYP; #223 даёт явный свидетель с L†L=P. |
+| [result:R134](../REGISTRY_LINKS/INDEX.md#result-r134) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | При исключении внутреннего блока оператор на доступном секторе содержит матричное самодействие PDQ(QDQ−zQ)⁻¹QDP. Скалярный множитель требует соответствующего ранга и выбранного канала. H₆ плюс лист даёт конкретный контроль. |
+| [result:R135](../REGISTRY_LINKS/INDEX.md#result-r135) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Для проверки обратной связи через X нужен независимо полученный Q_X(t) и канал энергии фотонам и нейтрино. Совпадение условных BBN-выходов при заданных входах и космологические оценки QMM не определяют микрофизику X. |
+| [result:R139](../REGISTRY_LINKS/INDEX.md#result-r139) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Амплитуды композиции требуют общего промежуточного пространства. Достаточный тест согласования на физическом факторе включает сохранение формы и ядра; в #223 направление в ker W точно возвращается под D. |
+| [result:R140](../REGISTRY_LINKS/INDEX.md#result-r140) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Запись заряда d оставляет интерференцию плеч с одинаковым d, ортогональная запись A/B гасит её. В другом протоколе запись на шаге 7 снижает ранг 3→2, det смеси равен 13(p−1)/7247757312. Эти проверки задают условия сравнения с гравитационной склейкой. |
+| [result:R141](../REGISTRY_LINKS/INDEX.md#result-r141) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Свободный осевой счёт при T=1000 даёт 153 против 649. На одной ненулевой орбите Sol b=1 коэффициент E ln E равен 2/π, вчетверо больше риманова. Ранговый детерминант CCM требует физической метрики, совместимых нулевых классов и независимого прогноза арифметической части. |
+| [result:R142](../REGISTRY_LINKS/INDEX.md#result-r142) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Выражения 3+1+3, 6+6+1 и 6×6 относятся к спектральному разбиению, прямой сумме и тензорному пространству. Для переноса центральной единицы даны проверяемые требования к рангу и выбранным секторам. |
+| [result:R143](../REGISTRY_LINKS/INDEX.md#result-r143) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Механизм примитивных циклов следует из логарифма конечного определителя. Спектральная калибровка по открытым ординатам и выходам BBN не устанавливает физическую генеалогию весов фон Мангольдта. |
+| [result:R144](../REGISTRY_LINKS/INDEX.md#result-r144) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | C′F=FC′, TFT=F⁻¹, OS-отражение и s↦1−s̄ имеют разные носители и последствия. Для буквального порта T чётная и нечётная компоненты имеют нормы в квадрате ¾ и ¼. |
+| [result:R145](../REGISTRY_LINKS/INDEX.md#result-r145) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | У матрицы Фибоначчи Tr(Mᵐ)=Lₘ и det(I−zM)=1−z−z². Для эйлерова произведения ζ в Re(s)>1 повторения pᵏ получают веса ln p. Общая формула логарифма детерминанта не устанавливает соответствие двух примитивных спектров. |
+| [result:R146](../REGISTRY_LINKS/INDEX.md#result-r146) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | При D(u,z)=(Au,z+ℓ) склейка даёт fₙ₊₁(z)=fₙ(z+ℓ). На ненулевой орбите центральный шаг стремится к √bℓ, проход между поворотами равен 2√(ba/(a+1))K((a−1)/(a+1)). При E=50,b=1 получено 6.3394799942. Вертикальный pullback спускается на фактор и различается с полным D. |
+| [result:R147](../REGISTRY_LINKS/INDEX.md#result-r147) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Одна удерживаемая орбита Sol имеет фазовый счёт (2√b/π)E ln E и два поворота. Периоды log p в прототипе рассеяния задаются специальными зеркалами; их перенос требует фиксированного оператора и проверки отложенных данных. |
+| [result:R148](../REGISTRY_LINKS/INDEX.md#result-r148) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Отсчёт длины 2w*/ℓ отличается от числа наблюдаемых ячеек. При E=6.630 две частичные, полностью покрытых ноль. Условная информационная оценка log₂M требует определённого различающего устройства и применимой адресации. |
+| [result:R149](../REGISTRY_LINKS/INDEX.md#result-r149) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | В C₆ с листом знак спектра даёт 3+1+3, доля листа в нулевой моде равна (2+2cos Φ)/(5+2cos Φ). Через один промежуточный скаляр передаётся матрица ранга ≤1. Интерфейс с двумя шестёрками требует отдельной проверки N. |
+| [result:R150](../REGISTRY_LINKS/INDEX.md#result-r150) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Вычисленный BBN-отклик на полный профиль δB_D(T) воспроизводится с относительным расхождением порядка 1.3·10⁻⁶. Для независимого предсказания необходимы механизм образования профиля, физическое время и независимая калибровка. Число спектральных знаков не задаёт число поколений. |
+| [result:R151](../REGISTRY_LINKS/INDEX.md#result-r151) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | C_ℓ на факторе изменяется при неизменной геометрии и равных энергетических весах. Четверть периода биений даёт мнимую часть около −0.24617. Абсолютный номер ячейки исчезает из чтения. Запись и обратное действие требуют отдельного регистра и интервенционного контроля. |
 | [construct:C035](../REGISTRY_LINKS/INDEX.md#construct-c035) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `scope_boundary` | Обратимый регистр допускает запись с последствием. Статистическая стрела и термодинамическое производство энтропии проверяются отдельно. |
 | [construct:C036](../REGISTRY_LINKS/INDEX.md#construct-c036) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `premise_context_not_evidence` | Разделены возможность перехода, реализованная история и измеримая зависимость следующего действия от записи. |
 | [construct:C041](../REGISTRY_LINKS/INDEX.md#construct-c041) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `operational_requirement` | Происхождение, удержание и вмешательство в запись проверены на обратимой схеме. Стоимость и физическая передача продолжения остаются открыты. |
@@ -4537,6 +4581,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#witnesses); `clock_comparison`. Установлены инвариантность при совместном переносе детектора, 17-орбитный свидетель и различие фазы и невидимого оборота. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#c1); `operational_requirement`. Для слов 010111 и 011011 с кодированием 0→1, 1→2, подготовкой named и параметром forward (+1,) длины равны соответственно 6,4,6,8,9 и 6,4,6,8,10. По длине слова впервые различимы на шаге 4. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#detectors); `operational_requirement`. T при ε=(+1,−1) переводит одноузловую метку 12 в именованную пару (1,2), сохраняет нулевую метку и возвращает обе конфигурации при T². Для закреплённого c получены перекрытие ½ и веса чётности ¾, ¼. Проверки C1 дали 5440 совпадений прямого закона и 5428 нарушений обратного. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REGISTER.md#operators); `clock_comparison`. В регистре двенадцати имён шаг F, его фазовая ориентация J и сектор d дают четыре чётности. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r130).
 <!-- /generated:review-card-result-r130 -->
@@ -4720,6 +4766,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#operators); `operational_requirement`. На 12 именах точная размерность Θ-нечётного пространства 2 для вещественных симметричных и 6 для всех эрмитовых матриц. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#detectors); `operational_requirement`. Для B=P(S−I)P, K=BB†, S eⱼ=eⱼ₊₁ и фиксированного порта e₁ слово 010111 имеет единственную видимую энергию 1; у 011011 видны (3±√5)/2 с весами (1∓1/√5)/2. Усреднение K по вращениям уничтожает это различие. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REGISTER.md#operators); `operational_requirement`. Построен полный эрмитов коммутант F в двенадцатимерном представлении. Jd различает корреляцию сектора и ориентации. Физическое чтение требует порта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r132).
 <!-- /generated:review-card-result-r132 -->
 
@@ -4799,6 +4847,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Центральный зна
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#geometry); `scope_boundary`. Скорость диффузии, геометрическое чтение и собственное время различаются. Соответствие физическому порту остаётся открытым. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#compression); `operational_requirement`. Для факторизации при подразделении требуются F†G₂F=G₁ и согласованность генераторов по модулю ядра. Сжатие каждой вставки по отдельности отбрасывает PXQYP; #223 даёт явный свидетель с L†L=P. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#heat); `scope_boundary`. Свободные спектральные оценки проверены против точного коэффициента и деформаций. Для переноса геометрического зонда нужны мера, порт и сходимость корпусного оператора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r133).
 <!-- /generated:review-card-result-r133 -->
 
@@ -4860,6 +4910,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#scope); `scope_boundary`. Скалярный тепловой коэффициент оставляет открытыми физический спинор, спектральный триплет и независимое сравнение амплитудных каналов. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r134).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#r133); `premise_context_not_evidence`. Струнные и амплитудные доноры не закрывают общий геометрический перенос и физический триплет R133. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r134).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#compression); `operational_requirement`. При исключении внутреннего блока оператор на доступном секторе содержит матричное самодействие PDQ(QDQ−zQ)⁻¹QDP. Скалярный множитель требует соответствующего ранга и выбранного канала. H₆ плюс лист даёт конкретный контроль. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r134).
 <!-- /generated:review-card-result-r134 -->
 
 
@@ -4893,6 +4945,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r135); `scope_boundary`. Различены отражение, сопряжение и знак ориентационной пробы; однокопийный источник имеет условный нулевой средний контраст. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r135).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#source-symmetry); `scope_boundary`. C′-симметрия обнуляет нечётные средние, но допускает C′-чётную энергию и обмен с явно заданным резервуаром; источник X не выведен. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r135).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cosmos); `scope_boundary`. Для проверки обратной связи через X нужен независимо полученный Q_X(t) и канал энергии фотонам и нейтрино. Совпадение условных BBN-выходов при заданных входах и космологические оценки QMM не определяют микрофизику X. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r135).
 <!-- /generated:review-card-result-r135 -->
 
 
@@ -4944,6 +4998,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [R149_QUINN_SEAM_TOMOGRAPHY_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md#geometry); `classification_only`. При выбранном следе 3 равенство определителей есть тождество выбранной параметризации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#geometry); `classification_only`. Коника 9/10 ограничивает спектр кривизны; она не идентифицирует Sol и не калибрует часы. Указаны класс и знаковый контроль. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#rank); `scope_boundary`. Выражения 3+1+3, 6+6+1 и 6×6 относятся к спектральному разбиению, прямой сумме и тензорному пространству. Для переноса центральной единицы даны проверяемые требования к рангу и выбранным секторам. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#scale); `scope_boundary`. Тождество коэффициентов, условное значение 9/10 и введённый коволюм получают разное происхождение по собственной классификации R142. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r142).
 <!-- /generated:review-card-result-r142 -->
@@ -5017,6 +5073,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#r143); `scope_boundary`. Массовые края, хиральные пары и центральная видимость являются отдельными чтениями. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r143).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#regge); `scope_boundary`. В C6+подвесной узел вес 4/7 зависит от равных связей; стабилизатор нулевой моды не равен симметрии всего оператора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r143).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#arithmetic); `scope_boundary`. Механизм примитивных циклов следует из логарифма конечного определителя. Спектральная калибровка по открытым ординатам и выходам BBN не устанавливает физическую генеалогию весов фон Мангольдта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r143).
 <!-- /generated:review-card-result-r143 -->
 
 
@@ -5106,6 +5164,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [R149_QUINN_SEAM_TOMOGRAPHY_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md#probes); `scope_boundary`. Спектральная эквивалентность проекционных путей переживает обезличенное удаление, но разделяется подходящим активационным зондом. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#rank); `operational_requirement`. На именованном носителе повторно получены ранги 12, 20, 24 для W и добавочных чтений; показано, сколько скрытых направлений они различают. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#arithmetic); `scope_boundary`. Свободный осевой счёт при T=1000 даёт 153 против 649. На одной ненулевой орбите Sol b=1 коэффициент E ln E равен 2/π, вчетверо больше риманова. Ранговый детерминант CCM требует физической метрики, совместимых нулевых классов и независимого прогноза арифметической части. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r141).
 <!-- /generated:review-card-result-r141 -->
 
 
@@ -5190,6 +5250,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 <!-- generated:review-card-result-r144 -->
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `scope_boundary`. Усреднение матриц и скалярных определителей даёт разные наблюдаемые. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r144).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#detectors); `operational_requirement`. C′F=FC′, TFT=F⁻¹, OS-отражение и s↦1−s̄ имеют разные носители и последствия. Для буквального порта T чётная и нечётная компоненты имеют нормы в квадрате ¾ и ¼. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r144).
 <!-- /generated:review-card-result-r144 -->
 
 
@@ -5243,6 +5305,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 <!-- generated:review-card-result-r145 -->
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic); `premise_context_not_evidence`. Тот же характер χ₅ входит в число идеалов вещественного поля. В R145 он входит в другую факторизацию для мнимого квадратичного поля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r145).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#arithmetic); `scope_boundary`. У матрицы Фибоначчи Tr(Mᵐ)=Lₘ и det(I−zM)=1−z−z². Для эйлерова произведения ζ в Re(s)>1 повторения pᵏ получают веса ln p. Общая формула логарифма детерминанта не устанавливает соответствие двух примитивных спектров. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r145).
 <!-- /generated:review-card-result-r145 -->
 
 
@@ -5307,6 +5371,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#gravity); `clock_comparison`. Различия двух допустимых историй появляются в C со второго, в форме с четвёртого порядка; при равном L кривизна совпадает точно. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#sol); `scope_boundary`. При D(u,z)=(Au,z+ℓ) склейка даёт fₙ₊₁(z)=fₙ(z+ℓ). На ненулевой орбите центральный шаг стремится к √bℓ, проход между поворотами равен 2√(ba/(a+1))K((a−1)/(a+1)). При E=50,b=1 получено 6.3394799942. Вертикальный pullback спускается на фактор и различается с полным D. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#dynamics); `clock_comparison`. На компактных срезах Sol прослежены обе траектории. Давление разделяет кривизну со второго порядка, форму с четвёртого. Равная длина скрывает ответ кривизны. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r146).
 <!-- /generated:review-card-result-r146 -->
 
@@ -5366,6 +5432,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [COMPACT_SOL_SPECTRUM_AND_GR_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/sol_spectrum/REPORT.md#arithmetic); `scope_boundary`. Множитель φ² общий. Гиперболическая длина трансляции 2T и собственная длина базового сечения Sol T√b принадлежат разным метрикам. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r147).
 
 **Внешний разбор:** [PR224_GRAVITY_CUT_REVIEW_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/gravity_review/REPORT.md#arithmetic); `scope_boundary`. Золотой множитель и гиперболическая геометрия сохраняют отдельные носители; равенство констант не устанавливает общий физический механизм. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r147).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#arithmetic); `scope_boundary`. Одна удерживаемая орбита Sol имеет фазовый счёт (2√b/π)E ln E и два поворота. Периоды log p в прототипе рассеяния задаются специальными зеркалами; их перенос требует фиксированного оператора и проверки отложенных данных. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r147).
 <!-- /generated:review-card-result-r147 -->
 
 
@@ -5417,6 +5485,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [J_MAJORITY_DELAY_20261129](../../analysis/J_MAJORITY_DELAY_20261129/REPORT.md#bridges); `scope_boundary`. Сертификат бесконечной неразличимости требует цикла или инвариантности; глубина общего парного фактора и максимум задержки J-партнёров различаются, например3 и2 при n=12. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r148).
 
 **Внешний разбор:** [PR222_PR223_OBSERVABILITY_20261128](../../analysis/PR222_PR223_BRIDGE_20261128/README.md#controls); `premise_context_not_evidence`. Золотой сдвиг и контроль усреднения расширяют исходный список спектральной линии. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r148).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#port); `operational_requirement`. Отсчёт длины 2w*/ℓ отличается от числа наблюдаемых ячеек. При E=6.630 две частичные, полностью покрытых ноль. Условная информационная оценка log₂M требует определённого различающего устройства и применимой адресации. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r148).
 <!-- /generated:review-card-result-r148 -->
 
 
@@ -5598,6 +5668,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Для Ψχ(x)=x†χ и Bₓ
 **Внешний разбор:** [QUINN_OBSERVATION_QUOTIENT_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md#geometry); `scope_boundary`. Косинус фазы склеивает противоположные U(1)-голономии. Для нового отклика после разреза необходимы сохранение различия и чувствительный к нему закон замыкания. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r139).
 
 **Внешний разбор:** [R149_QUINN_SEAM_TOMOGRAPHY_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md#geometry); `scope_boundary`. Переопределения базисов устраняют унитарные переносы на дереве. Замкнутая петля удерживает класс сопряжённости произведения. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r139).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#compression); `operational_requirement`. Амплитуды композиции требуют общего промежуточного пространства. Достаточный тест согласования на физическом факторе включает сохранение формы и ядра; в #223 направление в ker W точно возвращается под D. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r139).
 <!-- /generated:review-card-result-r139 -->
 
 
@@ -5670,6 +5742,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#operators); `scope_boundary`. Линейная и антиунитарная инверсии дают разные чётности Jd. У именованного H6 явные векторы дают 4 и 8/3. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#detectors); `operational_requirement`. Запись заряда d оставляет интерференцию плеч с одинаковым d, ортогональная запись A/B гасит её. В другом протоколе запись на шаге 7 снижает ранг 3→2, det смеси равен 13(p−1)/7247757312. Эти проверки задают условия сравнения с гравитационной склейкой. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#path); `scope_boundary`. Две чётности и законы прямых и обратных историй требуют отдельных ансамблей и правил измерения. Расчёт интерференции в R140 не заменяет положительной меры путей. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r140).
 <!-- /generated:review-card-result-r140 -->
 
@@ -5734,6 +5808,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): 40 000 Haar-проб: Schur t
 **Внешний разбор:** [R149_QUINN_SEAM_TOMOGRAPHY_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/SPECTRUM.md#microscope); `operational_requirement`. Первый различающий коэффициент полинома задаёт разность кратностей кратчайшего различающегося пробега. Доказаны идентификация профиля, формула вращательного среднего и граница томографии удалением. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#tower); `operational_requirement`. Одинаковые активные профили и даже два мультимножества могут иметь разные будущие выходы. Приведены слова-свидетели и точные размеры слоёв. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#rank); `scope_boundary`. В C₆ с листом знак спектра даёт 3+1+3, доля листа в нулевой моде равна (2+2cos Φ)/(5+2cos Φ). Через один промежуточный скаляр передаётся матрица ранга ≤1. Интерфейс с двумя шестёрками требует отдельной проверки N. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REGISTER.md#operators); `premise_context_not_evidence`. Для приложения Jd к дефектам требуется карта в именованные сектора и ориентированный порт. Градации дают конкретный контроль зеркального среднего. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r149).
 <!-- /generated:review-card-result-r149 -->
@@ -5842,6 +5918,8 @@ D_{\rm det}(A_iw)=(D_{\rm det}\circ J)(E_{n-1-i}Jw).
 
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#duration); `scope_boundary`. Локальные фазовые ритмы и перенос отношения периодов требуют заданной опоры задержек. Абсолютный такт и связь с физическим сектором открыты. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cosmos); `scope_boundary`. Вычисленный BBN-отклик на полный профиль δB_D(T) воспроизводится с относительным расхождением порядка 1.3·10⁻⁶. Для независимого предсказания необходимы механизм образования профиля, физическое время и независимая калибровка. Число спектральных знаков не задаёт число поколений. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#scale); `scope_boundary`. Объёмная нормировка чувствительна к относительному масштабу при введённом коволюме решётки. Для SCALE продолжает требоваться независимая размерная калибровка. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r150).
 <!-- /generated:review-card-result-r150 -->
 
@@ -5904,6 +5982,8 @@ SU(2) Haar/Peter–Weyl/fusion audit (26.11.2026): Слияние двух сп�
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/R151.md#limits); `operational_requirement`. Собраны ограничения определения и регистрации, авторская эмергентная гипотеза, различающие опыты и границы переноса на физическую систему. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r151).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#residue); `operational_requirement`. Момент первого расхождения фиксирует отложенную наблюдаемость. На конечном носителе стабилизация разбиения даёт минимальное автономное уточнение выбранного чтения. На периодическом кольце длины 6 при синхронном обновлении пары 000101 и 001001 большинство (232) даёт слияние на шаге 2 в 000000. При правиле 90 упорядоченная пара входит в цикл на шаге 1 с периодом 2, при правиле 110 — на шаге 3 с периодом 9. В обоих циклах слова остаются различными. Подготовка считается шагом 0. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r151).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#port); `operational_requirement`. C_ℓ на факторе изменяется при неизменной геометрии и равных энергетических весах. Четверть периода биений даёт мнимую часть около −0.24617. Абсолютный номер ячейки исчезает из чтения. Запись и обратное действие требуют отдельного регистра и интервенционного контроля. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#result-r151).
 <!-- /generated:review-card-result-r151 -->
 
 

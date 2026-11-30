@@ -42,6 +42,8 @@
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#record); `operational_requirement`. При совпадающих маргинальных состояниях возвращение корреляции даёт разные действия; при полном совпадении различение исчезает. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#tower); `operational_requirement`. При фиксированном парном чтении показана зависимость будущего от скрытого порядка пробегов. Перенос на способность продолжения требует собственного выходного теста. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#detectors); `operational_requirement`. Для одной и той же спектральной подготовки e₁ у двух слов различен набор видимых уровней. После усреднения матриц различимость теряется; условный будущий допуск проверяется отдельным вмешательством. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u002).
 <!-- /generated:review-card-question-u002 -->
 
 
@@ -68,6 +70,8 @@
 
 <!-- generated:review-card-question-u003 -->
 **Внешний разбор:** [CAUSAL_DIAMOND_NOW_20261129](../../analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md#thermal); `scope_boundary`. Для совместной меры требуется физический закон склейки. В C08 сходимость сети конечных пар эквивалентна конечному тепловому бюджету при 0<p<1. Сокращение полных строк и отдельная метка площади не дают такого бюджета. Для R140 измеряется мера промежуточного физического сектора. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u003).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#rank); `scope_boundary`. Физическая форма склейки обнуляет остаток N относительно произведённого базиса. Для сопоставления с подготовленными геометриями нужно задать физическую меру и проверить Gram-изометрию. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u003).
 <!-- /generated:review-card-question-u003 -->
 
 
@@ -127,6 +131,8 @@
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/EXPERIMENTS.md#loop); `joint_model_requirement`. Смена внутренней записи условно задерживает локальный переход, а обрывы обратных связей гасят ритм; физическая реализация открыта. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `joint_model_requirement`. Причинное действие записи на последующий переход проверяется стиранием и подменой при фиксированной остальной подготовке. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cycles); `operational_requirement`. Вмешательство в память при фиксированной геометрии должно менять доступные продолжения. В двухбитовом контроле поддержки {0} и {1} различаются. Доменная обратная связь в модели Sol требует отдельного самосопряжённого интерфейса. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/GEOMETRY.md#dynamics); `joint_model_requirement`. Эталон ОТО показывает спектральный отклик на изменение давления при равной начальной плотности. Получение тензора источника из корпуса открыто. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u005).
 <!-- /generated:review-card-question-u005 -->
@@ -204,6 +210,8 @@
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#residue); `scope_boundary`. Первый различающий шаг ставит операционный критерий порядка проявления. Внутренний метрический масштаб и калибровка длительности открыты. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#sol); `scope_boundary`. Метрика с b>0 уже задана. На одной ненулевой орбите получены локальная асимптота √bℓ и логарифмическое время прохода с известной константой. Причинную ориентацию или абсолютную шкалу из монодромии эти расчёты не выводят. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#protocols); `joint_model_requirement`. Пять протоколов разграничивают генетический порядок, длительность и сопоставление событий двух историй. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u006).
 <!-- /generated:review-card-question-u006 -->
 
@@ -278,6 +286,8 @@
 **Внешний разбор:** [R151_CYCLIC_PROCESSES_TIME_LIMITS_20261128](../../analysis/R151_TIME_REGISTRATION/AUDIT.md#arrow); `operational_requirement`. На трёх состояниях даны явные прямой и обратный ансамбли; для термодинамики нужен баланс аппарата и среды. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `scope_boundary`. Судьба различия установлена по полным орбитам трёх правил. Физическое обращение всей установки с записью требует контроля аппарата. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
+
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cycles); `operational_requirement`. При точном возврате всего носителя возвращается и аппарат записи. Возврат одной геометрии допускает различие внутренних регистров. Для физического разворота нужны доступ к аппарату, ресурсам и единый обратный протокол. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/EXPERIMENTS.md#path); `operational_requirement`. Для интегрального равенства нужны обратный ансамбль, обращение аппарата и соответствующая поддержка. В трёх конечных примерах условия разделены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u007).
 <!-- /generated:review-card-question-u007 -->
@@ -417,6 +427,8 @@ A0: 72/108; A1: 16/108; A2/A3: 0/108. Ремонт полезен относит
 
 **Внешний разбор:** [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md#persistence); `joint_model_requirement`. Автономное уточнение показаний вычисляется из микросостояния. Необходима реализация регистра и воспроизводства условий следующего действия. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cycles); `operational_requirement`. После вмешательства в регистр повторно проверяют рабочую способность следующего интерфейса. Сам по себе конечный controlled-X меняет условную поддержку, сохраняя фиксированный полный закон. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
+
 **Внешний разбор:** [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md#memory); `operational_requirement`. Смена записи при фиксированном быстром чтении меняет допустимое продолжение в обратимом регистре. Указаны проверки происхождения и подмены. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u010).
 <!-- /generated:review-card-question-u010 -->
 
@@ -554,6 +566,13 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 <a id="u014"></a>
 ## U014 — Какая версия CCC+TL даёт сравнимое с Lumina начальное состояние при a=1/50 и закон дальнейшей эволюции?
 
+
+
+<!-- generated:review-card-question-u014 -->
+**Внешний разбор:** [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md#cosmos); `scope_boundary`. Для связи CCC+TL с поздним состоянием требуется независимый закон f и согласованный переход между dτ=fdt, A=af, Γ/H и физической реакционной сетью. Модель QMM пока предоставляет форму обратной связи. [Все связи карточки](../REGISTRY_LINKS/INDEX.md#question-u014).
+<!-- /generated:review-card-question-u014 -->
+
+
 **OPEN.** Четыре открытые таблицы проверены. Δτ(3,49)=0,03906762. Полностью ионизованное продолжение ниже z=3 даёт 28,15% общей τ. Независимое интегрирование даёт 0,01530341 против 0,01530663 в таблице. R138 сверил методы второго этапа. При z=49 в таблице RECFAST из drft Tgas=48,86766 K, xₑ=0,000241144. Lumina задаёт 54,17 K по уравнению (27).
 
 **Неизвестно:** Остаются точные входные передаточные функции Lumina и массовая история электронов для z≥3. Вклад параметров и теплового предписания в разность 5,30 K требует контроля на одинаковых входах. Для выбранного варианта CCC+TL открыты рекомбинация и эволюция возмущений.
@@ -656,6 +675,13 @@ U010 остаётся OPEN; U001 RESOLVED, U008 ANSWERED_WITHIN_DECLARED_CLASS. 
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `scope_boundary` | Первый различающий шаг ставит операционный критерий порядка проявления. Внутренний метрический масштаб и калибровка длительности открыты. |
 | [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `scope_boundary` | Судьба различия установлена по полным орбитам трёх правил. Физическое обращение всей установки с записью требует контроля аппарата. |
 | [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [R151_GROK_OBSERVABLE_DYNAMICS_20261129](../../analysis/R149_R151_SEAM_MEMORY_20261129/TIME.md) | `joint_model_requirement` | Автономное уточнение показаний вычисляется из микросостояния. Необходима реализация регистра и воспроизводства условий следующего действия. |
+| [question:U002](../REGISTRY_LINKS/INDEX.md#question-u002) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Для одной и той же спектральной подготовки e₁ у двух слов различен набор видимых уровней. После усреднения матриц различимость теряется; условный будущий допуск проверяется отдельным вмешательством. |
+| [question:U003](../REGISTRY_LINKS/INDEX.md#question-u003) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Физическая форма склейки обнуляет остаток N относительно произведённого базиса. Для сопоставления с подготовленными геометриями нужно задать физическую меру и проверить Gram-изометрию. |
+| [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | Вмешательство в память при фиксированной геометрии должно менять доступные продолжения. В двухбитовом контроле поддержки {0} и {1} различаются. Доменная обратная связь в модели Sol требует отдельного самосопряжённого интерфейса. |
+| [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Метрика с b>0 уже задана. На одной ненулевой орбите получены локальная асимптота √bℓ и логарифмическое время прохода с известной константой. Причинную ориентацию или абсолютную шкалу из монодромии эти расчёты не выводят. |
+| [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | При точном возврате всего носителя возвращается и аппарат записи. Возврат одной геометрии допускает различие внутренних регистров. Для физического разворота нужны доступ к аппарату, ресурсам и единый обратный протокол. |
+| [question:U010](../REGISTRY_LINKS/INDEX.md#question-u010) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `operational_requirement` | После вмешательства в регистр повторно проверяют рабочую способность следующего интерфейса. Сам по себе конечный controlled-X меняет условную поддержку, сохраняя фиксированный полный закон. |
+| [question:U014](../REGISTRY_LINKS/INDEX.md#question-u014) | [SOL_PORTS_CYCLES_20261130](../../analysis/SOL_PORTS_CYCLES_20261130/REPORT.md) | `scope_boundary` | Для связи CCC+TL с поздним состоянием требуется независимый закон f и согласованный переход между dτ=fdt, A=af, Γ/H и физической реакционной сетью. Модель QMM пока предоставляет форму обратной связи. |
 | [question:U005](../REGISTRY_LINKS/INDEX.md#question-u005) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `joint_model_requirement` | Эталон ОТО показывает спектральный отклик на изменение давления при равной начальной плотности. Получение тензора источника из корпуса открыто. |
 | [question:U006](../REGISTRY_LINKS/INDEX.md#question-u006) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `joint_model_requirement` | Пять протоколов разграничивают генетический порядок, длительность и сопоставление событий двух историй. |
 | [question:U007](../REGISTRY_LINKS/INDEX.md#question-u007) | [TIME_OBSERVER_GROK_QWEN_CAUSAL_MEMORY_20261128](../../analysis/TIME_OBSERVER_AUDIT_20261128/REPORT.md) | `operational_requirement` | Для интегрального равенства нужны обратный ансамбль, обращение аппарата и соответствующая поддержка. В трёх конечных примерах условия разделены. |
