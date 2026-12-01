@@ -4968,17 +4968,29 @@ def reference_fusion():
     assert sp.simplify(sp.sin(3*sp.pi/5)/sp.sin(sp.pi/5)-PHI) == 0
     transform = sp.Matrix([[1/PHI,1/sp.sqrt(PHI)],[1/sp.sqrt(PHI),-1/PHI]])
     assert (transform.T*transform-sp.eye(2)).applyfunc(sp.simplify) == sp.zeros(2)
-    p = sp.simplify(transform[0,0]**2)
+    channel_order = ("tau", "1")
+    vacuum = channel_order.index("1")
+    vacuum_row = transform.row(vacuum)
+    projector = vacuum_row.H * vacuum_row
+    p = sp.simplify(projector[vacuum,vacuum])
     assert sp.simplify(p-(3-sp.sqrt(5))/2) == 0
     # Classical maximal-entropy chain: row tau, endpoint vacuum.
     eigenvector = sp.Matrix([PHI, 1])
     assert (fusion*eigenvector-PHI*eigenvector).applyfunc(sp.simplify) == sp.zeros(2,1)
     classical = fusion[0,1]*eigenvector[1]/(PHI*eigenvector[0])
     assert sp.simplify(classical-p) == 0
-    coherent = [(transform*sp.Matrix([1,s])/sp.sqrt(2))[0]**2 for s in (1,-1)]
-    assert sp.simplify(sum(coherent)-1) == 0
-    assert min(float(v) for v in coherent) &lt; 0.02
+    coherent = []
+    for sign in (1,-1):
+        state = sp.Matrix([1,sign])/sp.sqrt(2)
+        probability = (state.H * projector * state)[0]
+        expected = sp.Rational(1,2) - sign/PHI**sp.Rational(3,2)
+        assert sp.simplify(probability-expected) == 0
+        coherent.append(probability)
+    assert sp.simplify(projector[0,0]-1/PHI) == 0
+    assert sp.simplify(projector[0,1]+PHI**(-sp.Rational(3,2))) == 0
     return {"fusion_matrix": fusion.tolist(), "word_lengths_checked": [0,16],
+            "recoupling_channel_order": list(channel_order), "vacuum_row_index_zero_based": vacuum,
+            "report_vacuum_row": ["1/sqrt(phi)", "-1/phi"],
             "right_vacuum_exact": str(p), "right_vacuum": round(float(p),12),
             "classical_tau_to_vacuum": round(float(classical),12),
             "coherent_plus_minus": [round(float(value),12) for value in coherent],
@@ -5339,12 +5351,21 @@ if __name__ == "__main__":
       0,
       16
     ],
+    "recoupling_channel_order": [
+      "tau",
+      "1"
+    ],
+    "vacuum_row_index_zero_based": 1,
+    "report_vacuum_row": [
+      "1/sqrt(phi)",
+      "-1/phi"
+    ],
     "right_vacuum_exact": "3/2 - sqrt(5)/2",
     "right_vacuum": 0.38196601125,
     "classical_tau_to_vacuum": 0.38196601125,
     "coherent_plus_minus": [
-      0.985868271757,
-      0.014131728243
+      0.014131728243,
+      0.985868271757
     ],
     "incoherent_equal_mixture": "1/2"
   },
@@ -7459,6 +7480,31 @@ def donor():
             assert (x*y*x-c*x).applyfunc(sp.expand) == sp.zeros(len(ids))
             if ends==(1,1):
                 assert x == sp.zeros(len(ids))
+    # Eq. (4), reordered to (tau,1), versus the signed row printed in our report.
+    # Extract the Rydberg effect from the very path operator tested above.
+    exact_phi = (1+sp.sqrt(5))/2
+    block = sp.Matrix([[entry((0,u,0),(0,v,0),1) for v in (0,1)] for u in (0,1)])
+    rydberg = block.subs({a:1/sp.sqrt(exact_phi), b:1/exact_phi})
+    phase = sp.diag(1,-1)
+    vacuum_row = sp.Matrix([[1/sp.sqrt(exact_phi), -1/exact_phi]])
+    report = vacuum_row.H * vacuum_row
+    assert (report - phase*rydberg*phase).applyfunc(sp.simplify) == sp.zeros(2)
+    source_f = sp.Matrix([[1/exact_phi,1/sp.sqrt(exact_phi)],
+                          [1/sp.sqrt(exact_phi),-1/exact_phi]])  # Eq. (3) in (1,tau).
+    swap = sp.Matrix([[0,1],[1,0]])
+    paper_row = (swap*source_f*swap).row(1)
+    assert (rydberg-paper_row.H*paper_row).applyfunc(sp.simplify) == sp.zeros(2)
+    plus = sp.Matrix([1,1])/sp.sqrt(2)
+    minus = phase*plus
+    def checked_labels(effect, plus_formula, minus_formula):
+        values = [effect[0,0],effect[1,1],(plus.H*effect*plus)[0],
+                  (minus.H*effect*minus)[0],sp.trace(effect)/2]
+        labels = ["1/phi","1/phi^2",plus_formula,minus_formula,"1/2"]
+        for measured, formula in zip(values,labels):
+            expected = sp.sympify(formula,locals={"phi":exact_phi})
+            assert sp.simplify(measured-expected) == 0
+        return labels
+    low, high = "1/2-phi^(-3/2)", "1/2+phi^(-3/2)"
     phi = (1+5**0.5)/2
     p = 1/phi**2
     assert abs(p-(1-p)**2)&lt;1.e-14
@@ -7482,7 +7528,10 @@ def donor():
         assert np.max(np.abs(h-golden-n/phi*np.eye(len(index)))) &lt; 2.e-14
         sizes[n] = len(index)
     return dict(path_count=len(paths), boundary_coefficients={"00":"(1-p)^2","01":"p","10":"p","11":"zero projector"},
-                p="(3-sqrt(5))/2", probabilities=["1/phi","1/phi^2","1/2+phi^(-3/2)","1/2-phi^(-3/2)","1/2"],
+                p="(3-sqrt(5))/2", probabilities=checked_labels(rydberg,high,low),
+                probability_convention="Lesanovsky-Katsura Eq. (4) in (tau,1)",
+                preparation_order=["tau","1","+","-","mixture"],
+                report_probabilities=checked_labels(report,low,high),
                 periodic_rydberg_dimensions=sizes, rydberg_check_tolerance="2e-14 in J units")
 
 
@@ -7951,6 +8000,21 @@ if __name__ == "__main__":
       "1/phi^2",
       "1/2+phi^(-3/2)",
       "1/2-phi^(-3/2)",
+      "1/2"
+    ],
+    "probability_convention": "Lesanovsky-Katsura Eq. (4) in (tau,1)",
+    "preparation_order": [
+      "tau",
+      "1",
+      "+",
+      "-",
+      "mixture"
+    ],
+    "report_probabilities": [
+      "1/phi",
+      "1/phi^2",
+      "1/2-phi^(-3/2)",
+      "1/2+phi^(-3/2)",
       "1/2"
     ],
     "periodic_rydberg_dimensions": {
@@ -138194,7 +138258,10 @@ PASS full independent corpus replay
 | Раздельные атомы, склейка | 0 | 1/2 | 1/4 | 1/4 | 1/4 |
 | Раздельные атомы, порт $a_1$ | 1 | 1/2 | 3/4 | 3/4 | 3/4 |
 | Составная вершина и раздельная пара, любой из двух приборов | 1/2 | 1/2 | 1/2 | 1/2 | 1/2 |
-| Фибоначчиев вакуумный канал в фазовом соглашении донора | 0,618034 | 0,381966 | 0,985868 | 0,014132 | 1/2 |
+| Вакуум, $F$ из отчёта в порядке $(\tau,\mathbf1)$ | 0,618034 | 0,381966 | 0,014132 | 0,985868 | 1/2 |
+| Вакуум, формула (4) Лесановского и Кацуры в том же порядке меток | 0,618034 | 0,381966 | 0,985868 | 0,014132 | 1/2 |
+
+Две строки вакуума используют разные знаки базисного вектора $|\mathbf1\rangle$. Для матрицы, напечатанной в [отчёте о смене пары](FUSION_WINDING.md), вакуумная строка равна $(\varphi^{-1/2},-\varphi^{-1})$. В [ридберговской формуле (4)](https://arxiv.org/pdf/1204.0903) после перестановки меток в $(\tau,\mathbf1)$ внедиагональный элемент проектора положителен. Преобразование $G=\operatorname{diag}(1,-1)$ переводит один проектор в другой и одновременно меняет координаты одного и того же входа с $+$ на $-$. В прежней таблице значения в этих столбцах были указаны без этого перевода.
 
 На паре «составная вершина / раздельные атомы» восстановилась матрица эффекта $\tfrac12\left(\begin{smallmatrix}1&amp;i\\-i&amp;1\end{smallmatrix}\right)$. У исходов для $(u+iv)/\sqrt2$ и $(u-iv)/\sqrt2$ веса **0 и 1**. На двух раздельных входах эффекты диагональны, оба этих контроля воспроизводят смесь. Поворот фазового соглашения может поменять местами настройки интерференционного максимума и минимума. Диагональные веса $1/2,1/2$ при этом сохраняются.
 
@@ -138217,7 +138284,7 @@ PASS full independent corpus replay
 
 ## Фибоначчиев контроль и предел вывода
 
-Для цепочки путей без `11` берём известную форму проектора соседней пары. При разных внешних битах он равен нулю, при двух единицах — тождеству на единственном допустимом центре. При двух нулях он выбирает вектор $\sqrt{1-p}\,|0\rangle+\sqrt p\,|1\rangle$. На всех восьми допустимых четырёхбитных путях символически вычислены оба произведения соседних проекторов. На границе 00 коэффициент равен $(1-p)^2$, на границах 01 и 10 он равен $p$, на 11 проектор нулевой. Равенство коэффициентов даёт $p=(3-\sqrt5)/2$. На периодических цепочках размеров 5, 6 и 8 отдельно сверены эффективный ридберговский гамильтониан при настройке Лесановского и Кацуры и сумма вакуумных проекторов с точностью до постоянного сдвига. В единицах $J=1$ максимальная поэлементная ошибка ниже $2\cdot10^{-14}$. [Локальная алгебра золотой цепочки](https://arxiv.org/pdf/cond-mat/0612341) · [Настройка и считывание ридберговского донора](https://arxiv.org/pdf/1204.0903) · [Связь с канторовским пространством масок и числом π](FUSION_WINDING.md).
+Для цепочки путей без `11` берём известную форму проектора соседней пары. При разных внешних битах он равен нулю, при двух единицах — тождеству на единственном допустимом центре. При двух нулях в ридберговском фазовом соглашении он выбирает вектор $\sqrt{1-p}\,|0\rangle+\sqrt p\,|1\rangle$. На всех восьми допустимых четырёхбитных путях символически вычислены оба произведения соседних проекторов. На границе 00 коэффициент равен $(1-p)^2$, на границах 01 и 10 он равен $p$, на 11 проектор нулевой. Равенство коэффициентов даёт $p=(3-\sqrt5)/2$. На периодических цепочках размеров 5, 6 и 8 отдельно сверены эффективный ридберговский гамильтониан при настройке Лесановского и Кацуры и сумма вакуумных проекторов с точностью до постоянного сдвига. В единицах $J=1$ максимальная поэлементная ошибка ниже $2\cdot10^{-14}$. [Локальная алгебра золотой цепочки](https://arxiv.org/pdf/cond-mat/0612341) · [Настройка и считывание ридберговского донора](https://arxiv.org/pdf/1204.0903) · [Связь с канторовским пространством масок и числом π](FUSION_WINDING.md).
 
 Есть точное ограничение и за пределами 100 приготовлений. На этом алфавите матрицы при $\pi/4$ имеют элементы в $\mathbb Q(i)$, перенос перестановочен, чтение слова или порта диагонально и принимает значения 0 и 1. Из именованного базисного состояния любая конечная последовательность этих операций даёт рациональный вес каждой ветви и рациональную условную вероятность при ненулевом отборе. Для использованных сумм и разностей общая нормировка сокращается. Получить ровно $1/\varphi^2$ таким протоколом невозможно. Оценка не задаёт нижнюю границу ошибки приближения. Иные углы, спектральные приготовления и предельные процедуры требуют самостоятельной проверки. Фибоначчиев закон на собственных переходах ToV в этом опыте не получен.
 
@@ -161542,11 +161609,13 @@ GitHub и исходный R148 пока не изменял. Следующим
 
 ## 2. Смена пары при фиксированном приготовлении
 
-**Эталон.** У трёх $\tau$ с общим каналом $\tau$ базис сначала различает каналы первой и второй частицы. После перехода к базису второй и третьей матрица равна
+**Эталон.** У трёх $\tau$ с общим каналом $\tau$ базис сначала различает каналы первой и второй частицы. Строки обозначают правый канал, столбцы — левый. На обеих осях порядок $(\tau,\mathbf 1)$. В фазовом соглашении этого отчёта матрица равна
 $$
 \begin{pmatrix}\varphi^{-1}&amp;\varphi^{-1/2}\\\varphi^{-1/2}&amp;-\varphi^{-1}\end{pmatrix}.
 $$
-Левый вакуум даёт правый вакуум с вероятностью $\varphi^{-2}=0{,}381966011250\ldots$. Для нормированных суммы и разности двух левых каналов в указанном фазовом соглашении получены $0{,}985868271757$ и $0{,}014131728243$. Некогерентная смесь тех же населённостей даёт $1/2$. Запрет 11 фиксирует нули матрицы допустимости, а наблюдаемые здесь вероятности зависят от амплитуд.
+Левый вакуум даёт правый вакуум с вероятностью $\varphi^{-2}=0{,}381966011250\ldots$. Вакуумная строка $(\varphi^{-1/2},-\varphi^{-1})$ даёт для $(|\tau\rangle+|\mathbf1\rangle)/\sqrt2$ вероятность $1/2-\varphi^{-3/2}=0{,}014131728243\ldots$, для разности — $1/2+\varphi^{-3/2}=0{,}985868271757\ldots$. Некогерентная смесь тех же населённостей даёт $1/2$. Запрет 11 фиксирует нули матрицы допустимости, а наблюдаемые здесь вероятности зависят от амплитуд.
+
+У Лесановского и Кацуры двумерный блок формулы (3) записан в порядке $(\mathbf1,\tau)$. После перестановки обеих осей в $(\tau,\mathbf1)$ его вакуумная строка равна $(\varphi^{-1/2},+\varphi^{-1})$. Если $G=\operatorname{diag}(1,-1)$, то проекторы связаны точным равенством $P_{\rm отчёт}=G P_{\rm ЛК}G$. Один и тот же физический вход имеет в двух базисах координаты $\psi$ и $G\psi$. Поэтому сумма в соглашении отчёта записывается разностью в соглашении статьи. [Формулы (3) и (4) первоисточника](https://arxiv.org/pdf/1204.0903).
 
 **Первое собственное считывание.** Взяты старый регистр R141, его штатные $S=F^2$, $T=I R_2$, подготовка $W^\dagger(1,1,0)^t/\sqrt2$ и именованные станции 0, 1, 2. Шесть базисных состояний задаются одним занятым портом типа 1 или 8 на одной станции. Каждая из двух перестановок вычислена действием эталона на всех шести состояниях с проверкой имён и ориентированных рёбер. Получены $WS=MW$, $WT=JW$, где $M$ циклически переставляет позиции, а $J$ меняет местами 1 и 2. [Эталон R130](code/r130_reference.py) · [Исходное отображение R141](../ADD_NEIGHBOR_SYNTHESIS_20261117/bit_rule/review/audit.py) · [Исходная подготовка](../ADD_NEIGHBOR_SYNTHESIS_20261117/bit_rule/review/REVISION.md).
 
