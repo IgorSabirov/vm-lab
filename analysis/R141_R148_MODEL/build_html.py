@@ -144,6 +144,7 @@ def guard_import():
 
 def replays():
     runs = [
+        ("code/overlapping_meters.py", "results/overlapping_meters.json", []),
         ("code/independent_target.py", "results/independent_target.json", []),
         ("code/fibonacci_recovery.py", "results/fibonacci_recovery.json", []),
         ("code/mask_pair_meter.py", "results/mask_pair_meter.json", []),
