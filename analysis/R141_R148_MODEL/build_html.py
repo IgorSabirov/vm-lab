@@ -144,6 +144,7 @@ def guard_import():
 
 def replays():
     runs = [
+        ("code/mask_pair_meter.py", "results/mask_pair_meter.json", []),
         ("code/active_triple_receipt.py", "results/active_triple_receipt.json", []),
         ("code/fusion_winding.py", "results/fusion_winding.json", []),
         ("code/pi_readings.py", "results/pi_readings.json", []),

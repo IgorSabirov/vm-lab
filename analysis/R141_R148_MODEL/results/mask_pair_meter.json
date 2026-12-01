@@ -1,0 +1,465 @@
+{
+  "named_tomography": {
+    "same_atoms": {
+      "joined": {
+        "matrix_re_im": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "0"
+            ]
+          ]
+        ],
+        "probabilities": {
+          "0": "0",
+          "1": "1/2",
+          "+": "1/4",
+          "-": "1/4",
+          "+i": "1/4",
+          "-i": "1/4",
+          "mix": "1/4"
+        }
+      },
+      "port": {
+        "matrix_re_im": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "0"
+            ]
+          ]
+        ],
+        "probabilities": {
+          "0": "1",
+          "1": "1/2",
+          "+": "3/4",
+          "-": "3/4",
+          "+i": "3/4",
+          "-i": "3/4",
+          "mix": "3/4"
+        }
+      }
+    },
+    "coarse_fine": {
+      "joined": {
+        "matrix_re_im": [
+          [
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "1/2"
+            ]
+          ],
+          [
+            [
+              "0",
+              "-1/2"
+            ],
+            [
+              "1/2",
+              "0"
+            ]
+          ]
+        ],
+        "probabilities": {
+          "0": "1/2",
+          "1": "1/2",
+          "+": "1/2",
+          "-": "1/2",
+          "+i": "0",
+          "-i": "1",
+          "mix": "1/2"
+        }
+      },
+      "port": {
+        "matrix_re_im": [
+          [
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "1/2"
+            ]
+          ],
+          [
+            [
+              "0",
+              "-1/2"
+            ],
+            [
+              "1/2",
+              "0"
+            ]
+          ]
+        ],
+        "probabilities": {
+          "0": "1/2",
+          "1": "1/2",
+          "+": "1/2",
+          "-": "1/2",
+          "+i": "0",
+          "-i": "1",
+          "mix": "1/2"
+        }
+      }
+    }
+  },
+  "matched_exteriors": 36,
+  "prepared_sector_size": 100,
+  "adjacent": {
+    "joined": {
+      "census": {
+        "00": {
+          "left_has_zero_weight": 75,
+          "right=0;right_then_left=0;collinear=True": 8
+        },
+        "01": {
+          "left_has_zero_weight": 7,
+          "right=0;right_then_left=0;collinear=True": 1
+        },
+        "10": {
+          "left_has_zero_weight": 8
+        },
+        "11": {
+          "left_has_zero_weight": 1
+        }
+      },
+      "noncommuting_inputs": 0,
+      "examples": [
+        [
+          "00",
+          "left_has_zero_weight",
+          [
+            0,
+            0,
+            0,
+            3,
+            3
+          ]
+        ],
+        [
+          "00",
+          "right=0;right_then_left=0;collinear=True",
+          [
+            0,
+            1,
+            2,
+            0,
+            3
+          ]
+        ],
+        [
+          "01",
+          "left_has_zero_weight",
+          [
+            0,
+            0,
+            3,
+            1,
+            2
+          ]
+        ],
+        [
+          "01",
+          "right=0;right_then_left=0;collinear=True",
+          [
+            0,
+            1,
+            2,
+            1,
+            2
+          ]
+        ],
+        [
+          "10",
+          "left_has_zero_weight",
+          [
+            1,
+            2,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          "11",
+          "left_has_zero_weight",
+          [
+            1,
+            2,
+            0,
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "port": {
+      "census": {
+        "00": {
+          "left_has_zero_weight": 41,
+          "right=1/2;right_then_left=1/2;collinear=False": 8,
+          "right=1;right_then_left=1;collinear=True": 9,
+          "right=0;right_then_left=0;collinear=True": 25
+        },
+        "01": {
+          "right=1;right_then_left=1;collinear=True": 4,
+          "left_has_zero_weight": 4
+        },
+        "10": {
+          "left_has_zero_weight": 5,
+          "right=0;right_then_left=0;collinear=True": 2,
+          "right=1/2;right_then_left=1/2;collinear=False": 1
+        },
+        "11": {
+          "left_has_zero_weight": 1
+        }
+      },
+      "noncommuting_inputs": 0,
+      "examples": [
+        [
+          "00",
+          "left_has_zero_weight",
+          [
+            0,
+            0,
+            0,
+            3,
+            3
+          ]
+        ],
+        [
+          "00",
+          "right=0;right_then_left=0;collinear=True",
+          [
+            0,
+            0,
+            3,
+            0,
+            3
+          ]
+        ],
+        [
+          "00",
+          "right=1/2;right_then_left=1/2;collinear=False",
+          [
+            0,
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "00",
+          "right=1;right_then_left=1;collinear=True",
+          [
+            0,
+            0,
+            1,
+            3,
+            2
+          ]
+        ],
+        [
+          "01",
+          "left_has_zero_weight",
+          [
+            0,
+            3,
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "01",
+          "right=1;right_then_left=1;collinear=True",
+          [
+            0,
+            0,
+            3,
+            1,
+            2
+          ]
+        ],
+        [
+          "10",
+          "left_has_zero_weight",
+          [
+            1,
+            2,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          "10",
+          "right=0;right_then_left=0;collinear=True",
+          [
+            1,
+            2,
+            1,
+            0,
+            2
+          ]
+        ],
+        [
+          "10",
+          "right=1/2;right_then_left=1/2;collinear=False",
+          [
+            1,
+            2,
+            1,
+            2,
+            0
+          ]
+        ],
+        [
+          "11",
+          "left_has_zero_weight",
+          [
+            1,
+            2,
+            0,
+            1,
+            2
+          ]
+        ]
+      ]
+    }
+  },
+  "consecutive_full_steps": {
+    "joined": {
+      "00": {
+        "left_has_zero_weight": 75,
+        "right=0;right_then_left=0": 8
+      },
+      "01": {
+        "left_has_zero_weight": 7,
+        "right=1/4;right_then_left=0": 1
+      },
+      "10": {
+        "left_has_zero_weight": 8
+      },
+      "11": {
+        "left_has_zero_weight": 1
+      }
+    },
+    "port": {
+      "00": {
+        "left_has_zero_weight": 41,
+        "right=1/2;right_then_left=1/2": 5,
+        "right=1;right_then_left=1": 2,
+        "right=1/4;right_then_left=1/4": 2,
+        "right=1/2;right_then_left=1/4": 4,
+        "right=1/4;right_then_left=1/8": 3,
+        "right=0;right_then_left=0": 21,
+        "right=1;right_then_left=1/2": 2,
+        "right=1/2;right_then_left=3/16": 1,
+        "right=1/4;right_then_left=0": 2
+      },
+      "01": {
+        "right=1/2;right_then_left=1/4": 1,
+        "right=1/2;right_then_left=1/2": 1,
+        "right=1;right_then_left=1/2": 1,
+        "left_has_zero_weight": 4,
+        "right=1;right_then_left=1": 1
+      },
+      "10": {
+        "left_has_zero_weight": 5,
+        "right=0;right_then_left=0": 3
+      },
+      "11": {
+        "left_has_zero_weight": 1
+      }
+    }
+  },
+  "equal_mask_counterexample": [
+    {
+      "words": [
+        0,
+        0,
+        3,
+        0,
+        3
+      ],
+      "mask": "0000",
+      "left": "1",
+      "same_frame_right": "0",
+      "next_step_right": "1/4",
+      "next_two_step_joint": "1/4"
+    },
+    {
+      "words": [
+        0,
+        0,
+        1,
+        3,
+        2
+      ],
+      "mask": "0000",
+      "left": "1",
+      "same_frame_right": "1",
+      "next_step_right": "1",
+      "next_two_step_joint": "1"
+    }
+  ],
+  "donor_control": {
+    "path_count": 8,
+    "boundary_coefficients": {
+      "00": "(1-p)^2",
+      "01": "p",
+      "10": "p",
+      "11": "zero projector"
+    },
+    "p": "(3-sqrt(5))/2",
+    "probabilities": [
+      "1/phi",
+      "1/phi^2",
+      "1/2+phi^(-3/2)",
+      "1/2-phi^(-3/2)",
+      "1/2"
+    ],
+    "periodic_rydberg_dimensions": {
+      "5": 11,
+      "6": 18,
+      "8": 47
+    },
+    "rydberg_check_tolerance": "2e-14 in J units"
+  }
+}
