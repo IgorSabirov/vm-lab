@@ -144,6 +144,7 @@ def guard_import():
 
 def replays():
     runs = [
+        ("code/wound_modes.py", "results/wound_modes.json", []),
         ("code/fixed_port.py", "results/fixed_port.json", []),
         ("code/overlapping_meters.py", "results/overlapping_meters.json", []),
         ("code/independent_target.py", "results/independent_target.json", []),
