@@ -131,17 +131,29 @@ def reference_fusion():
     assert sp.simplify(sp.sin(3*sp.pi/5)/sp.sin(sp.pi/5)-PHI) == 0
     transform = sp.Matrix([[1/PHI,1/sp.sqrt(PHI)],[1/sp.sqrt(PHI),-1/PHI]])
     assert (transform.T*transform-sp.eye(2)).applyfunc(sp.simplify) == sp.zeros(2)
-    p = sp.simplify(transform[0,0]**2)
+    channel_order = ("tau", "1")
+    vacuum = channel_order.index("1")
+    vacuum_row = transform.row(vacuum)
+    projector = vacuum_row.H * vacuum_row
+    p = sp.simplify(projector[vacuum,vacuum])
     assert sp.simplify(p-(3-sp.sqrt(5))/2) == 0
     # Classical maximal-entropy chain: row tau, endpoint vacuum.
     eigenvector = sp.Matrix([PHI, 1])
     assert (fusion*eigenvector-PHI*eigenvector).applyfunc(sp.simplify) == sp.zeros(2,1)
     classical = fusion[0,1]*eigenvector[1]/(PHI*eigenvector[0])
     assert sp.simplify(classical-p) == 0
-    coherent = [(transform*sp.Matrix([1,s])/sp.sqrt(2))[0]**2 for s in (1,-1)]
-    assert sp.simplify(sum(coherent)-1) == 0
-    assert min(float(v) for v in coherent) < 0.02
+    coherent = []
+    for sign in (1,-1):
+        state = sp.Matrix([1,sign])/sp.sqrt(2)
+        probability = (state.H * projector * state)[0]
+        expected = sp.Rational(1,2) - sign/PHI**sp.Rational(3,2)
+        assert sp.simplify(probability-expected) == 0
+        coherent.append(probability)
+    assert sp.simplify(projector[0,0]-1/PHI) == 0
+    assert sp.simplify(projector[0,1]+PHI**(-sp.Rational(3,2))) == 0
     return {"fusion_matrix": fusion.tolist(), "word_lengths_checked": [0,16],
+            "recoupling_channel_order": list(channel_order), "vacuum_row_index_zero_based": vacuum,
+            "report_vacuum_row": ["1/sqrt(phi)", "-1/phi"],
             "right_vacuum_exact": str(p), "right_vacuum": round(float(p),12),
             "classical_tau_to_vacuum": round(float(classical),12),
             "coherent_plus_minus": [round(float(value),12) for value in coherent],

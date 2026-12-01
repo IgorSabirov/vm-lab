@@ -261,6 +261,31 @@ def donor():
             assert (x*y*x-c*x).applyfunc(sp.expand) == sp.zeros(len(ids))
             if ends==(1,1):
                 assert x == sp.zeros(len(ids))
+    # Eq. (4), reordered to (tau,1), versus the signed row printed in our report.
+    # Extract the Rydberg effect from the very path operator tested above.
+    exact_phi = (1+sp.sqrt(5))/2
+    block = sp.Matrix([[entry((0,u,0),(0,v,0),1) for v in (0,1)] for u in (0,1)])
+    rydberg = block.subs({a:1/sp.sqrt(exact_phi), b:1/exact_phi})
+    phase = sp.diag(1,-1)
+    vacuum_row = sp.Matrix([[1/sp.sqrt(exact_phi), -1/exact_phi]])
+    report = vacuum_row.H * vacuum_row
+    assert (report - phase*rydberg*phase).applyfunc(sp.simplify) == sp.zeros(2)
+    source_f = sp.Matrix([[1/exact_phi,1/sp.sqrt(exact_phi)],
+                          [1/sp.sqrt(exact_phi),-1/exact_phi]])  # Eq. (3) in (1,tau).
+    swap = sp.Matrix([[0,1],[1,0]])
+    paper_row = (swap*source_f*swap).row(1)
+    assert (rydberg-paper_row.H*paper_row).applyfunc(sp.simplify) == sp.zeros(2)
+    plus = sp.Matrix([1,1])/sp.sqrt(2)
+    minus = phase*plus
+    def checked_labels(effect, plus_formula, minus_formula):
+        values = [effect[0,0],effect[1,1],(plus.H*effect*plus)[0],
+                  (minus.H*effect*minus)[0],sp.trace(effect)/2]
+        labels = ["1/phi","1/phi^2",plus_formula,minus_formula,"1/2"]
+        for measured, formula in zip(values,labels):
+            expected = sp.sympify(formula,locals={"phi":exact_phi})
+            assert sp.simplify(measured-expected) == 0
+        return labels
+    low, high = "1/2-phi^(-3/2)", "1/2+phi^(-3/2)"
     phi = (1+5**0.5)/2
     p = 1/phi**2
     assert abs(p-(1-p)**2)<1.e-14
@@ -284,7 +309,10 @@ def donor():
         assert np.max(np.abs(h-golden-n/phi*np.eye(len(index)))) < 2.e-14
         sizes[n] = len(index)
     return dict(path_count=len(paths), boundary_coefficients={"00":"(1-p)^2","01":"p","10":"p","11":"zero projector"},
-                p="(3-sqrt(5))/2", probabilities=["1/phi","1/phi^2","1/2+phi^(-3/2)","1/2-phi^(-3/2)","1/2"],
+                p="(3-sqrt(5))/2", probabilities=checked_labels(rydberg,high,low),
+                probability_convention="Lesanovsky-Katsura Eq. (4) in (tau,1)",
+                preparation_order=["tau","1","+","-","mixture"],
+                report_probabilities=checked_labels(report,low,high),
                 periodic_rydberg_dimensions=sizes, rydberg_check_tolerance="2e-14 in J units")
 
 
