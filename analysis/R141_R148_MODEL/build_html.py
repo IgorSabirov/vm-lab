@@ -144,6 +144,7 @@ def guard_import():
 
 def replays():
     runs = [
+        ("code/pi_readings.py", "results/pi_readings.json", []),
         ("code/audit_extensions.py", "results/extensions.json", []),
         ("code/temporal.py", "results/temporal.json", []),
         ("name_arithmetic/replay.py", "name_arithmetic/results.json", []),
