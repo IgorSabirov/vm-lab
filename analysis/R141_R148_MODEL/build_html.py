@@ -144,6 +144,7 @@ def guard_import():
 
 def replays():
     runs = [
+        ("code/fusion_winding.py", "results/fusion_winding.json", []),
         ("code/pi_readings.py", "results/pi_readings.json", []),
         ("code/audit_extensions.py", "results/extensions.json", []),
         ("code/temporal.py", "results/temporal.json", []),
@@ -232,7 +233,7 @@ def run(write, replay):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--replay", action="store_true", help="Run all five native reference calculations")
+    parser.add_argument("--replay", action="store_true", help="Run all native reference calculations")
     args = parser.parse_args()
     with model_blocks.lock_directory(sync.HERE):
         sys.exit(run(args.write, args.replay))
