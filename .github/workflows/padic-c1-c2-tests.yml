@@ -1,6 +1,13 @@
 name: p-adic C1-C2 tests
 
 on:
+  push:
+    branches:
+      - "research/padic-c1-c2-bridge-20261205"
+    paths:
+      - ".github/workflows/padic-c1-c2-tests.yml"
+      - "analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205/**"
+      - "analysis/ADD_C1_AUTHOR_REPRO_20261116/**"
   pull_request:
     paths:
       - ".github/workflows/padic-c1-c2-tests.yml"
