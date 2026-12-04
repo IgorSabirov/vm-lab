@@ -49,7 +49,7 @@ Workflow получает полный снимок донора ровно с �
 
 ## 7. Фактический результат воспроизведения
 
-<badge color="green">Полный авторский прогон завершён</badge>
+**Статус: полный авторский прогон и публикация завершены успешно.**
 
 Канонический опубликованный запуск: [GitHub Actions run #3](https://github.com/IgorSabirov/vm-lab/actions/runs/47441573124). Его head SHA до публикации результатов: \`03c755c8745daa8111a0f0a6e0a0501445dc9a82\`; execution step и publication step завершились \`success\`. Квитанция: [run_receipt.json](runs/47441573124/run_receipt.json), сводка: [RESULTS.json](runs/47441573124/RESULTS.json), [аудит выборки](runs/47441573124/audit.json), [среда](runs/47441573124/environment.json), [журнал автора](runs/47441573124/stdout.txt).
 
