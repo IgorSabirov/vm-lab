@@ -16,6 +16,8 @@ import tempfile
 import time
 import traceback
 import urllib.request
+import urllib.error
+from urllib.parse import quote, urlencode
 import zipfile
 
 HERE=Path(__file__).resolve().parent
@@ -26,8 +28,13 @@ OUT=HERE/"runs"/RUN_ID
 VENDOR=HERE/"vendor"
 SOURCE=VENDOR/"archive"
 ZIP_PATH=HERE/"source_archive"/"zenodo_archive_v25.zip"
-URL="https://zenodo.org/records/21204954/files/zenodo_archive_v25.zip?download=1"
+ZENODO_API="https://zenodo.org/api"
+CONCEPT_ID=21204954
+CONCEPT_DOI="10.5281/zenodo.21204954"
+ZIP_KEY="zenodo_archive_v25.zip"
+ZIP_BYTES=2250209
 ZIP_SHA="fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2"
+ZIP_MD5="6e4b181560e94e7aefbca3846c3267f2"
 REQUIRED=("code/multing_core.py","code/generate_all_results.py","code/generate_all_figures.py",
           "code/assumptions.yaml","data/cosmic_chronometer_31pt.csv","data/sh0es.csv",
           "data/desi_dr2_lya.csv","results/generate_all_results_output.txt",
@@ -49,6 +56,110 @@ def inventory(root):
         if p.is_file() and "__pycache__" not in p.parts and p.suffix!=".pyc":
             rows.append({"path":p.relative_to(root).as_posix(),"bytes":p.stat().st_size,"sha256":sha_file(p)})
     return rows
+def zenodo_json(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"vm-lab-MULTING-v25-reproduction/1.1","Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=90) as response:
+        return json.load(response)
+
+def resolve_and_download_zenodo_archive(destination):
+    # Resolve the concept DOI to versioned records. Do not assume the concept
+    # record ID is also the latest version's file-download path.
+    query_urls=[
+        f"{ZENODO_API}/records/{CONCEPT_ID}/versions/latest",
+        f"{ZENODO_API}/records/{CONCEPT_ID}",
+        ZENODO_API+"/records?"+urlencode({"q":f"conceptrecid:{CONCEPT_ID}","all_versions":"true","sort":"mostrecent","size":100}),
+        ZENODO_API+"/records?"+urlencode({"q":f"parent.id:{CONCEPT_ID}","all_versions":"true","sort":"mostrecent","size":100}),
+    ]
+    records={}
+    metadata_errors=[]
+    for url in query_urls:
+        try:
+            payload=zenodo_json(url)
+            if isinstance(payload,dict) and isinstance(payload.get("hits"),dict):
+                found=payload["hits"].get("hits",[])
+            elif isinstance(payload,dict) and isinstance(payload.get("files"),list):
+                found=[payload]
+            elif isinstance(payload,list):
+                found=payload
+            else:
+                found=[]
+            for record in found:
+                if isinstance(record,dict) and record.get("id") is not None:
+                    records[str(record["id"])]=record
+        except Exception as exc:
+            metadata_errors.append(f"{url}: {type(exc).__name__}: {exc}")
+
+    candidates=[]
+    discovery=[]
+    for record in records.values():
+        rid=record.get("id")
+        for file_meta in record.get("files",[]) or []:
+            key=file_meta.get("key") or file_meta.get("filename") or file_meta.get("name")
+            size=int(file_meta.get("size",file_meta.get("filesize",-1)) or -1)
+            checksum=str(file_meta.get("checksum",file_meta.get("hash",""))).lower()
+            is_exact_key=(key==ZIP_KEY)
+            checksum_matches=(ZIP_SHA in checksum or ZIP_MD5 in checksum)
+            if is_exact_key or checksum_matches:
+                discovery.append({"record_id":rid,"key":key,"size":size,"checksum":checksum})
+            if size not in (-1,ZIP_BYTES):
+                continue
+            if not (is_exact_key or checksum_matches):
+                continue
+            links=file_meta.get("links",{}) or {}
+            urls=[]
+            for link_name in ("self","download","content"):
+                if links.get(link_name):
+                    urls.append(links[link_name])
+            if rid is not None and key:
+                qkey=quote(str(key),safe="")
+                urls.extend([
+                    f"{ZENODO_API}/records/{rid}/files/{qkey}/content",
+                    f"https://zenodo.org/records/{rid}/files/{qkey}?download=1",
+                ])
+            # Prefer the version newest by publication/deposit date, but keep
+            # all versions that contain the exact source name or checksum.
+            candidates.append((str(record.get("created","")),str(rid),key,urls,record,file_meta))
+
+    candidates.sort(key=lambda item:(item[0],item[1]),reverse=True)
+    failures=[]
+    for created,rid,key,urls,record,file_meta in candidates:
+        for url in dict.fromkeys(urls):
+            try:
+                req=urllib.request.Request(url,headers={"User-Agent":"vm-lab-MULTING-v25-reproduction/1.1"})
+                with urllib.request.urlopen(req,timeout=300) as response:
+                    if response.status!=200:
+                        raise RuntimeError(f"Zenodo download returned HTTP {response.status}")
+                    with destination.open("wb") as out:
+                        shutil.copyfileobj(response,out)
+                actual_bytes=destination.stat().st_size
+                actual_sha=sha_file(destination)
+                actual_md5=hashlib.md5(destination.read_bytes()).hexdigest()
+                if actual_bytes!=ZIP_BYTES or actual_sha!=ZIP_SHA or actual_md5!=ZIP_MD5:
+                    destination.unlink(missing_ok=True)
+                    raise AssertionError(
+                        f"candidate bytes/hash mismatch: bytes={actual_bytes}, "
+                        f"sha256={actual_sha}, md5={actual_md5}"
+                    )
+                return {
+                    "concept_doi":CONCEPT_DOI,"record_id":record.get("id"),
+                    "version_doi":record.get("doi"),"version":record.get("metadata",{}).get("version"),
+                    "publication_date":record.get("metadata",{}).get("publication_date"),
+                    "filename":key,"download_url":url,"bytes":actual_bytes,
+                    "sha256":actual_sha,"md5":actual_md5,
+                }
+            except Exception as exc:
+                failures.append(f"record={rid} file={key} url={url}: {type(exc).__name__}: {exc}")
+                destination.unlink(missing_ok=True)
+
+    details={
+        "concept_id":CONCEPT_ID,
+        "records_resolved":len(records),
+        "matching_file_metadata":discovery,
+        "metadata_errors":metadata_errors,
+        "download_errors":failures[-20:],
+    }
+    raise RuntimeError("Could not resolve the exact v25 ZIP from Zenodo: "+json.dumps(details,ensure_ascii=False))
+
 def execute(argv,cwd,env,out,err):
     t=time.perf_counter()
     p=subprocess.run(argv,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
@@ -66,12 +177,11 @@ def main():
     write(OUT/"run_receipt.json",receipt)
     try:
         ZIP_PATH.parent.mkdir(parents=True,exist_ok=True)
-        req=urllib.request.Request(URL,headers={"User-Agent":"vm-lab-MULTING-v25-reproduction/1.0"})
-        with urllib.request.urlopen(req,timeout=300) as response:
-            if response.status!=200: raise RuntimeError("Zenodo HTTP "+str(response.status))
-            with ZIP_PATH.open("wb") as f: shutil.copyfileobj(response,f)
+        zenodo_source=resolve_and_download_zenodo_archive(ZIP_PATH)
         actual_zip_sha=sha_file(ZIP_PATH)
-        if actual_zip_sha!=ZIP_SHA: raise AssertionError("Zenodo v25 ZIP SHA-256 mismatch: "+actual_zip_sha)
+        if ZIP_PATH.stat().st_size!=ZIP_BYTES or actual_zip_sha!=ZIP_SHA:
+            raise AssertionError("Downloaded Zenodo v25 ZIP size/SHA-256 mismatch")
+        write(OUT/"zenodo_resolution.json",zenodo_source)
         if VENDOR.exists(): shutil.rmtree(VENDOR)
         VENDOR.mkdir(parents=True)
         with zipfile.ZipFile(ZIP_PATH) as z:
