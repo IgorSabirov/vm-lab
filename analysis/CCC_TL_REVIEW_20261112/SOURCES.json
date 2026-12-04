@@ -67,6 +67,18 @@
       "url": "https://doi.org/10.1093/mnras/stag1777",
       "scope": "Published MNRAS 552, stag1777 full-SPARC comparison, Table 3 and full-sample rho_t scatter",
       "verification": "TABLE_3_MATCHED_AFTER_ROUNDING; paired tests reproduce non-significant CCC-MOND difference; 0.82 dex paper scatter differs from 0.761 dex in pinned code output"
+    },
+    {
+      "id": "M1",
+      "url": "https://doi.org/10.5281/zenodo.21204954",
+      "scope": "Full MULTING v25 supplemental archive; original ZIP and every extracted member transferred and SHA-manifested",
+      "verification": "ZIP_SHA256_PINNED; direct author numerical and figure scripts scheduled in GitHub Actions"
+    },
+    {
+      "id": "M2",
+      "url": "https://doi.org/10.20944/preprints202608.0943.v2",
+      "scope": "MULTING manuscript v2; Table II/III, LCDM benchmarks, Eq.17 and §§2.3/4.15 kinematic mapping",
+      "verification": "VERSION_2_READ; marked not peer-reviewed"
     }
   ],
   "nonclaims": [
@@ -94,5 +106,15 @@
       "scientific_status_promoted": false,
       "owner_acceptance_required": true
     }
-  }
+  },
+  "extensions": [
+    {
+      "id": "CCC_TL_MULTING_V25_20261205",
+      "path": "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/REPORT.md",
+      "workflow": ".github/workflows/multing-v25-reproduction.yml",
+      "status": "RUN_PENDING",
+      "author_zip_sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2",
+      "scientific_status_promoted": false
+    }
+  ]
 }

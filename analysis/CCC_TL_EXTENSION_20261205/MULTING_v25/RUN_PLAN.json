@@ -1,0 +1,40 @@
+{
+  "schema": "multing-v25-run-plan-v1",
+  "task_id": "CCC_TL_MULTING_V25_20261205",
+  "source": {
+    "zenodo_record": "21204954",
+    "filename": "zenodo_archive_v25.zip",
+    "url": "https://zenodo.org/records/21204954/files/zenodo_archive_v25.zip?download=1",
+    "bytes": 2250209,
+    "sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2"
+  },
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "python": "3.13.5",
+    "packages": [
+      "numpy==2.3.5",
+      "scipy==1.17.0",
+      "PyYAML==6.0.3",
+      "matplotlib==3.10.1"
+    ],
+    "threads": 1,
+    "job_timeout_minutes": 360
+  },
+  "author_commands": [
+    "independent_verification/multing_fit.py",
+    "code/generate_all_results.py",
+    "code/generate_all_figures.py"
+  ],
+  "controls": {
+    "original_zip_sha256": true,
+    "full_extracted_tree_sha256": true,
+    "original_scripts_unmodified": true,
+    "stdout_baseline_compare": true,
+    "ok_mismatch_count": true,
+    "result_11_flag_preserved": true,
+    "generate_two_figures": true
+  },
+  "status": "RUN_PENDING",
+  "scientific_acceptance": "OWNER_ONLY",
+  "scientific_status_promoted": false
+}
