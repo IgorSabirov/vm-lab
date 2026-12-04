@@ -25,7 +25,7 @@ Runner: GitHub-hosted \`ubuntu-24.04\`, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0
 
 ## Численные ориентиры из v25
 
-Следующие значения взяты из архивного expected output и авторской таблицы; они являются target для проверки, не фактическим результатом Actions до получения квитанции.
+Следующие значения взяты из архивного expected output и авторской таблицы. В Actions run #2 исходный stdout совпал с этим архивным baseline побайтно; фактическая квитанция и один авторски помеченный approximate пункт приведены ниже.
 
 | Table II конфигурация | H0 anchor | chi2(33) | Pearson r |
 |---|---:|---:|---:|
@@ -62,4 +62,24 @@ Table III force budget (spotlighted):
 
 MULTING подгоняет 31 cosmic-chronometer datum вместе с SH0ES и DESI в 33-point ensemble. Полное исполнение программы подтверждает воспроизводимость именно этой реализации и её встроенных target checks; оно не даёт независимого анализа исходных likelihood/covariance, не доказывает силу физического закона, не закрывает вопросы extrapolation или круговой зависимости. Статья v2 помечена как не прошедшая peer review. Это расширение CCC+TL карточки на уровне внешнего донора и численной воспроизводимости; оно не объединяет MULTING с CCC+TL, не закрывает U006/L09 и не повышает научный статус проекта.
 
-До первого запуска статус RUN_PENDING. Квитанция, хеши, stdout/stderr, независимая проверка, diff с archived baseline и две сгенерированные figures сохраняются в \`runs/<run_id>/\`; канонический run указан в \`LATEST.json\`.
+Канонический Actions run #2 завершён и опубликован; фактическая квитанция, хеши, stdout/stderr, независимая проверка и две сгенерированные фигуры находятся в `runs/47446475661/`, а указатель на него — в `LATEST.json`.
+
+
+## Фактическое воспроизведение: GitHub Actions run #2
+
+**Статус: `COMPLETED_WITH_AUTHOR_FLAGGED_APPROXIMATION`.** [GitHub Actions run #2](https://github.com/IgorSabirov/vm-lab/actions/runs/47446475661) завершился `success`; основной авторский расчёт и шаг публикации также завершились успешно.
+
+- Исходный commit запуска: `8d320830ba70e9963a5079a4dacce05194f3001e`; публикационный commit: `cebe3efbad380eaddca1b675cc3119bfc12749cd`.
+- Zenodo concept DOI `10.5281/zenodo.21204954` разрешён к version record `24448265`, DOI `10.5281/zenodo.24448265`, publication date `2026-11-22`. Поле версии в Zenodo metadata не заполнено; идентификация именно v25 подтверждена именем файла и проверяемыми хешами.
+- ZIP: 2,250,209 bytes; SHA-256 `fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2`; MD5 `6e4b181560e94e7aefbca3846c3267f2`. Файл побайтно совпал с исходным загруженным архивом. Ветка содержит исходный ZIP и полное распакованное дерево; manifest охватывает 21 файл.
+- Среда: GitHub-hosted `ubuntu-24.04`, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, PyYAML 6.0.3, Matplotlib 3.10.1; BLAS/OpenMP/MKL ограничены одним потоком.
+- Неизменённый `generate_all_results.py`: exit code 0, 195.480 s, 101 `[OK]`, 0 `[MISMATCH]`. Фактический stdout идентичен архивному baseline; SHA-256 обеих копий: `58a9a632ecf141fdd8459cea3dba222cd9b7fcd0f1068deeedf1f74376f109bb`.
+- Неизменённый `generate_all_figures.py`: exit code 0; обе PDF-фигуры созданы. Их фактические SHA-256 приведены в `runs/47446475661/RESULTS.json`.
+- Независимый архивный `multing_fit.py`: exit code 0; временная копия `assumptions.yaml` побайтно идентична источнику. Получены `beta_1=1.433479e10`, `beta_2=7.806760e17`, `H0_anchor=73.2160`, `chi2_33=15.7515`, `r_33=0.9659`.
+- Publisher добавил 38 файлов, не удалив файлов; source archive, vendor tree, receipt, manifest, environment, stdout/stderr, результаты и фигуры доступны в ветке.
+
+### Обязательная оговорка к статусу
+
+101 встроенная численная проверка и точное совпадение stdout не отменяют авторский флаг Result 11. Авторский код сам указывает, что значение `H0_anchor≈11 km/s/Mpc` реконструировано приближённо: три допустимые интерполяции дают диапазон 12.5–18.7 km/s/Mpc. Поэтому `SUCCESS` относится к исполнению, а численный итог остаётся `COMPLETED_WITH_AUTHOR_FLAGGED_APPROXIMATION`, не безусловный pass всех утверждений статьи.
+
+Успешный прогон подтверждает воспроизводимость данной версии кода и её archived output; он не является независимым likelihood/covariance-анализом и не доказывает физическую состоятельность MULTING. Научная приёмка остаётся `OWNER_ONLY`; U006/L09 и научные статусы не повышены.
