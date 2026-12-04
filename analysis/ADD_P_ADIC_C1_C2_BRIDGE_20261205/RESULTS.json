@@ -22,10 +22,14 @@
     "status": "EXACT_FINITE_FIELD_IDENTITY",
     "field": "F2[x]/(x^4+x+1)",
     "beta": 8,
+    "beta_multiplicative_order": 5,
     "frobenius_orbit": [8, 12, 15, 10],
     "basis_order": [8, 12, 10, 15],
     "identity": "psi(rev4(s)) = psi(s)^4",
-    "labels": 16,
+    "labels_checked": 16,
+    "normal_elements": 8,
+    "compatible_coordinate_permutations_per_normal_element": 8,
+    "normal_basis_coordinate_identifications_in_this_class": 64,
     "lift": "digitwise sigma^2 on Teichmuller expansions in the unramified quartic extension of Q_2",
     "limitation": "field multiplication is transported onto the source label vector space; it is not intrinsic source data"
   },
@@ -36,7 +40,15 @@
     "cylinder": "B(c,t)=a(t)+2^len(t) Z_2^(c)",
     "split": "B(c,t.l) disjoint-union B(c,t.r) = B(c,t)",
     "mirror": "z -> -1-z is a 2-adic isometry",
-    "limitation": "not a canonical cyclic-ring encoding and not a BT lattice embedding"
+    "limitations": [
+      "not a canonical cyclic-ring encoding",
+      "not a BT lattice embedding"
+    ],
+    "finite_checks": {
+      "cylinder_splits_through_depth_6": 127,
+      "same_level_antichain_pairs_through_depth_4": 155,
+      "complement_isometry_pairs_on_integers_0_to_63": 4032
+    }
   },
   "semilinear_no_go": {
     "status": "FINITE_ENUMERATION",
