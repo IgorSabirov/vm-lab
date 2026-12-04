@@ -1,7 +1,8 @@
 {
   "status": "PASS",
-  "n": 46,
+  "n": 58,
   "failed": 0,
+  "not_evaluated": 2,
   "checks": [
     {
       "name": "mu(A)",
@@ -232,6 +233,66 @@
       "name": "prism depth",
       "ok": true,
       "detail": "n=15 is the cylinder ratio 1/p, not a Cn x K2 row and not a line from #223"
+    },
+    {
+      "name": "ktheta markov kernel",
+      "ok": true,
+      "detail": "q=4,L=3; leaves=absorbing; rowsum=1.1e-16; minK=0.0; theta=V=0 -> 0.25; [K,P_sigma]=0.0e+00; invariant leaf measure=0.0e+00; rho=1 from stochasticity; §21.2 six boundary-class tests NOT_CLOSED"
+    },
+    {
+      "name": "ktheta hashimoto nilpotent tree",
+      "ok": true,
+      "detail": "q=4,L=3; |V|=85; |E_dir|=168; max|Tr B^n|=0 (n=1..6); B^5!=0,B^6=0; det(I-uB)=1.000000000000,1.000000000000"
+    },
+    {
+      "name": "ktheta ihara closure both sides",
+      "ok": true,
+      "detail": "Bass maxrel=1.1e-15; C6 Ramanujan; C15 lower-only -2.956295 (upper 2.827091); C16 +/-2.847759; 5sqrt2>7 iff 50>49; c4=12,c6=16,c8=84,c10=192,c12=664; Euler rel=3.61e-14@u=.1,1.79e-06@u=.3"
+    },
+    {
+      "name": "ktheta two-descendant loss",
+      "ok": true,
+      "detail": "L=3:15/85 fixed,35 pairs,root=(2,2),6x(3,2),leaves=8x(0,1); L=4:31/341 fixed,155 pairs,root=(2,2),14x(3,2),leaves=16x(0,1)"
+    },
+    {
+      "name": "dtn s=1 formula",
+      "ok": true,
+      "detail": "q=2,3,5;L=1..4 multiplicities sum q^L; q=4,L4 spec=1x192,1/5x48,1/21x12,1/85x3,0x1; Haar residual=3.33e-16; symmetry=3.47e-18"
+    },
+    {
+      "name": "w channel matrix rank",
+      "ok": true,
+      "detail": "rank(W_even)=1; rank([W_even W_odd])=2; max|W_even†d_odd|=0.0e+00; ||P0 w_odd||^2=1.0"
+    },
+    {
+      "name": "h_eff gamma eps2 two column",
+      "ok": true,
+      "detail": "W=[w_even,eps*w_odd]; A d0=0; w_even†d0=0; Gamma/eps^2=1.00000000,1.00000000,1.00000000; eigenvector residual=0.0e+00"
+    },
+    {
+      "name": "h_eff single vector negative control",
+      "ok": true,
+      "detail": "W=w_even+eps*w_odd (one column); Gamma=0.55557144,0.55567357,0.56588897; rank(A)=34,dim ker(A)=51; Krylov dim=9; cross terms present"
+    },
+    {
+      "name": "parity sector truncation feasibility",
+      "ok": true,
+      "detail": "N=341; odd=155,even=186,Fix=31; odd block bound +/-3.236068; even block bound +/-3.464102; 155/155 inside; finite tree only, no continuum"
+    },
+    {
+      "name": "dtn s neq 1 sun weights",
+      "ok": null,
+      "detail": "FINITE weighted network verified q=4,L=3,s=0.7; lambda/mult=0.027083203x3,0.078915455x12,0.287174589x48; Haar residual=3.47e-17,symmetry=1.30e-18; NOT_CLOSED: Sun normal derivative, kappa, ghost children and boundary-measure normalization absent"
+    },
+    {
+      "name": "pole mckay lead",
+      "ok": true,
+      "detail": "KM mass q=2,4,5=1.00000000,1.00000000,1.00000000; g_q(0) q=2,4,5=-0.47140452i,-0.40000000i,-0.372677996i; Gamma/eps^2(q=4)=0.80000000,0.80000005,0.80000480,0.80048018,0.80433401; 15-point log-fit slopes=2.000001,2.000080,2.001116; asymptotic slope=2, coefficient=0.8"
+    },
+    {
+      "name": "archived exponent 1.9944 not width",
+      "ok": null,
+      "detail": "NOT_CLOSED: 1.9944 retained as archival root-weight exponent only; its provenance/regeneration has not been independently reproduced; it is neither Gamma nor the Mckay pole-fit exponent"
     }
   ]
 }
