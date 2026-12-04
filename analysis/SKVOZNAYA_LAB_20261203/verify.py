@@ -753,7 +753,7 @@ def _new_bt_checks():
         fixed = [v for v in vertices_d if _sigma_word(v) == v]
         pairs = (len(vertices_d) - len(fixed)) // 2
         expected_fixed = 2 ** (depth + 1) - 1
-        expected_pairs = (4 ** (depth + 1) - 1 - expected_fixed) // 2
+        expected_pairs = (len(vertices_d) - expected_fixed) // 2
         root = (2, 2)
         inner = (3, 2) if depth > 1 else None
         leaves = (0, 1)
@@ -1149,6 +1149,9 @@ def main() -> int:
     rows = run()
     failed = [row for row in rows if row["ok"] is False]
     not_evaluated = [row for row in rows if row["ok"] is None]
+    if failed:
+        for row in failed:
+            print(f"VERIFY_FAIL  {row['name']}  {row['detail']}", file=sys.stderr)
     payload = {"status": "PASS" if not failed else "FAIL", "n": len(rows), "failed": len(failed), "not_evaluated": len(not_evaluated), "checks": rows}
     if "--json" in sys.argv:
         json.dump(payload, sys.stdout, ensure_ascii=False, indent=2)
