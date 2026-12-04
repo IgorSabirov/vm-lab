@@ -1,0 +1,59 @@
+{
+  "status": "RESEARCH_PARTIAL",
+  "pinned_base_commit": "9f57d11a156bdccf9baeebb288989b3c75938ae1",
+  "package_date": "2026-12-05",
+  "c1": {
+    "status": "FINITE_REPRODUCED_IN_PRIOR_AUDIT",
+    "domain": "union n=2..4 of {0,1,2,3}^n",
+    "input_words": 336,
+    "forward_backward_closure": {
+      "seeds": 64,
+      "depth": 6,
+      "distinct_named_states": 643
+    },
+    "validators": ["ordered-ring", "explicit-graph", "normal-name", "A1"],
+    "limitations": [
+      "not an asymptotic proof",
+      "not C2",
+      "old frozenset verifier domain still needs separate A1 audit"
+    ]
+  },
+  "c2": {
+    "status": "EXACT_FINITE_FIELD_IDENTITY",
+    "field": "F2[x]/(x^4+x+1)",
+    "beta": 8,
+    "frobenius_orbit": [8, 12, 15, 10],
+    "basis_order": [8, 12, 10, 15],
+    "identity": "psi(rev4(s)) = psi(s)^4",
+    "labels": 16,
+    "lift": "digitwise sigma^2 on Teichmuller expansions in the unramified quartic extension of Q_2",
+    "limitation": "field multiplication is transported onto the source label vector space; it is not intrinsic source data"
+  },
+  "name_cylinders": {
+    "status": "EXPLICIT_2_ADIC_TOPOLOGICAL_REALIZATION",
+    "path_bits": {"l": 0, "r": 1},
+    "address": "a(t)=sum_i epsilon_i*2^i",
+    "cylinder": "B(c,t)=a(t)+2^len(t) Z_2^(c)",
+    "split": "B(c,t.l) disjoint-union B(c,t.r) = B(c,t)",
+    "mirror": "z -> -1-z is a 2-adic isometry",
+    "limitation": "not a canonical cyclic-ring encoding and not a BT lattice embedding"
+  },
+  "semilinear_no_go": {
+    "status": "FINITE_ENUMERATION",
+    "maps": 60,
+    "fixed_point_histogram": {"1": 24, "2": 30, "4": 5, "16": 1},
+    "excluded": "conjugacy of the 16-label bit-flip extension to GammaL(1,16)",
+    "limitation": "does not exclude arbitrary p-adic representations"
+  },
+  "open": [
+    "A1/unique-name audit on the exact old verifier domain, including C2",
+    "canonical basepoint, length, padding and cyclic-rotation encoding",
+    "one simultaneous Phi preserving names, adjacency, labels and dynamics",
+    "actual BT lattice-class embedding and adjacency proof",
+    "spectral/decoherence layer only after the simultaneous representation",
+    "no transfer of the source Theta(sqrt(n)) theorem to author-clarified A without proof"
+  ],
+  "production_jobs_started": 0,
+  "existing_files_modified": 0,
+  "existing_files_deleted": 0
+}

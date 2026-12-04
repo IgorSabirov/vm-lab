@@ -1,0 +1,68 @@
+{
+  "finite_field": {
+    "characteristic": 2,
+    "degree": 4,
+    "modulus_polynomial": "x^4+x+1",
+    "modulus_integer": 19,
+    "primitive_element_candidate": {"symbol": "beta=x^3", "integer_encoding": 8},
+    "frobenius_orbit": [8, 12, 15, 10],
+    "coordinate_basis_for_psi": [8, 12, 10, 15],
+    "label_encoding": "s=s0+2*s1+4*s2+8*s3",
+    "rev4_definition": "reverse the four binary coordinates",
+    "psi_definition": "s0*8 XOR s1*12 XOR s2*10 XOR s3*15",
+    "verified_identity": "psi(rev4(s))=psi(s)^4"
+  },
+  "p_adic_extension": {
+    "field": "K4=Q2[x]/(x^4+x+1)",
+    "ring_of_integers_residue": "O_K4/2O_K4 = F16",
+    "unramified_degree": 4,
+    "galois_generator_reduction": "z -> z^2",
+    "square_reduction": "z -> z^4",
+    "teichmuller_expansion": "z=sum_{n>=0}[a_n]*2^n",
+    "sigma2_action": "sigma^2(z)=sum_{n>=0}[a_n^4]*2^n"
+  },
+  "name_cylinders": {
+    "atoms": "separate copies Z_2^(c)",
+    "path_alphabet": {"l": 0, "r": 1},
+    "path_address": "a(t)=sum_{i=0}^{m-1}epsilon_i*2^i",
+    "cylinder": "B(c,t)=a(t)+2^m Z_2^(c)",
+    "children": {
+      "left": "B(c,t.l)=a(t)+2^(m+1) Z_2^(c)",
+      "right": "B(c,t.r)=a(t)+2^m+2^(m+1) Z_2^(c)"
+    },
+    "mirror": "z -> -1-z",
+    "mirror_metric_identity": "|(-1-x)-(-1-y)|_2=|x-y|_2"
+  },
+  "semilinear_fixed_point_counts": {
+    "domain": "F16",
+    "maps": "x -> c*x^(2^j), c in F16^*, j in {0,1,2,3}",
+    "histogram": {"1": 24, "2": 30, "4": 5, "16": 1}
+  },
+  "source_artifacts": {
+    "pinned_commit": "9f57d11a156bdccf9baeebb288989b3c75938ae1",
+    "old_frozen_set_verifier": {
+      "path": "analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/verify.py",
+      "blob_sha": "f60f2f07bdedaac5ecd8557bb4b85b08d9d7b951"
+    },
+    "old_frozen_set_checks": {
+      "path": "analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/CHECKS.json",
+      "blob_sha": "13c3ba08e96638d87cd35de2f9541892c8d0b4fa"
+    },
+    "old_frozen_set_sources": {
+      "path": "analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/SOURCES.json",
+      "blob_sha": "f89a157cef0d9c0369c6a96de0599fe23b789478"
+    },
+    "c1_ring_engine": {
+      "path": "analysis/ADD_C1_AUTHOR_REPRO_20261116/ring_engine.py",
+      "blob_sha": "465c0f6f235b557c28b6a3c87c47d52e75a3a704"
+    },
+    "c1_graph_engine": {
+      "path": "analysis/ADD_C1_AUTHOR_REPRO_20261116/graph_engine.py",
+      "blob_sha": "recorded-in-pinned-tree; see GitHub object at pinned commit"
+    },
+    "c1_report": {
+      "path": "analysis/ADD_C1_AUTHOR_REPRO_20261116/REPORT_BLOCK1.md",
+      "blob_sha": "6229666eed10d54a175abd3d91c6444e62895434"
+    }
+  }
+}
