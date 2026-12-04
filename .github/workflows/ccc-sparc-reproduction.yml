@@ -47,6 +47,8 @@ jobs:
           cache-dependency-path: analysis/CCC_TL_EXTENSION_20261205/requirements.txt
       - name: Install pinned author-runtime dependencies
         run: python -m pip install --disable-pip-version-check -r analysis/CCC_TL_EXTENSION_20261205/requirements.txt
+      - name: Prepare the legacy author output directory
+        run: sudo mkdir -p /mnt/user-data/outputs && sudo chown "$(id -u):$(id -g)" /mnt/user-data/outputs
       - name: Calibrate and run the unmodified author pipeline
         id: execute
         run: python analysis/CCC_TL_EXTENSION_20261205/prepare_and_run.py
