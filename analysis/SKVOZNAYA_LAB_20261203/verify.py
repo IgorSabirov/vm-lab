@@ -577,41 +577,75 @@ def _new_bt_checks():
     def add(name: str, ok, detail: str):
         rows.append({"name": name, "ok": ok, "detail": detail})
 
-    # M1a: finite four-descendant Markov transition with absorbing leaves.
+    # M1a: source-form successor kernel, with an explicit absorbing-leaf realization.
     q, depth = 4, 3
     vertices, index, _adj, _edges = _cone(q, depth)
     n = len(vertices)
-    kernel = [[0.0] * n for _ in range(n)]
-    for v in vertices:
-        i = index[v]
-        if len(v) == depth:
-            kernel[i][i] = 1.0  # explicit leaf realization: absorbing boundary
-        else:
+
+    def build_source_kernel(theta: float, use_potential: bool):
+        kernel = [[0.0] * n for _ in range(n)]
+        for v in vertices:
+            i = index[v]
+            if len(v) == depth:
+                kernel[i][i] = 1.0  # explicit finite realization: absorbing boundary leaves
+                continue
+            weighted = []
             for digit in range(q):
-                kernel[i][index[v + (digit,)]] = 1.0 / q
+                w = v + (digit,)
+                cylinder_mass = q ** (-len(w))  # mu_p(C(w) intersect Omega_+), Omega_+=whole boundary
+                chi = 1.0 if digit in (2, 3) else 0.0  # sigma-even edge observable
+                potential = (0.2 if digit in (2, 3) else 0.1) if use_potential else 0.0
+                weight = cylinder_mass * math.exp(theta * chi - potential)
+                weighted.append((index[w], weight))
+            normalizer = sum(weight for _j, weight in weighted)
+            for j, weight in weighted:
+                kernel[i][j] = weight / normalizer
+        return kernel
+
+    # Source's uniform limit and one explicit nontrivial, sigma-even (chi,V) sample.
+    kernel_uniform = build_source_kernel(0.0, False)
+    theta_sample = 0.4
+    kernel_weighted = build_source_kernel(theta_sample, True)
     sigma_index = [index[_sigma_word(v)] for v in vertices]
-    row_error = max(abs(sum(row) - 1.0) for row in kernel)
-    minimum = min(min(row) for row in kernel)
+    row_error = max(
+        abs(sum(row) - 1.0)
+        for matrix in (kernel_uniform, kernel_weighted) for row in matrix
+    )
+    minimum = min(
+        min(min(row) for row in matrix)
+        for matrix in (kernel_uniform, kernel_weighted)
+    )
+    uniform_error = max(
+        abs(kernel_uniform[index[v]][index[v + (digit,)]] - 1.0 / q)
+        for v in vertices if len(v) < depth for digit in range(q)
+    )
     commutator = max(
-        abs(kernel[i][j] - kernel[sigma_index[i]][sigma_index[j]])
+        abs(matrix[i][j] - matrix[sigma_index[i]][sigma_index[j]])
+        for matrix in (kernel_uniform, kernel_weighted)
         for i in range(n) for j in range(n)
     )
     leaf_ids = [index[v] for v in vertices if len(v) == depth]
     invariant_error = max(
-        abs(sum((1.0 / len(leaf_ids) if i in leaf_ids else 0.0) * kernel[i][j]
+        abs(sum((1.0 / len(leaf_ids) if i in leaf_ids else 0.0) * kernel_weighted[i][j]
                 for i in range(n))
             - (1.0 / len(leaf_ids) if j in leaf_ids else 0.0))
         for j in range(n)
     )
+    sample_probabilities = [
+        kernel_weighted[index[()]][index[(digit,)]]
+        for digit in range(q)
+    ]
+    nonuniform_sample = max(sample_probabilities) - min(sample_probabilities) > 1e-6
     markov_ok = (
-        row_error < 1e-14 and minimum >= 0.0 and commutator < 1e-14
-        and invariant_error < 1e-14
-        and all(abs(sum(row) - 1.0) < 1e-14 for row in kernel)
+        row_error < 1e-14 and minimum >= 0.0
+        and uniform_error < 1e-14 and nonuniform_sample
+        and commutator < 1e-14 and invariant_error < 1e-14
     )
     add(
         "ktheta markov kernel", markov_ok,
         f"q=4,L=3; leaves=absorbing; rowsum={row_error:.1e}; minK={minimum:.1f}; "
-        f"theta=V=0 -> 0.25; [K,P_sigma]={commutator:.1e}; invariant leaf measure={invariant_error:.1e}; "
+        f"theta=V=0 uniform-limit err={uniform_error:.1e}; theta=0.4,chi/V sample nonuniform={nonuniform_sample}; "
+        f"[K,P_sigma]={commutator:.1e}; invariant leaf measure={invariant_error:.1e}; "
         "rho=1 from stochasticity; §21.2 six boundary-class tests NOT_CLOSED"
     )
 
