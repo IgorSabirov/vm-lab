@@ -1,0 +1,116 @@
+{
+  "schema": "vm-lab-repository-register-map-v1",
+  "snapshot": {
+    "repository": "IgorSabirov/vm-lab",
+    "branch": "main",
+    "commit": "9f57d11a156bdccf9baeebb288989b3c75938ae1",
+    "tree": "3f8b75c6a490c9b3b324f7cd7407d70bf214016c",
+    "retrieved": "2026-12-04"
+  },
+  "typed_graph": {
+    "path": "analysis/REGISTRY_LINKS/INDEX.json",
+    "nodes": 505,
+    "edges": 1335,
+    "excluded_review_links": 9,
+    "counts": {
+      "result": 135,
+      "construct": 42,
+      "link": 10,
+      "question": 12,
+      "premise": 66,
+      "obligation": 9,
+      "review": 16,
+      "component": 45,
+      "external": 18,
+      "decision": 3,
+      "source": 149
+    }
+  },
+  "source_register": {
+    "path": "analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.json",
+    "arrays": {
+      "results": 135,
+      "constructs": 42,
+      "open_links": 10,
+      "legacy_crosswalk": 107,
+      "revision_history": 35,
+      "lineage_edges": 197,
+      "historical_chains": 2,
+      "experiment_designs": 3,
+      "planned_experiment_edges": 203,
+      "external_reviews": 16,
+      "architecture_components": 45
+    }
+  },
+  "questions": {
+    "path": "analysis/NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.json",
+    "records": 12
+  },
+  "premises": {
+    "path": "analysis/FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.md",
+    "premises": 66,
+    "additional_obligations": 9
+  },
+  "external_discovery_catalog": {
+    "registry": "infra/external/catalog/REGISTRY.json",
+    "entries": 628,
+    "coverage": "infra/external/catalog/COVERAGE.json",
+    "requests": 18,
+    "unique_repositories_reported": 627,
+    "complete_github_coverage": false,
+    "execution_performed": false,
+    "scientific_acceptance": false,
+    "verification": "PUBLIC_REPOSITORY_METADATA_ONLY"
+  },
+  "filesystem": {
+    "git_tree_entries": 17702,
+    "blobs": 17073,
+    "directories": 629,
+    "analysis_files": 1119,
+    "analysis_packages": 143,
+    "experiment_files": 303,
+    "result_files": 15259,
+    "result_groups": 44,
+    "infra_files": 198
+  },
+  "interpretation_limits": [
+    "Typed graph source nodes (149) are not the complete file tree.",
+    "The external discovery catalog is not an accepted donor register; pagination is incomplete.",
+    "Result artifacts and workspace snapshot copies are not unique scientific results.",
+    "Tree completeness means all Git-tracked paths in the pinned commit, not semantic reading of every blob."
+  ],
+  "specialized_index_candidates": {
+    "path": "analysis/REPOSITORY_INDEX_20261204/SPECIALIZED_INDEX_CANDIDATES.json",
+    "count": 266,
+    "counts_by_root": {
+      "analysis": 100,
+      "results": 130,
+      "infra": 17,
+      "experiments": 10,
+      ".github": 4,
+      "continuity": 3,
+      "tests": 1,
+      "tools": 1
+    },
+    "token_counts": {
+      "registry": 29,
+      "catalog": 15,
+      "index": 72,
+      "manifest": 97,
+      "coverage": 38,
+      "register": 18,
+      "inventory": 6
+    },
+    "rule": [
+      "registry",
+      "register",
+      "manifest",
+      "index",
+      "inventory",
+      "coverage",
+      "catalog",
+      "crosswalk"
+    ],
+    "classification": "Filename/path match only; not semantic validation or scientific acceptance."
+  }
+}
