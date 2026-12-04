@@ -1154,6 +1154,27 @@ def main() -> int:
             print(f"VERIFY_FAIL  {row['name']}  {row['detail']}", file=sys.stderr)
     payload = {"status": "PASS" if not failed else "FAIL", "n": len(rows), "failed": len(failed), "not_evaluated": len(not_evaluated), "checks": rows}
     if "--json" in sys.argv:
+        # Emit field-level diagnostics when the checked-in receipt is stale.
+        receipt_path = "analysis/SKVOZNAYA_LAB_20261203/CHECKS.json"
+        try:
+            with open(receipt_path, encoding="utf-8") as receipt_file:
+                receipt = json.load(receipt_file)
+            expected = {row["name"]: row for row in receipt.get("checks", [])}
+            actual = {row["name"]: row for row in rows}
+            for name in sorted(set(expected) | set(actual)):
+                if expected.get(name) != actual.get(name):
+                    print(
+                        f"CHECKS_DIFF {name}: expected={expected.get(name)!r}; actual={actual.get(name)!r}",
+                        file=sys.stderr,
+                    )
+            for field in ("status", "n", "failed", "not_evaluated"):
+                if receipt.get(field) != payload.get(field):
+                    print(
+                        f"CHECKS_META_DIFF {field}: expected={receipt.get(field)!r}; actual={payload.get(field)!r}",
+                        file=sys.stderr,
+                    )
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"CHECKS_DIAGNOSTIC_UNAVAILABLE {exc}", file=sys.stderr)
         json.dump(payload, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")
     else:
