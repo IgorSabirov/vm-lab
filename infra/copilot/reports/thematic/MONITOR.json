@@ -109,7 +109,7 @@
     "research/bbn-transfer-observables-20261120": "f9a43b8f61d2b48d4f4443f1ccb42fc25d6087e9",
     "research/bbn-use-r131-r134": "e41c0fa0156b82b31ee7d5fb67757744a89ed569",
     "research/causal-diamond-now-20261129": "ebe0dbf8e2c9bca0f4a2cea338e0ab047a359b3d",
-    "research/ccc-tl-extension-20261205": "303d0d5f2ec9bd43db411e356e7a4bfcb991fc14",
+    "research/ccc-tl-extension-20261205": "744be529e09ca6b4326acd1c357d1e139b48e4b7",
     "research/ccc-tl-lumina-donor-20261122": "a8cb47fd47a1597c115b8afda7dfac9a8403590f",
     "research/collider-neighbor-review-20261118": "e65b8622f52f69d3fa08d8f2973f0b49bdb3b714",
     "research/compact-sol-spectrum-gr-20261128": "f5afe7aaaf12f8569cd6b99eaf16d5c8797cef87",
@@ -208,7 +208,7 @@
     "x27/u010-v03-v051-reference-implementation": "f30310e424adec7f48f7611d2167dc1f9d99e4e5",
     "x27/u010-v03-v051-reference-release": "328cd9ba4c97a537fe574d957284580a06f7e5ba"
   },
-  "observed_at": "2026-12-04T23:10:30Z",
+  "observed_at": "2026-12-04T23:12:47Z",
   "repository": "IgorSabirov/vm-lab",
   "schema": "vm-lab-thematic-monitor-v1",
   "source_current": {
@@ -620,6 +620,10 @@
       "content_sha256": "ce8e58b2f58b0c8cc54517a6d18e41d4570504de57a0341107f59e97432980e8",
       "revision": "2026-12-04T22:58:26Z"
     },
+    "issue-comment:7426831060": {
+      "content_sha256": "b2552ce76c15bc458bdfcc2f74ff9d383ab1af4790bcf30f505fe16f616b09da",
+      "revision": "2026-12-04T23:12:53Z"
+    },
     "issue:155": {
       "content_sha256": "5644951db44ca18a0bc62e6fd7b8b2e61f1a1f57baff73d65526935769cc23b6",
       "revision": "2026-11-22T04:46:35Z"
@@ -870,7 +874,7 @@
     },
     "pr:243": {
       "content_sha256": "4d22808c618350bd117f70ff54106cf5bec0be151f7dce1529a04d885f5450b7",
-      "revision": "2026-12-04T22:58:26Z"
+      "revision": "2026-12-04T23:12:53Z"
     },
     "pr:9": {
       "content_sha256": "0e92cd0db28d68a5749929624abf374278bd4b3931a8e0ec543bc437d2661054",
@@ -907,6 +911,9 @@
     ],
     "file:.github/workflows/mirror-r140-bridge.yml": [
       "178e5aed5f1ef752c5123dd7a5a9a887795c46bc7b6ef60ee7e2517258a64e59"
+    ],
+    "file:.github/workflows/multing-v25-reproduction.yml": [
+      "ba428a8b4654fc577cebba8bce79b88f0f39533d814d7a4dd31edee336352063"
     ],
     "file:.github/workflows/padic-c1-c2-tests.yml": [
       "9f3482bacc7c8f3ecea439ade708cde8728bcbdfc651b979ded88db13b6c4c71",
@@ -1391,6 +1398,24 @@
     "file:analysis/CCC_TL_EXTENSION_20261205/LATEST.json": [
       "409c5ecf0e747a9563851ae3d475918137db175c232380c402b08b3b55ce21d1"
     ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/REPORT.md": [
+      "71b793d078fe7fb6afb7daba5e7d81b16331e96af282004e0662dd7f58dc273f"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/RUN_PLAN.json": [
+      "a642d077da82ca8ceb5e279be4e7c096adec83502f9af95e397bf8c1cd7dabcd"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/SOURCES.json": [
+      "30f679d7f40cc85e1bbe4531bfa9343adf2e78e5bbad2b5454eff265a76795aa"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/publish_results.py": [
+      "37e1fa8b73755f1aeb536077883a0160e34dc983502b95d358974586377d85f4"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/requirements-ci.txt": [
+      "718948e941b76cbd08b4a18ca0a87b7a3c8d4e0337ed0b07c8cb1e8c125a57e8"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/run.py": [
+      "8754529684627bd164140185f88736d321d976251d6cd3dfe16a31b8507b1dd1"
+    ],
     "file:analysis/CCC_TL_EXTENSION_20261205/REPORT.md": [
       "2dae22ccf59764b7a75f6b764f9cc0696344ae58edbb2027b09f09acddce60f9",
       "1b7bfdfb421fd4d925b9161ae69bdae3b740d3af58268af99e24c719f02953b6",
@@ -1647,12 +1672,14 @@
       "5abb4d655f1226cf3fb18a690f4bf5b898010e5dc821cd1e314e274d3da48cf2",
       "5cf78ff5512e812f63d877398b81af292227463ff7b11e55c1fdca504310ed30",
       "9d16b0baa2865a49b6be95e18d232ef9bdb8fd7c9cfe10cfc59153351d30cafa",
-      "4bc799e525cd7b09ed811f7676bde43454c0f980ccd4ac77d0d693e19ffea3d6"
+      "4bc799e525cd7b09ed811f7676bde43454c0f980ccd4ac77d0d693e19ffea3d6",
+      "25ff6dbf45865f86aefc16e7b8a1d84d1be5a84cd6b2b75f7294ebbd9d6dea48"
     ],
     "file:analysis/CCC_TL_REVIEW_20261112/SOURCES.json": [
       "4c14b2f50efd0647d1ebe22bcdad33701e209b8583f54a599928c17cdadcee67",
       "8d120a9653afb9d7e5e1ae8dcf475d10c92a21b562f7dddce488f5b47c29d367",
-      "d8166b6dc089756f2338e9ba1e9b19f56295f9529e122e6cb58e73fcc2ca3cc4"
+      "d8166b6dc089756f2338e9ba1e9b19f56295f9529e122e6cb58e73fcc2ca3cc4",
+      "848877d002112491872aa3fb09fca99040b607c4b4a01d660bd4fd32852bc69a"
     ],
     "file:analysis/FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.json": [
       "151fb68e800b31680c3295a313f651b235185d00e131aec09dadcfd37cd383ba",
@@ -7464,6 +7491,9 @@
     "issue-comment:7426550573": [
       "08e5a7c76e6d24aea022d31884476bcdf6ec2a742489f1678ea0fcb2b5aca3fb"
     ],
+    "issue-comment:7426831060": [
+      "4133a36752d814fd049bb6cc148b3e128548734eadd52384c5d5802722c82737"
+    ],
     "issue:155": [
       "505d84a8c9bc71c54c69f3f808549ee02cae5d0824747cd1f410264a08030801",
       "9d7df98b68a59037cf4260fe7f9164d3678699b3bce4bf95213d58c3c1bc5651"
@@ -7693,6 +7723,9 @@
     ],
     "file:.github/workflows/mirror-r140-bridge.yml": [
       "f1382a4dd0c65fc12e56f6d7574467c1eda0f80a3808d174005210e76e114b86"
+    ],
+    "file:.github/workflows/multing-v25-reproduction.yml": [
+      "0f415fb2ff782e4c947decf57eab7dc8505d7262fe2af0b3723b0056ba0897a9"
     ],
     "file:.github/workflows/padic-c1-c2-tests.yml": [
       "ff34aab880bc29cd935e609534f73beaedaf21e1318aa211994074ad4c9ddec8",
@@ -8168,6 +8201,24 @@
     "file:analysis/CCC_TL_EXTENSION_20261205/LATEST.json": [
       "84375d2c2331cdad2c6199fd250f8347ad043f0d4235f8c0ef92b017ee5849e7"
     ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/REPORT.md": [
+      "8b52d076716394d1045eef37a9d2d6cef7d1b7228637b598dd4b466ed4e97962"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/RUN_PLAN.json": [
+      "7f44017554ad70e7281efd7c3b43519175a707340036aa765736780ad6aded52"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/SOURCES.json": [
+      "dcce8dea1f627760db6277679b2fdf70fb6c68060e69729e15dd56a94a0b9577"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/publish_results.py": [
+      "d08b682e716e7fea7c2c96da74ce83c9d4b06ef890a7e28361b65af6378ba7f3"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/requirements-ci.txt": [
+      "59ff17dac8daf515abe3a05e0ddeecfe430ec24a2a85c506207953f191869c9a"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/run.py": [
+      "d0e4e4fd7db69108353720020e85b95b73a2997b071109892893c7eeee2b3680"
+    ],
     "file:analysis/CCC_TL_EXTENSION_20261205/REPORT.md": [
       "71acc62bdcb9d6b32d24dab0ee9a6bfe003a6e37cdee7779b2e62e12ffbb6481",
       "87cc651da94eb5aaff14cff00e4015d17d1efac3b9a0a2d0fccf793c6d3f20fc",
@@ -8424,12 +8475,14 @@
       "3476fe9f22632d67aea0ce679ac1e388f5b1f9f391994f38f84cc9e7d19bdb77",
       "1daee4bb216ecfb0e110910a66ec9e741087b15664ec4af67d14993cbad99926",
       "e93348a2c7f45a02544d08dc4211cf1d06eb4dcde0a06c9f7ffc846eeef52df4",
-      "7df05f11553a8ef8661a63c7f46d5a120b704646f1efe207e09e63836a885c7c"
+      "7df05f11553a8ef8661a63c7f46d5a120b704646f1efe207e09e63836a885c7c",
+      "9ce5379aee3acf80a925be7dbc5a458b9752707637332eef4c9af2fc51b27d2a"
     ],
     "file:analysis/CCC_TL_REVIEW_20261112/SOURCES.json": [
       "a6548baccf4e571a4882cc1b3a680c09920a5baf97413506d3b7091535e7ef82",
       "105eac3172914bf71421d50984b50b62bdc30cf83b34a1907884a611f3331dc7",
-      "c1ea67e592002e2ad35f5db83b1c9cb6ea4d62cf0785929bfeafc97110f428f9"
+      "c1ea67e592002e2ad35f5db83b1c9cb6ea4d62cf0785929bfeafc97110f428f9",
+      "b7c213dde05e4e287b7fee59ec68184caef4a0b38ddd1f39ee2dffbef3e0fc7f"
     ],
     "file:analysis/FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.json": [
       "5175fe0d8db9d7648005dbb689ed6584dd0827dc4cfd48a7ca65460bf6de5364",
@@ -14023,6 +14076,9 @@
     ],
     "issue-comment:7426550573": [
       "ce8e58b2f58b0c8cc54517a6d18e41d4570504de57a0341107f59e97432980e8"
+    ],
+    "issue-comment:7426831060": [
+      "b2552ce76c15bc458bdfcc2f74ff9d383ab1af4790bcf30f505fe16f616b09da"
     ],
     "issue:155": [
       "affaeefb2c19edc5d544c99dbd6940f2f47e3391b5c9fb6738a7041ba88a7c7d",
