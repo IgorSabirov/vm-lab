@@ -1,0 +1,34 @@
+name: Publish preserved CCC-SPARC run artifact
+on:
+  push:
+    branches: ['research/ccc-tl-extension-20261205']
+    paths:
+      - 'analysis/CCC_TL_EXTENSION_20261205/PUBLISH_REQUEST.json'
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Read publication request
+        env:
+          REQUEST_PATH: analysis/CCC_TL_EXTENSION_20261205/PUBLISH_REQUEST.json
+        run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json, os
+          with open(os.environ["REQUEST_PATH"], encoding="utf-8") as f:
+              request = json.load(f)
+          print("CCC_SPARC_RUN_ID=" + str(request["run_id"]))
+          print("CCC_SPARC_SOURCE_COMMIT=" + request["source_commit"])
+          PY
+      - name: Publish the exact archived run without recalculation
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python analysis/CCC_TL_EXTENSION_20261205/publish_existing_artifact.py

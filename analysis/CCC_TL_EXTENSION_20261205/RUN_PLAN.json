@@ -1,0 +1,66 @@
+{
+  "schema": "ccc-sparc-reproduction-plan-v1",
+  "task_id": "CCC_TL_EXTENSION_20261205",
+  "parent": "analysis/CCC_TL_REVIEW_20261112/REPORT.md",
+  "lineage": [
+    "U006",
+    "L09"
+  ],
+  "donor": {
+    "repository": "rgupta-uottawa/CCC_SPARC",
+    "commit": "0a1b208227def246b43c691569adb2ae88b44231",
+    "license": "MIT",
+    "license_notice": "Upstream copyright placeholder [AUTHOR NAME] retained verbatim",
+    "entrypoint": "regen_all.py",
+    "author_code_modified": false
+  },
+  "data": [
+    {
+      "name": "SPARC_Lelli2016c.mrt",
+      "url": "https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt",
+      "bytes": 28259,
+      "sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+      "author_alias": "SPARC_Lelli2016c_mrt.txt"
+    },
+    {
+      "name": "MassModels_Lelli2016c.mrt",
+      "url": "https://astroweb.case.edu/SPARC/MassModels_Lelli2016c.mrt",
+      "bytes": 269518,
+      "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+      "author_alias": "SPARC_MassModels_Lelli2016c_mrt.txt"
+    }
+  ],
+  "execution": {
+    "runner": "ubuntu-24.04",
+    "python": "3.12",
+    "threads": 1,
+    "calibration": "Three single-galaxy executions at approximately the 25th, 50th and 75th percentiles of rotation-curve point counts",
+    "main_command": "python regen_all.py",
+    "source_directory": "analysis/CCC_TL_EXTENSION_20261205/vendor/CCC_SPARC",
+    "data_environment": "SPARC_DATA",
+    "outputs": [
+      "fit_parameters.csv",
+      "ic_smooth_ccc.csv",
+      "ic_nfw2.csv"
+    ],
+    "project_hard_runtime_limit_seconds": null
+  },
+  "audit": {
+    "verify_donor_commit": true,
+    "verify_data_sizes_and_sha256": true,
+    "hash_every_donor_file": true,
+    "hash_every_output": true,
+    "ensure_unique_galaxy_keys": true,
+    "ensure_same_galaxy_set_across_outputs": true,
+    "enumerate_missing_and_unexpected_galaxies": true,
+    "raw_sparc_files_committed": false,
+    "scientific_acceptance": "OWNER_ONLY"
+  },
+  "exclusions": [
+    "joint cosmological fit",
+    "CBST action reproduction",
+    "joint SN and chronometer fit",
+    "BBN or PRIMAT nuclear network",
+    "scientific status promotion"
+  ]
+}
