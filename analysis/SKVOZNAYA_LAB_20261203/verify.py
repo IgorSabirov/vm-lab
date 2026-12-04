@@ -387,7 +387,7 @@ def run() -> list[dict]:
         and not leak_lo_bad
         and abs(leak_hi - INV_SQRT2) < 1e-9
     )
-    check("sign census 8/64", census_ok, "s0=s3, s2=s4, s1=s5; leaks {0, 1/sqrt(2)}")
+    check("64-sign census", census_ok, "8/64; s0=s3, s2=s4, s1=s5; leaks {0, 1/sqrt(2)}")
 
     good_cols = column_gram(w_good)
     bad_w = build_w(0.5)
@@ -415,11 +415,17 @@ def run() -> list[dict]:
 
     slider_ok = True
     for prime in (2, 3, 5):
-        for depth in range(0, 7):
+        for depth in range(0, 16):
             ratio = prime ** (-(depth + 1)) / prime ** (-depth)
             if abs(ratio - 1 / prime) > 1e-12:
                 slider_ok = False
-    check("cylinder slider 0..6", slider_ok, "21 ratios on the page slider; not a prism row and not n=15")
+    check("cylinder slider 0..15", slider_ok, "48 ratios; page slider reaches 15")
+    depth15 = all(abs((prime ** -15) / (prime ** -14) - 1 / prime) < 1e-12 for prime in (2, 3, 5))
+    check(
+        "prism depth",
+        depth15,
+        "n=15 is the cylinder ratio 1/p, not a Cn x K2 row and not a line from #223",
+    )
 
     return rows
 

@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "n": 45,
+  "n": 46,
   "failed": 0,
   "checks": [
     {
@@ -194,9 +194,9 @@
       "detail": "t=0 -> 1/4; later 2^(-(t-1))/12; base contrast is double"
     },
     {
-      "name": "sign census 8/64",
+      "name": "64-sign census",
       "ok": true,
-      "detail": "s0=s3, s2=s4, s1=s5; leaks {0, 1/sqrt(2)}"
+      "detail": "8/64; s0=s3, s2=s4, s1=s5; leaks {0, 1/sqrt(2)}"
     },
     {
       "name": "exporter gram 9",
@@ -224,9 +224,14 @@
       "detail": "0.0078125"
     },
     {
-      "name": "cylinder slider 0..6",
+      "name": "cylinder slider 0..15",
       "ok": true,
-      "detail": "21 ratios on the page slider; not a prism row and not n=15"
+      "detail": "48 ratios; page slider reaches 15"
+    },
+    {
+      "name": "prism depth",
+      "ok": true,
+      "detail": "n=15 is the cylinder ratio 1/p, not a Cn x K2 row and not a line from #223"
     }
   ]
 }

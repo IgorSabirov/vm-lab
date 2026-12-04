@@ -2,6 +2,7 @@
 """Select explicit active suites; never discover archived scientific runs."""
 import argparse,json,subprocess
 SUITES=('integrity','infra','e002','now','x27_043','x27_051')
+SKVOZNAYA_VERIFY='analysis/SKVOZNAYA_LAB_20261203/verify.py'
 def select(paths):
     paths = [p for p in paths if p]
     evidence_only = paths and all(p.startswith(('analysis/', 'reproductions/', 'results/',
