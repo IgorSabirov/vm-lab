@@ -29,9 +29,12 @@ reconstruction, not a library law. With all four children allowed and
 `theta=V=0`, it gives (1/4). Section 21.2, lines 1895–1921, separately
 leaves (K_\theta) as a class of boundary Markov operators and lists six
 checks. The finite executable `ktheta markov kernel` chooses an explicit
-leaf realization (absorbing leaves) and verifies stochasticity, the uniform
-four-child limit, sigma-commutation and an invariant leaf measure. It does
-**not** claim that all six Section 21.2 conditions have been established.
+leaf realization (absorbing leaves) and implements the source's successor
+formula with cylinder masses. It checks the zero-potential uniform four-child
+limit and a nontrivial sigma-even sample at `theta=0.4` (`chi=1` on digits
+2,3 and `V=0.2`; `chi=0` on digits 0,1 and `V=0.1`), as well as stochasticity,
+sigma-commutation and an invariant leaf measure. It does **not** claim that all
+six Section 21.2 boundary-operator conditions have been established.
 
 Hashimoto is a separate object: `ktheta hashimoto nilpotent tree` checks the
 non-backtracking operator on directed edges of the finite cone. The prism
