@@ -72,13 +72,19 @@
       "id": "M1",
       "url": "https://doi.org/10.5281/zenodo.21204954",
       "scope": "Full MULTING v25 supplemental archive; original ZIP and every extracted member transferred and SHA-manifested",
-      "verification": "ZIP_SHA256_PINNED; direct author numerical and figure scripts scheduled in GitHub Actions"
+      "verification": "EXACT v25 ZIP SIZE/SHA256/MD5 VERIFIED; Zenodo concept DOI resolved to version record 24448265; GitHub Actions run 47446475661 successfully executed author scripts and published source tree"
     },
     {
       "id": "M2",
       "url": "https://doi.org/10.20944/preprints202608.0943.v2",
       "scope": "MULTING manuscript v2; Table II/III, LCDM benchmarks, Eq.17 and §§2.3/4.15 kinematic mapping",
       "verification": "VERSION_2_READ; marked not peer-reviewed"
+    },
+    {
+      "id": "M3",
+      "url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47446475661",
+      "scope": "Canonical GitHub Actions execution and publication of MULTING v25",
+      "verification": "SUCCESS; 101 OK, 0 MISMATCH; exact archived stdout match; Result 11 approximate flag retained"
     }
   ],
   "nonclaims": [
@@ -112,9 +118,24 @@
       "id": "CCC_TL_MULTING_V25_20261205",
       "path": "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/REPORT.md",
       "workflow": ".github/workflows/multing-v25-reproduction.yml",
-      "status": "RUN_PENDING",
+      "status": "COMPLETED_WITH_AUTHOR_FLAGGED_APPROXIMATION",
       "author_zip_sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2",
-      "scientific_status_promoted": false
+      "scientific_status_promoted": false,
+      "execution": {
+        "canonical_run_id": "47446475661",
+        "canonical_run_url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47446475661",
+        "workflow_status": "SUCCESS",
+        "source_commit": "8d320830ba70e9963a5079a4dacce05194f3001e",
+        "publication_commit": "cebe3efbad380eaddca1b675cc3119bfc12749cd",
+        "source_zip_sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2",
+        "source_zip_md5": "6e4b181560e94e7aefbca3846c3267f2",
+        "ok_markers": 101,
+        "mismatch_markers": 0,
+        "stdout_exact_archive_baseline": true,
+        "stdout_sha256": "58a9a632ecf141fdd8459cea3dba222cd9b7fcd0f1068deeedf1f74376f109bb",
+        "result_11_approximate": true,
+        "scientific_acceptance": "OWNER_ONLY"
+      }
     }
   ]
 }
