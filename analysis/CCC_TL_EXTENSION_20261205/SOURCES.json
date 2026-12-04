@@ -1,0 +1,54 @@
+{
+  "schema": "ccc-tl-extension-sources-v1",
+  "date": "2026-12-05",
+  "parent_sources": "analysis/CCC_TL_REVIEW_20261112/SOURCES.json",
+  "sources": [
+    {
+      "id": "S7",
+      "url": "https://github.com/rgupta-uottawa/CCC_SPARC/tree/0a1b208227def246b43c691569adb2ae88b44231",
+      "scope": "Pinned author CCC/SPARC repository snapshot",
+      "verification": "PINNED_COMMIT; execution receipt to be recorded"
+    },
+    {
+      "id": "S7_LICENSE",
+      "url": "https://github.com/rgupta-uottawa/CCC_SPARC/blob/0a1b208227def246b43c691569adb2ae88b44231/LICENSE",
+      "scope": "MIT license",
+      "verification": "READ; exact source file copied unchanged"
+    },
+    {
+      "id": "D1",
+      "url": "https://astroweb.case.edu/SPARC/",
+      "scope": "Official SPARC dataset and download page",
+      "verification": "URL_PINNED"
+    },
+    {
+      "id": "D2",
+      "url": "https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt",
+      "scope": "SPARC galaxy table",
+      "verification": "SIZE_AND_SHA256_ENFORCED_AT_RUN"
+    },
+    {
+      "id": "D3",
+      "url": "https://astroweb.case.edu/SPARC/MassModels_Lelli2016c.mrt",
+      "scope": "SPARC mass-model and rotation-curve table",
+      "verification": "SIZE_AND_SHA256_ENFORCED_AT_RUN"
+    },
+    {
+      "id": "D4",
+      "url": "https://doi.org/10.3847/0004-6256/152/6/157",
+      "scope": "SPARC master data paper citation",
+      "verification": "BIBLIOGRAPHIC_REFERENCE"
+    }
+  ],
+  "input_checksums": {
+    "SPARC_Lelli2016c.mrt": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+    "MassModels_Lelli2016c.mrt": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c"
+  },
+  "nonclaims": [
+    "Not a reproduction of the complete CCC+TL/CBST cosmology",
+    "Not a CBST action run",
+    "Not a joint cosmological fit",
+    "Not a BBN or PRIMAT network run",
+    "No scientific status promotion"
+  ]
+}
