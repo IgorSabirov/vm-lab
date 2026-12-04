@@ -15,7 +15,7 @@
 | review | 16 | `RESULTS_REGISTER.json → external_reviews` |
 | component | 45 | `RESULTS_REGISTER.json → architecture_components` |
 | external | 18 | типизированные внешние объекты в графе |
-| decision | 3 | `decisions/D*.json` |
+| decision | 3 | `decisions/` (7 tracked files; 3 typed decision nodes) |
 | source | 149 | исходные файлы/свидетельства |
 | **Итого** | **505** | `analysis/REGISTRY_LINKS/INDEX.json` |
 
