@@ -826,7 +826,7 @@ def _new_bt_checks():
     for eps in (1e-3, 1e-2, 1e-1):
         # W is an N x 2 matrix: independent even and odd channels.
         ww_d = [
-            w_even[i] * even_overlap + eps * d_odd[i] * sum(x * y for x, y in zip(d_odd, d_odd))
+            w_even[i] * even_overlap + eps * eps * d_odd[i] * sum(x * y for x, y in zip(d_odd, d_odd))
             for i in range(size3)
         ]
         heff_d = [ad0[i] - 0.5j * ww_d[i] for i in range(size3)]
@@ -1155,7 +1155,7 @@ def main() -> int:
         sys.stdout.write("\n")
     else:
         for row in rows:
-            mark = "PASS" if row["ok"] else "FAIL"
+            mark = "PASS" if row["ok"] is True else ("NOT_CLOSED" if row["ok"] is None else "FAIL")
             print(f"{mark}  {row['name']}  {row['detail']}")
         passed = sum(row["ok"] is True for row in rows)
         print(f"{payload['status']}  {passed}/{len(rows)}; NOT_CLOSED={len(not_evaluated)}")
