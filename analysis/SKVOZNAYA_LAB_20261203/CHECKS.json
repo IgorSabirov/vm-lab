@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "n": 35,
+  "n": 45,
   "failed": 0,
   "checks": [
     {
@@ -177,6 +177,56 @@
       "name": "Galois norm",
       "ok": true,
       "detail": "7"
+    },
+    {
+      "name": "plain current 1/6",
+      "ok": true,
+      "detail": "each of 6 edges, t=1..12"
+    },
+    {
+      "name": "plain period-2",
+      "ok": true,
+      "detail": "t>=1: p(t+2)=p(t); odd 1/2+1/2; even 1/3+leaves 1/6"
+    },
+    {
+      "name": "lazy process current",
+      "ok": true,
+      "detail": "t=0 -> 1/4; later 2^(-(t-1))/12; base contrast is double"
+    },
+    {
+      "name": "sign census 8/64",
+      "ok": true,
+      "detail": "s0=s3, s2=s4, s1=s5; leaks {0, 1/sqrt(2)}"
+    },
+    {
+      "name": "exporter gram 9",
+      "ok": true,
+      "detail": "W W† = 1/2 I3, all 9 entries"
+    },
+    {
+      "name": "column gram 1/2",
+      "ok": true,
+      "detail": "W†W projector, pair off-diagonal 1/2"
+    },
+    {
+      "name": "bad column gram 1/4",
+      "ok": true,
+      "detail": "not a projector; diagnostic 1/4, not a coisometry leak"
+    },
+    {
+      "name": "P19 geometry formal",
+      "ok": true,
+      "detail": "0; substitution, not a measured probability"
+    },
+    {
+      "name": "P19 field phi=0",
+      "ok": true,
+      "detail": "0.0078125"
+    },
+    {
+      "name": "cylinder slider 0..6",
+      "ok": true,
+      "detail": "21 ratios on the page slider; not a prism row and not n=15"
     }
   ]
 }

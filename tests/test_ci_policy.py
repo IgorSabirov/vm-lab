@@ -12,6 +12,11 @@ class Selection(unittest.TestCase):
   self.assertEqual(mod.select(['analysis/R141/note.md','reproductions/R141/check.py']),['evidence'])
   self.assertEqual(mod.select(['analysis/E002/result.json']),['evidence','e002'])
   self.assertIn('infra',mod.select(['analysis/R141/note.md','infra/github_bridge.py']))
+ def test_skvoznaya_verify_is_explicit_and_not_evidence(self):
+  self.assertNotIn('skvoznaya', mod.SUITES)
+  self.assertEqual(mod.select(['analysis/SKVOZNAYA_LAB_20261203/verify.py']),['evidence','skvoznaya'])
+  self.assertEqual(mod.select(['analysis/R141/note.md']),['evidence'])
+  self.assertNotIn('skvoznaya', mod.select(['tools/ci_plan.py']))
  def test_copilot_is_diagnostic_only(self):
   import yaml
   dev=yaml.safe_load((ROOT/'.github/workflows/development.yml').read_text())

@@ -14,7 +14,8 @@ def select(paths):
         if p.startswith('experiments/now_integrated_v1/'):picked.add('now')
         if p.startswith('experiments/X27_PACKAGES_20261110/v043/'):picked.add('x27_043')
         if p.startswith('experiments/X27_PACKAGES_20261110/v051/'):picked.add('x27_051')
-    return [s for s in ('evidence', *SUITES) if s in picked]
+        if p.startswith('analysis/SKVOZNAYA_LAB_20261203/'):picked.add('skvoznaya')
+    return [s for s in ('evidence', *SUITES, 'skvoznaya') if s in picked]
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--base');ap.add_argument('--head',default='HEAD');ap.add_argument('--all',action='store_true');ap.add_argument('--output');a=ap.parse_args()
     paths=[] if a.all else subprocess.check_output(['git','diff','--name-only','-z',a.base,a.head]).decode().split('\0')

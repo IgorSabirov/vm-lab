@@ -185,6 +185,60 @@ def galois(a: int, b: int) -> tuple[int, int]:
     return a - b, -b
 
 
+def edge_currents(p: list[float], lazy: bool) -> list[float]:
+    scale = 0.5 if lazy else 1.0
+    out = []
+    for i, j in EDGES:
+        qi = 1.0 / len(NEIGHBORS[i])
+        qj = 1.0 / len(NEIGHBORS[j])
+        out.append(abs(scale * (p[i] * qi - p[j] * qj)))
+    return out
+
+
+def column_gram(w: list[list[float]]) -> list[list[float]]:
+    rows = len(w)
+    cols = len(w[0])
+    gram_cols = [[0.0] * cols for _ in range(cols)]
+    for a in range(cols):
+        for b in range(cols):
+            gram_cols[a][b] = sum(w[i][a] * w[i][b] for i in range(rows))
+    return gram_cols
+
+
+def is_projector(matrix: list[list[float]], tol: float = 1e-12) -> bool:
+    n = len(matrix)
+    for i in range(n):
+        for j in range(n):
+            prod = sum(matrix[i][k] * matrix[k][j] for k in range(n))
+            if abs(prod - matrix[i][j]) > tol:
+                return False
+    return True
+
+
+W_PAIRS = ((0, 3), (2, 4), (1, 5))
+
+
+def pair_block(matrix: list[list[float]], block: float, tol: float = 1e-12) -> bool:
+    mate = {}
+    for a, b in W_PAIRS:
+        mate[a] = b
+        mate[b] = a
+    for a in range(len(matrix)):
+        for b in range(len(matrix)):
+            expect = block if a == b or mate.get(a) == b else 0.0
+            if abs(matrix[a][b] - expect) > tol:
+                return False
+    return True
+
+
+def plain_orbit(t: int) -> list[float]:
+    if t <= 0:
+        return [1.0, 0, 0, 0, 0, 0, 0]
+    if t % 2 == 1:
+        return [0.0, 0.5, 0.5, 0, 0, 0, 0]
+    return [1.0 / 3, 0, 0, 1.0 / 6, 1.0 / 6, 1.0 / 6, 1.0 / 6]
+
+
 def run() -> list[dict]:
     rows: list[dict] = []
 
@@ -278,6 +332,95 @@ def run() -> list[dict]:
     samples = [(1, 0), (1, 1), (2, 2), (3, 1), (4, 6), (5, 8), (7, 14)]
     norms_ok = all(abs(max_norm(a, b) - max_norm(*galois(a, b))) < 1e-12 for a, b in samples)
     check("Galois norm", norms_ok, str(len(samples)))
+
+    # Seams that the page computed and the archived 35 lines did not receipt.
+    # Names above this point are the bd3de429 archive and are not renamed.
+    plain_edges = True
+    plain_orbit_ok = True
+    for t in range(1, 13):
+        state = [1.0, 0, 0, 0, 0, 0, 0]
+        for _ in range(t):
+            state = step(state, False)
+        currents = edge_currents(state, False)
+        if any(abs(value - 1 / 6) > 1e-12 for value in currents):
+            plain_edges = False
+        if any(abs(state[i] - plain_orbit(t)[i]) > 1e-12 for i in range(7)):
+            plain_orbit_ok = False
+        later = state
+        later = step(step(later, False), False)
+        if any(abs(later[i] - state[i]) > 1e-12 for i in range(7)):
+            plain_orbit_ok = False
+    check("plain current 1/6", plain_edges, "each of 6 edges, t=1..12")
+    check("plain period-2", plain_orbit_ok, "t>=1: p(t+2)=p(t); odd 1/2+1/2; even 1/3+leaves 1/6")
+
+    lazy_state = [1.0, 0, 0, 0, 0, 0, 0]
+    lazy_current_err = 0.0
+    for t in range(0, 13):
+        pred = 0.25 if t == 0 else 2.0 ** (-(t - 1)) / 12.0
+        got = max(edge_currents(lazy_state, True))
+        base = max(edge_currents(lazy_state, False))
+        lazy_current_err = max(lazy_current_err, abs(got - pred), abs(base - 2 * got))
+        lazy_state = step(lazy_state, True)
+    check("lazy process current", lazy_current_err < 1e-12, "t=0 -> 1/4; later 2^(-(t-1))/12; base contrast is double")
+
+    w_good = build_w(INV_SQRT2)
+    descend = 0
+    criterion = True
+    leak_hi = 0.0
+    leak_lo_bad = False
+    for mask in range(64):
+        bits = [1.0 if (mask >> i) & 1 else -1.0 for i in range(6)]
+        leak = descent_leak(w_good, bits)
+        ok = leak < 1e-9
+        paired = all(bits[a] == bits[b] for a, b in W_PAIRS)
+        if ok != paired:
+            criterion = False
+        if ok:
+            descend += 1
+            if leak > 1e-9:
+                leak_lo_bad = True
+        else:
+            leak_hi = max(leak_hi, leak)
+    census_ok = (
+        descend == 8
+        and criterion
+        and not leak_lo_bad
+        and abs(leak_hi - INV_SQRT2) < 1e-9
+    )
+    check("sign census 8/64", census_ok, "s0=s3, s2=s4, s1=s5; leaks {0, 1/sqrt(2)}")
+
+    good_cols = column_gram(w_good)
+    bad_w = build_w(0.5)
+    bad_cols = column_gram(bad_w)
+    bad_rows = gram(bad_w)
+    exporter_nine = all(
+        abs(bad_rows[i][j] - (0.5 if i == j else 0.0)) < 1e-12 for i in range(3) for j in range(3)
+    )
+    check("exporter gram 9", exporter_nine, "W W† = 1/2 I3, all 9 entries")
+    check(
+        "column gram 1/2",
+        pair_block(good_cols, 0.5) and is_projector(good_cols) and abs(good_cols[0][3] - 0.5) < 1e-12,
+        "W†W projector, pair off-diagonal 1/2",
+    )
+    check(
+        "bad column gram 1/4",
+        pair_block(bad_cols, 0.25) and not is_projector(bad_cols) and abs(bad_cols[0][3] - 0.25) < 1e-12,
+        "not a projector; diagnostic 1/4, not a coisometry leak",
+    )
+
+    i2_geom = pair(True)[3]
+    check("P19 geometry formal", abs(1 / 64 + i2_geom) < 1e-15, "0; substitution, not a measured probability")
+    p19_field = 1 / 64 + field_i2(overlap(PREP_REAL, False), 0.0)
+    check("P19 field phi=0", abs(p19_field - 1 / 128) < 1e-12, f"{p19_field:.12g}")
+
+    slider_ok = True
+    for prime in (2, 3, 5):
+        for depth in range(0, 7):
+            ratio = prime ** (-(depth + 1)) / prime ** (-depth)
+            if abs(ratio - 1 / prime) > 1e-12:
+                slider_ok = False
+    check("cylinder slider 0..6", slider_ok, "21 ratios on the page slider; not a prism row and not n=15")
+
     return rows
 
 

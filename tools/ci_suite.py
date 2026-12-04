@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os,subprocess,sys,resource
+import os,subprocess,sys,resource,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def call(args,pythonpath=None):
@@ -57,5 +57,12 @@ def main(s):
     elif s=='now':call(['-m','unittest','discover','-s','experiments/now_integrated_v1/tests'],Path('experiments/now_integrated_v1'))
     elif s in {'x27_043','x27_051'}:
         p=Path('experiments/X27_PACKAGES_20261110')/('v'+s[-3:]);call(['-m','unittest','discover','-s',str(p/'tests')],p/'src')
+    elif s=='skvoznaya':
+        rel='analysis/SKVOZNAYA_LAB_20261203/verify.py'
+        raw=subprocess.check_output([sys.executable,rel,'--json'],cwd=ROOT,env={**os.environ,'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1'},text=True)
+        got=json.loads(raw)
+        disk=json.loads((ROOT/'analysis/SKVOZNAYA_LAB_20261203/CHECKS.json').read_text())
+        if got.get('status')!='PASS' or got.get('failed') or got!=disk:
+            raise SystemExit('skvoznaya verify.py did not match CHECKS.json')
     else:raise ValueError('Unknown active suite')
 if __name__=='__main__':main(sys.argv[1])

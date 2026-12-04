@@ -95,11 +95,11 @@
     <div class="scroll"><table id="matrix"></table></div>
     <p id="gramTag"></p>
     <div class="g2 grid" id="gramStats"></div>
-    <p class="muted">Ошибка экспортёра отбрасывала вес √2/2 и подставляла 1/2. Архив #223 от этого не становится неверным. Матрица 12×24 здесь не пересобирается.</p>
+    <p class="muted">Ошибка экспортёра отбрасывала вес √2/2 и подставляла 1/2. Архив #223 от этого не становится неверным. Матрица 12×24 здесь не пересобирается. Спуск d = q₁−q₂ живёт на той матрице, не на срезе 3×6.</p>
     <h3>Знаки диагонали</h3>
     <div id="signs"></div>
     <p id="leakTag"></p>
-    <p class="muted">На этом положительном срезе равные знаки пары спускаются, разность секторов нет. Архивный спуск d = q₁−q₂ живёт на W 12×24.</p>
+    <p class="muted" id="censusNote"></p>
   </div>
 </section>
 
@@ -119,6 +119,7 @@
     <div class="seg" id="prime"></div>
     <label>Глубина n <b id="depthLabel">2</b><input id="depth" type="range" min="0" max="6" value="2"></label>
     <div class="g2 grid" id="cylStats"></div>
+    <p class="muted">Слайдер повторяет страницу пакета: n от 0 до 6. На каждой глубине отношение равно 1/p. Строки n=15 и таблицы призм в этом файле нет; та же степень на глубине 15 была бы экстраполяцией, не прочитанной строкой.</p>
   </div>
 </section>
 
@@ -135,7 +136,8 @@
     </p>
     <svg id="treeFig" viewBox="0 0 360 240" width="100%" height="220" role="img" aria-label="Семь вершин"></svg>
     <div class="g4 grid" id="walkStats"></div>
-    <p class="note">Нулевой ток здесь — детальный баланс. Отсутствие циклов запрещает стационарную циркуляцию этого класса, но не задаёт квантовое I₂. ln 15 и ln 30 в этот расчёт не входят.</p>
+    <p class="muted" id="edgeCurrents"></p>
+    <p class="note" id="walkNote">Поток на шаге и стационарный ток — разные величины. Ноль Jπ — детальный баланс π, не max|J|(t). С t ≥ 1 обычный шаг держит 1/6 на каждом из шести рёбер и не сходит с период-2 орбиты. Ленивый поток процесса вдвое меньше контраста pᵢ/dᵢ − pⱼ/dⱼ. ln 15 и ln 30 в этот расчёт не входят.</p>
   </div>
 </section>
 
@@ -173,18 +175,19 @@ const A = {re:-1/16, im:1/16}, B = {re:1/16, im:-1/16};
 const abs2 = z => z.re*z.re + z.im*z.im;
 const fmt = x => {
   if (Math.abs(x) < 1e-12) return "0";
-  for (const d of [128,64,32,16,8,4,2,1]) {
-    const k = Math.round(x*d);
-    if (Math.abs(x*d - k) < 1e-8) {
-      const g = (a,b) => b ? g(b, a%b) : a;
-      let n = Math.abs(k), den = d, q = g(n, den);
-      n /= q; den /= q;
-      const sign = k < 0 ? "−" : "";
-      return den === 1 ? sign+n : sign+n+"/"+den;
+  const sign = x < 0 ? "−" : "";
+  const ax = Math.abs(x);
+  const g = (a,b) => b ? g(b, a%b) : a;
+  for (let den = 1; den <= 4096; den++) {
+    const n = Math.round(ax * den);
+    if (Math.abs(ax * den - n) < 1e-8) {
+      const q = g(n, den);
+      const nn = n / q, dd = den / q;
+      return dd === 1 ? sign+nn : sign+nn+"/"+dd;
     }
   }
-  const body = Math.abs(x).toFixed(6).replace(/\.?0+$/, "");
-  return x < 0 ? "−"+body : body;
+  const body = ax.toFixed(6).replace(/\.?0+$/, "");
+  return sign+body;
 };
 const stat = (label, value) => `<div class="stat"><span>${label}</span><b>${value}</b></div>`;
 function beads(id, word) {
@@ -267,18 +270,53 @@ function leakOf(m, diag){
   for (let i=0;i<r;i++) for (let b=0;b<n;b++){ let s=0; for (let a=0;a<n;a++) s+=m[i][a]*diag[a]*((a===b?1:0)-P[a][b]); leak=Math.max(leak, Math.abs(s)); }
   return leak;
 }
+function columnGram(m){
+  const n=6, P=Array.from({length:n},()=>Array(n).fill(0));
+  for (let a=0;a<n;a++) for (let b=0;b<n;b++) for (let i=0;i<3;i++) P[a][b]+=m[i][a]*m[i][b];
+  return P;
+}
+function gramMatches(g, diag){
+  for (let i=0;i<3;i++) for (let j=0;j<3;j++){
+    if (Math.abs(g[i][j] - (i===j?diag:0)) > 1e-9) return false;
+  }
+  return true;
+}
+function census64(){
+  const m = PATTERN.map(row => row.map(v => v*Math.SQRT1_2));
+  const pairs = [[0,3],[2,4],[1,5]];
+  let descend = 0, exact = true;
+  for (let mask=0; mask<64; mask++){
+    const bits = [0,1,2,3,4,5].map(i => (mask>>i)&1 ? 1 : -1);
+    const leak = leakOf(m, bits);
+    const ok = leak < 1e-9;
+    const pred = pairs.every(([a,b]) => bits[a]===bits[b]);
+    if (ok !== pred) exact = false;
+    if (ok) descend++;
+  }
+  return {descend, exact};
+}
 function renderW(){
   seg("scale", [["arch","1/√2, архив"],["bug","1/2, ошибка экспортёра"]], scale===0.5?"bug":"arch", v => { scale = v==="bug"?0.5:Math.SQRT1_2; renderW(); });
   const m = PATTERN.map(row => row.map(v => v*scale));
   document.getElementById("matrix").innerHTML = "<tbody>"+m.map(row => "<tr>"+row.map(v => `<td>${v===0?"0":fmt(v)}</td>`).join("")+"</tr>").join("")+"</tbody>";
   const g = gramOf(m);
-  const ok = Math.abs(g[0][0]-1)<1e-9 && Math.abs(g[0][1])<1e-9;
-  document.getElementById("gramTag").innerHTML = `<span class="tag ${ok?"pass":"fail"}">${ok?"W W† = I₃":"W W† ≠ I₃"}</span> диагональ ${fmt(g[0][0])}`;
-  document.getElementById("gramStats").innerHTML = stat("‖W eⱼ‖²", fmt(scale*scale))+stat("ранг / ядро среза", "3 / 3");
+  const target = scale===0.5 ? 0.5 : 1;
+  const nine = gramMatches(g, target);
+  document.getElementById("gramTag").innerHTML = `<span class="tag ${nine?"pass":"fail"}">${nine ? (scale===0.5 ? "W W† = ½I₃, 9/9" : "W W† = I₃, 9/9") : "грамм не сошёлся"}</span>`;
+  const cols = columnGram(m);
+  document.getElementById("gramStats").innerHTML = stat("W†W[0,3]", fmt(cols[0][3]))+stat("ранг среза", "3");
   document.getElementById("signs").innerHTML = signs.map((v,i)=>`<button type="button" class="${v>0?"on":"primary"}" data-i="${i}">${v>0?"+":"−"} ${i}</button>`).join(" ");
   document.getElementById("signs").onclick = e => { const b=e.target.closest("button"); if(!b) return; signs[b.dataset.i]*=-1; renderW(); };
   const leak = leakOf(m, signs);
-  document.getElementById("leakTag").innerHTML = `<span class="tag ${leak<1e-8?"pass":"fail"}">${leak<1e-8?"спуск есть":"спуска нет"}</span> утечка ${fmt(leak)}`;
+  if (scale===0.5){
+    document.getElementById("leakTag").innerHTML = `<span class="tag open">диагностика, не проектор</span> остаток ${fmt(leak)}; W†W имеет 1/4, это не утечка коизометрии`;
+  } else {
+    document.getElementById("leakTag").innerHTML = `<span class="tag ${leak<1e-8?"pass":"fail"}">${leak<1e-8?"спуск есть":"спуска нет"}</span> утечка ${leak<1e-8?"0":"1/√2"} · пары s0=s3, s2=s4, s1=s5`;
+  }
+  const census = census64();
+  document.getElementById("censusNote").textContent = census.exact && census.descend===8
+    ? "Полный перебор 64 знаков правильного веса: спускаются 8. Критерий точен на всех 64. Утечки ровно {0, 1/√2}. Тумблеры показывают один набор, не заменяя перебор."
+    : "Перебор 64 разошёлся с критерием.";
 }
 renderW();
 
@@ -317,22 +355,33 @@ function stepOf(p){
   return n;
 }
 function stateAt(t){ let p=[1,0,0,0,0,0,0]; for(let i=0;i<t;i++) p=stepOf(p); return p; }
+function edgeCurrents(p){
+  const scale = lazy ? 0.5 : 1;
+  return EDGES.map(([i,j]) => Math.abs(scale * (p[i]/NB[i].length - p[j]/NB[j].length)));
+}
 function renderTree(){
   seg("walk", [["plain","обычное"],["lazy","ленивое"]], lazy?"lazy":"plain", v => { lazy=v==="lazy"; steps=0; renderTree(); });
   const p = stateAt(steps);
   document.getElementById("tLabel").textContent = "t = "+steps;
+  const js = edgeCurrents(p);
   const circles = p.map((m,i) => {
     const r = 10+16*Math.sqrt(m);
     const fill = m>0.02 ? "#9a3412" : "#fffdf8";
     const ink = m>0.02 ? "#fffdf8" : "#1c1612";
     return `<circle cx="${POS[i][0]}" cy="${POS[i][1]}" r="${r.toFixed(1)}" fill="${fill}" stroke="#1c1612"/><text x="${POS[i][0]}" y="${POS[i][1]+4}" text-anchor="middle" fill="${ink}">${i}</text>`;
   }).join("");
-  const lines = EDGES.map(([a,b]) => `<line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[b][0]}" y2="${POS[b][1]}" stroke="#1c1612" opacity=".3"/>`).join("");
+  const lines = EDGES.map(([a,b],k) => {
+    const width = (1+14*js[k]).toFixed(2);
+    return `<line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[b][0]}" y2="${POS[b][1]}" stroke="#1c1612" stroke-width="${width}" opacity=".45"/>`;
+  }).join("");
   document.getElementById("treeFig").innerHTML = lines+circles;
   const kld = p.reduce((s,v,i)=> v>1e-15 ? s+v*Math.log(v/PI[i]) : s, 0);
   const l1 = p.reduce((s,v,i)=>s+Math.abs(v-PI[i]),0);
   const even = p[0]+p[3]+p[4]+p[5]+p[6];
-  document.getElementById("walkStats").innerHTML = stat("KL", fmt(kld))+stat("‖p−π‖₁", fmt(l1))+stat("чётные", fmt(even))+stat("max |J|", "0");
+  const klText = Math.abs(kld-Math.log(2))<1e-8 ? "ln 2" : (Math.abs(kld-Math.log(6))<1e-8 ? "ln 6" : fmt(kld));
+  const flow = Math.max(...js, 0);
+  document.getElementById("walkStats").innerHTML = stat("KL", klText)+stat("‖p−π‖₁", fmt(l1))+stat("чётные", fmt(even))+stat(lazy?"поток процесса":"поток", fmt(flow))+stat("Jπ", "0");
+  document.getElementById("edgeCurrents").textContent = "Рёбра "+EDGES.map(([a,b],k)=>a+"–"+b+" "+fmt(js[k])).join(" · ")+(lazy?" · контраст без 1/2 вдвое больше потока":"");
 }
 document.getElementById("stepBtn").onclick = () => { steps=Math.min(48, steps+1); renderTree(); };
 document.getElementById("resetBtn").onclick = () => { steps=0; if(timer){clearInterval(timer); timer=null; document.getElementById("playBtn").textContent="Пуск";} renderTree(); };
