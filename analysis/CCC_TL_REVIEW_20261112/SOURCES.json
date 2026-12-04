@@ -48,7 +48,7 @@
       "id": "S7",
       "url": "https://github.com/rgupta-uottawa/CCC_SPARC/tree/0a1b208227def246b43c691569adb2ae88b44231",
       "scope": "README.md, ccc_core.py, sparc_io.py, regen_all.py",
-      "verification": "CODE_READ_NOT_FULL_DATA_REPRODUCTION"
+      "verification": "PINNED_AND_FULLY_EXECUTED; 48-file source snapshot SHA-manifested; complete 165-galaxy author pipeline reproduced in runs 47441394113 and 47441573124"
     },
     {
       "id": "S8",
@@ -60,7 +60,13 @@
       "id": "S9",
       "url": "https://github.com/IgorSabirov/vm-lab/tree/research/ccc-tl-extension-20261205/analysis/CCC_TL_EXTENSION_20261205",
       "scope": "Execution extension for S7: full pinned CCC_SPARC author source, official SPARC input checksums, calibrated Actions run and coverage audit",
-      "verification": "RUN_PENDING; inspect run receipt and source manifest before changing to reproduced"
+      "verification": "COMPLETED; run 47441573124 SUCCESS; 165/165 FULL coverage; all three CSVs match run 47441394113 byte-for-byte; rho_t scatter discrepancy 0.761 vs published 0.82 dex remains open"
+    },
+    {
+      "id": "S10",
+      "url": "https://doi.org/10.1093/mnras/stag1777",
+      "scope": "Published MNRAS 552, stag1777 full-SPARC comparison, Table 3 and full-sample rho_t scatter",
+      "verification": "TABLE_3_MATCHED_AFTER_ROUNDING; paired tests reproduce non-significant CCC-MOND difference; 0.82 dex paper scatter differs from 0.761 dex in pinned code output"
     }
   ],
   "nonclaims": [
@@ -74,7 +80,19 @@
     "report": "analysis/CCC_TL_EXTENSION_20261205/REPORT.md",
     "donor_commit": "0a1b208227def246b43c691569adb2ae88b44231",
     "workflow": ".github/workflows/ccc-sparc-reproduction.yml",
-    "status": "RUN_PENDING",
-    "scientific_status_promoted": false
+    "status": "AUTHOR_PIPELINE_REPRODUCED_FULL_COVERAGE",
+    "scientific_status_promoted": false,
+    "execution": {
+      "run_id": "47441573124",
+      "url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47441573124",
+      "main_seconds": 136.43730651799999,
+      "expected_seconds": 224.88344158500084,
+      "fitted_galaxies": 165,
+      "expected_eligible_galaxies": 165,
+      "coverage": "FULL",
+      "output_hash_match_run_id": "47441394113",
+      "scientific_status_promoted": false,
+      "owner_acceptance_required": true
+    }
   }
 }
