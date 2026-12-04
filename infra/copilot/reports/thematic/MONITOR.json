@@ -85,7 +85,7 @@
     "infra/research-operations-integration-20261111": "2e8b046a4e2f445771d07648a879e8b672103eb2",
     "infra/research-workflow-v1": "430b1bc7bfd07a68b48c4fc240ec438a90b457ee",
     "infra/six-model-review-20261112": "0121e84613da0ee51797287546cc9bcd28bc6b7d",
-    "instrument/skvoznaya-lab-20261203": "9c2e640b00a6e85167ef9d7f58200a676f9980e5",
+    "instrument/skvoznaya-lab-20261203": "47214e2db4a510758e3521de60235b4ea1be171a",
     "intake/BT-SYNTH-source": "028f6018a2f8dab0518fad3e54133fc14aebc16d",
     "intake/PADIC-STRINGS-source": "d0468ea3b7e73043cf11529769ff60329e2910b3",
     "intake/r132-registration": "600c922e1b09d0ba7aa57695149535c7a67ca441",
@@ -205,7 +205,7 @@
     "x27/u010-v03-v051-reference-implementation": "f30310e424adec7f48f7611d2167dc1f9d99e4e5",
     "x27/u010-v03-v051-reference-release": "328cd9ba4c97a537fe574d957284580a06f7e5ba"
   },
-  "observed_at": "2026-12-04T01:31:33Z",
+  "observed_at": "2026-12-04T01:37:17Z",
   "repository": "IgorSabirov/vm-lab",
   "schema": "vm-lab-thematic-monitor-v1",
   "source_current": {
@@ -842,8 +842,8 @@
       "revision": "2026-12-03T11:17:34Z"
     },
     "pr:240": {
-      "content_sha256": "996e67fdf67bc53d413b038cff046e54d33c3bdc83acb7b169dec99b06614552",
-      "revision": "2026-12-04T01:31:15Z"
+      "content_sha256": "109673a664c660b913a21a5f4609e458e622ac1283e5ad4b8680067559eef64e",
+      "revision": "2026-12-04T01:37:21Z"
     },
     "pr:9": {
       "content_sha256": "0e92cd0db28d68a5749929624abf374278bd4b3931a8e0ec543bc437d2661054",
@@ -862,6 +862,9 @@
     ],
     "file:.github/workflows/dependency-review.yml": [
       "0aa7ef285673320eae238876fff9ef1fcfbed35282b1a86697dc933deebb8c88"
+    ],
+    "file:.github/workflows/development.yml": [
+      "6cd46b4fcff1db975c62147d35fcab8b742bd44711d3a95880d7002a7557be3e"
     ],
     "file:.github/workflows/galois-h6-bridge.yml": [
       "a340afec3f670af0617b3bf6daf31e1d4dab8037195d47040c2c3de2fe37d7eb",
@@ -6339,19 +6342,23 @@
     ],
     "file:analysis/SKVOZNAYA_LAB_20261203/CHECKS.json": [
       "34b6b804a2fc474ef1b807f15bed9ca7532e22228d25aac5634cf7c8cdabfa2f",
-      "670be974aa5a34a6daf8054061a04099080868cd540f94b5fb74fedf7807b664"
+      "670be974aa5a34a6daf8054061a04099080868cd540f94b5fb74fedf7807b664",
+      "98ba88364806ab905ecfa634cdd3cd2eac5619358496524463081087f9bda954"
     ],
     "file:analysis/SKVOZNAYA_LAB_20261203/REPORT.md": [
       "5e6433244b0af962bb489e17a507ebe8bb861221ee61fad6371dc7151d753ed6",
-      "2e7eac986e9a9391efcf70821ebf8ec7651ce07ad0c2a4bd60766ab53219d154"
+      "2e7eac986e9a9391efcf70821ebf8ec7651ce07ad0c2a4bd60766ab53219d154",
+      "4e4477ad48fcc942d30d79a71fb222163ef853eb910ee3ec91b1de07fa43f085"
     ],
     "file:analysis/SKVOZNAYA_LAB_20261203/index.html": [
       "174ed481c067f15f0232dd5adefb26a00eeb635f0eddf88afbdc230960aee8a4",
-      "9951606040b4a5981ddc2bfd7db2bb01772bff5cc25dafb0365badab63c49211"
+      "9951606040b4a5981ddc2bfd7db2bb01772bff5cc25dafb0365badab63c49211",
+      "29adc4d576587d807c15dd0354491ac0b5a8a0ac5c708884db3691bbe62d2c1e"
     ],
     "file:analysis/SKVOZNAYA_LAB_20261203/verify.py": [
       "84214eba2bafcb305d57437e9646df69de27897ce97c147fe2741dc630f1e10a",
-      "c46d66912fb14c86cddfe2aba130ca467c83a18fe8276a40217705d0d0727a36"
+      "c46d66912fb14c86cddfe2aba130ca467c83a18fe8276a40217705d0d0727a36",
+      "dd67ff9711c90578eb2c8fb7b7051ca6a603ff677ad86482e6769ed67c2f07de"
     ],
     "file:analysis/SOL_PORTS_CYCLES_20261130/CHECKS.json": [
       "70174c887784b1106cb747dc538247b317968076fd4c77a4001d6a2d672fc14e"
@@ -6667,7 +6674,8 @@
       "4144407d96ddf3dfcc2db251ca77ff58b133e262bf2804c8defbdb35c5422548",
       "39ba093e01b91517567106be1a909e8a72e22cdefafcf20097ffa8aa7536b4f1",
       "98508f94d38f098c4782cf1bc3094f0f57da504944d1d6ee6a084633cbc0f275",
-      "a16285f3b9623ee5b558ed33115ecc3e13d168c71d7611fb2c93661dfe1ea64c"
+      "a16285f3b9623ee5b558ed33115ecc3e13d168c71d7611fb2c93661dfe1ea64c",
+      "fbc87f39b6d7901fac62d14beef6d9404de43d1799f8cd97590478b1c57c6106"
     ],
     "file:tools/ci_suite.py": [
       "32953218aeff1d3e77e809c39d6dc5fee32ef93b97fe2d7736f1e8b515c59bbd",
@@ -7158,7 +7166,8 @@
     ],
     "pr:240": [
       "10f3c3e03343fb2018c784313b093555024d89a83413bda3c7331654e18443d0",
-      "d5030344632c4134d7cbe98a8f3b34c60f96cebacdb3e9355e6856fc370eca61"
+      "d5030344632c4134d7cbe98a8f3b34c60f96cebacdb3e9355e6856fc370eca61",
+      "b8d55de5b712c94c1702efbf60241f1385a59f0315561721a176401c66512dda"
     ],
     "pr:9": [
       "fab8f3c540685fdbe36b216f6a7dbe7dedbf6489de056ecf15c2e959b282ef59"
@@ -7174,6 +7183,9 @@
     ],
     "file:.github/workflows/dependency-review.yml": [
       "d0fe8c736b243cf8341864602a521ab5b0e1cfa06d6dc05fb925ed4fa0613c85"
+    ],
+    "file:.github/workflows/development.yml": [
+      "015a7215996632420bd7d96bc516838653ff6b8409d2c1d14fe1f038683f07dc"
     ],
     "file:.github/workflows/galois-h6-bridge.yml": [
       "0169a3632dfd021f48470a012f0325fdfbad311ba8dda564b3e8557fc106596c",
@@ -12436,19 +12448,23 @@
     ],
     "file:analysis/SKVOZNAYA_LAB_20261203/CHECKS.json": [
       "f7cb8186271236977c66158ee3d79ec7de8a872724ef02c91a0824f6239817ba",
-      "c0736046d4f3e83dbeee4c5f05b0c3e0fcd6b861ea8a30adbb3e6bead31c9902"
+      "c0736046d4f3e83dbeee4c5f05b0c3e0fcd6b861ea8a30adbb3e6bead31c9902",
+      "244a430785ef6d755d4a8f641c9b3cc7d4fdaf32384c2db80451672428914300"
     ],
     "file:analysis/SKVOZNAYA_LAB_20261203/REPORT.md": [
       "5be22aa89aa247c7cb17ea9f51e20a0b904e104a20f1fcca698cb9142b437cf3",
-      "17ba3c9efc68d509aa7793270cb20b537ed4c682a2153f48771f29e0c937f6ba"
+      "17ba3c9efc68d509aa7793270cb20b537ed4c682a2153f48771f29e0c937f6ba",
+      "f21e95c149aec60630ef03e9b0d0b2eaef0a66702e8cdfc7f35034d4a38b028a"
     ],
     "file:analysis/SKVOZNAYA_LAB_20261203/index.html": [
       "3e3e1fdaf2dafbadb546a2fd3cce83fd11a9bf14ed40c64d52d00dc707e2cb2e",
-      "1ded7841fac7cd5087d9edd0f0d1ba9da82252a15e0e7d6f46ee4f6e895aa190"
+      "1ded7841fac7cd5087d9edd0f0d1ba9da82252a15e0e7d6f46ee4f6e895aa190",
+      "8fc813bd7287f95d6a49ecf7943870ef79d522372f109036e82e02783df079f7"
     ],
     "file:analysis/SKVOZNAYA_LAB_20261203/verify.py": [
       "a9a632af915e2cbb49dc02de86ad8fd452f262566ca666a73a83ef7d432980c1",
-      "575e2f741201c93ac0b3e8cf3dee7b07e79e5fb2585d4f829307a3162e2bde78"
+      "575e2f741201c93ac0b3e8cf3dee7b07e79e5fb2585d4f829307a3162e2bde78",
+      "d4002af71e0059c3fc92926e9badd7f954df85472fbee7eeb6c4963f750e8a47"
     ],
     "file:analysis/SOL_PORTS_CYCLES_20261130/CHECKS.json": [
       "e9f23aa6f119df27310a0b4b1d71c5180792e1d6a7ee11214f15e15d5070fb17"
@@ -12755,7 +12771,8 @@
     ],
     "file:tools/ci_plan.py": [
       "9152e6b480ed2a6ac9f6f991c59e2e1af833261639e2d8401f0fa6faaedcfc18",
-      "b1f248bea5676bff999dba9f9e57863ea7cd8a680184b710bcd09606cb9ba9ba"
+      "b1f248bea5676bff999dba9f9e57863ea7cd8a680184b710bcd09606cb9ba9ba",
+      "87aa1fdd77a3bb600cb1cae6c5cfafcf999e485c0ce36b204efdd3ff8afd2ecc"
     ],
     "file:tools/ci_suite.py": [
       "d6c0802511fd2b61ef46fab0f54776015e81c18212e184c86a28d56dc584345d",
@@ -13244,7 +13261,8 @@
     ],
     "pr:240": [
       "8a9e22c36f7d09ed25c7fe8bdf0ea7f844f3267e1ea28405d5fbde263c6df372",
-      "996e67fdf67bc53d413b038cff046e54d33c3bdc83acb7b169dec99b06614552"
+      "996e67fdf67bc53d413b038cff046e54d33c3bdc83acb7b169dec99b06614552",
+      "109673a664c660b913a21a5f4609e458e622ac1283e5ad4b8680067559eef64e"
     ],
     "pr:9": [
       "0e92cd0db28d68a5749929624abf374278bd4b3931a8e0ec543bc437d2661054"
