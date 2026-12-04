@@ -52,7 +52,7 @@ SHA — Git object SHA-1, а не SHA-256 содержимого. Для дир�
 
 - [REGISTRY_LINKS/INDEX.json](../REGISTRY_LINKS/INDEX.json) — 505 узлов, 1 335 направленных связей; 9 отклонённых/исключённых review-связей хранятся отдельно.
 - [REGISTRY_LINKS/INDEX.md](../REGISTRY_LINKS/INDEX.md) — человекочитаемая двусторонняя навигация.
-- [REGISTRY_MAP.md](REGISTRY_MAP.md) и [REGISTRY_MAP.json](REGISTRY_MAP.json) — перечень источников истины, счётчиков и границ интерпретации.
+- [REGISTRY_MAP.md](REGISTRY_MAP.md) и [REGISTRY_MAP.json](REGISTRY_MAP.json) — перечень источников истины, счётчиков и границ интерпретации.\n- [SPECIALIZED_INDEX_CANDIDATES.json](SPECIALIZED_INDEX_CANDIDATES.json) — все 266 файлов, найденных по именам registry/register/manifest/index/inventory/coverage/catalog/crosswalk.
 
 Подробные типы узлов: 135 результатов, 42 конструкции, 10 открытых связей, 12 вопросов, 66 предпосылок, 9 дополнительных обязательств, 16 внешних разборов, 45 архитектурных компонентов, 18 внешних объектов, 3 решения и 149 source-узлов.
 

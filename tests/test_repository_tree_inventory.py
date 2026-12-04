@@ -71,6 +71,32 @@ class RepositoryTreeInventory(unittest.TestCase):
                 path = json.loads(line)[0]
                 self.assertEqual(fnv1a_utf16(path) % 32, number, path)
 
+    def test_specialized_index_candidates_are_exhaustive_for_name_rule(self):
+        tokens = ["registry", "register", "manifest", "index",
+                  "inventory", "coverage", "catalog", "crosswalk"]
+        tree_rows = []
+        for shard in self.index["shards"]:
+            data = (BASE / "tree" / shard["file"]).read_text(encoding="utf-8")
+            tree_rows.extend(json.loads(line) for line in data.splitlines())
+        expected = {}
+        by_path = {}
+        for row in tree_rows:
+            path, kind, mode, sha, size = row
+            if kind != "blob":
+                continue
+            matches = [token for token in tokens if token in path.lower()]
+            if matches:
+                expected[path] = matches
+                by_path[path] = (sha, size)
+        candidate_file = BASE / "SPECIALIZED_INDEX_CANDIDATES.json"
+        candidates = json.loads(candidate_file.read_text(encoding="utf-8"))
+        observed = {x["path"]: x["matched_tokens"] for x in candidates["entries"]}
+        self.assertEqual(candidates["candidate_count"], 266)
+        self.assertEqual(observed, expected)
+        for item in candidates["entries"]:
+            self.assertEqual((item["git_blob_sha1"], item["size_bytes"]),
+                             by_path[item["path"]])
+
     def test_root_counts_cover_all_blobs(self):
         self.assertEqual(sum(self.index["blob_counts_by_root"].values()),
                          self.index["counts"]["blobs"])
