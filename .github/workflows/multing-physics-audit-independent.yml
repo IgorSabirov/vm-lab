@@ -1,0 +1,62 @@
+name: MULTING v25 independent physics, covariance and Result 11 audit
+
+on:
+  push:
+    paths:
+      - '.github/workflows/multing-physics-audit-independent.yml'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/vendor/archive/code/multing_core.py'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/source_archive/zenodo_archive_v25.zip'
+  pull_request:
+    paths:
+      - '.github/workflows/multing-physics-audit-independent.yml'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+          cache: pip
+      - name: Extract immutable audit package
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/multing-physics-audit"
+          tar -xJf "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz" -C "$RUNNER_TEMP/multing-physics-audit"
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+        working-directory: \${{ runner.temp }}/multing-physics-audit
+      - name: Run independent force, kinematic, accretion and covariance fits
+        shell: bash
+        env:
+          MULTING_ARCHIVE: \${{ github.workspace }}/analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/vendor/archive
+          MULTING_SOURCE_ZIP: \${{ github.workspace }}/analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/source_archive/zenodo_archive_v25.zip
+        run: python audit.py 2>&1 | tee reproduction_run.log
+        working-directory: \${{ runner.temp }}/multing-physics-audit
+      - name: Verify provenance, matrices and fit targets
+        run: python verify_results.py
+        working-directory: \${{ runner.temp }}/multing-physics-audit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: multing-v25-physics-audit-\${{ github.run_id }}
+          path: |
+            \${{ runner.temp }}/multing-physics-audit/results.json
+            \${{ runner.temp }}/multing-physics-audit/reproduction_run.log
+            \${{ runner.temp }}/multing-physics-audit/data/*.csv
+          if-no-files-found: error
+          retention-days: 90
