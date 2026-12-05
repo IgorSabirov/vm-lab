@@ -116,6 +116,7 @@
     "research/j-majority-delay-20261129": "48c9fddb6f3acad5b238e68c8e17ba8be0bc4922",
     "research/loop-gravity-donors-20261120": "00fc312825c484556d4ce6e5c8ac9286d6c1dced",
     "research/mirror-partners-review-20261128": "df881f4888b65af16cabaf2f85db6e4809d6062b",
+    "research/multing-physics-audit-20261205": "c32333286c13d00ecb816d72a04aad80a8f22a6c",
     "research/neutrino-gw-genealogy-20261118": "153c869aea9f9a2b0cb562e7b0fa6b38751e9342",
     "research/pablo-c1-reproduction-20261116": "b7bd81f7255098f4f08c69b9394acb2d5d5e574f",
     "research/padic-c1-c2-bridge-20261205": "7fe5c3f7ab6625369e23e1d50b768a25ff3d2511",
@@ -208,7 +209,7 @@
     "x27/u010-v03-v051-reference-implementation": "f30310e424adec7f48f7611d2167dc1f9d99e4e5",
     "x27/u010-v03-v051-reference-release": "328cd9ba4c97a537fe574d957284580a06f7e5ba"
   },
-  "observed_at": "2026-12-04T23:50:01Z",
+  "observed_at": "2026-12-05T00:21:42Z",
   "repository": "IgorSabirov/vm-lab",
   "schema": "vm-lab-thematic-monitor-v1",
   "source_current": {
@@ -880,6 +881,10 @@
       "content_sha256": "0150ccd080fdbd73a748d765bd7b7a566e2351e237e4d94dd9897081e414b488",
       "revision": "2026-12-04T23:33:49Z"
     },
+    "pr:244": {
+      "content_sha256": "1c1d07a98c50c5d1dbb860019b292c6f810c5265cd3cb83a3925a0c388f6e7d9",
+      "revision": "2026-12-05T00:21:28Z"
+    },
     "pr:9": {
       "content_sha256": "0e92cd0db28d68a5749929624abf374278bd4b3931a8e0ec543bc437d2661054",
       "revision": "2026-11-23T05:50:49Z"
@@ -915,6 +920,10 @@
     ],
     "file:.github/workflows/mirror-r140-bridge.yml": [
       "178e5aed5f1ef752c5123dd7a5a9a887795c46bc7b6ef60ee7e2517258a64e59"
+    ],
+    "file:.github/workflows/multing-physics-audit-independent.yml": [
+      "914b2f0ddc017071bdf85890c994f47b5cda6fd6c940e175c9adba6f45b637d4",
+      "a29b4d2245b93e91aecfe9254068bee5702f8722ef340ce33cdba4995cfac0d5"
     ],
     "file:.github/workflows/multing-v25-reproduction.yml": [
       "ba428a8b4654fc577cebba8bce79b88f0f39533d814d7a4dd31edee336352063"
@@ -1416,6 +1425,15 @@
     "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/SOURCES.json": [
       "30f679d7f40cc85e1bbe4531bfa9343adf2e78e5bbad2b5454eff265a76795aa",
       "04097e209e0924826b95b49aec184f6da49fd7a460da32920e7fd9212df0fa6d"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit/README_GITHUB.md": [
+      "f94cbbaa1a1f8f7daa135bf6275d9190662723e3314aaaaa43d476f25b85b2d0"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit/RESULTS_SUMMARY.md": [
+      "977e5c82fd2e57efa268f0f8a7807796136b0fea6cea2c8fff39822c37d007eb"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz": [
+      "f6c4a11816ba043dfdfb5452a8b555d433f8d21f7a65d9992b6f2a9147041688"
     ],
     "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/publish_results.py": [
       "37e1fa8b73755f1aeb536077883a0160e34dc983502b95d358974586377d85f4"
@@ -7819,6 +7837,9 @@
       "e0ae749b65a3a47ac9da86ae0037fd963545a7d4883f3ad90728c8ffdc1d6135",
       "a7de9fcaa13014aaa0fab972dbbd278d1238a8215db0fa65056f8ecaa5975fe0"
     ],
+    "pr:244": [
+      "4bd1ead0832eddf05b2afe85bbe964d60a0d2e92765230203b6732bb58ac4efd"
+    ],
     "pr:9": [
       "fab8f3c540685fdbe36b216f6a7dbe7dedbf6489de056ecf15c2e959b282ef59"
     ]
@@ -7851,6 +7872,10 @@
     ],
     "file:.github/workflows/mirror-r140-bridge.yml": [
       "f1382a4dd0c65fc12e56f6d7574467c1eda0f80a3808d174005210e76e114b86"
+    ],
+    "file:.github/workflows/multing-physics-audit-independent.yml": [
+      "54aeb2687ee0879f439e97e0ccddf7d554f5ec69a5b431ec45d02a983a6227f9",
+      "687253c7bc7622108163d72ea34a4324e16d9766aa831d6a9f3b64c9c8bfdc07"
     ],
     "file:.github/workflows/multing-v25-reproduction.yml": [
       "0f415fb2ff782e4c947decf57eab7dc8505d7262fe2af0b3723b0056ba0897a9"
@@ -8343,6 +8368,15 @@
     "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/SOURCES.json": [
       "dcce8dea1f627760db6277679b2fdf70fb6c68060e69729e15dd56a94a0b9577",
       "2597e46650c272641c15b4dbec9692b480abc649338621d5f8f7c92b25c0de77"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit/README_GITHUB.md": [
+      "1e45a3d945325865ef8a9a0327919e23fdd8eb6f5ebcd66f7c2cba38cda60af4"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit/RESULTS_SUMMARY.md": [
+      "4df271291b809a00ecb4890390513cd917c337f98df2af196c9f4b3c7fa757e5"
+    ],
+    "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz": [
+      "e9b499c126b566db0878f4e766ed1d6e283f166d93f323e9f1182131f0868613"
     ],
     "file:analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/publish_results.py": [
       "d08b682e716e7fea7c2c96da74ce83c9d4b06ef890a7e28361b65af6378ba7f3"
@@ -14528,6 +14562,9 @@
     "pr:243": [
       "4d22808c618350bd117f70ff54106cf5bec0be151f7dce1529a04d885f5450b7",
       "0150ccd080fdbd73a748d765bd7b7a566e2351e237e4d94dd9897081e414b488"
+    ],
+    "pr:244": [
+      "1c1d07a98c50c5d1dbb860019b292c6f810c5265cd3cb83a3925a0c388f6e7d9"
     ],
     "pr:9": [
       "0e92cd0db28d68a5749929624abf374278bd4b3931a8e0ec543bc437d2661054"
