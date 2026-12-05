@@ -1,7 +1,7 @@
 {
   "schema": "vm-lab-external-data-ingest-v1",
   "dataset_id": "SPARC_Lelli2016c",
-  "status": "PENDING_INGEST",
+  "status": "VERIFIED_IN_GITHUB_ACTIONS",
   "upstream_page": "https://astroweb.case.edu/SPARC/",
   "citation": {
     "authors": "Lelli, F.; McGaugh, S. S.; Schombert, J. M.",
@@ -15,8 +15,9 @@
   "retrieval": {
     "method": "GitHub Actions curl download from the SPARC website; no transformation of file content",
     "workflow": ".github/workflows/ccc-sparc-data-ingest.yml",
-    "timestamp_utc": "written by workflow at retrieval",
-    "verification": "SHA-256, byte count, line count, record count, unique galaxy count, and parseability checks"
+    "timestamp_utc": "2026-12-05T01:59:14.626962+00:00",
+    "verification": "SHA-256, byte count, line count, record count, unique galaxy count, and parseability checks",
+    "workflow_run_id": "47464711560"
   },
   "files": [
     {
@@ -27,9 +28,9 @@
       "expected_records": 175,
       "expected_unique_galaxies": 175,
       "parser": "ASCII whitespace-delimited fixed metadata rows; 18 or 19 fields after the 98-line MRT preamble",
-      "sha256": null,
-      "bytes": null,
-      "total_lines": null
+      "sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+      "bytes": 28259,
+      "total_lines": 273
     },
     {
       "path": "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_MassModels_Lelli2016c_mrt.txt",
@@ -39,9 +40,9 @@
       "expected_records": 3391,
       "expected_unique_galaxies": 175,
       "parser": "ASCII fixed-width, ten columns, 25-line MRT preamble",
-      "sha256": null,
-      "bytes": null,
-      "total_lines": null
+      "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+      "bytes": 269518,
+      "total_lines": 3416
     }
   ],
   "notes": [
