@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Numerical dependencies
-        if: matrix.numerical
+        if: matrix.numerical || matrix.suite == 'integrity'
         run: python -m pip install --disable-pip-version-check -r requirements-ci.txt
       - name: Workflow parser
         if: matrix.suite == 'integrity'
@@ -54,6 +54,20 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: python tools/ci_suite.py "$SUITE"
+      - name: Generate scalar vacuum numerical evidence
+        if: matrix.suite == 'integrity'
+        run: python analysis/SCALAR_VACUUM_FANO_20261205/scalar_vacuum_multichannel.py --output-dir numerical-evidence/scalar-vacuum
+      - name: Execute user-supplied corrected Flatte and zero-migration run
+        if: matrix.suite == 'integrity'
+        run: python analysis/SCALAR_VACUUM_FANO_20261205/user_supplied_corrected_run.py | tee numerical-evidence/scalar-vacuum/user_supplied_corrected_run.txt
+      - name: Upload scalar vacuum numerical evidence
+        if: always() && matrix.suite == 'integrity'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: scalar-vacuum-multichannel-${{ github.sha }}
+          path: numerical-evidence/scalar-vacuum/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Execution summary
         if: always()
         env:

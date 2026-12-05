@@ -1,0 +1,37 @@
+{
+  "status":"REPRODUCED_CONTROL_RUN_EXACT_ED",
+  "precision_decimal_digits":50,
+  "model":{"phi_deg":"37.4","beta_gev":"0.5","sheet_signs":[-1,-1,1,1],
+    "Ed_exact_gev":"1.05857864376269049511983112758",
+    "kappa":"0.287913785576699010699846","kappa_squared":"0.08289434792510541528527808",
+    "trace_gamma_normalization_target_gev":"0.65",
+    "thresholds_gev":{"pi_pi":"0.27914","K_Kbar":"0.98736","eta_eta":"1.09572","eta_eta_prime":"1.50564"}},
+  "certificates":{"mass_eigenvector_residual":"2.40919755237e-51","coupling_null_residual":"1.64616274587e-51",
+    "bright_basis_orthonormality_residual":"2.98824178981e-51","complete_basis_residual":"2.83489507653e-51",
+    "self_energy_factorization_residual_at_1_3_minus_0_1i":"3.94188884736e-52",
+    "ImSigma_eigenvalues_at_1p7_upper_rim":["-0.275868224863876005","-0.0491317751361240063","7.9481904393455856e-52"],
+    "ImSigma_dark_vector_residual":"1.24309771475e-52"},
+  "pole_scan":[
+    {"epsilon":"0.01","z_re_gev":"1.05857953484949495722542574163","z_im_gev":"-0.00000338520226591773541848295908459","gamma_gev":"0.00000677040453183547083696592","gamma_over_epsilon2":"0.0677040453183547083696592","direct_over_epsilon2":"0.0739349033037196430559801","bright_over_epsilon2":"-0.00623085798536493468632087"},
+    {"epsilon":"0.001","z_re_gev":"1.05857865272783700501103989713","z_im_gev":"-0.0000000338136110966999116604760967606","gamma_gev":"6.76272221933998233209522e-8","gamma_over_epsilon2":"0.0676272221933998233209522","direct_over_epsilon2":"0.0739349827132117745877331","bright_over_epsilon2":"-0.00630776051981195126678091"},
+    {"epsilon":"0.0001","z_re_gev":"1.05857864385239631900233959133","z_im_gev":"-3.38097504052402308707454304731e-10","gamma_gev":"6.76195008104804617414909e-10","gamma_over_epsilon2":"0.0676195008104804617414909","direct_over_epsilon2":"0.0739349835085765086141507","bright_over_epsilon2":"-0.00631548269809604687265986"},
+    {"epsilon":"1e-5","z_re_gev":"1.05857864376358760772540987374","z_im_gev":"-3.38093641405104820164132000297e-12","gamma_gev":"6.76187282810209640328264e-12","gamma_over_epsilon2":"0.0676187282810209640328264","direct_over_epsilon2":"0.0739349835165314277873837","bright_over_epsilon2":"-0.00631625523551046375455726"},
+    {"epsilon":"1e-6","z_re_gev":"1.05857864376269946630025446509","z_im_gev":"-3.38093255120814377027322646493e-14","gamma_gev":"6.76186510241628754054645e-14","gamma_over_epsilon2":"0.0676186510241628754054645","direct_over_epsilon2":"0.0739349835166109782511514","bright_over_epsilon2":"-0.00631633249244810284568686"}
+  ],
+  "static_direct_bright_limit_scan":[
+    {"epsilon":"1e-6","direct_over_epsilon2":"0.0739349835166117817924756","bright_over_epsilon2":"-0.00631633249244851037175767","sum":"0.067618651024163271420718"},
+    {"epsilon":"1e-8","direct_over_epsilon2":"0.0739349835166117817924756","bright_over_epsilon2":"-0.00631634099074672135237725","sum":"0.0676186425258650604400984"},
+    {"epsilon":"1e-10","direct_over_epsilon2":"0.0739349835166117817924756","bright_over_epsilon2":"-0.00631634107572974300645384","sum":"0.0676186424408820387860218"},
+    {"epsilon":"1e-12","direct_over_epsilon2":"0.0739349835166117817924756","bright_over_epsilon2":"-0.00631634107657957322694904","sum":"0.0676186424400322085655266"}
+  ],
+  "asymptotic_fit":{"method":"degree-four interpolation of five pole points",
+    "coefficients_c2_to_c6":["0.06761864244002362442188397","0.008584143641769061035373445","-0.004390786000895527126533565","0.0005204215391899614359147047","0.000009194370017269677618514203"],
+    "richardson_c2":"0.06761864244441435317630813","static_c2_epsilon_1e-12":"0.0676186424400322085655266",
+    "richardson_minus_static":"4.38214461078e-12"},
+  "historical_comparison":{"old_Ed_gev":"1.058578641840683","exact_minus_old_Ed_gev":"1.92200749511983113e-9",
+    "old_reported_c2":"0.067618642551","new_exact_Ed_c2":"0.0676186424400236244"},
+  "scientific_status":{"BIC_at_epsilon_zero":"NUMERICALLY_VERIFIED_WITH_EXACT_ALIGNMENT",
+    "quadratic_leakage":"NUMERICALLY_REPRODUCED","local_sheet":"LOCALLY_CHECKED",
+    "global_causality":"OPEN","full_S_matrix_unitarity":"OPEN",
+    "physical_QCD_interpretation":"NOT_ESTABLISHED","Fano_matrix_residues_and_background":"NOT_COMPUTED"}
+}
