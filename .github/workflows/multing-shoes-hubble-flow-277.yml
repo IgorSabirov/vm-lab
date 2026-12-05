@@ -43,6 +43,15 @@ jobs:
           lfs: true
           fetch-depth: 1
 
+      - name: Materialize and verify the SH0ES C Git-LFS object
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C _pantheonplus_shoes_release lfs checkout
+          C_FILE="_pantheonplus_shoes_release/SH0ES_Data/allc_shoes_ceph_topantheonwt6.0_112221.fits"
+          test "$(stat -c '%s' "$C_FILE")" = "48781440"
+          echo "a42778672d25df7a559bd2949b1e412b99b2e35dd9a36895f6b38828be019172  $C_FILE" | sha256sum --check -
+
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
