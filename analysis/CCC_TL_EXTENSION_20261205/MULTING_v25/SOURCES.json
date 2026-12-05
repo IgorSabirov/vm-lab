@@ -18,6 +18,12 @@
       "url": "https://github.com/IgorSabirov/vm-lab/tree/research/ccc-tl-extension-20261205/analysis/CCC_TL_EXTENSION_20261205/MULTING_v25",
       "scope": "vm-lab extension code and run evidence",
       "verification": "ACTIONS_RUN_47446475661_SUCCESS; 101 OK, 0 MISMATCH; generated stdout matches archive baseline SHA-256 exactly; Result 11 approximate flag retained; source ZIP and extracted tree published"
+    },
+    {
+      "id": "M4",
+      "url": "https://github.com/IgorSabirov/vm-lab/pull/244",
+      "scope": "Independent physics, kinematic bridge, accretion-feedback, likelihood/covariance and Result 11 audit package",
+      "verification": "LOCAL_AND_REMOTE_AUDIT_PASS; GitHub Actions run 47454472366 SUCCESS; exact source ZIP and author code hashes verified; covariance/kinematic/accretion checks reproduced; Result 11 remains unresolved"
     }
   ],
   "original_zip": {
@@ -55,6 +61,61 @@
     "stdout_sha256": "58a9a632ecf141fdd8459cea3dba222cd9b7fcd0f1068deeedf1f74376f109bb",
     "main_seconds": 195.480012207,
     "total_seconds": 205.439986604,
+    "scientific_acceptance": "OWNER_ONLY",
+    "scientific_status_promoted": false
+  },
+  "independent_audit": {
+    "branch": "research/multing-physics-audit-20261205",
+    "pull_request": 244,
+    "pull_request_url": "https://github.com/IgorSabirov/vm-lab/pull/244",
+    "package_path": "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz",
+    "package_sha256": "f154a9a8a9f8f1fb3ad81dd7c2bb3174cfda77618c38f2b3a81cf7250e50a4a9",
+    "local_reproduction_status": "PASS",
+    "local_runtime_seconds": 15.806076454,
+    "source_zip_sha256_verified": true,
+    "author_code_sha256_verified": true,
+    "cc_source_rows": 31,
+    "moresco_covariance_shape": [
+      15,
+      15
+    ],
+    "combined_covariance_shape": [
+      33,
+      33
+    ],
+    "combined_covariance_status": "PARTIAL_HYBRID_NOT_COMPLETE",
+    "kinematic_chi2": {
+      "archived_bridge_suggested_partial_covariance": 15.93295638011343,
+      "literal_Eq8_bridge_suggested_partial_covariance": 25.9713777562,
+      "literal_Eq8_bridge_diagonal": 47.0076849678
+    },
+    "accretion_feedback_suggested_partial": {
+      "H0_fixed_Planck": 73.21978793210941,
+      "H0_Hmodel": 73.21911324161941,
+      "beta1_relative_change_percent": -0.014270574527641465,
+      "beta2_relative_change_percent": -0.0548370525651024,
+      "chi2_fixed_Planck": 15.93295638011343,
+      "chi2_Hmodel": 15.950698860840195
+    },
+    "result11_exact_v12": null,
+    "workflow": ".github/workflows/multing-physics-audit-independent.yml",
+    "scientific_status_promoted": false,
+    "scientific_acceptance": "OWNER_ONLY"
+  },
+  "remote_audit_execution": {
+    "canonical_run_id": 47454472366,
+    "canonical_run_url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47454472366",
+    "workflow_conclusion": "SUCCESS",
+    "audit_runtime_seconds": 10.402100134999998,
+    "source_zip_sha256_verified": true,
+    "author_code_sha256_verified": true,
+    "verifier_status": "PASS",
+    "artifact_id": 15903991902,
+    "artifact_sha256": "8daaef16eb55404caa95b18fe9ada40b8f4b290d174c23a460ab113e4c785615",
+    "remote_run_receipt": "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit/runs/47454472366/REMOTE_RUN.json",
+    "results_file_sha256": "c531e10ccf01aea95d2eed12cd703a2dd5b39dc7380c7ac98d7d4033d21b8d03",
+    "reproduction_log_sha256": "9c0b76f101dd8687e0647a6a5b3f7e7ceadd0bd2fe05d04637f6872211fd3d86",
+    "source_zip_sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2",
     "scientific_acceptance": "OWNER_ONLY",
     "scientific_status_promoted": false
   }

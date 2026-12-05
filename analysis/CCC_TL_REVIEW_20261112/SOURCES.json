@@ -82,9 +82,9 @@
     },
     {
       "id": "M3",
-      "url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47446475661",
+      "url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47454472366",
       "scope": "Canonical GitHub Actions execution and publication of MULTING v25",
-      "verification": "SUCCESS; 101 OK, 0 MISMATCH; exact archived stdout match; Result 11 approximate flag retained"
+      "verification": "REMOTE_ACTIONS_RUN_47454472366_SUCCESS; exact archive SHA and author-code hashes verified; covariance/kinematic/accretion verifier PASS; Result 11 remains unresolved"
     }
   ],
   "nonclaims": [
@@ -134,6 +134,51 @@
         "stdout_exact_archive_baseline": true,
         "stdout_sha256": "58a9a632ecf141fdd8459cea3dba222cd9b7fcd0f1068deeedf1f74376f109bb",
         "result_11_approximate": true,
+        "scientific_acceptance": "OWNER_ONLY"
+      },
+      "independent_audit": {
+        "path": "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit",
+        "pull_request": 244,
+        "pull_request_url": "https://github.com/IgorSabirov/vm-lab/pull/244",
+        "local_status": "PASS",
+        "remote_status": "SUCCESS",
+        "remote_run_id": 47454472366,
+        "remote_run_url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47454472366",
+        "remote_artifact_id": 15903991902,
+        "remote_artifact_sha256": "8daaef16eb55404caa95b18fe9ada40b8f4b290d174c23a460ab113e4c785615",
+        "source_zip_sha256_verified": true,
+        "author_code_sha256_verified": true,
+        "kinematic_bridge_chi2": {
+          "archived_minus_Hdot_hybrid_suggested": 15.93295638011343,
+          "literal_sddot_over_s_hybrid_suggested": 25.971377756208923,
+          "literal_sddot_over_s_diagonal": 47.00768496778072
+        },
+        "accretion_feedback_hybrid_suggested": {
+          "H0_fixed": 73.21978793210941,
+          "H0_self_consistent": 73.21911324161941,
+          "beta1_change_pct": -0.014270574527641465,
+          "beta2_change_pct": -0.0548370525651024,
+          "chi2_fixed": 15.93295638011343,
+          "chi2_self_consistent": 15.950698860840195
+        },
+        "covariance": {
+          "moresco_covariance_15x15": "SOURCE_RECONSTRUCTED_POSITIVE_DEFINITE",
+          "determinant_suggested": 4.5597910663032157e+33,
+          "min_eigenvalue": 17.24766404717117,
+          "combined_33x33": "PARTIAL_HYBRID_NOT_COMPLETE"
+        },
+        "parameter_degeneracy": {
+          "beta1_beta2_local_correlation": 0.9999109286365135,
+          "jacobian_condition_number": 480.1662261518085
+        },
+        "T0_sensitivity": {
+          "T0_keV_author": 3.7163,
+          "comparison_T0_keV": 7,
+          "F1_ratio_fixed_geometry": 7.7796269100324285,
+          "F2_ratio_fixed_geometry": 60.52259485930071
+        },
+        "result11_exact_v12": null,
+        "scientific_status_promoted": false,
         "scientific_acceptance": "OWNER_ONLY"
       }
     }

@@ -1,0 +1,133 @@
+{
+  "schema": "multing-v25-independent-audit-remote-receipt-v1",
+  "generated_utc": "2026-12-05T00:28:08.941033Z",
+  "github_actions": {
+    "workflow": "MULTING v25 independent physics, covariance and Result 11 audit",
+    "run_id": 47454472366,
+    "run_number": 17,
+    "run_url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47454472366",
+    "run_status": "completed",
+    "conclusion": "success",
+    "job_id": 145464310853,
+    "source_head": "db2918653ceb41b6fcb56877475dffbadfeb704a",
+    "audit_runtime_seconds": 10.402100134999998
+  },
+  "source": {
+    "zenodo_zip_bytes": 2250209,
+    "zenodo_zip_sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2",
+    "zenodo_zip_sha256_verified": true,
+    "author_code_hashes_verified": true,
+    "author_code_unmodified": true,
+    "package_tar_xz_sha256": "f154a9a8a9f8f1fb3ad81dd7c2bb3174cfda77618c38f2b3a81cf7250e50a4a9",
+    "package_transfer_parts": [
+      8000,
+      8000,
+      8000,
+      6860
+    ]
+  },
+  "artifact": {
+    "id": 15903991902,
+    "name": "multing-v25-physics-audit-47454472366",
+    "bytes": 13687,
+    "sha256": "8daaef16eb55404caa95b18fe9ada40b8f4b290d174c23a460ab113e4c785615",
+    "expires_utc": "2027-03-05T00:27:16Z",
+    "contains": [
+      "results.json",
+      "reproduction_run.log",
+      "data/combined_covariance_33x33_partial.csv",
+      "data/exact_cc_31_source_crosswalk.csv",
+      "data/moresco_covariance_suggested_15x15.csv",
+      "data/moresco_systematics_source_table.csv"
+    ],
+    "file_hashes": {
+      "results.json": "c531e10ccf01aea95d2eed12cd703a2dd5b39dc7380c7ac98d7d4033d21b8d03",
+      "reproduction_run.log": "9c0b76f101dd8687e0647a6a5b3f7e7ceadd0bd2fe05d04637f6872211fd3d86",
+      "data/combined_covariance_33x33_partial.csv": "e3ef2c1de113eb172d3bf451cddfd24927db62eebc9a95e2dad4ef3b4c9d1839",
+      "data/exact_cc_31_source_crosswalk.csv": "14089fe37fb854666ec8f53f02e31d4665f3aa0e259b182c42856dbdb8052833",
+      "data/moresco_covariance_suggested_15x15.csv": "7ebf625b63b491c790e727e9d91f9bec15ce41048300c986a9cde540ce681bd8",
+      "data/moresco_systematics_source_table.csv": "829d08cc3c6bc4e72e3da18ff09c3f93ec99841625d96ffd339eccc5f2a3b432"
+    }
+  },
+  "verification": {
+    "status": "PASS",
+    "source_zip_sha256_verified": true,
+    "author_code_sha256_verified": true,
+    "matrices_verified": true,
+    "verifier_exit_code": 0,
+    "result11_exact_v12": null
+  },
+  "main_results": {
+    "chi2": {
+      "author_yaml_diagonal": 15.751459568695962,
+      "archive_rule_hybrid_suggested": 15.93295638011343,
+      "archive_rule_hybrid_conservative": 15.925640619280664,
+      "archive_rule_hybrid_extra_conservative": 15.96323990208473,
+      "archive_rule_hybrid_diagonal": 15.967179686701193,
+      "self_consistent_accretion_hybrid_suggested": 15.950698860840195,
+      "self_consistent_accretion_hybrid_conservative": 15.944991441427586,
+      "self_consistent_accretion_hybrid_extra_conservative": 15.985462718572364,
+      "self_consistent_accretion_hybrid_diagonal": 15.990785056740869,
+      "literal_Eq8_bridge_suggested_partial_covariance": 25.971377756208923,
+      "literal_Eq8_bridge_diagonal": 47.00768496778072
+    },
+    "suggested_covariance": {
+      "shape": [
+        15,
+        15
+      ],
+      "determinant": 4.5597910663032157e+33,
+      "min_eigenvalue": 17.24766404717117,
+      "condition_number": 143.82310315023614
+    },
+    "combined_covariance_shape": [
+      33,
+      33
+    ],
+    "combined_covariance_is_partial": true,
+    "beta1_beta2_local_correlation_suggested_hybrid": 0.9999109286365135,
+    "beta_jacobian_condition_number_suggested_hybrid": 480.1662261518085,
+    "temperature_T0_3_7163_to_7_keV": {
+      "temperature_ratio": 1.8835938971557733,
+      "gas_mass_ratio": 4.130203926536216,
+      "thermal_energy_ratio": 7.7796269100324285,
+      "F1_ratio_fixed_geometry": 7.7796269100324285,
+      "F2_ratio_fixed_geometry": 60.52259485930071,
+      "gas_fraction_if_same_mass": 0.5369265104497081
+    },
+    "DESI_Lya": {
+      "DM_over_rd": 38.99,
+      "DH_over_rd": 8.632,
+      "rho_DM_DH": -0.431,
+      "rd_Planck_assumed_Mpc": 147.09,
+      "derived_H_km_s_Mpc": 236.11638382709205,
+      "derived_sigma_H_km_s_Mpc": 2.7627148710074487,
+      "z_effective": 2.33
+    },
+    "SH0ES": {
+      "H0": 73.04,
+      "sigma": 1.04,
+      "source_interval": [
+        0.0233,
+        0.15
+      ],
+      "donor_encoded_as_single_pseudo_point_z": 0.0233
+    },
+    "Result11": {
+      "historical_327_km_s": "pairwise velocity dispersion; not signed mean radial v12",
+      "mean_v12_at_r0": null,
+      "exact_status": "NOT_PHYSICALLY_IDENTIFIED"
+    }
+  },
+  "scientific_acceptance": "OWNER_ONLY",
+  "scientific_status_promoted": false,
+  "boundaries": [
+    "15 of 31 CC rows have source-specific covariance; remainder and two pseudo-points are diagonal",
+    "The 33x33 covariance is hybrid partial, not a complete likelihood covariance",
+    "SH0ES interval encoded as single pseudo-point",
+    "DESI Ly-alpha D_H/r_d converted to H using fixed Planck-like r_d; D_M/r_d covariance omitted",
+    "Accretion feedback is a one-substitution sensitivity, not a fully self-consistent cosmology",
+    "Result 11 exact v12 remains unresolved",
+    "No empirical validation of MULTING force law"
+  ]
+}
