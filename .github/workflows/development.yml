@@ -57,6 +57,9 @@ jobs:
       - name: Generate scalar vacuum numerical evidence
         if: matrix.suite == 'integrity'
         run: python analysis/SCALAR_VACUUM_FANO_20261205/scalar_vacuum_multichannel.py --output-dir numerical-evidence/scalar-vacuum
+      - name: Execute user-supplied corrected Flatte and zero-migration run
+        if: matrix.suite == 'integrity'
+        run: python analysis/SCALAR_VACUUM_FANO_20261205/user_supplied_corrected_run.py | tee numerical-evidence/scalar-vacuum/user_supplied_corrected_run.txt
       - name: Upload scalar vacuum numerical evidence
         if: always() && matrix.suite == 'integrity'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -71,7 +74,7 @@ jobs:
           SUITE: ${{ matrix.suite }}
           JOB_STATUS: ${{ job.status }}
         run: |
-          printf 'Suite: \`%s\`; technical execution: **%s**. No scientific status is assigned.\n' "$SUITE" "$JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Suite: `%s`; technical execution: **%s**. No scientific status is assigned.\n' "$SUITE" "$JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
   external-contracts:
     uses: ./.github/workflows/external-validation.yml
     with:
