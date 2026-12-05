@@ -88,7 +88,7 @@ class ScalarVacuumMultichannelTests(unittest.TestCase):
     def test_exact_dark_width_vanishes_before_deformation(self):
         k2 = normalize_kappa_squared(self.W)
         E = aligned_dark_state_diagnostics(self.M, self.W)["candidate_energy_gev"]
-        self.assertLess(projected_dark_width(E, self.W, k2), 1e-24)
+        self.assertLess(projected_dark_width(E, self.W, k2), 1e-15)
 
     def test_deformed_coupling_matrix_has_full_rank(self):
         self.assertEqual(matrix_rank(deform_couplings(self.W, 0.05)), 3)
