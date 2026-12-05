@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: multing-shoes-277-\${{ github.ref }}
+  group: multing-shoes-277-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -100,11 +100,11 @@ jobs:
       - name: Upload full results and covariance extracts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: multing-shoes-hubble-flow-277-\${{ github.run_id }}
+          name: multing-shoes-hubble-flow-277-${{ github.run_id }}
           path: |
             analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/data/*
-            analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/runs/\${{ github.run_id }}/*
-            \${{ runner.temp }}/multing-shoes-277.log
+            analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/runs/${{ github.run_id }}/*
+            ${{ runner.temp }}/multing-shoes-277.log
           if-no-files-found: error
           retention-days: 90
 
