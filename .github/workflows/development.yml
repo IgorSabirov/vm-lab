@@ -54,6 +54,9 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
         run: python tools/ci_suite.py "$SUITE"
+      - name: Run skvoznaya verify.py
+        if: matrix.suite == 'skvoznaya'
+        run: python3 analysis/SKVOZNAYA_LAB_20261203/verify.py
       - name: Execution summary
         if: always()
         env:
