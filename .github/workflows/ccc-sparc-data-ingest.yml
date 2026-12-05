@@ -1,24 +1,19 @@
 name: CCC+SPARC official data ingest
 
+# Manual verification only. Never auto-run on branch pushes:
+# a write-back from GITHUB_TOKEN suppresses/restricts downstream PR workflows.
 on:
-  push:
-    branches:
-      - "research/ccc-sparc-data-ingest-20261205"
-    paths:
-      - ".github/workflows/ccc-sparc-data-ingest.yml"
-      - "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/README.md"
-      - "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SOURCE_MANIFEST.json"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ccc-sparc-data-ingest-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  download-verify-commit:
+  download-verify-only:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -161,20 +156,8 @@ jobs:
           print(json.dumps(receipt, indent=2))
           PY
 
-      - name: Commit data and receipt to this branch
+      - name: Publish verification summary
         shell: bash
-        env:
-          VM_LAB_REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_Lelli2016c_mrt.txt" \
-                  "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_MassModels_Lelli2016c_mrt.txt" \
-                  "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/INGEST_RECEIPT.json"
-          if git diff --cached --quiet; then
-            echo "No data changes to commit."
-            exit 0
-          fi
-          git commit -m "Add official SPARC master tables [sparc-data-bot]"
-          git push origin "HEAD:$VM_LAB_REF_NAME"
+          echo "SPARC source files downloaded and structurally verified. This workflow is read-only and does not push commits." >> "$GITHUB_STEP_SUMMARY"
