@@ -1,0 +1,50 @@
+{
+  "status": "TEMPLATE_ONLY_NOT_CALIBRATED",
+  "sector": {
+    "isospin": 0,
+    "JPC": "0++",
+    "internal_basis": ["N=(uubar+ddbar)/sqrt(2)", "S=ssbar", "G=glueball_like"]
+  },
+  "internal_mass_matrix": {
+    "basis_order": ["N", "S", "G"],
+    "parameters": {
+      "m_N": null,
+      "m_S": null,
+      "m_G": null,
+      "delta_NS": null,
+      "delta_NG": null,
+      "delta_SG": null
+    },
+    "units": "GeV",
+    "status": "UNSET_NO_FIT"
+  },
+  "open_hadronic_channels": [
+    {"name": "pi_pi", "type": "two_body", "couplings": {"N": null, "S": null, "G": null}},
+    {"name": "K_Kbar", "type": "two_body", "couplings": {"N": null, "S": null, "G": null}},
+    {"name": "eta_eta", "type": "two_body", "couplings": {"N": null, "S": null, "G": null}},
+    {"name": "eta_eta_prime", "type": "two_body", "couplings": {"N": null, "S": null, "G": null}},
+    {"name": "four_pi", "type": "multibody_with_substructure", "couplings": {"N": null, "S": null, "G": null}}
+  ],
+  "self_energy": {
+    "energy_dependent": true,
+    "dispersive_part": "Delta(E)",
+    "absorptive_part": "Gamma(E)",
+    "relation": "Sigma(E+i0)=Delta(E)-i Gamma(E)/2",
+    "phase_space_normalization": null,
+    "analytic_sheet_convention": null
+  },
+  "background_amplitudes": {
+    "per_transition": true,
+    "values": null,
+    "status": "UNSET"
+  },
+  "fit_targets": ["f0(1370)", "f0(1500)", "f0(1710)"],
+  "forbidden_shortcuts": [
+    "identify Breit-Wigner masses with bare diagonal masses",
+    "fit only pi_pi and K_Kbar while claiming a complete f0(1500) description",
+    "set all couplings from branching fractions without phase-space and amplitude conventions",
+    "claim BIC from a small width alone",
+    "quote a Fano q without a defined background/resonance decomposition",
+    "promote toy-model parameters to physical QCD parameters"
+  ]
+}
