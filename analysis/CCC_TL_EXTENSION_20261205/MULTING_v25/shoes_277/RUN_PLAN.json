@@ -1,0 +1,50 @@
+{
+  "schema": "MULTING_v25_SH0ES_277_HF_reconstruction_plan_v1",
+  "task": "Replace R22's 277 Hubble-flow SN linear H0 relation by MULTING luminosity distance inside the full SH0ES likelihood",
+  "source": {
+    "repository": "PantheonPlusSH0ES/DataRelease",
+    "commit": "82af1443540fa9e046c317545c9b93cbbad573f8",
+    "selection": "USED_IN_SH0ES_HF == 1",
+    "hf_observations": 277,
+    "unique_cid_expected": 238,
+    "hf_matrix_rows_0based": [
+      3215,
+      3491
+    ],
+    "C_shape": [
+      3492,
+      3492
+    ],
+    "L_shape": [
+      47,
+      3492
+    ],
+    "Y_shape": [
+      3492
+    ],
+    "C_lfs_sha256": "a42778672d25df7a559bd2949b1e412b99b2e35dd9a36895f6b38828be019172",
+    "C_lfs_bytes": 48781440
+  },
+  "replacement": {
+    "removed_linear_parameter": "q[46]=5log10(H0)",
+    "preserved_linear_parameters": 46,
+    "preserved_absolute_magnitude_parameter": "q[42]=M_B^0",
+    "nonlinear_parameters": [
+      "H0_today",
+      "beta1",
+      "beta2"
+    ],
+    "primary_distance_convention": "D_L=(1+zHD)c integral_0^zHD dz/H_MULTING",
+    "comparison_distance_convention": "D_L=(1+zHEL)c integral_0^zHD dz/H_MULTING",
+    "fiducial_reference": "flat LCDM Omega_m=0.30, q0=-0.55, j0=1"
+  },
+  "likelihood": {
+    "uses_full_3492x3492_covariance": true,
+    "preserves_all_cross_covariance": true,
+    "linear_nuisance_parameters_profiled": true,
+    "additional_SH0ES_H0_summary_prior": false,
+    "reason_no_H0_prior": "Would double count the Hubble-flow observations and Cepheid/anchor ladder in this joint SH0ES likelihood"
+  },
+  "scientific_acceptance": "OWNER_ONLY",
+  "merge": false
+}
