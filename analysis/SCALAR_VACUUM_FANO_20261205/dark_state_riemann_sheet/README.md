@@ -14,6 +14,8 @@
 - VALIDATION_REPORT.md — derivation, audit and limitations.
 - requirements.txt — pinned numerical dependency.
 
+The repository integrity suite also runs this package through tests/test_project_dark_state_control_run.py.
+
 ## Reproduce
 From this directory:
     python -m pip install -r requirements.txt
