@@ -180,6 +180,7 @@ def run() -> dict:
     sigs1 = [probe_signature(w, (0,)) for w in range(6)]
     sigs2 = [probe_signature(w, (0, 1)) for w in range(6)]
     out["R4"] = {"pass": len(set(sigs2)) == 6 and len(set(sigs1)) == 3,
+                 "readout_table_6x3": {NAME[w]: [readout(w, c) for c in range(3)] for w in range(6)},
                  "single_probe_signatures_e0": {NAME[w]: list(sigs1[w]) for w in range(6)},
                  "two_probe_signatures_e0_e1": {NAME[w]: list(sigs2[w]) for w in range(6)},
                  "single_probe_injective": len(set(sigs1)) == 6,
