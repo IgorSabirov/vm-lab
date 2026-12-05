@@ -1,0 +1,221 @@
+{
+  "MULTING": {
+    "H0_parameter": "H(0) in km s^-1 Mpc^-1",
+    "Planck_scalings_inside_donor_core": true,
+    "comparison_luminosity_distance": "D_L=(1+zHD)c integral_0^zHD dz/H_MULTING(z), R22 single-z Eq.18 control",
+    "core_sha256": "72cd31926e3aad5577bd84825db0471ac7bf776c4fd6ce52d04ecf4c3d192bee",
+    "distance_geometry": "spatially flat radial distance",
+    "primary_luminosity_distance": "D_L=(1+zHEL)c integral_0^zHD dz/H_MULTING(z), Pantheon+ redshift split",
+    "zref": 0.0
+  },
+  "MULTING_fit_PantheonPlus_zHEL_prefactor": {
+    "chi2": 3552.7422558236435,
+    "dof": 3443,
+    "optimizer": {
+      "bounds_touched": {
+        "H0_lower": false,
+        "H0_upper": false,
+        "beta1_lower": false,
+        "beta1_upper": false,
+        "beta2_lower": true,
+        "beta2_upper": false
+      },
+      "message": "`ftol` termination condition is satisfied.",
+      "n_starts": 3,
+      "nfev": 11,
+      "success": true
+    },
+    "parameter_correlation": [
+      [
+        1.0000000000000002,
+        -0.3172558639524029,
+        0.012568416299316062
+      ],
+      [
+        -0.31725586395241795,
+        1.0000000000000002,
+        0.38233527592833383
+      ],
+      [
+        0.012568416299292723,
+        0.38233527592834204,
+        0.9999999999999998
+      ]
+    ],
+    "parameter_fisher_condition_number": 1619.7075245346455,
+    "parameters": {
+      "H0_today_km_s_Mpc": 73.03026325905357,
+      "M_B0_mag_profiled": -19.25289730443732,
+      "beta1": 692913227.9748443,
+      "beta1_scaled_1e10": 0.06929132279748443,
+      "beta2": 242087915.63870612,
+      "beta2_scaled_1e17": 2.420879156387061e-09
+    },
+    "reduced_chi2": 1.0318740214416624,
+    "uncertainties_local_linear": {
+      "H0_today_km_s_Mpc": 1.0985278532798033,
+      "beta1": 320938259.80545646,
+      "beta2": 7017969987744917.0
+    },
+    "variant": "zHEL"
+  },
+  "MULTING_fit_R22_single_zHD": {
+    "chi2": 3552.7422558236344,
+    "dof": 3443,
+    "optimizer": {
+      "bounds_touched": {
+        "H0_lower": false,
+        "H0_upper": false,
+        "beta1_lower": false,
+        "beta1_upper": false,
+        "beta2_lower": true,
+        "beta2_upper": false
+      },
+      "message": "`ftol` termination condition is satisfied.",
+      "n_starts": 2,
+      "nfev": 11,
+      "success": true
+    },
+    "parameter_correlation": [
+      [
+        1.0,
+        -0.3462227739557034,
+        -0.09262262420347586
+      ],
+      [
+        -0.3462227739556993,
+        0.9999999999999998,
+        0.506044036495109
+      ],
+      [
+        -0.09262262420347607,
+        0.5060440364951092,
+        1.0
+      ]
+    ],
+    "parameter_fisher_condition_number": 1637.6956313600426,
+    "parameters": {
+      "H0_today_km_s_Mpc": 73.0302632727406,
+      "M_B0_mag_profiled": -19.252897304537917,
+      "beta1": 692913215.5220108,
+      "beta1_scaled_1e10": 0.06929132155220108,
+      "beta2": 188460401.20968872,
+      "beta2_scaled_1e17": 1.8846040120968873e-09
+    },
+    "reduced_chi2": 1.0318740214416597,
+    "uncertainties_local_linear": {
+      "H0_today_km_s_Mpc": 1.1031833551684154,
+      "beta1": 343828310.47961104,
+      "beta2": 8723121542989645.0
+    },
+    "variant": "zHD"
+  },
+  "comparison": {
+    "AIC_MULTING": 3650.7422558236435,
+    "AIC_baseline": 3646.759330295517,
+    "BIC_MULTING": 3952.4955217546585,
+    "BIC_baseline": 3936.196136392613,
+    "MULTING_parameters_k": 49,
+    "baseline_parameters_k": 47,
+    "delta_AIC_MULTING_minus_baseline": 3.982925528126543,
+    "delta_BIC_MULTING_minus_baseline": 16.29938536204554,
+    "delta_chi2_baseline_minus_MULTING_PantheonPlus_zHEL": 0.017074471873456787,
+    "dof_MULTING": 3443,
+    "dof_baseline": 3445,
+    "warning": "AIC/BIC are descriptive conditional on the fixed source covariance and selection; they are not proof that the force law is physical."
+  },
+  "fiducial_reparameterization_checks": {
+    "zHD": {
+      "H0_from_original_linear_fit": 73.04281910199582,
+      "chi2_original_47_parameter_fit": 3552.759330295517,
+      "chi2_reparameterized_fiducial_fit": 3552.759330295519,
+      "delta_chi2": 1.8189894035458565e-12,
+      "max_abs_calibration_parameter_delta": 1.9184653865522705e-13,
+      "passed": true
+    },
+    "zHEL": {
+      "H0_from_original_linear_fit": 73.04281910199582,
+      "chi2_original_47_parameter_fit": 3552.759330295517,
+      "chi2_reparameterized_fiducial_fit": 3552.759330295519,
+      "delta_chi2": 1.8189894035458565e-12,
+      "max_abs_calibration_parameter_delta": 1.9184653865522705e-13,
+      "passed": true
+    }
+  },
+  "likelihood": {
+    "SH0ES_73.04_prior_applied": false,
+    "covariance": "full original 3492x3492 SH0ES C, including all Cepheid/calibrator/HF covariances and cross-blocks",
+    "equation": "chi2=(Y_eff-L_cal q_cal)^T C_full^-1 (Y_eff-L_cal q_cal)",
+    "fiducial_reference": "flat LCDM Omega_m=0.30; its low-z expansion has q0=-0.55 and j0=1 as in R22 Eq.17/18",
+    "linear_nuisance_parameters_profiled": 46,
+    "reason_no_extra_H0_prior": "This joint distance ladder already contains the Cepheid/anchor calibration and the 277 HF observations used to derive the published SH0ES H0. Adding 73.04+/-1.04 would double count them.",
+    "replaced_parameter": "q[46]=5log10(H0), removed from the Hubble-flow rows",
+    "retained_SN_absolute_magnitude_parameter": "q[42]=M_B^0"
+  },
+  "original_linear_SH0ES_baseline": {
+    "H0_km_s_Mpc": 73.04281910199582,
+    "M_B_column42_mag": -19.252917111993213,
+    "chi2": 3552.759330295517,
+    "dof": 3445,
+    "five_log10_H0": 9.317887632654074,
+    "reduced_chi2": 1.0312799217113258,
+    "sigma_5log10_H0": 0.029941256353088953,
+    "sigma_H0_linearized_km_s_Mpc": 1.007147851338511
+  },
+  "sample": {
+    "HF_observation_rows": 277,
+    "mapping_caveat": "FITS Y/L/C do not embed SN identifiers. The join is the canonical ordered HF block + exact 277-row flag count; it is not an ID-keyed join stored inside the FITS product.",
+    "matrix_has_SN_names": false,
+    "row_order": "the 277 rows with USED_IN_SH0ES_HF=1 in the pinned Pantheon+SH0ES.dat, preserving file order, joined positionally to SH0ES Y/L rows 3215..3491",
+    "unique_CID_count": 238,
+    "zHD_max": 0.14898,
+    "zHD_min": 0.02343
+  },
+  "schema": "MULTING_v25_SH0ES_277_HUBBLE_FLOW_RECONSTRUCTION_v1",
+  "scientific_boundaries": [
+    "The SH0ES distance-ladder likelihood is used once; no separate 73.04+/-1.04 Gaussian H0 prior is added.",
+    "Only the cosmological Hubble-flow relation is replaced. The Cepheid, geometric-anchor, calibrator-SN and calibration nuisance equations stay as released.",
+    "The MULTING D_L integral assumes a spatially flat FLRW radial-distance relation; the author force law does not independently derive metric curvature or photon propagation.",
+    "The donor core's Planck-dependent cluster scalings and accretion correction are retained unchanged.",
+    "The result is a model fit to the released likelihood, not independent evidence for the force law.",
+    "The canonical SN-name crosswalk is positional because the FITS product contains no row identifiers."
+  ],
+  "source_crosswalk_diagnostics": {
+    "C_full_cholesky": "PASS",
+    "Y_reconstructed_mB_minus_release_m_b_corr": {
+      "max_abs_mag": 0.6751275042798639,
+      "mean_mag": 0.007579391165858993,
+      "median_mag": 0.02301756536606092,
+      "note": "m_b_corr is a published column in the Pantheon+ table; this is a consistency diagnostic, not used as a replacement for the matrix Y.",
+      "std_mag": 0.19747200600558293
+    },
+    "full_cross_covariances_preserved": true,
+    "matrix_HF_first_row": 3215,
+    "matrix_HF_last_row": 3491,
+    "max_abs_C_asymmetry_before_symmetrization": 0.0
+  },
+  "status": "COMPUTED_PENDING_INDEPENDENT_REVIEW",
+  "upstream": {
+    "C_shape": [
+      3492,
+      3492
+    ],
+    "L_shape": [
+      47,
+      3492
+    ],
+    "Y_shape": [
+      3492
+    ],
+    "commit": "82af1443540fa9e046c317545c9b93cbbad573f8",
+    "files": {
+      "C_fits_sha256": "a42778672d25df7a559bd2949b1e412b99b2e35dd9a36895f6b38828be019172",
+      "L_fits_sha256": "9a2ce872dd20ed4fdf5005ce62a805d3eefbbb0b20b0c614013e7c0094009db8",
+      "Pantheon+SH0ES_dat_sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+      "Y_fits_sha256": "10bb034ca3fff53f6625c9fe47ebd054b37ef45d1140af1c766831cfa6871433"
+    },
+    "full_C_fits_bytes": 48781440,
+    "full_C_lfs_sha256": "a42778672d25df7a559bd2949b1e412b99b2e35dd9a36895f6b38828be019172",
+    "repository": "PantheonPlusSH0ES/DataRelease"
+  }
+}
