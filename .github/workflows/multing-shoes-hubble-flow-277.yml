@@ -1,0 +1,114 @@
+name: MULTING v25 — full SH0ES 277-SN Hubble-flow replacement
+
+on:
+  push:
+    branches:
+      - research/multing-shoes-hubble-flow-277-20261205
+    paths:
+      - '.github/workflows/multing-shoes-hubble-flow-277.yml'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/**'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/vendor/archive/code/multing_core.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: multing-shoes-277-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  full-shoes-likelihood:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout vm-lab branch with pinned MULTING archive
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Checkout pinned official SH0ES/Pantheon+ DataRelease with Git LFS
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: PantheonPlusSH0ES/DataRelease
+          ref: 82af1443540fa9e046c317545c9b93cbbad573f8
+          path: _pantheonplus_shoes_release
+          lfs: true
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+          cache: pip
+          cache-dependency-path: analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/requirements.txt
+
+      - name: Install pinned numerical dependencies
+        run: python -m pip install -r analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/requirements.txt
+
+      - name: Run full 3492-row SH0ES likelihood with 277 MULTING distances
+        shell: bash
+        run: |
+          set -euo pipefail
+          python analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/reconstruct_shoes_277.py \
+            --shoes-root "$GITHUB_WORKSPACE/_pantheonplus_shoes_release" \
+            --multing-archive "$GITHUB_WORKSPACE/analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/vendor/archive" \
+            --output-dir "$GITHUB_WORKSPACE/analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277" \
+            --max-nfev 900 2>&1 | tee "$RUNNER_TEMP/multing-shoes-277.log"
+
+      - name: Verify published fit and covariance artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path("analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277")
+          run = root / "runs" / os.environ["GITHUB_RUN_ID"]
+          x = json.loads((run / "RESULTS.json").read_text())
+          assert x["sample"]["HF_observation_rows"] == 277
+          assert x["likelihood"]["covariance"].startswith("full original")
+          assert x["fiducial_reparameterization_checks"]["zHD"]["passed"]
+          assert x["fiducial_reparameterization_checks"]["zHEL"]["passed"]
+          assert x["MULTING_fit_R22_single_zHD"]["optimizer"]["success"]
+          assert x["MULTING_fit_PantheonPlus_zHEL_prefactor"]["optimizer"]["success"]
+          assert (root / "data" / "SH0ES_HF_COVARIANCE_277x277.csv").is_file()
+          assert (root / "data" / "SH0ES_CALIBRATION_TO_HF_CROSS_COVARIANCE_3215x277.npz").is_file()
+          print("PASS: 277-row crosswalk, full covariance, baseline recovery and both MULTING fits")
+          PY
+
+      - name: Upload full results and covariance extracts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: multing-shoes-hubble-flow-277-\${{ github.run_id }}
+          path: |
+            analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/data/*
+            analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/runs/\${{ github.run_id }}/*
+            \${{ runner.temp }}/multing-shoes-277.log
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish reproducible row map, covariance extracts and fit receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          BRANCH="$GITHUB_REF_NAME"
+          git fetch origin "$BRANCH"
+          REMOTE_SHA="$(git rev-parse "origin/$BRANCH")"
+          if [[ "$REMOTE_SHA" != "$GITHUB_SHA" ]]; then
+            echo "Refusing to publish because the branch advanced during the run." >&2
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/data
+          git add "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/shoes_277/runs/$GITHUB_RUN_ID"
+          git commit -m "Publish full SH0ES 277-SN MULTING reconstruction [skip ci]"
+          git push origin "HEAD:$BRANCH"
