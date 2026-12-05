@@ -384,11 +384,13 @@ def main():
                                f"{baseline_checks[pref_name]}")
 
     starts = [[73.0, 1.4, 7.8], [73.0, 1.0, 5.5], [73.0, 1.9, 10.0]]
+    # Primary: Pantheon+ separates heliocentric flux redshift from the
+    # Hubble-diagram integration redshift. R22's printed single-z form is a control.
     primary = fit_multing_variant(core, C, L, Y, hf, HF, zhd, zhel,
-                                  chol, "zHD", starts=starts, max_nfev=args.max_nfev)
-    pplus = fit_multing_variant(core, C, L, Y, hf, HF, zhd, zhel,
-                                chol, "zHEL", starts=[starts[0], starts[1]],
-                                max_nfev=args.max_nfev)
+                                  chol, "zHEL", starts=starts, max_nfev=args.max_nfev)
+    r22 = fit_multing_variant(core, C, L, Y, hf, HF, zhd, zhel,
+                              chol, "zHD", starts=[starts[0], starts[1]],
+                              max_nfev=args.max_nfev)
 
     dof_base = N_DATA - 47
     dof_multing = N_DATA - (N_LINEAR + 3)
