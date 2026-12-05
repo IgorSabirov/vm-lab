@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout source branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
@@ -100,10 +100,13 @@ jobs:
 
       - name: Write SHA-256 ingest receipt
         shell: bash
+        env:
+          VM_LAB_WORKFLOW: ${{ github.workflow }}
+          VM_LAB_RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
           python - <<'PY'
-          import hashlib, json
+          import hashlib, json, os
           from datetime import datetime, timezone
           from pathlib import Path
 
@@ -139,8 +142,8 @@ jobs:
               "dataset_id": "SPARC_Lelli2016c",
               "status": "DOWNLOADED_AND_STRUCTURALLY_VERIFIED",
               "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
-              "workflow": "${{ github.workflow }}",
-              "workflow_run_id": "${{ github.run_id }}",
+              "workflow": os.environ["VM_LAB_WORKFLOW"],
+              "workflow_run_id": os.environ["VM_LAB_RUN_ID"],
               "source_page": "https://astroweb.case.edu/SPARC/",
               "verification": [
                   "ASCII decode",
@@ -160,6 +163,8 @@ jobs:
 
       - name: Commit data and receipt to this branch
         shell: bash
+        env:
+          VM_LAB_REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -172,4 +177,4 @@ jobs:
             exit 0
           fi
           git commit -m "Add official SPARC master tables [sparc-data-bot]"
-          git push origin "HEAD:${{ github.ref_name }}"
+          git push origin "HEAD:$VM_LAB_REF_NAME"
