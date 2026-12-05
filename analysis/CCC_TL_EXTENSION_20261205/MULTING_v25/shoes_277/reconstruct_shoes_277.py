@@ -415,8 +415,8 @@ def main():
             "CID": str(hf.iloc[i]["CID"]),
             "zHD": float(zhd[i]),
             "zHEL": float(zhel[i]),
-            "D_L_MULTING_R22_zHD_Mpc": float(primary["_dl"][i]),
-            "D_L_MULTING_PPLUS_zHEL_Mpc": float(pplus["_dl"][i]),
+            "D_L_MULTING_R22_zHD_Mpc": float(r22["_dl"][i]),
+            "D_L_MULTING_PPLUS_zHEL_Mpc": float(primary["_dl"][i]),
             "Y_matrix": float(Y[HF[i]]),
             "mB_reconstructed_from_Y": float(mB_recon[i]),
             "m_b_corr_release": float(hf.iloc[i]["m_b_corr"]),
@@ -434,14 +434,14 @@ def main():
     yprim = primary.pop("_ymod")
     gridprim = primary.pop("_grid")
     Hprim = primary.pop("_Hgrid")
-    qpplus = pplus.pop("_qcal")
-    rpplus = pplus.pop("_raw_residual")
-    wpplus = pplus.pop("_whitened_residual")
-    dlpplus = pplus.pop("_dl")
-    fpplus = pplus.pop("_fref")
-    ypplus = pplus.pop("_ymod")
-    gridpplus = pplus.pop("_grid")
-    Hpplus = pplus.pop("_Hgrid")
+    qr22 = r22.pop("_qcal")
+    rr22 = r22.pop("_raw_residual")
+    wr22 = r22.pop("_whitened_residual")
+    dlr22 = r22.pop("_dl")
+    fr22 = r22.pop("_fref")
+    yr22 = r22.pop("_ymod")
+    gridr22 = r22.pop("_grid")
+    Hr22 = r22.pop("_Hgrid")
 
     results = {
         "schema": "MULTING_v25_SH0ES_277_HUBBLE_FLOW_RECONSTRUCTION_v1",
@@ -461,8 +461,8 @@ def main():
             "zref": 0.0,
             "H0_parameter": "H(0) in km s^-1 Mpc^-1",
             "distance_geometry": "spatially flat radial distance",
-            "primary_luminosity_distance": "D_L=(1+zHD)c integral_0^zHD dz/H_MULTING(z)",
-            "comparison_luminosity_distance": "D_L=(1+zHEL)c integral_0^zHD dz/H_MULTING(z), Pantheon+ redshift split",
+            "primary_luminosity_distance": "D_L=(1+zHEL)c integral_0^zHD dz/H_MULTING(z), Pantheon+ redshift split",
+            "comparison_luminosity_distance": "D_L=(1+zHD)c integral_0^zHD dz/H_MULTING(z), R22 single-z Eq.18 control",
             "Planck_scalings_inside_donor_core": True,
         },
         "sample": {
@@ -487,10 +487,10 @@ def main():
         "original_linear_SH0ES_baseline": {k: v for k, v in original.items()
             if k not in ("parameters_q_47", "parameter_covariance", "whitened_residual")},
         "fiducial_reparameterization_checks": baseline_checks,
-        "MULTING_fit_R22_single_zHD": primary,
-        "MULTING_fit_PantheonPlus_zHEL_prefactor": pplus,
+        "MULTING_fit_PantheonPlus_zHEL_prefactor": primary,
+        "MULTING_fit_R22_single_zHD": r22,
         "comparison": {
-            "delta_chi2_baseline_minus_MULTING_R22_zHD": delta_chi2,
+            "delta_chi2_baseline_minus_MULTING_PantheonPlus_zHEL": delta_chi2,
             "AIC_baseline": aic_base,
             "AIC_MULTING": aic_mult,
             "delta_AIC_MULTING_minus_baseline": aic_mult - aic_base,
@@ -529,23 +529,23 @@ def main():
     (run_dir / "RESULTS.json").write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
 
     # Store the profiled nuisance parameter vectors and covariance blocks needed for follow-up.
-    np.savetxt(run_dir / "MULTING_Q_CALIBRATION_46_R22_ZHD.csv", qprim, delimiter=",", fmt="%.15g")
-    np.savetxt(run_dir / "MULTING_Q_CALIBRATION_46_PPLUS_ZHEL.csv", qpplus, delimiter=",", fmt="%.15g")
-    np.savetxt(run_dir / "MULTING_FULL_RAW_RESIDUAL_3492_R22_ZHD.csv", rprim, delimiter=",", fmt="%.12g")
-    np.savetxt(run_dir / "MULTING_FULL_RAW_RESIDUAL_3492_PPLUS_ZHEL.csv", rpplus, delimiter=",", fmt="%.12g")
+    np.savetxt(run_dir / "MULTING_Q_CALIBRATION_46_PPLUS_ZHEL.csv", qprim, delimiter=",", fmt="%.15g")
+    np.savetxt(run_dir / "MULTING_Q_CALIBRATION_46_R22_ZHD.csv", qr22, delimiter=",", fmt="%.15g")
+    np.savetxt(run_dir / "MULTING_FULL_RAW_RESIDUAL_3492_PPLUS_ZHEL.csv", rprim, delimiter=",", fmt="%.12g")
+    np.savetxt(run_dir / "MULTING_FULL_RAW_RESIDUAL_3492_R22_ZHD.csv", rr22, delimiter=",", fmt="%.12g")
 
     fitrows = [
         {"model": "SH0ES_original_linear", "H0": original["H0_km_s_Mpc"],
          "beta1": "", "beta2": "", "M_B": original["M_B_column42_mag"],
          "chi2": original["chi2"], "dof": original["dof"], "AIC": aic_base, "BIC": bic_base},
-        {"model": "MULTING_R22_zHD", "H0": primary["parameters"]["H0_today_km_s_Mpc"],
+        {"model": "MULTING_PantheonPlus_zHEL", "H0": primary["parameters"]["H0_today_km_s_Mpc"],
          "beta1": primary["parameters"]["beta1"], "beta2": primary["parameters"]["beta2"],
          "M_B": primary["parameters"]["M_B0_mag_profiled"], "chi2": primary["chi2"],
          "dof": primary["dof"], "AIC": aic_mult, "BIC": bic_mult},
-        {"model": "MULTING_PantheonPlus_zHEL", "H0": pplus["parameters"]["H0_today_km_s_Mpc"],
-         "beta1": pplus["parameters"]["beta1"], "beta2": pplus["parameters"]["beta2"],
-         "M_B": pplus["parameters"]["M_B0_mag_profiled"], "chi2": pplus["chi2"],
-         "dof": pplus["dof"], "AIC": "", "BIC": ""},
+        {"model": "MULTING_R22_zHD", "H0": r22["parameters"]["H0_today_km_s_Mpc"],
+         "beta1": r22["parameters"]["beta1"], "beta2": r22["parameters"]["beta2"],
+         "M_B": r22["parameters"]["M_B0_mag_profiled"], "chi2": r22["chi2"],
+         "dof": r22["dof"], "AIC": "", "BIC": ""},
     ]
     write_csv(run_dir / "FIT_COMPARISON.csv", fitrows)
 
@@ -571,12 +571,12 @@ def main():
     (run_dir / "RUN_SUMMARY.txt").write_text(
         f"Original SH0ES linear: H0={original['H0_km_s_Mpc']:.8f} +/- {original['sigma_H0_linearized_km_s_Mpc']:.8f}; "
         f"chi2={original['chi2']:.6f}/{original['dof']}\n"
-        f"MULTING R22 zHD: H0={primary['parameters']['H0_today_km_s_Mpc']:.8f}; "
+        f"MULTING P+ zHEL: H0={primary['parameters']['H0_today_km_s_Mpc']:.8f}; "
         f"beta1={primary['parameters']['beta1']:.8g}; beta2={primary['parameters']['beta2']:.8g}; "
         f"chi2={primary['chi2']:.6f}/{primary['dof']}\n"
-        f"MULTING P+ zHEL: H0={pplus['parameters']['H0_today_km_s_Mpc']:.8f}; "
-        f"beta1={pplus['parameters']['beta1']:.8g}; beta2={pplus['parameters']['beta2']:.8g}; "
-        f"chi2={pplus['chi2']:.6f}/{pplus['dof']}\n"
+        f"MULTING R22 zHD: H0={r22['parameters']['H0_today_km_s_Mpc']:.8f}; "
+        f"beta1={r22['parameters']['beta1']:.8g}; beta2={r22['parameters']['beta2']:.8g}; "
+        f"chi2={r22['chi2']:.6f}/{r22['dof']}\n"
     )
     print((run_dir / "RUN_SUMMARY.txt").read_text())
 
