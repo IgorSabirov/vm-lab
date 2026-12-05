@@ -207,7 +207,7 @@
         "XB"
       ],
       "goal": "Получить первичные решёточные данные и измеренную статистическую мощность для четырёхточечного отклика.",
-      "known": "Wilson-генератор, импорт/манифест и измеритель есть. Производственный комплект требуемых независимых цепей не подтверждён.",
+      "known": "Измеритель D4 принимает комплексное поле P(x), не связи. Первичное D4 — разность плакетных страт, не один кумулянт. Ансамблевого анализа в дереве R135 нет. Ворота G1–G6: analysis/R135_PHYSICAL_SECTOR_X_20261120/full_run/SU3_164_GATES_20261202.md. 32 цепи запрещены. Независимые цепи не подтверждены.",
       "inputs": "Закреплённые безразмерные параметры решёток (4,24), (8,48), (4,32), (8,64), архив либо план генерации; протокол calibration/held-out.",
       "deliverable": "Сырые поля, плакетки, истории, seeds/checkpoints, tau_int/ESS и D4 с ошибкой и независимым подтверждением.",
       "acceptance_checks": [
@@ -228,7 +228,7 @@
           "criterion": "Нехватка мощности даёт незавершённую поставку, а не опровержение гипотезы; масштаб в МэВ не требуется для начала безразмерных ансамблей."
         }
       ],
-      "next_action": "Проверить доступные архивы на конкретные параметры и независимость; при отсутствии подготовить собственный воспроизводимый пилот мощности.",
+      "next_action": "Не запускать 32 цепи. Первый код — экстрактор L и комплексного P с тестами порядка, калибровки и плакетки; G1 и G2 закрываются независимо. Пилот только после обоих. Протокол ESS/tau не заморожен.",
       "depends_on": [
         "MODEL"
       ],
@@ -238,7 +238,9 @@
         "analysis/R135_PHYSICAL_SECTOR_X_20261120/full_run/software/CONFORMANCE.md",
         "analysis/R135_PHYSICAL_SECTOR_X_20261120/full_run/software/CAPABILITIES.json",
         "analysis/R135_PHYSICAL_SECTOR_X_20261120/full_run/DEVELOPMENT.md",
-        "analysis/R135_PHYSICAL_SECTOR_X_20261120/full_run/software/NUMERICS_P2_P6.md"
+        "analysis/R135_PHYSICAL_SECTOR_X_20261120/full_run/software/NUMERICS_P2_P6.md",
+        "analysis/R135_PHYSICAL_SECTOR_X_20261120/full_run/SU3_164_READINESS_20261202.md",
+        "analysis/R135_PHYSICAL_SECTOR_X_20261120/full_run/SU3_164_GATES_20261202.md"
       ],
       "source_commit": "c3bc771d1daa292d5d9fd3e1d17bf4d3d6d01c92",
       "responsibility": {
