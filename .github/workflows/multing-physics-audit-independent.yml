@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/multing-physics-audit-independent.yml'
-      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz.b64.*'
       - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/vendor/archive/code/multing_core.py'
       - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/source_archive/zenodo_archive_v25.zip'
   pull_request:
@@ -36,8 +36,12 @@ jobs:
       - name: Extract immutable audit package
         shell: bash
         run: |
+          B64_BASE="analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz.b64"
+          cat "${B64_BASE}.00" "${B64_BASE}.01" "${B64_BASE}.02" "${B64_BASE}.03" > "$RUNNER_TEMP/multing-physics-audit-bundle.b64"
+          base64 --decode "$RUNNER_TEMP/multing-physics-audit-bundle.b64" > "$RUNNER_TEMP/multing-physics-audit-bundle.tar.xz"
+          echo "f154a9a8a9f8f1fb3ad81dd7c2bb3174cfda77618c38f2b3a81cf7250e50a4a9  $RUNNER_TEMP/multing-physics-audit-bundle.tar.xz" | sha256sum --check -
           mkdir -p "$RUNNER_TEMP/multing-physics-audit"
-          tar -xJf "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz" -C "$RUNNER_TEMP/multing-physics-audit"
+          tar -xJf "$RUNNER_TEMP/multing-physics-audit-bundle.tar.xz" -C "$RUNNER_TEMP/multing-physics-audit"
       - name: Install pinned dependencies
         run: python -m pip install -r requirements.txt
         working-directory: ${{ runner.temp }}/multing-physics-audit
