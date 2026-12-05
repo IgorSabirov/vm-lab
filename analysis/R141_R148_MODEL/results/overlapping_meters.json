@@ -1,0 +1,123 @@
+{
+  "primitive_inputs": 336,
+  "checks": [
+    {
+      "logical_sites": 4,
+      "atoms": 8,
+      "periodic": false,
+      "dimension": 8,
+      "instruments": 2,
+      "ordered_neighbours": 2,
+      "distant_pairs": 0,
+      "consecutive_named_columns": 16,
+      "max_entry_error_below_1e_13": true
+    },
+    {
+      "logical_sites": 4,
+      "atoms": 8,
+      "periodic": true,
+      "dimension": 7,
+      "instruments": 4,
+      "ordered_neighbours": 8,
+      "distant_pairs": 2,
+      "consecutive_named_columns": 56,
+      "max_entry_error_below_1e_13": true
+    },
+    {
+      "logical_sites": 6,
+      "atoms": 12,
+      "periodic": true,
+      "dimension": 18,
+      "instruments": 6,
+      "ordered_neighbours": 12,
+      "distant_pairs": 9,
+      "consecutive_named_columns": 216,
+      "max_entry_error_below_1e_13": true
+    },
+    {
+      "logical_sites": 8,
+      "atoms": 16,
+      "periodic": true,
+      "dimension": 47,
+      "instruments": 8,
+      "ordered_neighbours": 16,
+      "distant_pairs": 20,
+      "consecutive_named_columns": 752,
+      "max_entry_error_below_1e_13": true
+    }
+  ],
+  "coherent_history": {
+    "bits_order": "000 through 111, outcomes of left-right-left",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2360679775,
+      0.38196601125,
+      0.2360679775,
+      0.14589803375
+    ],
+    "coherent_recovery": 1.0,
+    "which_case_record": 0.5
+  },
+  "controls": {
+    "conditional_right_then_both": [
+      {
+        "path": "0000",
+        "gold": [
+          0.38196601125,
+          0.14589803375
+        ],
+        "pi_over_four": [
+          0.25,
+          0.0625
+        ]
+      },
+      {
+        "path": "0001",
+        "gold": [
+          0.38196601125,
+          0.14589803375
+        ],
+        "pi_over_four": [
+          0.5,
+          0.25
+        ]
+      },
+      {
+        "path": "1010",
+        "gold": [
+          0.38196601125,
+          0.14589803375
+        ],
+        "pi_over_four": [
+          0.5,
+          0.25
+        ]
+      }
+    ],
+    "missing_parity_wrong_diagonals": [
+      "0010",
+      "1000",
+      "1001"
+    ],
+    "clockwise_xor_counts": {
+      "4": {
+        "coin": 1,
+        "controlled": 3,
+        "xor": 33
+      },
+      "6": {
+        "coin": 1,
+        "controlled": 3,
+        "xor": 73
+      },
+      "8": {
+        "coin": 1,
+        "controlled": 3,
+        "xor": 113
+      }
+    }
+  }
+}
