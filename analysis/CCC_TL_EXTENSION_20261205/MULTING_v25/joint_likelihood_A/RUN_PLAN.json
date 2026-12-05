@@ -1,0 +1,23 @@
+{
+  "schema": "MULTING_v25_joint_likelihood_A_run_plan_v1",
+  "mode": "A_PRIMARY_B_DIAGNOSTIC",
+  "residual_components": 34,
+  "composition": {
+    "CC": 31,
+    "SH0ES_H0_prior": 1,
+    "DESI_DR2_Lyalpha_components": 2
+  },
+  "parameters": [
+    "H0_model_z0",
+    "beta1",
+    "beta2",
+    "r_d"
+  ],
+  "CC_covariance": "Moresco 15x15 reconstructed block + 16 source-precision diagonal variances; missing cross-terms UNKNOWN_ZERO_ASSUMED",
+  "SH0ES": "Main Cepheid-SN summary H0=73.04 +/-1.04 at z=0; public full R22 Y/L/C audited separately; no MULTING Hubble-flow SN refit",
+  "DESI": "[D_M/r_d,D_H/r_d] at z_eff=2.33; full 2x2 stat+sys covariance; free r_d",
+  "geometry": "Flat D_M closure explicitly ASSUMED",
+  "B": "Re-fit same CC covariance with pseudo H(z=0.0233) SH0ES and DH-only pseudo H(z=2.33) at fixed Planck rd=147.09 Mpc; diagnostic only",
+  "merge": false,
+  "scientific_acceptance": "OWNER_ONLY"
+}
