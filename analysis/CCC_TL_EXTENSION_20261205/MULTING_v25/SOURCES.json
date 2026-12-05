@@ -18,6 +18,12 @@
       "url": "https://github.com/IgorSabirov/vm-lab/tree/research/ccc-tl-extension-20261205/analysis/CCC_TL_EXTENSION_20261205/MULTING_v25",
       "scope": "vm-lab extension code and run evidence",
       "verification": "ACTIONS_RUN_47446475661_SUCCESS; 101 OK, 0 MISMATCH; generated stdout matches archive baseline SHA-256 exactly; Result 11 approximate flag retained; source ZIP and extracted tree published"
+    },
+    {
+      "id": "M4",
+      "url": "https://github.com/IgorSabirov/vm-lab/pull/244",
+      "scope": "Independent physics, kinematic bridge, accretion-feedback, likelihood/covariance and Result 11 audit package",
+      "verification": "LOCAL_AUDIT_AND_VERIFIER_PASS; source ZIP and author code hashes verified; 31-point source crosswalk; 15x15 suggested Moresco block SPD; 33x33 hybrid partial covariance; Result 11 exact v12 intentionally unresolved; GitHub Actions workflow published, remote execution not yet confirmed"
     }
   ],
   "original_zip": {
@@ -57,5 +63,43 @@
     "total_seconds": 205.439986604,
     "scientific_acceptance": "OWNER_ONLY",
     "scientific_status_promoted": false
+  },
+  "independent_audit": {
+    "branch": "research/multing-physics-audit-20261205",
+    "pull_request": 244,
+    "pull_request_url": "https://github.com/IgorSabirov/vm-lab/pull/244",
+    "package_path": "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit_bundle.tar.xz",
+    "package_sha256": "f154a9a8a9f8f1fb3ad81dd7c2bb3174cfda77618c38f2b3a81cf7250e50a4a9",
+    "local_reproduction_status": "PASS",
+    "local_runtime_seconds": 15.806076454,
+    "source_zip_sha256_verified": true,
+    "author_code_sha256_verified": true,
+    "cc_source_rows": 31,
+    "moresco_covariance_shape": [
+      15,
+      15
+    ],
+    "combined_covariance_shape": [
+      33,
+      33
+    ],
+    "combined_covariance_status": "PARTIAL_HYBRID_NOT_COMPLETE",
+    "kinematic_chi2": {
+      "archived_bridge_suggested_partial_covariance": 15.93295638011343,
+      "literal_Eq8_bridge_suggested_partial_covariance": 25.9713777562,
+      "literal_Eq8_bridge_diagonal": 47.0076849678
+    },
+    "accretion_feedback_suggested_partial": {
+      "H0_fixed_Planck": 73.21978793210941,
+      "H0_Hmodel": 73.21911324161941,
+      "beta1_relative_change_percent": -0.014270574527641465,
+      "beta2_relative_change_percent": -0.0548370525651024,
+      "chi2_fixed_Planck": 15.93295638011343,
+      "chi2_Hmodel": 15.950698860840195
+    },
+    "result11_exact_v12": null,
+    "workflow": ".github/workflows/multing-physics-audit-independent.yml",
+    "scientific_status_promoted": false,
+    "scientific_acceptance": "OWNER_ONLY"
   }
 }
