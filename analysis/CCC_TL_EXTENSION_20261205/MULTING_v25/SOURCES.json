@@ -23,7 +23,7 @@
       "id": "M4",
       "url": "https://github.com/IgorSabirov/vm-lab/pull/244",
       "scope": "Independent physics, kinematic bridge, accretion-feedback, likelihood/covariance and Result 11 audit package",
-      "verification": "LOCAL_AUDIT_AND_VERIFIER_PASS; source ZIP and author code hashes verified; 31-point source crosswalk; 15x15 suggested Moresco block SPD; 33x33 hybrid partial covariance; Result 11 exact v12 intentionally unresolved; GitHub Actions workflow published, remote execution not yet confirmed"
+      "verification": "LOCAL_AND_REMOTE_AUDIT_PASS; GitHub Actions run 47454472366 SUCCESS; exact source ZIP and author code hashes verified; covariance/kinematic/accretion checks reproduced; Result 11 remains unresolved"
     }
   ],
   "original_zip": {
@@ -101,5 +101,22 @@
     "workflow": ".github/workflows/multing-physics-audit-independent.yml",
     "scientific_status_promoted": false,
     "scientific_acceptance": "OWNER_ONLY"
+  },
+  "remote_audit_execution": {
+    "canonical_run_id": 47454472366,
+    "canonical_run_url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47454472366",
+    "workflow_conclusion": "SUCCESS",
+    "audit_runtime_seconds": 10.402100134999998,
+    "source_zip_sha256_verified": true,
+    "author_code_sha256_verified": true,
+    "verifier_status": "PASS",
+    "artifact_id": 15903991902,
+    "artifact_sha256": "8daaef16eb55404caa95b18fe9ada40b8f4b290d174c23a460ab113e4c785615",
+    "remote_run_receipt": "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/physics_audit/runs/47454472366/REMOTE_RUN.json",
+    "results_file_sha256": "c531e10ccf01aea95d2eed12cd703a2dd5b39dc7380c7ac98d7d4033d21b8d03",
+    "reproduction_log_sha256": "9c0b76f101dd8687e0647a6a5b3f7e7ceadd0bd2fe05d04637f6872211fd3d86",
+    "source_zip_sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2",
+    "scientific_acceptance": "OWNER_ONLY",
+    "scientific_status_promoted": false
   }
 }
