@@ -1,0 +1,163 @@
+name: CCC+SPARC official data ingest
+
+# Manual verification only. Never auto-run on branch pushes:
+# a write-back from GITHUB_TOKEN suppresses/restricts downstream PR workflows.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ccc-sparc-data-ingest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  download-verify-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Download official SPARC tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data"
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 20 --max-time 120 \
+            "https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt" \
+            --output "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_Lelli2016c_mrt.txt"
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 20 --max-time 120 \
+            "https://astroweb.case.edu/SPARC/MassModels_Lelli2016c.mrt" \
+            --output "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_MassModels_Lelli2016c_mrt.txt"
+          test -s "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_Lelli2016c_mrt.txt"
+          test -s "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_MassModels_Lelli2016c_mrt.txt"
+          file "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_Lelli2016c_mrt.txt" "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_MassModels_Lelli2016c_mrt.txt"
+
+      - name: Verify MRT structure and expected records
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+
+          root = Path("analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data")
+          t1_path = root / "SPARC_Lelli2016c_mrt.txt"
+          t2_path = root / "SPARC_MassModels_Lelli2016c_mrt.txt"
+
+          t1 = t1_path.read_text(encoding="ascii").splitlines()
+          t1_rows = [line for line in t1[98:] if line.strip()]
+          t1_galaxies = set()
+          for i, line in enumerate(t1_rows, start=99):
+              fields = line.split()
+              if len(fields) not in (18, 19):
+                  raise SystemExit(f"Table 1 malformed row at source line {i}: {len(fields)} fields")
+              t1_galaxies.add(fields[0])
+          if len(t1_rows) != 175 or len(t1_galaxies) != 175:
+              raise SystemExit(
+                  f"Table 1 mismatch: records={len(t1_rows)}, unique_galaxies={len(t1_galaxies)}; expected 175/175"
+              )
+
+          t2 = t2_path.read_text(encoding="ascii").splitlines()
+          t2_rows = [line for line in t2[25:] if line.strip()]
+          t2_galaxies = set()
+          slices = [(0, 11), (12, 18), (19, 25), (26, 32), (33, 38),
+                    (39, 45), (46, 52), (53, 59), (60, 67), (68, 76)]
+          for i, line in enumerate(t2_rows, start=26):
+              if len(line) < 76:
+                  raise SystemExit(f"Table 2 short fixed-width row at source line {i}: {len(line)} chars")
+              values = [line[a:b].strip() for a, b in slices]
+              if not values[0]:
+                  raise SystemExit(f"Table 2 blank galaxy identifier at source line {i}")
+              try:
+                  for value in values[1:]:
+                      float(value)
+              except ValueError as exc:
+                  raise SystemExit(f"Table 2 non-numeric fixed-width field at source line {i}: {values}") from exc
+              t2_galaxies.add(values[0])
+          if len(t2_rows) != 3391 or len(t2_galaxies) != 175:
+              raise SystemExit(
+                  f"Table 2 mismatch: records={len(t2_rows)}, unique_galaxies={len(t2_galaxies)}; expected 3391/175"
+              )
+          if t1_galaxies != t2_galaxies:
+              missing = sorted(t1_galaxies - t2_galaxies)
+              extra = sorted(t2_galaxies - t1_galaxies)
+              raise SystemExit(f"Galaxy crosswalk mismatch; absent from Table 2={missing}; extra in Table 2={extra}")
+
+          print(f"PASS Table 1: {len(t1_rows)} records, {len(t1_galaxies)} unique galaxies")
+          print(f"PASS Table 2: {len(t2_rows)} records, {len(t2_galaxies)} unique galaxies")
+          print("PASS Table 1 / Table 2 galaxy-name crosswalk")
+          PY
+
+      - name: Write SHA-256 ingest receipt
+        shell: bash
+        env:
+          VM_LAB_WORKFLOW: ${{ github.workflow }}
+          VM_LAB_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path("analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data")
+          specs = [
+              ("SPARC_Lelli2016c_mrt.txt",
+               "https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt",
+               "Table 1 — Galaxy Sample", 175, 175),
+              ("SPARC_MassModels_Lelli2016c_mrt.txt",
+               "https://astroweb.case.edu/SPARC/MassModels_Lelli2016c.mrt",
+               "Table 2 — Mass Models", 3391, 175),
+          ]
+          files = []
+          for name, url, table, records, galaxies in specs:
+              path = root / name
+              raw = path.read_bytes()
+              lines = raw.decode("ascii").splitlines()
+              data_lines = [line for line in lines[98 if name.startswith("SPARC_Lelli") else 25:] if line.strip()]
+              files.append({
+                  "path": str(path),
+                  "upstream_url": url,
+                  "table": table,
+                  "sha256": hashlib.sha256(raw).hexdigest(),
+                  "bytes": len(raw),
+                  "total_lines": len(lines),
+                  "data_records": len(data_lines),
+                  "unique_galaxies": galaxies,
+                  "expected_data_records": records
+              })
+
+          receipt = {
+              "schema": "vm-lab-external-data-ingest-receipt-v1",
+              "dataset_id": "SPARC_Lelli2016c",
+              "status": "DOWNLOADED_AND_STRUCTURALLY_VERIFIED",
+              "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+              "workflow": os.environ["VM_LAB_WORKFLOW"],
+              "workflow_run_id": os.environ["VM_LAB_RUN_ID"],
+              "source_page": "https://astroweb.case.edu/SPARC/",
+              "verification": [
+                  "ASCII decode",
+                  "expected table record counts",
+                  "fixed-width Table 2 numeric columns",
+                  "175 unique galaxy identifiers in both tables",
+                  "identical Table 1 and Table 2 galaxy-name sets",
+                  "SHA-256 calculated over exact downloaded bytes"
+              ],
+              "files": files
+          }
+          (root / "INGEST_RECEIPT.json").write_text(
+              json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(receipt, indent=2))
+          PY
+
+      - name: Publish verification summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "SPARC source files downloaded and structurally verified. This workflow is read-only and does not push commits." >> "$GITHUB_STEP_SUMMARY"

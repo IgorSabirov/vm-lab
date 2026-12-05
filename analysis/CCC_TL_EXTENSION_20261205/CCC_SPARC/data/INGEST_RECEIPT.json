@@ -1,0 +1,41 @@
+{
+  "schema": "vm-lab-external-data-ingest-receipt-v1",
+  "dataset_id": "SPARC_Lelli2016c",
+  "status": "DOWNLOADED_AND_STRUCTURALLY_VERIFIED",
+  "retrieved_at_utc": "2026-12-05T02:05:55.421931+00:00",
+  "workflow": "CCC+SPARC official data ingest",
+  "workflow_run_id": "47465429767",
+  "source_page": "https://astroweb.case.edu/SPARC/",
+  "verification": [
+    "ASCII decode",
+    "expected table record counts",
+    "fixed-width Table 2 numeric columns",
+    "175 unique galaxy identifiers in both tables",
+    "identical Table 1 and Table 2 galaxy-name sets",
+    "SHA-256 calculated over exact downloaded bytes"
+  ],
+  "files": [
+    {
+      "path": "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_Lelli2016c_mrt.txt",
+      "upstream_url": "https://astroweb.case.edu/SPARC/SPARC_Lelli2016c.mrt",
+      "table": "Table 1 \u2014 Galaxy Sample",
+      "sha256": "5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243",
+      "bytes": 28259,
+      "total_lines": 273,
+      "data_records": 175,
+      "unique_galaxies": 175,
+      "expected_data_records": 175
+    },
+    {
+      "path": "analysis/CCC_TL_EXTENSION_20261205/CCC_SPARC/data/SPARC_MassModels_Lelli2016c_mrt.txt",
+      "upstream_url": "https://astroweb.case.edu/SPARC/MassModels_Lelli2016c.mrt",
+      "table": "Table 2 \u2014 Mass Models",
+      "sha256": "9108994b12cc401b94a1768beca61c53ec354779385c9c9cc571049f3043244c",
+      "bytes": 269518,
+      "total_lines": 3416,
+      "data_records": 3391,
+      "unique_galaxies": 175,
+      "expected_data_records": 3391
+    }
+  ]
+}
