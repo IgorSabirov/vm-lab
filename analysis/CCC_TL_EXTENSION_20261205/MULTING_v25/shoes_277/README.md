@@ -32,7 +32,7 @@ D_{L,i}^{\rm MULTING}=(1+z_{p,i})c
 \int_0^{z_{HD,i}}\frac{dz'}{H_{\rm MULTING}(z')}.
 \]
 
-The primary run uses z_p=z_HD, matching the single-redshift form printed in R22 Eq. 18. A second fit uses z_p=zHEL, the Pantheon+ convention that separates heliocentric flux redshift from the Hubble-diagram integration redshift. Both variants are published; the difference is an explicit convention sensitivity.
+The primary run uses z_p=zHEL, the Pantheon+ convention that separates heliocentric flux redshift from the Hubble-diagram integration redshift. A second fit uses z_p=z_HD, matching the single-redshift form printed in R22 Eq. 18. Both variants are published; the difference is an explicit convention sensitivity.
 
 The full residual vector is evaluated with the **original full C_3492x3492**. No block-diagonal approximation is made: covariance between Hubble-flow SNe, calibrator SNe, Cepheid/anchor data, and calibration systematics remains intact. The 46 linear nuisance parameters including M_B^0 are profiled by generalized least squares at each nonlinear parameter point (H0,beta1,beta2). The MULTING core is imported read-only and SHA-checked.
 
