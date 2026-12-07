@@ -3,7 +3,9 @@ on:
   push:
     branches: [research/bh-vacancy-structure-20261207]
     paths:
-      - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution/*.py'
+      - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution/run_matrix.py'
+      - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution/confirm.py'
+      - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution/sphere_audit.py'
       - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution/*.cpp'
 permissions:
   contents: write
@@ -23,7 +25,7 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
-        run: python run_matrix.py
+        run: python confirm.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

@@ -19,6 +19,7 @@ OUT=Path('output')
 MODE_AMP=.015
 STEPS=(.08,.04,.02)
 BOX=40.
+ANNULAR_MODELS={}  # Registered by the two-annulus study; metadata are persisted per integration.
 TEND=24.
 
 def eigenmode():
@@ -50,9 +51,9 @@ def eigenmode():
         return e
     return sol.p[0],get
 
-def shell(x,center):
+def shell(x,center,width=2.8):
     # Localized annular depression, smooth compact support; no incoming momentum.
-    q=(x-center)/2.8
+    q=(x-center)/width
     out=np.zeros_like(x)
     mask=abs(q)<1.
     out[mask]=(FC-CENTER)*np.exp(1.-1./(1.-q[mask]**2))
@@ -62,6 +63,9 @@ def make_seed(x,kind,sign,s,get,alpha,separation):
     f=np.full(len(x),FC,dtype=complex)
     if kind in ('single','pair'): f=np.array([profile(r)[0] for r in x],complex)
     if kind in ('layer','pair'): f-=shell(x,separation)
+    if kind in ANNULAR_MODELS:
+        for center,width,depth in ANNULAR_MODELS[kind]:
+            f-=depth*shell(x,center,width)
     p=1j*W*f
     if sign:
         df=sign*MODE_AMP*get(x)
@@ -109,7 +113,7 @@ def integrate(spec,s,get):
         (directory/'profiles.csv.gz').write_bytes(gzip.compress(src.read(),compresslevel=6,mtime=0))
     (directory/'radial-profiles.csv').unlink()
     summary=dict(tag=tag,alpha=alpha,kind=kind,sign=sign,dx=dx,box=box,seed_sha256=seed_sha,
-                 requested_t=end,smoothing=eps,separation=sep,command=args,elapsed_seconds=elapsed,
+                 requested_t=end,smoothing=eps,separation=sep,annuli=ANNULAR_MODELS.get(kind),command=args,elapsed_seconds=elapsed,
                  exit_code=proc.returncode,stderr=proc.stderr,events=events,
                  last_sample=float(series['t'][-1]),min_out_factor=float(min(series['min_out_factor'])),
                  min_gamma=float(min(series['min_Gamma'])),min_radial_derivative=float(min(series['min_Rprime'])),

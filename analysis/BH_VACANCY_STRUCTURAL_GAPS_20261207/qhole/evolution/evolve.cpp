@@ -170,23 +170,33 @@ int main(int argc,char** argv) {
     std::ofstream series(prefix+"-series.csv"),profiles(prefix+"-profiles.csv"),events(prefix+"-events.csv");
     for(auto* out:{&series,&profiles,&events}) *out<<std::setprecision(13);
     profiles<<"t,i,R,b,U,Gamma,A,re,im,pre,pim,rho,pr,j,twogm,charge,charge_flux\n";
-    series<<"t,f0,q0,rho0,fbg,qbg,rhobg,b_bg,nu0,wall_R,peak_R,peak_excess,min_out_factor,min_Gamma,min_Rprime,outer_causal_label,max_gamma_constraint";
-    for(int id=0;id<3;id++)series<<",R"<<id<<",twogm"<<id<<",energy_flux"<<id<<",twogm_dot"<<id<<",Q"<<id<<",q_flux"<<id;
-    series<<"\n";events<<"t,kind,R,twogm,theta_in,integrated_twogm,x_out,previous_t\n";
-    const std::array<double,3> tubes={join,8.,12.};
+    series<<"t,f0,q0,rho0,fbg,qbg,rhobg,b_bg,nu0,wall_R,peak_R,peak_excess,min_out_factor,min_Gamma,min_Rprime,outer_causal_label,max_gamma_constraint,min_U_over_R,min_future_margin_fd";
+    for(int id=0;id<5;id++)series<<",R"<<id<<",twogm"<<id<<",energy_flux"<<id<<",twogm_dot"<<id<<",Q"<<id<<",q_flux"<<id;
+    series<<"\n";events<<"t,kind,R,twogm,theta_in,integrated_twogm,x_out,previous_t,R_fd,theta_in_fd,local_gamma_error,interior_nodes\n";
+    const std::array<double,5> tubes={join,8.,12.,1.,2.};
     double t=0,next=.0,snapshot=0,causal=0,lastT=0,lastSpeed=0;
     double firstTrapped=-1,lastRecorded=-1;
     for(;;){
         try {g.geometry(y);}catch(const std::exception& ex){std::cerr<<ex.what()<<" at "<<t<<"\n";return 3;}
         double maxSpeed=0,minOut=1e100,minG=1e100,minRp=1e100;
-        double maxGammaError=0;bool trapped=false;double outerR=0,innerTheta=0,outerMass=0,enclosed=0,xOut=0,integral=0;
+        double maxGammaError=0,minExpansion=1e100,minMargin=1e100,fdR=-1.,fdTheta=0.,localErr=0.,priorFd=1.,priorMinus=-1.;int interior=0;bool trapped=false;double outerR=0,innerTheta=0,outerMass=0,enclosed=0,xOut=0,integral=0;
         for(int i=0;i<n;i++){
             auto& z=g.m[i];maxSpeed=std::max(maxSpeed,1/z.A);
             minG=std::min(minG,z.g);minRp=std::min(minRp,z.g*z.A);
-            if(i>0 && i+1<n && g.x[i]<=16){
-                double gammaFD=(g.r[i+1]-g.r[i-1])/(2*dx*z.A);
+            minExpansion=std::min(minExpansion,y[i].c/y[i].b);
+            int il=std::max(0,i-1),ih=std::min(n-1,i+1);
+            double gammaFD=i?(g.r[ih]-g.r[il])/((ih-il)*dx*z.A):1.;
+            if(i>0 && i+1<n && g.x[i]<=16)
                 maxGammaError=std::max(maxGammaError,std::abs(gammaFD-z.g)/std::max(1.,std::abs(z.g)));
+            double fdPlus=z.u+gammaFD,fdMinus=z.u-gammaFD;
+            minMargin=std::min(minMargin,z.u+std::abs(gammaFD));
+            if(i && priorFd<0 && fdPlus>=0 && priorMinus<0 && fdMinus<0){
+                double w=-priorFd/(fdPlus-priorFd);
+                fdR=g.r[i-1]+w*(z.r-g.r[i-1]);
+                fdTheta=2.*((1.-w)*priorMinus+w*fdMinus)/fdR;
             }
+            priorFd=fdPlus;priorMinus=fdMinus;
+            if(z.u < -std::abs(z.g)) ++interior;
             minOut=std::min(minOut,z.u+z.g);
             double oldL=integral;
             if(i){
@@ -203,6 +213,7 @@ int main(int argc,char** argv) {
                     outerMass=prev.L+frac*(z.L-prev.L);
                     enclosed=oldL+frac*(integral-oldL);
                     xOut=g.x[i-1]+frac*dx;
+                    localErr=std::abs(gammaFD-z.g);
                     trapped=true;
                 }
             }
@@ -210,7 +221,7 @@ int main(int argc,char** argv) {
         double previousT=lastT; causal+=(t-lastT)*.5*(lastSpeed+maxSpeed); lastT=t;lastSpeed=maxSpeed;
         bool first=trapped && firstTrapped<0;
         if(first)firstTrapped=t;
-        if(trapped && (first || t-lastRecorded>=.02 || t>=firstTrapped+hold-1e-9)){lastRecorded=t;events<<t<<",future_outer,"<<outerR<<','<<outerMass<<','<<innerTheta<<','<<enclosed<<','<<xOut<<','<<previousT<<'\n';}
+        if(trapped && (first || t-lastRecorded>=.02 || t>=firstTrapped+hold-1e-9)){lastRecorded=t;events<<t<<",future_outer,"<<outerR<<','<<outerMass<<','<<innerTheta<<','<<enclosed<<','<<xOut<<','<<previousT<<','<<fdR<<','<<fdTheta<<','<<localErr<<','<<interior<<'\n';}
         bool finish=firstTrapped>=0 && t>=firstTrapped+hold-1e-9;
         if(t+1e-9>=next || first || finish){
             double wall=-1,peakR=0,peak=-1e100;
@@ -220,7 +231,7 @@ int main(int argc,char** argv) {
                 double d=g.m[i].rho-g.m.back().rho;
                 if(d>peak){peak=d;peakR=g.r[i];}
             }
-            series<<t<<','<<std::abs(y[0].f)<<','<<g.m[0].qden<<','<<g.m[0].rho<<','<<std::abs(y.back().f)<<','<<g.m.back().qden<<','<<g.m.back().rho<<','<<y.back().b<<','<<1-std::norm(y[0].f)/std::norm(y.back().f)<<','<<wall<<','<<peakR<<','<<peak<<','<<minOut<<','<<minG<<','<<minRp<<','<<g.x.back()-causal<<','<<maxGammaError;
+            series<<t<<','<<std::abs(y[0].f)<<','<<g.m[0].qden<<','<<g.m[0].rho<<','<<std::abs(y.back().f)<<','<<g.m.back().qden<<','<<g.m.back().rho<<','<<y.back().b<<','<<1-std::norm(y[0].f)/std::norm(y.back().f)<<','<<wall<<','<<peakR<<','<<peak<<','<<minOut<<','<<minG<<','<<minRp<<','<<g.x.back()-causal<<','<<maxGammaError<<','<<minExpansion<<','<<minMargin;
             for(double x:tubes){
                 int i=std::min(int(std::round(x/dx)),n-1);auto& z=g.m[i];
                 double Q=0;
