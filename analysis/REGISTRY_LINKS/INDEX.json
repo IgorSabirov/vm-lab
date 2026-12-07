@@ -4,7 +4,7 @@
     "analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.json": "dc1c8c7825cae74ebb3cd562755fd5e919230765b0b9983dc42a8c657e8aab38",
     "analysis/NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.json": "deab3ecd197cea43c84aa04318fd4b26589202d13a650f1703b5e95dc24b56c4",
     "analysis/FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.md": "8faf1f6440e5dfcbde89bfc1ddb48ea20559a3671ac9cd265569ea88d66cb496",
-    "analysis/FOUR_CANDIDATE_INTEGRATION_20261108/SOURCE_INDEX.json": "26a09bde271b40686b0c2e2d0ab29e510a1a527dcd247591da048b527d4b5849",
+    "analysis/FOUR_CANDIDATE_INTEGRATION_20261108/SOURCE_INDEX.json": "5725d0bdde03878e9d342cfbfbe64dad2d8887a65ebb4bbeb01d6df345593f84",
     "infra/external/contracts/ISINGCAUSET.json": "90b647e0cc31ca226ae9747306382d85996405ad648d5b9703885474e25bee85",
     "infra/external/contracts/CDT2D.json": "8b97b48d06bb3d672a060add80cda7be4e00869a9cb346c568c1bee497aad40d",
     "infra/external/contracts/HAGEDORN_QSC.json": "7b4202e5b8c813769b7da89483afd4de6dfd5fc7ae7f7616808147faf3902fe2",
@@ -23,6 +23,7 @@
     "infra/external/contracts/CLASS_NEUTRINOPHILIC.json": "d89e1d4cdb4eafec098d762a282f5dc7ae7ab092b383a9ecc9bbbf4066817ecf",
     "infra/external/contracts/LINX.json": "5fe9e72b1b4a1edaea2014f600e7e83f2a66207f8693f1ee10671a6c1bba6473",
     "infra/external/contracts/FORTEPIANO_QKE.json": "1bb06d69388cecb65cc70dacb13400d360413831537bac8a7e3373bbdc2f1dd4",
+    "infra/external/contracts/CLASS_TWIN.json": "6375d9bff3fbea33723491f7b29593bd1a6972880aef80aac6127d9499c797f4",
     "decisions/D001.json": "73304f4e5f7144a5f64754e005624436370215b920c5d325791ccf17833541b8",
     "decisions/D002.json": "08afabe7d63c2dd1f296f243722111844fb31784d2ef575a681f63c3be0d504d",
     "decisions/D003.json": "8c475357673ec79bb21474000d154f8a44f83223732b404a288a0336458ceb2c"
@@ -44,7 +45,7 @@
     "infra/reviews/EXTERNAL_20261112/REPORT.md": "55ac76ce84d39a5a0c3fb5349625cb16ffeeefe3cbab40b374c45c5ed4887194",
     "infra/reviews/EXTERNAL_20261112/METHOD_REVIEW.txt": "18f2000211b1a3167a4cac24057218539d9cfac4b4f6f8cb20a26a82d0661fec",
     "infra/reviews/EXTERNAL_20261112/GITHUB_REVIEW.txt": "fda3de0f4e2ecd7c690b4249b54c66b1c8c17756e2c48209a7a907264bd6414c",
-    "infra/external/README.md": "98ca27632c7075afe6a416948551fd6c7dc05f8f5e0878497dcf64e564beb4e9",
+    "infra/external/README.md": "ca88cda92c71dac86755c2b5cf0f71ad0db71a5ec43668ff624bae68377f6397",
     "analysis/ANTHROPIC_BH_20261112/REPORT.md": "cde173a37df6ec20bb567a6bf18d4a73ba9c3143ea31ba9303775a8314e2d8c8",
     "analysis/ANTHROPIC_BH_20261112/adapter.py": "f2af50d95560a4ff4996ba6f7e3159946aa0182e74d99e3561ee55a11c75f05d",
     "analysis/ANTHROPIC_BH_20261112/PLAN.json": "fa3f6506914915da6c7ab6e8abf851e69431300e334bd3d8e73a5d595f7cc914",
@@ -122,9 +123,9 @@
     "obligation": 9,
     "review": 16,
     "component": 45,
-    "external": 18,
+    "external": 19,
     "decision": 3,
-    "source": 149
+    "source": 153
   },
   "semantics": "Typed navigation; a link never proves a claim or closes a question. Literature Lxx and research link Lxxx namespaces are not inferred from prose.",
   "nodes": [
@@ -990,6 +991,15 @@
       "title": "CLASS_neutrinophilic: поздняя ν–скалярная космология",
       "status": "CANDIDATE_NOT_EXECUTED",
       "path": "infra/external/contracts/CLASS_NEUTRINOPHILIC.json",
+      "fragment": ""
+    },
+    {
+      "key": "external:CLASS_TWIN",
+      "id": "CLASS_TWIN",
+      "kind": "external",
+      "title": "Mirror Twin Higgs — расчёт зеркальной рекомбинации и спектров CLASS",
+      "status": "ENGINEERING_PROBE_EXECUTED",
+      "path": "infra/external/contracts/CLASS_TWIN.json",
       "fragment": ""
     },
     {
@@ -4137,6 +4147,54 @@
       "size_bytes": 5537
     },
     {
+      "key": "source:analysis/MIRROR_TWIN_HIGGS_20261207/README.md",
+      "id": "analysis/MIRROR_TWIN_HIGGS_20261207/README.md",
+      "kind": "source",
+      "title": "analysis/MIRROR_TWIN_HIGGS_20261207/README.md",
+      "status": null,
+      "path": "analysis/MIRROR_TWIN_HIGGS_20261207/README.md",
+      "fragment": "",
+      "sha256": "0261fb87aff808febcb82b80c8860c062bdd21655e9f223fe511d7d10f023284",
+      "git_blob_sha": "c3a44b3869fd0848204cdaf0cf7e23fa0234d001",
+      "size_bytes": 9816
+    },
+    {
+      "key": "source:analysis/MIRROR_TWIN_HIGGS_20261207/probe.py",
+      "id": "analysis/MIRROR_TWIN_HIGGS_20261207/probe.py",
+      "kind": "source",
+      "title": "analysis/MIRROR_TWIN_HIGGS_20261207/probe.py",
+      "status": null,
+      "path": "analysis/MIRROR_TWIN_HIGGS_20261207/probe.py",
+      "fragment": "",
+      "sha256": "688fd9c15a08b5cb7067e7ec42f8b4ca0ab86e0446b8ac97d1972664ab37e4e1",
+      "git_blob_sha": "345eb957de8f0be9b1722203408b12f1597d43fa",
+      "size_bytes": 8342
+    },
+    {
+      "key": "source:analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip",
+      "id": "analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip",
+      "kind": "source",
+      "title": "analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip",
+      "status": null,
+      "path": "analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip",
+      "fragment": "",
+      "sha256": "151bc3a7e36fa313c825103ac0b8590b876d25747d99ff5c87a3585b7cfa0dc5",
+      "git_blob_sha": "209753fd7446a60707052fff6fa8e639496a4504",
+      "size_bytes": 420600
+    },
+    {
+      "key": "source:analysis/MIRROR_TWIN_HIGGS_20261207/summary.json",
+      "id": "analysis/MIRROR_TWIN_HIGGS_20261207/summary.json",
+      "kind": "source",
+      "title": "analysis/MIRROR_TWIN_HIGGS_20261207/summary.json",
+      "status": null,
+      "path": "analysis/MIRROR_TWIN_HIGGS_20261207/summary.json",
+      "fragment": "",
+      "sha256": "abce2666d3deaed2d4717653326d487c0bb18939ae4a6a2cb2b7e79358442940",
+      "git_blob_sha": "32634d62c6210b265e974ab62e959a7ce7ed8ca7",
+      "size_bytes": 9106
+    },
+    {
       "key": "source:analysis/NEIGHBOR_CERN_REVIEW_20261118/REPORT.md",
       "id": "analysis/NEIGHBOR_CERN_REVIEW_20261118/REPORT.md",
       "kind": "source",
@@ -5032,9 +5090,9 @@
       "status": null,
       "path": "infra/external/README.md",
       "fragment": "",
-      "sha256": "98ca27632c7075afe6a416948551fd6c7dc05f8f5e0878497dcf64e564beb4e9",
-      "git_blob_sha": "b62f6be19b7709df6134183607c26d2f1ef0dc31",
-      "size_bytes": 12661
+      "sha256": "ca88cda92c71dac86755c2b5cf0f71ad0db71a5ec43668ff624bae68377f6397",
+      "git_blob_sha": "a16044cb36c4bc73b8e273edfe26b9aa55708012",
+      "size_bytes": 13049
     },
     {
       "key": "source:infra/external/contracts/PRIMAT.json",
@@ -6227,6 +6285,41 @@
       "rationale": "Необходимый вход следующего слоя; наличие связи не означает готовый адаптер.",
       "evidence": "analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md#late_cosmology_response",
       "claim": "LATE_COSMOLOGY_RESPONSE"
+    },
+    {
+      "source": "external:CLASS_TWIN",
+      "target": "component:BBN_CMB_OBSERVATIONS",
+      "relation": "candidate_source_context_not_evidence"
+    },
+    {
+      "source": "external:CLASS_TWIN",
+      "target": "component:LATE_COSMOLOGY_RESPONSE",
+      "relation": "candidate_source_context_not_evidence"
+    },
+    {
+      "source": "external:CLASS_TWIN",
+      "target": "result:R135",
+      "relation": "candidate_source_context_not_evidence"
+    },
+    {
+      "source": "external:CLASS_TWIN",
+      "target": "source:analysis/MIRROR_TWIN_HIGGS_20261207/README.md",
+      "relation": "external_metadata_not_execution_evidence"
+    },
+    {
+      "source": "external:CLASS_TWIN",
+      "target": "source:analysis/MIRROR_TWIN_HIGGS_20261207/probe.py",
+      "relation": "external_metadata_not_execution_evidence"
+    },
+    {
+      "source": "external:CLASS_TWIN",
+      "target": "source:analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip",
+      "relation": "external_metadata_not_execution_evidence"
+    },
+    {
+      "source": "external:CLASS_TWIN",
+      "target": "source:analysis/MIRROR_TWIN_HIGGS_20261207/summary.json",
+      "relation": "external_metadata_not_execution_evidence"
     },
     {
       "source": "external:FORTEPIANO_QKE",

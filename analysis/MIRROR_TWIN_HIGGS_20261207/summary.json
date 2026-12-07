@@ -1,0 +1,300 @@
+{
+  "kind": "exploratory_software_integration",
+  "donor_commit": "f9e9ffd698af97e112b4c2c5d40a08cccffdd4a3",
+  "spectra_zip_sha256": "151bc3a7e36fa313c825103ac0b8590b876d25747d99ff5c87a3585b7cfa0dc5",
+  "archive_commit": "d503ee0f1f89c99c8560803dc46277d544ef15ba",
+  "archive_ini_sha256": {
+    "baseline": "58991c282e24851591fc0f9dc286659cb046924ba2b79444b661bc6c2830eedd",
+    "extra": "cf74c7b515aab9029ca3d508951062fa29c5aa3967d939794413a4f88484a7e1"
+  },
+  "ell": [
+    200,
+    1000,
+    2000
+  ],
+  "k_h_per_Mpc": [
+    0.01,
+    0.1,
+    0.2,
+    1.0
+  ],
+  "P_units": "(Mpc/h)^3",
+  "background_grid": "0 plus 150 log-spaced z=0.01..1e7",
+  "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "threads_per_run": 1,
+  "binary_sha256": "fa5ba6c10b0cb87e80dbed76609082ffaf04dd0ecdce0d229dff81e280a95dab",
+  "twin_BBN_table_sha256": "b7a1203a3c56f4d00a2cc2d631b09bf8db31ac53da4fbd6c3bc8812377f806ce",
+  "cases": {
+    "baseline": {
+      "ini": {
+        "H0": "67.4",
+        "omega_b": "0.02242",
+        "omega_cdm": "0.12",
+        "N_ur": "3.045282515443697",
+        "N_ncdm": "0",
+        "YHe": "0.24592155770616367",
+        "T_cmb": "2.7255",
+        "tau_reio": "0.054",
+        "n_s": "0.965",
+        "A_s": "2.1e-09",
+        "output": "tCl,pCl,mPk",
+        "l_max_scalars": "2500",
+        "root": "output/probe_",
+        "headers": "yes",
+        "format": "class",
+        "write background": "yes",
+        "P_k_max_h/Mpc": 1.0,
+        "write thermodynamics": "yes",
+        "thermodynamics_verbose": 1,
+        "r_all_twin": 0
+      },
+      "output_sha256": {
+        "cl": "ce44fd9874fa7515cf9a684e8923de56ff7a83694dd36d27a5c86bbf2631205a",
+        "pk": "e0178e2af4018ef7d5b8d6d0ba1daa93e33854070a459520033cf9e12b9efd75",
+        "background": "7607839f9a0343c27ce833eb534eb86654a91318a801590df671080c896c2a71",
+        "thermodynamics": "dc93222f1eab9fc037257f04408714a656f50052cb5da281842dfe65f7a9a3fb"
+      },
+      "multipoles": 2499,
+      "D_TT": [
+        7.556466659484e-10,
+        1.38723042793e-10,
+        3.069099728052e-11
+      ],
+      "P_z0": [
+        22211.61059807394,
+        5600.940537980211,
+        2004.6187559232449,
+        69.4407219111937
+      ],
+      "YHe_twin_log_precision": null,
+      "z_twin_visibility_max": null
+    },
+    "extra": {
+      "ini": {
+        "H0": "67.4",
+        "omega_b": "0.02242",
+        "omega_cdm": "0.12",
+        "N_ur": "3.3426732356645688",
+        "N_ncdm": "0",
+        "YHe": "0.24980201019139675",
+        "T_cmb": "2.7255",
+        "tau_reio": "0.054",
+        "n_s": "0.965",
+        "A_s": "2.1e-09",
+        "output": "tCl,pCl,mPk",
+        "l_max_scalars": "2500",
+        "root": "output/probe_",
+        "headers": "yes",
+        "format": "class",
+        "write background": "yes",
+        "P_k_max_h/Mpc": 1.0,
+        "write thermodynamics": "yes",
+        "thermodynamics_verbose": 1,
+        "r_all_twin": 0
+      },
+      "output_sha256": {
+        "cl": "22359040b9d36345f33438f453aa25ec08573402a1dbcc46ef8b56c4a475ac1e",
+        "pk": "e8ceed67ca5461695826907f7434fabcc3de109ccb59972de263e93c6466c799",
+        "background": "58073118f23c8cf785f2828df90bac987601187a090b916343007bbb8e646928",
+        "thermodynamics": "1c71ad89bf4625e7589603a802fec4760eda7bf62107b1fb38f4f665a56ad6c8"
+      },
+      "multipoles": 2499,
+      "D_TT": [
+        7.640138598757e-10,
+        1.413227635545e-10,
+        2.899743879454e-11
+      ],
+      "P_z0": [
+        21937.93813737769,
+        5384.108738920579,
+        1911.8065458889398,
+        65.82019656909546
+      ],
+      "YHe_twin_log_precision": null,
+      "z_twin_visibility_max": null
+    },
+    "twin": {
+      "ini": {
+        "H0": "67.4",
+        "omega_b": "0.02242",
+        "omega_cdm": "0.12",
+        "N_ur": 3.045282515443697,
+        "N_ncdm": "0",
+        "YHe": "0.24980201019139675",
+        "T_cmb": "2.7255",
+        "tau_reio": "0.054",
+        "n_s": "0.965",
+        "A_s": "2.1e-09",
+        "output": "tCl,pCl,mPk",
+        "l_max_scalars": "2500",
+        "root": "output/probe_",
+        "headers": "yes",
+        "format": "class",
+        "write background": "yes",
+        "P_k_max_h/Mpc": 1.0,
+        "write thermodynamics": "yes",
+        "thermodynamics_verbose": 1,
+        "r_all_twin": 0.1,
+        "Delta_N_twin": 0.2972619872032072,
+        "ratio_vev_twin": 3,
+        "YHe_twin": "BBN",
+        "nindex_idm_dr": 2,
+        "alpha_idm_dr": "0.9,1"
+      },
+      "output_sha256": {
+        "cl": "c4b3129f7555580d1e87678c768c131ac0f6b1e3e3061e0c62f5e8beed2c4203",
+        "pk": "c466c8e450dfe45bdf34ae9eb94a86e05b2c9e86f7ef7aa076434818af45f5ae",
+        "background": "522e56001ec8ee784bf0c61fe0b8d7fc57fbe54e326fd2f8b97ea6e4db070d00",
+        "thermodynamics": "9fd207cdc63ee91cbd029ab821d602af971e754d437cdb8efb4e7a0eaeb9e99d"
+      },
+      "multipoles": 2499,
+      "D_TT": [
+        7.661022353664e-10,
+        1.429121803676e-10,
+        2.877001173712e-11
+      ],
+      "P_z0": [
+        21944.35397184417,
+        5127.07064621168,
+        1477.5274649369076,
+        49.17064763936379
+      ],
+      "YHe_twin_log_precision": 0.5459,
+      "z_twin_visibility_max": 7642.945011
+    },
+    "extra_fine": {
+      "ini": {
+        "H0": "67.4",
+        "omega_b": "0.02242",
+        "omega_cdm": "0.12",
+        "N_ur": "3.3426732356645688",
+        "N_ncdm": "0",
+        "YHe": "0.24980201019139675",
+        "T_cmb": "2.7255",
+        "tau_reio": "0.054",
+        "n_s": "0.965",
+        "A_s": "2.1e-09",
+        "output": "tCl,pCl,mPk",
+        "l_max_scalars": "2500",
+        "root": "output/probe_",
+        "headers": "yes",
+        "format": "class",
+        "write background": "yes",
+        "P_k_max_h/Mpc": 1.0,
+        "write thermodynamics": "yes",
+        "thermodynamics_verbose": 1,
+        "r_all_twin": 0,
+        "k_step_sub": 0.025,
+        "k_per_decade_for_pk": 40
+      },
+      "output_sha256": {
+        "cl": "08e71b3ef704b7f0be841d40186f0504b122f23c3ceecf5ebadfc19337eeefd0",
+        "pk": "816a3b6a129a68341424c3167eee2cf5fa1493dc137f61361f6ac06efe5a4379",
+        "background": "58073118f23c8cf785f2828df90bac987601187a090b916343007bbb8e646928",
+        "thermodynamics": "1c71ad89bf4625e7589603a802fec4760eda7bf62107b1fb38f4f665a56ad6c8"
+      },
+      "multipoles": 2499,
+      "D_TT": [
+        7.640159872774e-10,
+        1.413293152419e-10,
+        2.899802976594e-11
+      ],
+      "P_z0": [
+        21937.879747050683,
+        5383.404615600239,
+        1912.1881222660033,
+        65.86084103089293
+      ],
+      "YHe_twin_log_precision": null,
+      "z_twin_visibility_max": null
+    },
+    "twin_fine": {
+      "ini": {
+        "H0": "67.4",
+        "omega_b": "0.02242",
+        "omega_cdm": "0.12",
+        "N_ur": 3.045282515443697,
+        "N_ncdm": "0",
+        "YHe": "0.24980201019139675",
+        "T_cmb": "2.7255",
+        "tau_reio": "0.054",
+        "n_s": "0.965",
+        "A_s": "2.1e-09",
+        "output": "tCl,pCl,mPk",
+        "l_max_scalars": "2500",
+        "root": "output/probe_",
+        "headers": "yes",
+        "format": "class",
+        "write background": "yes",
+        "P_k_max_h/Mpc": 1.0,
+        "write thermodynamics": "yes",
+        "thermodynamics_verbose": 1,
+        "r_all_twin": 0.1,
+        "Delta_N_twin": 0.2972619872032072,
+        "ratio_vev_twin": 3,
+        "YHe_twin": "BBN",
+        "nindex_idm_dr": 2,
+        "alpha_idm_dr": "0.9,1",
+        "k_step_sub": 0.025,
+        "k_per_decade_for_pk": 40
+      },
+      "output_sha256": {
+        "cl": "ffdacbb7c26e597f249090930a4a985e0bf88d653b2fa0d1ce22e32f65462922",
+        "pk": "3326fa3c9b65cd10a3a5b14781a08798f19b27b0890d1b888442c3f1615e7cf5",
+        "background": "522e56001ec8ee784bf0c61fe0b8d7fc57fbe54e326fd2f8b97ea6e4db070d00",
+        "thermodynamics": "9fd207cdc63ee91cbd029ab821d602af971e754d437cdb8efb4e7a0eaeb9e99d"
+      },
+      "multipoles": 2499,
+      "D_TT": [
+        7.661000212337e-10,
+        1.429162590401e-10,
+        2.877055080166e-11
+      ],
+      "P_z0": [
+        21944.297422405238,
+        5126.4209418696755,
+        1477.834640198802,
+        48.99400394630031
+      ],
+      "YHe_twin_log_precision": 0.5459,
+      "z_twin_visibility_max": 7642.945011
+    }
+  },
+  "comparisons": {
+    "twin": {
+      "D_TT_ratio_minus_1": [
+        0.0027334261855402886,
+        0.011246714776328659,
+        -0.007843004998869807
+      ],
+      "P_z0_ratio_minus_1": [
+        0.000292453849869867,
+        -0.0477401377224842,
+        -0.2271563939802831,
+        -0.25295501681240984
+      ],
+      "max_abs_H_ratio_minus_1": 7.449557914984695e-07
+    },
+    "twin_fine": {
+      "D_TT_ratio_minus_1": [
+        0.0027277360565798325,
+        0.011228695161253688,
+        -0.007844635174048653
+      ],
+      "P_z0_ratio_minus_1": [
+        0.0002925385419443316,
+        -0.047736273247206085,
+        -0.22714997390135383,
+        -0.2560981126354126
+      ],
+      "max_abs_H_ratio_minus_1": 7.449557914984695e-07
+    }
+  }
+}
