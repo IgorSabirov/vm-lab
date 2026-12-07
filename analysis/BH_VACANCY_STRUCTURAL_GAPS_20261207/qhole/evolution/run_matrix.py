@@ -140,6 +140,12 @@ def main():
             add(alpha,'single',sign,.04,eps=.015,suffix='-smooth')
         add(alpha,'pair',0,.04,box=52.,sep=8.,suffix='-wide')
         add(alpha,'pair',0,.04,eps=.015,sep=8.,suffix='-smooth')
+    # Vary only the annular location, retaining matched isolated-layer controls.
+    for a in (.1,.23):
+        for distance in (6.5,10.0):
+            for kind in ('pair','layer'):
+                for dx in (.04,.02):
+                    add(a,kind,0,dx,sep=distance,suffix=f'-sep{distance:g}')
     for dx in STEPS:add(1.,'pulse',0,dx,end=10.)
     # Work scales approximately with Nr and number of steps. Expanding domains
     # permit longer steps, while concentrating data can require shorter steps.

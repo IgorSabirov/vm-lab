@@ -14,7 +14,7 @@
 
 using Z=std::complex<double>;
 constexpr double pi=3.14159265358979323846;
-struct Point { double b=0,c=0; Z f=0,p=0; };
+struct Point { double b=0,c=0; Z f=0,p=0; double A=1,dA=0,B=0; };
 using State=std::vector<Point>;
 struct Geo { double r,u,g,A,rho,pr,j,L,qden,jcharge; };
 struct Potential { double v, force; }; // force times Phi = dV/d(Phi*)
@@ -36,7 +36,7 @@ struct Model {
         }
         return {f*f-3*q,1-(f>0?1.5*dq/f:0.)};
     }
-    void geometry(const State& y) {
+    void initial_geometry(const State& y) {
         int n=y.size(); L[0]=0;
         for(int i=0;i<n;i++){r[i]=x[i]*y[i].b; u[i]=x[i]*y[i].c;}
         for(int i=1;i<n;i++){
@@ -67,6 +67,26 @@ struct Model {
                   2*std::imag(std::conj(y[i].f)*y[i].p),-2*std::imag(std::conj(y[i].f)*d)};
         }
     }
+    double curvature(const State& y,int i) const {
+        const auto& p=y[i];
+        if(i==0) return alpha*(std::norm(p.p)+pot(p.f).v)/3.;
+        return (p.c*p.c+2*p.B-x[i]*x[i]*p.B*p.B)/(p.b*p.b);
+    }
+    void geometry(const State& y) {
+        int n=y.size();
+        for(int i=0;i<n;i++){r[i]=x[i]*y[i].b;u[i]=x[i]*y[i].c;}
+        for(int i=0;i<n;i++){
+            auto& p=y[i];double G=1.-x[i]*x[i]*p.B;
+            if(!(p.A>0 && p.b>0 && std::isfinite(p.A+p.b+p.B+p.c)))
+                throw std::runtime_error("Gaussian normal chart degenerate");
+            int lo=std::max(0,i-1),hi=std::min(n-1,i+1);
+            Z df=i?(y[hi].f-y[lo].f)/(dx*(hi-lo)*p.A):Z(0);
+            double kin=std::norm(p.p)+std::norm(df),v=pot(p.f).v;
+            double Lval=curvature(y,i)*r[i]*r[i]*r[i];
+            m[i]={r[i],u[i],G,p.A,kin+v,kin-v,-2*std::real(std::conj(p.p)*df),Lval,
+                  2*std::imag(std::conj(p.f)*p.p),-2*std::imag(std::conj(p.f)*df)};
+        }
+    }
     void rhs(const State& y,State& dy) {
         geometry(y);
         int n=y.size();
@@ -76,19 +96,21 @@ struct Model {
         }
         for(int i=0;i<n;i++){
             const Point& p=y[i]; const Geo& z=m[i];
-            int lo=std::max(0,i-1),hi=std::min(n-1,i+1);
             double ht=p.c/p.b;
-            double hr=i==0?ht:(u[hi]-u[lo])/(r[hi]-r[lo])-alpha*.5*z.r*z.j/z.g;
-            double grav=i?z.L/(2*z.r*z.r*x[i]):alpha*z.rho*p.b/6;
+            double hr=p.dA/p.A;
+            double e=curvature(y,i);
+            double pt=2*std::norm(p.p)-z.rho;
+            double j_over_x=i?z.j/x[i]:-4.*std::real(std::conj(p.p)*(y[1].f-p.f))/(dx*dx*p.A);
             Z lap;
             if(i==0) lap=6.*(y[1].f-p.f)/(dx*dx*z.A*z.A);
             else if(i==n-1) lap=0.; // homogeneous exterior; finite-domain controls reported separately
             else lap=(face[i]-face[i-1])/(z.A*p.b*p.b*(x[i]*x[i]+dx*dx/12)*dx);
-            dy[i]={p.c,-grav-.5*alpha*p.b*z.pr,p.p,
-                   lap-(hr+2*ht)*p.p-pot(p.f).force*p.f};
+            dy[i]={p.c,-.5*p.b*(e+alpha*z.pr),p.p,
+                   lap-(hr+2*ht)*p.p-pot(p.f).force*p.f,
+                   p.dA,p.A*(e+.5*alpha*(z.pr-z.rho-2*pt)),-.5*alpha*p.b*j_over_x};
         }
     }
-    void cmc(State& y,double H) const {
+    void cmc(State& y,double H) {
         // Constant mean curvature on the seed slice, including perturbation flux.
         double integral=0; y[0].c=H;
         for(int i=1;i<(int)y.size();i++){
@@ -97,10 +119,16 @@ struct Model {
             integral+=xm*xm*xm*std::real(std::conj(pm)*(y[i].f-y[i-1].f));
             y[i].c=H-alpha*integral/(x[i]*x[i]*x[i]);
         }
+        initial_geometry(y);
+        for(int i=0;i<(int)y.size();i++){
+            y[i].A=m[i].A;y[i].dA=m[i].A*(3*H-2*y[i].c);
+            y[i].B=i?(L[i]/(x[i]*x[i]*x[i])-y[i].c*y[i].c)/(1+m[i].g):
+                        .5*(alpha*m[0].rho/3-H*H);
+        }
     }
 };
 void update(State& out,const State& y,const State& dy,double h) {
-    for(size_t i=0;i<y.size();i++)out[i]={y[i].b+h*dy[i].b,y[i].c+h*dy[i].c,y[i].f+h*dy[i].f,y[i].p+h*dy[i].p};
+    for(size_t i=0;i<y.size();i++)out[i]={y[i].b+h*dy[i].b,y[i].c+h*dy[i].c,y[i].f+h*dy[i].f,y[i].p+h*dy[i].p,y[i].A+h*dy[i].A,y[i].dA+h*dy[i].dA,y[i].B+h*dy[i].B};
 }
 void data_row(std::ostream& f,double t,int i,const Point& p,const Geo& z) {
     f<<t<<','<<i<<','<<z.r<<','<<p.b<<','<<z.u<<','<<z.g<<','<<z.A<<','<<p.f.real()<<','<<p.f.imag()<<','<<p.p.real()<<','<<p.p.imag()<<','<<z.rho<<','<<z.pr<<','<<z.j<<','<<z.L<<','<<z.qden<<','<<z.jcharge<<'\n';
@@ -120,7 +148,7 @@ int main(int argc,char** argv) {
     std::ofstream series(prefix+"-series.csv"),profiles(prefix+"-profiles.csv"),events(prefix+"-events.csv");
     for(auto* out:{&series,&profiles,&events}) *out<<std::setprecision(13);
     profiles<<"t,i,R,b,U,Gamma,A,re,im,pre,pim,rho,pr,j,twogm,charge,charge_flux\n";
-    series<<"t,f0,q0,rho0,fbg,qbg,rhobg,b_bg,nu0,wall_R,peak_R,peak_excess,min_out_factor,min_Gamma,min_Rprime,outer_causal_label";
+    series<<"t,f0,q0,rho0,fbg,qbg,rhobg,b_bg,nu0,wall_R,peak_R,peak_excess,min_out_factor,min_Gamma,min_Rprime,outer_causal_label,max_gamma_constraint";
     for(int id=0;id<3;id++)series<<",R"<<id<<",twogm"<<id<<",energy_flux"<<id<<",twogm_dot"<<id<<",Q"<<id<<",q_flux"<<id;
     series<<"\n";events<<"t,kind,R,twogm,theta_in\n";
     const std::array<double,3> tubes={join,8.,12.};
@@ -129,10 +157,14 @@ int main(int argc,char** argv) {
     for(;;){
         try {g.geometry(y);}catch(const std::exception& ex){std::cerr<<ex.what()<<" at "<<t<<"\n";return 3;}
         double maxSpeed=0,minOut=1e100,minG=1e100,minRp=1e100;
-        bool trapped=false;double outerR=0,innerTheta=0;
+        double maxGammaError=0;bool trapped=false;double outerR=0,innerTheta=0;
         for(int i=0;i<n;i++){
             auto& z=g.m[i];maxSpeed=std::max(maxSpeed,1/z.A);
             minG=std::min(minG,z.g);minRp=std::min(minRp,z.g*z.A);
+            if(i>0 && i+1<n && g.x[i]<=16){
+                double gammaFD=(g.r[i+1]-g.r[i-1])/(2*dx*z.A);
+                maxGammaError=std::max(maxGammaError,std::abs(gammaFD-z.g)/std::max(1.,std::abs(z.g)));
+            }
             minOut=std::min(minOut,z.u+z.g);
             if(i && z.u+z.g>=0){
                 auto& prev=g.m[i-1]; double a=prev.u+prev.g,b=z.u+z.g;
@@ -155,7 +187,7 @@ int main(int argc,char** argv) {
                 double d=g.m[i].rho-g.m.back().rho;
                 if(d>peak){peak=d;peakR=g.r[i];}
             }
-            series<<t<<','<<std::abs(y[0].f)<<','<<g.m[0].qden<<','<<g.m[0].rho<<','<<std::abs(y.back().f)<<','<<g.m.back().qden<<','<<g.m.back().rho<<','<<y.back().b<<','<<1-std::norm(y[0].f)/std::norm(y.back().f)<<','<<wall<<','<<peakR<<','<<peak<<','<<minOut<<','<<minG<<','<<minRp<<','<<g.x.back()-causal;
+            series<<t<<','<<std::abs(y[0].f)<<','<<g.m[0].qden<<','<<g.m[0].rho<<','<<std::abs(y.back().f)<<','<<g.m.back().qden<<','<<g.m.back().rho<<','<<y.back().b<<','<<1-std::norm(y[0].f)/std::norm(y.back().f)<<','<<wall<<','<<peakR<<','<<peak<<','<<minOut<<','<<minG<<','<<minRp<<','<<g.x.back()-causal<<','<<maxGammaError;
             for(double x:tubes){
                 int i=std::min(int(std::round(x/dx)),n-1);auto& z=g.m[i];
                 double Q=0;
@@ -174,7 +206,7 @@ int main(int argc,char** argv) {
         }
         if(trapped || t>=end-1e-10)break;
         double dt=std::min({.24*dx/maxSpeed,.045,end-t,next-t,snapshot-t});
-        if(!(dt>1e-9)){std::cerr<<"coordinate timestep collapse at "<<t<<"\n";return 3;}
+        if(!(dt>1e-9)){std::cerr<<"Gaussian chart timestep collapse at "<<t<<"\n";return 3;}
         try{
             g.rhs(y,k1);update(work,y,k1,dt/2);
             g.rhs(work,k2);update(work,y,k2,dt/2);
@@ -184,6 +216,9 @@ int main(int argc,char** argv) {
         for(int i=0;i<n;i++){
             y[i].b+=dt/6*(k1[i].b+2*k2[i].b+2*k3[i].b+k4[i].b);
             y[i].c+=dt/6*(k1[i].c+2*k2[i].c+2*k3[i].c+k4[i].c);
+            y[i].A+=dt/6*(k1[i].A+2*k2[i].A+2*k3[i].A+k4[i].A);
+            y[i].dA+=dt/6*(k1[i].dA+2*k2[i].dA+2*k3[i].dA+k4[i].dA);
+            y[i].B+=dt/6*(k1[i].B+2*k2[i].B+2*k3[i].B+k4[i].B);
             y[i].f+=dt/6*(k1[i].f+2.*k2[i].f+2.*k3[i].f+k4[i].f);
             y[i].p+=dt/6*(k1[i].p+2.*k2[i].p+2.*k3[i].p+k4[i].p);
         }
