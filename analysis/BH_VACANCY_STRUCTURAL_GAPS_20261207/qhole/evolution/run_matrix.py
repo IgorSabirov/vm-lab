@@ -147,6 +147,20 @@ def main():
                 for dx in (.04,.02):
                     add(a,kind,0,dx,sep=distance,suffix=f'-sep{distance:g}')
     for dx in STEPS:add(1.,'pulse',0,dx,end=10.)
+    # Explore the separation of two initially stationary charge depressions.
+    for a in (.1,.23):
+        for distance in (7.,7.5,8.5,9.,9.5):
+            for kind in ('pair','layer'):
+                for dx in (.04,.02):
+                    add(a,kind,0,dx,sep=distance,suffix=f'-sep{distance:g}')
+    # Convergence of first and persistent future marginal surfaces for the
+    # candidates identified by the preceding run; no extra incident pulse.
+    for a,kind,dist in ((.1,'layer',6.5),(.1,'pair',8.),(.1,'layer',8.),(.23,'layer',6.5)):
+        for dx in (.01,.005):
+            add(a,kind,0,dx,sep=dist,suffix='' if dist==8 else f'-sep{dist:g}')
+        add(a,kind,0,.02,eps=.01,sep=dist,suffix=f'-sep{dist:g}-smooth01')
+    for a in (.1,.23):
+        add(a,'single',0,.01)
     # Work scales approximately with Nr and number of steps. Expanding domains
     # permit longer steps, while concentrating data can require shorter steps.
     estimate=sum(cal['elapsed_seconds']*(a[5]/BOX)*(.04/a[4])**2*a[6] for a in cases)

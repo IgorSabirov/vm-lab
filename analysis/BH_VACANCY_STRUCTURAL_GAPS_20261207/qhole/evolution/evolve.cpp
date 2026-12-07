@@ -36,6 +36,27 @@ struct Model {
         }
         return {f*f-3*q,1-(f>0?1.5*dq/f:0.)};
     }
+    // Integrate the discontinuous force fraction across the nodal control volume.
+    // A displacement smaller than dx then changes the force continuously.
+    Z force(const State& y,int i) const {
+        const Z f=y[i].f;
+        if(massless || epsSmooth>0 || i==0 || i+1==(int)y.size())
+            return pot(f).force*f;
+        double center=std::abs(f);
+        double left=.5*(center+std::abs(y[i-1].f)),right=.5*(center+std::abs(y[i+1].f));
+        if(std::min({left,center,right})>=1.)return f-1.5*f/center;
+        if(std::max({left,center,right})<=1.)return f;
+        double x0=x[i],xl=x0-.5*dx,xr=x0+.5*dx;
+        auto volume=[](double a,double b){return (b-a)*(a*a+a*b+b*b);};
+        auto above=[&](double a,double b,double fa,double fb){
+            if(fa>=1 && fb>=1) return volume(a,b);
+            if(fa<=1 && fb<=1) return 0.;
+            double crossing=a+(b-a)*(1.-fa)/(fb-fa);
+            return fa>1?volume(a,crossing):volume(crossing,b);
+        };
+        double fraction=(above(xl,x0,left,center)+above(x0,xr,center,right))/volume(xl,xr);
+        return f-1.5*fraction*f/std::max(center,1e-15);
+    }
     void initial_geometry(const State& y) {
         int n=y.size(); L[0]=0;
         for(int i=0;i<n;i++){r[i]=x[i]*y[i].b; u[i]=x[i]*y[i].c;}
@@ -106,7 +127,7 @@ struct Model {
             else if(i==n-1) lap=0.; // homogeneous exterior; finite-domain controls reported separately
             else lap=(face[i]-face[i-1])/(z.A*p.b*p.b*(x[i]*x[i]+dx*dx/12)*dx);
             dy[i]={p.c,-.5*p.b*(e+alpha*z.pr),p.p,
-                   lap-(hr+2*ht)*p.p-pot(p.f).force*p.f,
+                   lap-(hr+2*ht)*p.p-force(y,i),
                    p.dA,p.A*(e+.5*alpha*(z.pr-z.rho-2*pt)),-.5*alpha*p.b*j_over_x};
         }
     }
@@ -134,7 +155,8 @@ void data_row(std::ostream& f,double t,int i,const Point& p,const Geo& z) {
     f<<t<<','<<i<<','<<z.r<<','<<p.b<<','<<z.u<<','<<z.g<<','<<z.A<<','<<p.f.real()<<','<<p.f.imag()<<','<<p.p.real()<<','<<p.p.imag()<<','<<z.rho<<','<<z.pr<<','<<z.j<<','<<z.L<<','<<z.qden<<','<<z.jcharge<<'\n';
 }
 int main(int argc,char** argv) {
-    if(argc!=9) return 2;
+    if(argc!=9 && argc!=10) return 2;
+    double hold=argc==10?std::stod(argv[9]):.4;
     double alpha=std::stod(argv[1]),dx=std::stod(argv[2]),end=std::stod(argv[3]),smooth=std::stod(argv[4]);
     bool massless=std::stoi(argv[5]);std::string prefix=argv[7];double join=std::stod(argv[8]);
     std::ifstream in(argv[6]); if(!in) return 2;
@@ -150,14 +172,14 @@ int main(int argc,char** argv) {
     profiles<<"t,i,R,b,U,Gamma,A,re,im,pre,pim,rho,pr,j,twogm,charge,charge_flux\n";
     series<<"t,f0,q0,rho0,fbg,qbg,rhobg,b_bg,nu0,wall_R,peak_R,peak_excess,min_out_factor,min_Gamma,min_Rprime,outer_causal_label,max_gamma_constraint";
     for(int id=0;id<3;id++)series<<",R"<<id<<",twogm"<<id<<",energy_flux"<<id<<",twogm_dot"<<id<<",Q"<<id<<",q_flux"<<id;
-    series<<"\n";events<<"t,kind,R,twogm,theta_in\n";
+    series<<"\n";events<<"t,kind,R,twogm,theta_in,integrated_twogm,x_out,previous_t\n";
     const std::array<double,3> tubes={join,8.,12.};
     double t=0,next=.0,snapshot=0,causal=0,lastT=0,lastSpeed=0;
-    bool trappedBefore=false;
+    double firstTrapped=-1,lastRecorded=-1;
     for(;;){
         try {g.geometry(y);}catch(const std::exception& ex){std::cerr<<ex.what()<<" at "<<t<<"\n";return 3;}
         double maxSpeed=0,minOut=1e100,minG=1e100,minRp=1e100;
-        double maxGammaError=0;bool trapped=false;double outerR=0,innerTheta=0;
+        double maxGammaError=0;bool trapped=false;double outerR=0,innerTheta=0,outerMass=0,enclosed=0,xOut=0,integral=0;
         for(int i=0;i<n;i++){
             auto& z=g.m[i];maxSpeed=std::max(maxSpeed,1/z.A);
             minG=std::min(minG,z.g);minRp=std::min(minRp,z.g*z.A);
@@ -166,20 +188,31 @@ int main(int argc,char** argv) {
                 maxGammaError=std::max(maxGammaError,std::abs(gammaFD-z.g)/std::max(1.,std::abs(z.g)));
             }
             minOut=std::min(minOut,z.u+z.g);
+            double oldL=integral;
+            if(i){
+                auto& a=g.m[i-1];
+                integral+=.5*alpha*((z.r*z.r*z.rho+a.r*a.r*a.rho)*(z.r-a.r)
+                           +dx*(z.r*z.r*z.j*z.A*z.u+a.r*a.r*a.j*a.A*a.u));
+            }
             if(i && z.u+z.g>=0){
                 auto& prev=g.m[i-1]; double a=prev.u+prev.g,b=z.u+z.g;
                 if(a<0 && prev.u-prev.g<0 && z.u-z.g<0){
                     double frac=-a/(b-a);
                     outerR=prev.r+frac*(z.r-prev.r);
                     innerTheta=2*((1-frac)*(prev.u-prev.g)+frac*(z.u-z.g))/outerR;
+                    outerMass=prev.L+frac*(z.L-prev.L);
+                    enclosed=oldL+frac*(integral-oldL);
+                    xOut=g.x[i-1]+frac*dx;
                     trapped=true;
                 }
             }
         }
-        causal+=(t-lastT)*.5*(lastSpeed+maxSpeed); lastT=t;lastSpeed=maxSpeed;
-        if(trapped && !trappedBefore) events<<t<<",future_outer,"<<outerR<<','<<outerR<<','<<innerTheta<<'\n';
-        if(trapped)trappedBefore=true;
-        if(t+1e-9>=next || trapped){
+        double previousT=lastT; causal+=(t-lastT)*.5*(lastSpeed+maxSpeed); lastT=t;lastSpeed=maxSpeed;
+        bool first=trapped && firstTrapped<0;
+        if(first)firstTrapped=t;
+        if(trapped && (first || t-lastRecorded>=.02 || t>=firstTrapped+hold-1e-9)){lastRecorded=t;events<<t<<",future_outer,"<<outerR<<','<<outerMass<<','<<innerTheta<<','<<enclosed<<','<<xOut<<','<<previousT<<'\n';}
+        bool finish=firstTrapped>=0 && t>=firstTrapped+hold-1e-9;
+        if(t+1e-9>=next || first || finish){
             double wall=-1,peakR=0,peak=-1e100;
             for(int i=1;i<n&&g.x[i]<=16;i++){
                 double a=std::abs(y[i-1].f)-1,b=std::abs(y[i].f)-1;
@@ -197,15 +230,16 @@ int main(int argc,char** argv) {
                 }
                 series<<','<<z.r<<','<<z.L<<','<<4*pi*z.r*z.r*z.j<<','<<-alpha*z.r*z.r*(z.pr*z.u+z.j*z.g)<<','<<4*pi*Q<<','<<4*pi*z.r*z.r*z.jcharge;
             }
-            series<<'\n';next+=.125;
+            series<<'\n';if(t+1e-9>=next)next+=.125;
         }
-        if(t+1e-9>=snapshot || trapped || t>=end-1e-10) {
+        if(t+1e-9>=snapshot || first || finish || t>=end-1e-10) {
             int stride=std::max(1,int(std::round(.12/dx)));
             for(int i=0;i<n;i+=stride)data_row(profiles,t,i,y[i],g.m[i]);
-            snapshot+=1.;
+            if(t+1e-9>=snapshot)snapshot+=1.;
         }
-        if(trapped || t>=end-1e-10)break;
+        if(finish || t>=end-1e-10)break;
         double dt=std::min({.24*dx/maxSpeed,.045,end-t,next-t,snapshot-t});
+        if(firstTrapped>=0)dt=std::min(dt,firstTrapped+hold-t);
         if(!(dt>1e-9)){std::cerr<<"Gaussian chart timestep collapse at "<<t<<"\n";return 3;}
         try{
             g.rhs(y,k1);update(work,y,k1,dt/2);
