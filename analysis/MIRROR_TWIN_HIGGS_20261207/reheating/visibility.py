@@ -25,7 +25,10 @@ def main(work, parent):
         i = int(g.argmax())
         normal = float(np.trapezoid(g[::-1],eta[::-1]))
         local = np.flatnonzero((g[1:-1]>=g[:-2]) & (g[1:-1]>g[2:]) & (g[1:-1]>.01*g[i])) + 1
-        logged = (old["cases"]["twin_fine"] if name=="old_v3" else meta["cases"][name])["z_twin_visibility_max"]
+        if name == "old_v3":
+            logged = old["cases"]["twin_fine"]["z_twin_visibility_max"]
+        else:
+            logged = meta["cases"][name]["z_visibility_reported_by_solver"]
         details[name] = dict(z_log=logged,z_grid_peak=float(z[i]), g_max_Mpc_inv=float(g[i]),
                              xe_at_grid_peak=float(xe[i]), integrated_g_deta=normal,
                              local_peaks_above_1pct_z=z[local].tolist())

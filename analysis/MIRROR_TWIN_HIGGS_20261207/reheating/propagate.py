@@ -64,6 +64,8 @@ def main(build, work):
             for k in ("D_TT", "P_z0"):
                 cmp[k+"_pct"] = (100*(np.array(cases[name][k])/cases[control][k]-1)).tolist()
             comparisons[name] = cmp
+    for case in cases.values():
+        case["z_visibility_reported_by_solver"] = case.pop("z_twin_visibility_max")
     summary = dict(source_figure_sha256=panel["sha256"], donor_commit=probe.DONOR,
                    binary_sha256=probe.sha(binary), twin_BBN_table_sha256=ref["twin_BBN_table_sha256"],
                    parent_summary_sha256=probe.sha(HERE.parent/"summary.json"),
