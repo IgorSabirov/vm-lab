@@ -1,0 +1,152 @@
+{
+  "schema": "bh-vacancy-structural-analysis-v1",
+  "date": "2026-12-07",
+  "status": "RESEARCH_PROPOSAL",
+  "repository_base": "008436d070a4fa31e43dc7e67975af12e8ad91b8",
+  "question": "How can earlier BH research close vacancy-to-stress-to-mass-to-horizon gaps?",
+  "definition": "Physical vacancy in real fields/spacetime structure; not observational inaccessibility",
+  "scientific_status_promoted": false,
+  "source_reads": [
+    {
+      "key": "anthropic",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/008436d070a4fa31e43dc7e67975af12e8ad91b8/analysis/ANTHROPIC_BH_20261112/REPORT.md",
+      "git_blob_sha": "131c8df144feeaeef73da5f12047524af49a4d92",
+      "read": true
+    },
+    {
+      "key": "follow_0",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/008436d070a4fa31e43dc7e67975af12e8ad91b8/analysis/CCC_BBN_NETWORK_20261114/s3_standard/bh_bridge_20261115/REPORT.md",
+      "git_blob_sha": "93b3692f314aebafbeeae16419a46eacc104f931",
+      "read": true
+    },
+    {
+      "key": "hp-balance",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/008436d070a4fa31e43dc7e67975af12e8ad91b8/analysis/HP_BRANCH_BALANCE_REVIEW_20261115/REPORT.md",
+      "git_blob_sha": "b230436a4837ad64eb594b1971ec8bc77fdabed6",
+      "read": true
+    },
+    {
+      "key": "follow_1",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/008436d070a4fa31e43dc7e67975af12e8ad91b8/analysis/BH1_YANG_MILLS_COMPARISON_20261119/REPORT.md",
+      "git_blob_sha": "485825226c7b68afdd5e9dee173aa13a928c9554",
+      "read": true
+    },
+    {
+      "key": "architecture",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/008436d070a4fa31e43dc7e67975af12e8ad91b8/analysis/R130_BH1_BBN_CONNECTION_20261117/ARCHITECTURE_REVIEW.md",
+      "git_blob_sha": "4f6d2be93fb3b60331977d85562d88b9a6dc32b2",
+      "read": true
+    },
+    {
+      "key": "tov-energy",
+      "url": "https://github.com/IgorSabirov/ToV/blob/c8922078b9d3b96eaa3d4d7b9c6dfe46d6db6bda/closure/ADD_PORT_ENERGY.md",
+      "git_blob_sha": "7c9d84adf74e55b05393ea93b2671696ee0f0e4c",
+      "read": true
+    },
+    {
+      "key": "clocks",
+      "url": "https://github.com/IgorSabirov/ToV/blob/c8922078b9d3b96eaa3d4d7b9c6dfe46d6db6bda/closure/CLOCK_CONTROLS.md",
+      "git_blob_sha": "7b0d4a6e62ae4069de2f5398c928778ddf5363f2",
+      "read": true
+    },
+    {
+      "key": "tov99",
+      "url": "https://github.com/IgorSabirov/ToV/blob/155103a0fca350e78410ae1e258a3ef587f897f7/experiments/EXP-q04-tidal-clock/RESULT.md",
+      "git_blob_sha": "c357bedaa12bced56c7842d4d41c40b19741d72c",
+      "read": true
+    },
+    {
+      "key": "diamond",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/ebe0dbf8e2c9bca0f4a2cea338e0ab047a359b3d/analysis/CAUSAL_DIAMOND_NOW_20261129/REPORT.md",
+      "git_blob_sha": "8dd0fd2e50a6bf0d7260f06969f6a171e16b0b5c",
+      "read": true
+    },
+    {
+      "key": "sol",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/27b931c71c9c17c3fc3657c5ac868d431ad883a4/analysis/SOL_PORTS_CYCLES_20261130/REPORT.md",
+      "git_blob_sha": "cc7ecbee545bdcbf054df2a06e591530e0543456",
+      "read": true
+    }
+  ],
+  "external_primary_sources": [
+    "https://arxiv.org/abs/1309.7011",
+    "https://arxiv.org/abs/1803.09736",
+    "https://arxiv.org/abs/hep-th/9112008",
+    "https://arxiv.org/abs/1808.06678",
+    "https://arxiv.org/abs/1609.05568"
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "object": "physical_vacancy_measure",
+      "status": "OPEN",
+      "closure": "coordinate/gauge-independent deficit relative to a specified physical reference",
+      "test": "same configuration under coordinate/gauge change; distinct stress organizations at equal deficit"
+    },
+    {
+      "id": "G2",
+      "object": "complete_stress_energy",
+      "status": "PARTIALLY_PREPARED",
+      "available": "conditional kinetic tensor, local energy and momentum exchange, boundary-data tests",
+      "missing": "defect/contact/geometry source from one complete action"
+    },
+    {
+      "id": "G3",
+      "object": "mass_without_free_core_parameter",
+      "status": "OPEN",
+      "closure": "regular m(0)=0 or derived core junction condition; finite asymptotic mass appropriate to the background",
+      "failure": "M or m(b) freely chosen to obtain horizon"
+    },
+    {
+      "id": "G4",
+      "object": "dynamically_computed_geometry_and_horizon",
+      "status": "OPEN",
+      "available": "prescribed Schwarzschild controls and optical readout",
+      "closure": "solve constraints/evolution, test null expansions; distinguish apparent and event horizon"
+    },
+    {
+      "id": "G5",
+      "object": "filament_and_compact_branch_same_dynamics",
+      "status": "OPEN",
+      "closure": "same action/constants with separate preparations; calculate tensions, lifetime, lensing and collapse"
+    },
+    {
+      "id": "G6",
+      "object": "mirror_SM_defect_identification",
+      "status": "OPEN",
+      "closure": "explicit spectrum, statistics, gauge representations, interactions and mirror map"
+    }
+  ],
+  "validation": {
+    "method": "Pinned source review and analytic consistency; exact algebraic reproduction is recorded separately",
+    "known_scope": "not an exhaustive archive audit; selected main and open-branch sources",
+    "analytic_additions": [
+      "Spherical core integration constant m(b) identified; static areal-radius scope stated",
+      "Abelian-Higgs potential rewritten using local condensate deficit nu; not a conserved vacancy count"
+    ]
+  },
+  "bibliography_correction": "1309.7011 = MPLA29 1430018 (2014); MPLA28 1350136 (2013) =1304.2305",
+  "physical_simulations_executed": false,
+  "algebraic_checks_executed": true,
+  "publication_authorization": {
+    "date": "2026-12-07",
+    "user_instruction": "Добавь на гитхаб полученные результаты, данные и код",
+    "destination": "IgorSabirov/vm-lab"
+  },
+  "reproducibility": {
+    "script": "reproduce.py",
+    "inputs": "INPUTS.json",
+    "results": "RESULTS.json",
+    "execution": "EXECUTION.json",
+    "physical_simulation": false,
+    "registry_status_changed": false,
+    "status": "ALGEBRA_REPRODUCED"
+  },
+  "artifact_sha256": {
+    "REPORT.md": "3b65bf00f3699fe3150aff766f8c01597f1fde95fbcde92a4254294e7a61fff0",
+    "INPUTS.json": "1e5a2ab8c9ff63acddaecd8d2371caa90964ac22b24b620fd776029fd5e895b4",
+    "reproduce.py": "60fcb55b22256dd0c85723300ce8195ce91497550b17f794868d6508111ed5f1",
+    "RESULTS.json": "00e6b6bb53d392459fa7ba3d3da5f12195cce57452d1ef98f348e0db08133c95",
+    "EXECUTION.json": "02b348dfaa505ba254250608f3a047e2bd279fad5c5ba7e709914774686f91f8"
+  }
+}
