@@ -6,14 +6,14 @@ on:
       - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution/*.py'
       - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution/*.cpp'
 permissions:
-  contents: read
+  contents: write
 jobs:
   evolve:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -31,3 +31,23 @@ jobs:
           path: analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution/output/
           if-no-files-found: error
           retention-days: 30
+      - name: Preserve datasets for this source revision
+        if: success()
+        env:
+          TARGET_BRANCH: research/bh-vacancy-structure-20261207
+          PACK: analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/evolution
+        run: |
+          set -euo pipefail
+          d="$PACK/results/$GITHUB_SHA"
+          mkdir -p "$d"
+          cp "$PACK/output/"*.json "$d/"
+          for r in "$PACK/output/"*/; do
+            label=$(basename "$r")
+            tar -C "$r" -czf "$d/$label.tgz" .
+          done
+          (cd "$d" && sha256sum -- *.tgz *.json > SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$d"
+          git commit -m "Preserve spherical EKG evolutions for ${GITHUB_SHA:0:12}"
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"

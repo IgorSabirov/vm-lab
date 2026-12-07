@@ -1,0 +1,193 @@
+// Synchronous spherical Einstein--complex-Klein--Gordon in comoving radial labels.
+// M = v = 1. Positive current q is outward energy flux in the normal frame.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <complex>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using Z=std::complex<double>;
+constexpr double pi=3.14159265358979323846;
+struct Point { double b=0,c=0; Z f=0,p=0; };
+using State=std::vector<Point>;
+struct Geo { double r,u,g,A,rho,pr,j,L,qden,jcharge; };
+struct Potential { double v, force; }; // force times Phi = dV/d(Phi*)
+struct Model {
+    double alpha,dx,epsSmooth; bool massless;
+    std::vector<double> x;
+    std::vector<Geo> m;
+    std::vector<double> r,u,L;
+    std::vector<Z> face;
+    Model(double a,double d,double smooth,bool ml,int n):alpha(a),dx(d),epsSmooth(smooth),massless(ml),x(n),m(n),r(n),u(n),L(n),face(n) {
+        for(int i=0;i<n;i++) x[i]=i*dx;
+    }
+    Potential pot(Z field) const {
+        if(massless) return {0,0};
+        double f=std::abs(field), z=f-1, q=std::max(0.,z),dq=z>0?1.:0.;
+        if(epsSmooth>0 && std::abs(z)<epsSmooth){
+            q=(z+epsSmooth)*(z+epsSmooth)/(4*epsSmooth);
+            dq=(z+epsSmooth)/(2*epsSmooth);
+        }
+        return {f*f-3*q,1-(f>0?1.5*dq/f:0.)};
+    }
+    void geometry(const State& y) {
+        int n=y.size(); L[0]=0;
+        for(int i=0;i<n;i++){r[i]=x[i]*y[i].b; u[i]=x[i]*y[i].c;}
+        for(int i=1;i<n;i++){
+            // Hamiltonian constraint in areal radius: L=2G*m, L'+a*r*|f_r|^2 L = a*r^2*[|Pi-U*f_r|^2+|f_r|^2+V].
+            double dr=r[i]-r[i-1];
+            if(!(dr>0.0)) throw std::runtime_error("radial coordinate crossing");
+            double mid=(r[i]+r[i-1])/2;
+            Z grad=(y[i].f-y[i-1].f)/dr;
+            Z p=(y[i].p+y[i-1].p)*.5;
+            double vel=.5*(u[i]+u[i-1]);
+            double v=.5*(pot(y[i].f).v+pot(y[i-1].f).v);
+            double h=alpha*mid*std::norm(grad)*dr;
+            double dv=dr*(r[i]*r[i]+r[i]*r[i-1]+r[i-1]*r[i-1])/3.;
+            double src=alpha*dv*(std::norm(p-vel*grad)+std::norm(grad)+v);
+            double weight=h>1e-8?-std::expm1(-h)/h:1-.5*h+h*h/6;
+            L[i]=std::exp(-h)*L[i-1]+weight*src;
+        }
+        for(int i=0;i<n;i++){
+            int lo=std::max(i-1,0),hi=std::min(i+1,n-1);
+            double rp=(r[hi]-r[lo])/(dx*(hi-lo));
+            double g2=i?1+u[i]*u[i]-L[i]/r[i]:1;
+            if(!(g2>0) || !std::isfinite(g2)) throw std::runtime_error("Gamma squared lost positivity");
+            double g=std::sqrt(g2),A=rp/g;
+            Z d=(i==0?Z(0):(y[hi].f-y[lo].f)/(r[hi]-r[lo])*g);
+            double kinetic=std::norm(y[i].p)+std::norm(d);
+            double v=pot(y[i].f).v;
+            m[i]={r[i],u[i],g,A,kinetic+v,kinetic-v,-2*std::real(std::conj(y[i].p)*d),L[i],
+                  2*std::imag(std::conj(y[i].f)*y[i].p),-2*std::imag(std::conj(y[i].f)*d)};
+        }
+    }
+    void rhs(const State& y,State& dy) {
+        geometry(y);
+        int n=y.size();
+        for(int i=0;i<n-1;i++){
+            double rf=(r[i]+r[i+1])*.5;
+            face[i]=rf*rf*(y[i+1].f-y[i].f)/(dx*.5*(m[i].A+m[i+1].A));
+        }
+        for(int i=0;i<n;i++){
+            const Point& p=y[i]; const Geo& z=m[i];
+            int lo=std::max(0,i-1),hi=std::min(n-1,i+1);
+            double ht=p.c/p.b;
+            double hr=i==0?ht:(u[hi]-u[lo])/(r[hi]-r[lo])-alpha*.5*z.r*z.j/z.g;
+            double grav=i?z.L/(2*z.r*z.r*x[i]):alpha*z.rho*p.b/6;
+            Z lap;
+            if(i==0) lap=6.*(y[1].f-p.f)/(dx*dx*z.A*z.A);
+            else if(i==n-1) lap=0.; // homogeneous exterior; finite-domain controls reported separately
+            else lap=(face[i]-face[i-1])/(z.A*p.b*p.b*(x[i]*x[i]+dx*dx/12)*dx);
+            dy[i]={p.c,-grav-.5*alpha*p.b*z.pr,p.p,
+                   lap-(hr+2*ht)*p.p-pot(p.f).force*p.f};
+        }
+    }
+    void cmc(State& y,double H) const {
+        // Constant mean curvature on the seed slice, including perturbation flux.
+        double integral=0; y[0].c=H;
+        for(int i=1;i<(int)y.size();i++){
+            double xm=(x[i]+x[i-1])*.5;
+            Z pm=(y[i].p+y[i-1].p)*.5;
+            integral+=xm*xm*xm*std::real(std::conj(pm)*(y[i].f-y[i-1].f));
+            y[i].c=H-alpha*integral/(x[i]*x[i]*x[i]);
+        }
+    }
+};
+void update(State& out,const State& y,const State& dy,double h) {
+    for(size_t i=0;i<y.size();i++)out[i]={y[i].b+h*dy[i].b,y[i].c+h*dy[i].c,y[i].f+h*dy[i].f,y[i].p+h*dy[i].p};
+}
+void data_row(std::ostream& f,double t,int i,const Point& p,const Geo& z) {
+    f<<t<<','<<i<<','<<z.r<<','<<p.b<<','<<z.u<<','<<z.g<<','<<z.A<<','<<p.f.real()<<','<<p.f.imag()<<','<<p.p.real()<<','<<p.p.imag()<<','<<z.rho<<','<<z.pr<<','<<z.j<<','<<z.L<<','<<z.qden<<','<<z.jcharge<<'\n';
+}
+int main(int argc,char** argv) {
+    if(argc!=9) return 2;
+    double alpha=std::stod(argv[1]),dx=std::stod(argv[2]),end=std::stod(argv[3]),smooth=std::stod(argv[4]);
+    bool massless=std::stoi(argv[5]);std::string prefix=argv[7];double join=std::stod(argv[8]);
+    std::ifstream in(argv[6]); if(!in) return 2;
+    double f,v,p,q;State y;
+    while(in>>f>>v>>p>>q)y.push_back({1,0,{f,v},{p,q}});
+    int n=y.size(); if(n<16) return 2;
+    Model g(alpha,dx,smooth,massless,n);
+    double bg=std::norm(y.back().p)+g.pot(y.back().f).v;
+    g.cmc(y,std::sqrt(alpha*bg/3));
+    State work(n),k1(n),k2(n),k3(n),k4(n);
+    std::ofstream series(prefix+"-series.csv"),profiles(prefix+"-profiles.csv"),events(prefix+"-events.csv");
+    for(auto* out:{&series,&profiles,&events}) *out<<std::setprecision(13);
+    profiles<<"t,i,R,b,U,Gamma,A,re,im,pre,pim,rho,pr,j,twogm,charge,charge_flux\n";
+    series<<"t,f0,q0,rho0,fbg,qbg,rhobg,b_bg,nu0,wall_R,peak_R,peak_excess,min_out_factor,min_Gamma,min_Rprime,outer_causal_label";
+    for(int id=0;id<3;id++)series<<",R"<<id<<",twogm"<<id<<",energy_flux"<<id<<",twogm_dot"<<id<<",Q"<<id<<",q_flux"<<id;
+    series<<"\n";events<<"t,kind,R,twogm,theta_in\n";
+    const std::array<double,3> tubes={join,8.,12.};
+    double t=0,next=.0,snapshot=0,causal=0,lastT=0,lastSpeed=0;
+    bool trappedBefore=false;
+    for(;;){
+        try {g.geometry(y);}catch(const std::exception& ex){std::cerr<<ex.what()<<" at "<<t<<"\n";return 3;}
+        double maxSpeed=0,minOut=1e100,minG=1e100,minRp=1e100;
+        bool trapped=false;double outerR=0,innerTheta=0;
+        for(int i=0;i<n;i++){
+            auto& z=g.m[i];maxSpeed=std::max(maxSpeed,1/z.A);
+            minG=std::min(minG,z.g);minRp=std::min(minRp,z.g*z.A);
+            minOut=std::min(minOut,z.u+z.g);
+            if(i && z.u+z.g>=0){
+                auto& prev=g.m[i-1]; double a=prev.u+prev.g,b=z.u+z.g;
+                if(a<0 && prev.u-prev.g<0 && z.u-z.g<0){
+                    double frac=-a/(b-a);
+                    outerR=prev.r+frac*(z.r-prev.r);
+                    innerTheta=2*((1-frac)*(prev.u-prev.g)+frac*(z.u-z.g))/outerR;
+                    trapped=true;
+                }
+            }
+        }
+        causal+=(t-lastT)*.5*(lastSpeed+maxSpeed); lastT=t;lastSpeed=maxSpeed;
+        if(trapped && !trappedBefore) events<<t<<",future_outer,"<<outerR<<','<<outerR<<','<<innerTheta<<'\n';
+        if(trapped)trappedBefore=true;
+        if(t+1e-9>=next || trapped){
+            double wall=-1,peakR=0,peak=-1e100;
+            for(int i=1;i<n&&g.x[i]<=16;i++){
+                double a=std::abs(y[i-1].f)-1,b=std::abs(y[i].f)-1;
+                if(wall<0 && a<0 && b>=0)wall=g.r[i-1]+(-a/(b-a))*(g.r[i]-g.r[i-1]);
+                double d=g.m[i].rho-g.m.back().rho;
+                if(d>peak){peak=d;peakR=g.r[i];}
+            }
+            series<<t<<','<<std::abs(y[0].f)<<','<<g.m[0].qden<<','<<g.m[0].rho<<','<<std::abs(y.back().f)<<','<<g.m.back().qden<<','<<g.m.back().rho<<','<<y.back().b<<','<<1-std::norm(y[0].f)/std::norm(y.back().f)<<','<<wall<<','<<peakR<<','<<peak<<','<<minOut<<','<<minG<<','<<minRp<<','<<g.x.back()-causal;
+            for(double x:tubes){
+                int i=std::min(int(std::round(x/dx)),n-1);auto& z=g.m[i];
+                double Q=0;
+                for(int j=1;j<=i;j++){
+                    auto& a=g.m[j-1];auto& b=g.m[j];
+                    Q+=.5*dx*(a.r*a.r*a.A*a.qden+b.r*b.r*b.A*b.qden);
+                }
+                series<<','<<z.r<<','<<z.L<<','<<4*pi*z.r*z.r*z.j<<','<<-alpha*z.r*z.r*(z.pr*z.u+z.j*z.g)<<','<<4*pi*Q<<','<<4*pi*z.r*z.r*z.jcharge;
+            }
+            series<<'\n';next+=.125;
+        }
+        if(t+1e-9>=snapshot || trapped || t>=end-1e-10) {
+            int stride=std::max(1,int(std::round(.12/dx)));
+            for(int i=0;i<n;i+=stride)data_row(profiles,t,i,y[i],g.m[i]);
+            snapshot+=1.;
+        }
+        if(trapped || t>=end-1e-10)break;
+        double dt=std::min({.24*dx/maxSpeed,.045,end-t,next-t,snapshot-t});
+        if(!(dt>1e-9)){std::cerr<<"coordinate timestep collapse at "<<t<<"\n";return 3;}
+        try{
+            g.rhs(y,k1);update(work,y,k1,dt/2);
+            g.rhs(work,k2);update(work,y,k2,dt/2);
+            g.rhs(work,k3);update(work,y,k3,dt);
+            g.rhs(work,k4);
+        }catch(const std::exception& ex){std::cerr<<ex.what()<<" at "<<t<<"\n";return 3;}
+        for(int i=0;i<n;i++){
+            y[i].b+=dt/6*(k1[i].b+2*k2[i].b+2*k3[i].b+k4[i].b);
+            y[i].c+=dt/6*(k1[i].c+2*k2[i].c+2*k3[i].c+k4[i].c);
+            y[i].f+=dt/6*(k1[i].f+2.*k2[i].f+2.*k3[i].f+k4[i].f);
+            y[i].p+=dt/6*(k1[i].p+2.*k2[i].p+2.*k3[i].p+k4[i].p);
+        }
+        t+=dt;
+    }
+    return 0;
+}
