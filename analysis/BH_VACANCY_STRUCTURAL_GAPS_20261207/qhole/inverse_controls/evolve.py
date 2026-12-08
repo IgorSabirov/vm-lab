@@ -93,7 +93,15 @@ def evolve(n, scale, box=100, width=0., compensate=True, end=24, record=True, cf
     a0 = acc(y, BG)
     history = []
     profiles = []
+    previous_center = abs(f[0])
+    first_filling = None
     for step in range(end * steps_per_unit + 1):
+        # Even regular Phi at the origin, with O(dr^4) center extrapolation.
+        if scale and first_filling is None:
+            center = abs(BG*np.exp(1j*W*step*dt) + (4*y[1]-y[2]/2)/(3*dr))
+            if previous_center < 1 <= center:
+                first_filling = dt*(step-1 + (1-previous_center)/(center-previous_center))
+            previous_center = center
         if step % steps_per_unit == 0 and record:
             t = step // steps_per_unit
             row, a, density = observe(t)
@@ -108,7 +116,7 @@ def evolve(n, scale, box=100, width=0., compensate=True, end=24, record=True, cf
         a0 = acc(y, BG * np.exp(1j * W * (step+1)*dt))
         vel[1:-1] += .5 * dt * a0
     return dict(n=n, dr=dr, dt=dt, box=r[-1], scale=scale, width=width, compensation=delta_nu,
-                compensated=compensate, cfl=cfl, history=history), profiles
+                compensated=compensate, cfl=cfl, first_core_filling=first_filling, history=history), profiles
 
 
 def main():
@@ -119,6 +127,8 @@ def main():
               (256,1.03,100,0.,False,.42)]
     cases += [(256,scale,100,width,True,.42) for width in (.01,.005) for scale in (.97,1.03)]
     cases += [(256,scale,100,0.,True,.21) for scale in (.97,1.03)]
+    cases += [(n,scale,100,0.,True,.42) for n in (512,1024) for scale in (.97,1.,1.03)]
+    cases += [(n,scale,100,.005,True,.42) for n in (512,1024) for scale in (.97,1.03)]
     tic = perf_counter()
     evolve(128,.97,end=2,record=False)
     calibration = perf_counter() - tic
