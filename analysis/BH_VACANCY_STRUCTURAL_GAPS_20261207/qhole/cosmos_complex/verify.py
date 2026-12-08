@@ -49,6 +49,36 @@ def wave_rhs(t, y, coupling):
             -theta*hx+coupling*(pot+2*grad), -theta*hy+coupling*pot]
 
 
+def kink_reference(times, width):
+    # Homogeneous rotating slice with inward radial velocity. The sharp
+    # reference restarts the integrator exactly at its first downward crossing.
+    f, u, alpha = 1.12, -0.7, 0.1
+    y0 = [f, 0., u, OMEGA*f, 1., math.sqrt(alpha*(u*u+(OMEGA*f)**2+f*f-3*(f-1))/3)]
+
+    def rhs(t, y, branch):
+        x,b,dx,db,a,H = y
+        r = math.hypot(x,b)
+        slope = branch if width==0 else np.clip((r-1+width)/(2*width),0.,1.)
+        F = 1-1.5*slope/r
+        return [dx,db,-3*H*dx-F*x,-3*H*db-F*b,a*H,-alpha*(dx*dx+db*db)]
+
+    def crossing(t, y):
+        return math.hypot(y[0], y[1])-1
+    crossing.terminal = True
+    crossing.direction = -1
+    opts = dict(method="DOP853",rtol=2e-13,atol=2e-14,dense_output=True)
+    first = solve_ivp(lambda t,y:rhs(t,y,1), (0.,times[-1]), y0,
+                      events=crossing if width==0 else None, **opts)
+    require(first.success,first.message)
+    if width:
+        return first.sol(times)
+    require(len(first.t_events[0])==1,"missing sharp reference interface")
+    tc = first.t_events[0][0]
+    second = solve_ivp(lambda t,y:rhs(t,y,0),(tc,times[-1]),first.y_events[0][0],**opts)
+    require(second.success and np.max(np.hypot(*second.y[:2,1:]))<1.,"unexpected recrossing")
+    return np.column_stack([first.sol(t) if t<=tc else second.sol(t) for t in times])
+
+
 def execute(exe, directory, label, mode, alpha, dt, steps, nx, phase=0, width=0):
     path = directory/(label+".csv")
     subprocess.run([str(exe), mode, str(alpha), str(dt), str(steps), str(nx),
@@ -76,6 +106,7 @@ def run(exe, directory):
     calibration = time.perf_counter()-start
     # All planned physics cases below, weighted by the number of evolved vertices.
     work = 2*sum(round(8/dt) for dt in stepsizes)*5 + 2*200*5
+    work += 3*320*5
     work += sum(round(1.6/.02)*(nx+1) for nx in grids)
     estimate = calibration*work/(40*5)
     timing = {"calibration_seconds": calibration, "estimated_seconds": estimate,
@@ -135,9 +166,23 @@ def run(exe, directory):
     orders=np.log2(np.array(wave_errors[:-1])/wave_errors[1:])
     require(min(orders)>3.4 and wave_errors[-1]<2e-5, f"wave convergence {orders} {wave_errors}")
     require(waves["32"]["max_abs_Ham"]<waves["8"]["max_abs_Ham"]/100,"Hamiltonian refinement")
+    crossing_runs, endpoint_errors = {}, []
+    for width in (.08,.04,.02):
+        v=execute(exe,directory,f"kink_{width}","crossing",.1,.0025,320,4,width=width)
+        smooth=kink_reference(v["t"],width)
+        sharp=kink_reference(np.array([0.,v["t"][-1]]),0.)
+        states=np.array([v[key] for key in FLRW_KEYS])
+        err=peak(states-smooth)
+        delta=peak(states[:,-1]-sharp[:,-1])
+        crossing_runs[str(width)]={"max_smoothed_state_error":err,"sharp_endpoint_error":delta}
+        endpoint_errors.append(delta)
+        require(err<3e-5 and np.hypot(v["re"][-1],v["im"][-1])<1.-width,"cusp passage")
+    kink_orders=np.log2(np.array(endpoint_errors[:-1])/endpoint_errors[1:])
+    require(min(kink_orders)>1.5,"smoothed-to-sharp endpoint refinement")
     elapsed=time.perf_counter()-start
     timing.update(actual_seconds=elapsed, inside_forecast=timing["range_seconds"][0]<=elapsed<=timing["range_seconds"][1])
     return {"flrw":flrw, "plane_wave":waves, "wave_orders":orders.tolist(),
+            "kink_passage":crossing_runs, "kink_orders":kink_orders.tolist(),
             "phase_state_error":phase_err, "phase_observables_error":invariant_err,
             "flat_state_error":flat_err, "timing":timing, "python":platform.python_version(),
             "scipy":scipy.__version__,"numpy":np.__version__,"threads":os.getenv("OMP_NUM_THREADS","unspecified"),

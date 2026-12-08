@@ -24,16 +24,20 @@ void periodic(Fmv& grid, int nx) {
 }
 
 struct Config {
-    bool wave;
+    std::string mode;
     double alpha, dt, phase, width;
     int steps, nx;
 };
 
 void run(const Config& c, std::ostream& out) {
     const double scale=c.alpha>0. ? std::sqrt(c.alpha/(4.*M_PI)) : 1.;
-    const double fb=c.wave ? 0.72 : 1.5/(1.-q253::omega*q253::omega);
-    const double k=c.wave ? 2.*M_PI/length : 0., omega=c.wave ? 0. : q253::omega;
-    const double rho0=(omega*omega+k*k)*fb*fb+q253::potential(fb,c.width).value;
+    const bool wave=c.mode=="wave", crossing=c.mode=="crossing";
+    const double fb=wave ? 0.72 : (crossing ? 1.12 : 1.5/(1.-q253::omega*q253::omega));
+    if (c.mode=="flrw" && c.width>fb-1.)
+        throw std::invalid_argument("smoothing reaches the specified circular background");
+    const double radial=crossing ? -0.7 : 0.;
+    const double k=wave ? 2.*M_PI/length : 0., omega=wave ? 0. : q253::omega;
+    const double rho0=radial*radial+(omega*omega+k*k)*fb*fb+q253::potential(fb,c.width).value;
     const double H0=std::sqrt(c.alpha*rho0/3.);
     Fmv grid(ghosts,c.nx,0,transverse,0,transverse,0,length,0.,length,0.,length,0.,
              0.,false,true,false,c.alpha,c.width);
@@ -50,8 +54,8 @@ void run(const Config& c, std::ostream& out) {
                 grid.set_bv(z,y,x,20)=-3.*H0;
                 grid.set_bv(z,y,x,re)=a;
                 grid.set_bv(z,y,x,im)=b;
-                grid.set_bv(z,y,x,pr)=omega*b;
-                grid.set_bv(z,y,x,pi_slot)=-omega*a;
+                grid.set_bv(z,y,x,pr)=omega*b-radial*a/fb;
+                grid.set_bv(z,y,x,pi_slot)=-omega*a-radial*b/fb;
             }
     periodic(grid,c.nx);
     out<<std::setprecision(17)
@@ -117,9 +121,9 @@ int integer(const char* raw) {
 
 int main(int argc,char** argv) {
     try {
-        if(argc!=9 || (std::string(argv[1])!="flrw" && std::string(argv[1])!="wave"))
-            throw std::invalid_argument("usage: q253_run flrw|wave alpha dt steps nx phase width output.csv");
-        Config c{std::string(argv[1])=="wave",number(argv[2]),number(argv[3]),number(argv[6]),
+        if(argc!=9 || (std::string(argv[1])!="flrw" && std::string(argv[1])!="wave" && std::string(argv[1])!="crossing"))
+            throw std::invalid_argument("usage: q253_run flrw|wave|crossing alpha dt steps nx phase width output.csv");
+        Config c{argv[1],number(argv[2]),number(argv[3]),number(argv[6]),
                  number(argv[7]),integer(argv[4]),integer(argv[5])};
         if(c.alpha<0. || c.width<0. || c.width>=1. || c.nx<4 || c.dt<=0.)
             throw std::invalid_argument("require alpha>=0, 0<=width<1, nx>=4, dt>0");

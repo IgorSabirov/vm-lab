@@ -1,7 +1,7 @@
 // Instantiate the upstream EMT and KG RHS with the #253 potential.
 #include "EMTensor.hpp"
 #include "ComplexScalarField.hpp"
-#include "QHolePotential.hpp"
+#include "QHoleFLRW.hpp"
 #include "q253_potential.hpp"
 #include <iostream>
 #include <stdexcept>
@@ -35,15 +35,19 @@ int main() {
                 close(val[i],s*s*ref.value); close(force[i],ref.force);
             }
         }
-        State<double> v{}, rhs{}, advec{};
+        QHoleFLRW initial(alpha,0.,width);
+        auto v=initial.initial_vars<double>();
+        auto rotated=QHoleFLRW(alpha,.71,width).initial_vars<V>();
+        close(rotated.K[0],v.K);
+        close(rotated.phi_Im[0],std::sin(.71)*v.phi_Re);
+        QHoleFLRW::Vars<double> advec;
+        VarsTools::assign(advec,0.);
+        State<double> rhs{};
         // Static zero-initialization also clears native Tensor's empty default constructor.
-        static const State<Tensor<1,double>> d1{};
+        static const QHoleFLRW::Vars<Tensor<1,double>> d1{};
         static const State<Tensor<2,double>> d2{};
         static const Tensor<3,double> christoffel{};
-        v.lapse=v.chi=1.;
-        for(int i=0;i<3;++i) for(int j=0;j<3;++j) v.h[i][j]=(i==j);
-        const double f=1.5/(1.-q253::omega*q253::omega);
-        v.phi_Re=s*f; v.Pi_Im=-q253::omega*s*f; v.K=-3.*0.1713174939841862;
+        close(v.K,-3.*0.1713174939841862);
         auto e=field.compute_emtensor(v,d1,v.h,christoffel);
         field.add_matter_rhs(rhs,v,d1,d2,advec);
         close(2.*e.rho/(s*s),.8804905123506502);
