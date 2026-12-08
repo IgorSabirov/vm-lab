@@ -1,0 +1,44 @@
+name: Q-hole charge-matched radial controls
+on:
+  push:
+    branches: [research/bh-vacancy-structure-20261207]
+    paths:
+      - '.github/workflows/qhole-inverse-controls.yml'
+      - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/inverse_controls/*.py'
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    env:
+      PACK: analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/inverse_controls
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Measure charge-matched single-defect evolution
+        run: |
+          cd "$PACK"
+          python evolve.py
+          python slice.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: charge-matched-controls
+          path: analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/inverse_controls/output/
+      - name: Preserve results on the experiment branch
+        run: |
+          set -eu
+          d="$PACK/results/$GITHUB_SHA"
+          mkdir -p "$d"
+          cp "$PACK/output/"*.json "$d/"
+          gzip -n -c "$PACK/output/profiles.csv" > "$d/profiles.csv.gz"
+          (cd "$d" && sha256sum *.json *.gz > SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$d"
+          git commit -m "Record charge-matched single-hole controls for $GITHUB_SHA"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
