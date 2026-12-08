@@ -1,0 +1,245 @@
+{
+  "versions": [
+    "3.12.16",
+    "2.3.5",
+    "1.17.0"
+  ],
+  "parameters": {
+    "epsilon": 1.5,
+    "omega": 0.22331315034227964,
+    "M": 1,
+    "v": 1
+  },
+  "profile": {
+    "R": 3.834300938290655,
+    "fp_R": 0.7150492401850249,
+    "gamma": 2.0977576308057646,
+    "fc": 1.5787292763039709,
+    "central_f": 0.17811098955913032,
+    "background": [
+      0.8804905123506502,
+      -0.6319060855440434,
+      -0.6319060855440434,
+      1.113165196163294
+    ],
+    "center": [
+      0.033305537535294485,
+      -0.03014151166817078,
+      -0.03014151166817078,
+      0.014168560437547452
+    ],
+    "central_relative_deficit": 0.9621738825482872,
+    "background_p_over_rho": -0.717675064842028,
+    "active_bg": -1.0152277442814799,
+    "active_center": -0.05711899746921785,
+    "shell_roots": [
+      3.444347402870002,
+      5.078150515573896
+    ],
+    "shell_peak_at_join": 0.6806736666543248,
+    "mass_at_shell_roots": [
+      -87.10538951000561,
+      -20.925493975327278
+    ],
+    "mass_at_R": -66.42124544407265,
+    "energy_excess": -30.58825284856441,
+    "charge_excess": -402.7311402390019
+  },
+  "fem_at_fixed_L": [
+    {
+      "n": 96,
+      "L": 50.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32786024237445316,
+      "secular_at_zero": 0.07519965204793122,
+      "secular_at_09": -0.23150328189352076
+    },
+    {
+      "n": 192,
+      "L": 50.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32837814285594386,
+      "secular_at_zero": 0.07538169007167395,
+      "secular_at_09": -0.23127262906010237
+    },
+    {
+      "n": 288,
+      "L": 50.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32847405578954736,
+      "secular_at_zero": 0.07541541007098851,
+      "secular_at_09": -0.2312298952872084
+    },
+    {
+      "n": 384,
+      "L": 50.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32850762572323433,
+      "secular_at_zero": 0.07542721275423325,
+      "secular_at_09": -0.23121493696826612
+    },
+    {
+      "n": 768,
+      "L": 50.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.3285399950752221,
+      "secular_at_zero": 0.07543859358490956,
+      "secular_at_09": -0.23120051290777277
+    }
+  ],
+  "fem_at_fixed_n": [
+    {
+      "n": 192,
+      "L": 35.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32837817931270036,
+      "secular_at_zero": 0.07538170309992687,
+      "secular_at_09": -0.23127261397357146
+    },
+    {
+      "n": 192,
+      "L": 40.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.3283781132372401,
+      "secular_at_zero": 0.07538167948054886,
+      "secular_at_09": -0.23127264132448766
+    },
+    {
+      "n": 192,
+      "L": 60.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32837816192307134,
+      "secular_at_zero": 0.07538169688959817,
+      "secular_at_09": -0.23127262116505531
+    }
+  ],
+  "fem_original_paired_grids": [
+    {
+      "n": 96,
+      "L": 40.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32786073019904044,
+      "secular_at_zero": 0.07519982640731881,
+      "secular_at_09": -0.23150308004934173
+    },
+    {
+      "n": 192,
+      "L": 50.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32837814285594386,
+      "secular_at_zero": 0.07538169007167395,
+      "secular_at_09": -0.23127262906010237
+    },
+    {
+      "n": 288,
+      "L": 55.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32847406837940807,
+      "secular_at_zero": 0.07541541457318535,
+      "secular_at_09": -0.23122989007345107
+    },
+    {
+      "n": 384,
+      "L": 60.0,
+      "stiffness": "trapezoid",
+      "coupling": 2.0,
+      "s": 0.32850761828284764,
+      "secular_at_zero": 0.07542721009343967,
+      "secular_at_09": -0.23121494004959564
+    }
+  ],
+  "fem_exact_gradient": [
+    {
+      "n": 192,
+      "L": 50.0,
+      "stiffness": "exact",
+      "coupling": 2.0,
+      "s": 0.3283840424525193,
+      "secular_at_zero": 0.07538398429152071,
+      "secular_at_09": -0.2312709323227985
+    },
+    {
+      "n": 384,
+      "L": 50.0,
+      "stiffness": "exact",
+      "coupling": 2.0,
+      "s": 0.32850910058586275,
+      "secular_at_zero": 0.07542778638384129,
+      "secular_at_09": -0.23121451268733173
+    },
+    {
+      "n": 768,
+      "L": 50.0,
+      "stiffness": "exact",
+      "coupling": 2.0,
+      "s": 0.32854036383972013,
+      "secular_at_zero": 0.0754387370170777,
+      "secular_at_09": -0.23120040681780452
+    }
+  ],
+  "uncoupled_fem": {
+    "n": 288,
+    "L": 55.0,
+    "stiffness": "trapezoid",
+    "coupling": 0.0,
+    "s": 0.3863217596528818,
+    "secular_at_zero": 0.07541541457318535,
+    "secular_at_09": -0.20947148058911336
+  },
+  "uncoupled_exact": 0.38640273088591165,
+  "collocation": [
+    {
+      "L": 35,
+      "tol": 2e-08,
+      "s": 0.3285507873988865,
+      "nodes": 930,
+      "max_rms_residual": 1.9989794251445826e-08,
+      "boundary_residual": 4.156106616848521e-30,
+      "normalized_linear_charge": 0.00014379054062076571
+    },
+    {
+      "L": 50,
+      "tol": 2e-08,
+      "s": 0.32855078737759325,
+      "nodes": 1058,
+      "max_rms_residual": 1.992937160355387e-08,
+      "boundary_residual": 2.0691399198693166e-29,
+      "normalized_linear_charge": 8.977285970341467e-07
+    },
+    {
+      "L": 75,
+      "tol": 2e-08,
+      "s": 0.328550787377605,
+      "nodes": 1221,
+      "max_rms_residual": 1.9999900476177787e-08,
+      "boundary_residual": 2.832083207653164e-30,
+      "normalized_linear_charge": 9.488939948204572e-11
+    },
+    {
+      "L": 75,
+      "tol": 2e-09,
+      "s": 0.3285507873777855,
+      "nodes": 2538,
+      "max_rms_residual": 1.9996479546442155e-09,
+      "boundary_residual": 5.415192143546328e-33,
+      "normalized_linear_charge": 1.5517502546264412e-10
+    }
+  ],
+  "extrapolation_288_384": 0.32855078706654617,
+  "time_per_efold": 3.043669467302618,
+  "H_over_M_per_sqrt_alpha": 0.5417534840222228,
+  "alpha_at_HR_equal_one": 0.23175236908548638,
+  "alpha_at_H_equal_s": 0.36779142434498163,
+  "flat_growth_over_H_per_inverse_sqrt_alpha": 0.6064580977651973
+}

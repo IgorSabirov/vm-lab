@@ -1,0 +1,22 @@
+name: Q-hole and R140 archive verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/bh-vacancy-structure-20261207]
+    paths:
+      - '.github/workflows/qhole-r140-observability.yml'
+      - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/r140_observability/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - name: Verify source hashes, symbolic identities and all recorded probabilities
+        working-directory: analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/r140_observability
+        run: python reproduce.py --check
