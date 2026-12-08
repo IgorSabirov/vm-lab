@@ -37,7 +37,7 @@ def ramp(x, width):
     return np.maximum(x - width, 0) + np.clip(x + width, 0, 2 * width)**2 / (4 * width)
 
 
-def evolve(n, scale, box=100, width=0., compensate=True, end=24, record=True, cfl=.42):
+def evolve(n, scale, box=100, width=0., compensate=True, end=24, record=True, cfl=.42, sample=None):
     dr = R / (n + .5)
     r = np.arange(1 + round(box / dr)) * dr
     inner = r[1:-1]
@@ -73,6 +73,8 @@ def evolve(n, scale, box=100, width=0., compensate=True, end=24, record=True, cf
         phi[1:] = carrier + y[1:] / r[1:]
         pi[1:] = 1j * W * carrier + vel[1:] / r[1:]
         phi[0], pi[0] = (4*phi[1]-phi[2])/3, (4*pi[1]-pi[2])/3
+        if sample is not None:
+            sample(t, r, phi, pi)
         a = np.abs(phi)
         density = 2 * np.imag(phi.conj()*pi)
         roots = np.flatnonzero((a[1:] > 1) != (a[:-1] > 1))

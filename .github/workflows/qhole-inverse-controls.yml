@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qhole-inverse-controls.yml'
       - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/inverse_controls/*.py'
+      - 'analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/inverse_controls/stationary/*.py'
 permissions:
   contents: write
 jobs:
@@ -24,6 +25,8 @@ jobs:
           cd "$PACK"
           python evolve.py
           python slice.py
+          python stationary/check.py
+          python stationary/phase.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
