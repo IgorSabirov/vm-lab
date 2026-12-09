@@ -4,35 +4,6 @@
 > [ход работы #70](https://github.com/IgorSabirov/vm-lab/issues/70).
 > Регистрация не является запуском или научной приёмкой; экспериментальные планы не изменены.
 
-## Инженерный опыт: локальный workflow и общий CI (5 декабря 2026)
-
-При добавлении отдельного workflow для p-adic проверок PR #242 собственные проверки нового workflow прошли, но общий `Development checks` оказался красным. Причина была не в математических тестах и не в том, что GitHub Actions не запустил новый workflow.
-
-**Установленная причинная цепочка:**
-
-1. Новый `.github/workflows/padic-c1-c2-tests.yml` ссылался на `actions/checkout@v4` и `actions/setup-python@v5`.
-2. Репозиторный `tools/workflow_policy.py` проверяет **все** файлы `.github/workflows/*.yml` и требует, чтобы каждый внешний `uses:` был закреплён полным 40-символьным SHA. Плавающие version tags этому правилу не соответствуют.
-3. P-adic workflow действительно выполнил все четыре скрипта и завершился успешно как на `push`, так и на `pull_request`.
-4. В общем `Development checks` задача `test-integrity` обнаружила нарушение политики: `Pin external actions by full SHA`. Задача `merge-gate` затем завершилась неуспешно как зависимый гейт.
-5. Следовательно, успешный специализированный workflow не означает, что PR прошёл общие репозиторные проверки.
-
-**Исправление:** обе внешние Actions закреплены теми же полными SHA, которые уже используются в `.github/workflows/development.yml`:
-
-- `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1`
-- `actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
-
-**Что проверять перед добавлением нового workflow:**
-
-- прочитать `tools/workflow_policy.py` и связанные проверки CI до создания YAML;
-- закрепить каждое внешнее действие полным SHA, а не тегом `@vN`;
-- задать явные минимальные `permissions`;
-- проверить ограничения на `pull_request_target` и shell-интерполяцию `${{ ... }}` в `run:`;
-- после push проверить не только специализированный workflow, но и общий `Development checks`, включая `test-integrity` и `merge-gate`.
-
-Это исправление устраняет конкретное нарушение политики. Оно само по себе не является подтверждением научных результатов или основанием для автоматического merge. Подробный контекст и исполняемые p-adic проверки находятся в [пакете C1/C2](analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205/README.md) и [PR #242](https://github.com/IgorSabirov/vm-lab/pull/242).
-
----
-
 # Текущая работа — начать здесь
 
 [**R135 · Итоговый разбор физического сектора X**](analysis/R135_PHYSICAL_SECTOR_X_20261120/REPORT.md). R131–R134, центровые наблюдаемые SU(3), проверка четвёртого порядка, Gate D и перенос энергии в BBN.
@@ -619,3 +590,32 @@ G_v001_r002 выполнен: 4,755 с при 6 с; 92 случая и 106 фа�
 ## Разработка и непрерывность
 
 [Текущее состояние](continuity/ACTIVE_STATE.json) · [Решения](decisions/README.md) · [Карта реестров](analysis/REGISTRY_LINKS/INDEX.md) · [Разбор и границы автоматизации](infra/reviews/GITHUB_20261112/REPORT.md) · [Контракт исполнения](infra/RUN_CONTRACT.md).
+
+## Инженерный опыт: локальный workflow и общий CI (5 декабря 2026)
+
+При добавлении отдельного workflow для p-adic проверок PR #242 собственные проверки нового workflow прошли, но общий `Development checks` оказался красным. Причина была не в математических тестах и не в том, что GitHub Actions не запустил новый workflow.
+
+**Установленная причинная цепочка:**
+
+1. Новый `.github/workflows/padic-c1-c2-tests.yml` ссылался на `actions/checkout@v4` и `actions/setup-python@v5`.
+2. Репозиторный `tools/workflow_policy.py` проверяет **все** файлы `.github/workflows/*.yml` и требует, чтобы каждый внешний `uses:` был закреплён полным 40-символьным SHA. Плавающие version tags этому правилу не соответствуют.
+3. P-adic workflow действительно выполнил все четыре скрипта и завершился успешно как на `push`, так и на `pull_request`.
+4. В общем `Development checks` задача `test-integrity` обнаружила нарушение политики: `Pin external actions by full SHA`. Задача `merge-gate` затем завершилась неуспешно как зависимый гейт.
+5. Следовательно, успешный специализированный workflow не означает, что PR прошёл общие репозиторные проверки.
+
+**Исправление:** обе внешние Actions закреплены теми же полными SHA, которые уже используются в `.github/workflows/development.yml`:
+
+- `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1`
+- `actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
+
+**Что проверять перед добавлением нового workflow:**
+
+- прочитать `tools/workflow_policy.py` и связанные проверки CI до создания YAML;
+- закрепить каждое внешнее действие полным SHA, а не тегом `@vN`;
+- задать явные минимальные `permissions`;
+- проверить ограничения на `pull_request_target` и shell-интерполяцию `${{ ... }}` в `run:`;
+- после push проверить не только специализированный workflow, но и общий `Development checks`, включая `test-integrity` и `merge-gate`.
+
+Это исправление устраняет конкретное нарушение политики. Оно само по себе не является подтверждением научных результатов или основанием для автоматического merge. Подробный контекст и исполняемые p-adic проверки находятся в [пакете C1/C2](analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205/README.md) и [PR #242](https://github.com/IgorSabirov/vm-lab/pull/242).
+
+---
