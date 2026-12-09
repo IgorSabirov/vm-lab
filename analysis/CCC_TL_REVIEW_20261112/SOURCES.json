@@ -48,13 +48,43 @@
       "id": "S7",
       "url": "https://github.com/rgupta-uottawa/CCC_SPARC/tree/0a1b208227def246b43c691569adb2ae88b44231",
       "scope": "README.md, ccc_core.py, sparc_io.py, regen_all.py",
-      "verification": "CODE_READ_NOT_FULL_DATA_REPRODUCTION"
+      "verification": "PINNED_AND_FULLY_EXECUTED; 48-file source snapshot SHA-manifested; complete 165-galaxy author pipeline reproduced in runs 47441394113 and 47441573124"
     },
     {
       "id": "S8",
       "url": "https://www.mdpi.com/2218-1997/12/10/308",
       "scope": "Bullet Cluster fit scope",
       "verification": "PREVIOUS_TURN_SOURCE_AND_REPOSITORY_READ_NOT_REFIT"
+    },
+    {
+      "id": "S9",
+      "url": "https://github.com/IgorSabirov/vm-lab/tree/research/ccc-tl-extension-20261205/analysis/CCC_TL_EXTENSION_20261205",
+      "scope": "Execution extension for S7: full pinned CCC_SPARC author source, official SPARC input checksums, calibrated Actions run and coverage audit",
+      "verification": "COMPLETED; run 47441573124 SUCCESS; 165/165 FULL coverage; all three CSVs match run 47441394113 byte-for-byte; rho_t scatter discrepancy 0.761 vs published 0.82 dex remains open"
+    },
+    {
+      "id": "S10",
+      "url": "https://doi.org/10.1093/mnras/stag1777",
+      "scope": "Published MNRAS 552, stag1777 full-SPARC comparison, Table 3 and full-sample rho_t scatter",
+      "verification": "TABLE_3_MATCHED_AFTER_ROUNDING; paired tests reproduce non-significant CCC-MOND difference; 0.82 dex paper scatter differs from 0.761 dex in pinned code output"
+    },
+    {
+      "id": "M1",
+      "url": "https://doi.org/10.5281/zenodo.21204954",
+      "scope": "Full MULTING v25 supplemental archive; original ZIP and every extracted member transferred and SHA-manifested",
+      "verification": "EXACT v25 ZIP SIZE/SHA256/MD5 VERIFIED; Zenodo concept DOI resolved to version record 24448265; GitHub Actions run 47446475661 successfully executed author scripts and published source tree"
+    },
+    {
+      "id": "M2",
+      "url": "https://doi.org/10.20944/preprints202608.0943.v2",
+      "scope": "MULTING manuscript v2; Table II/III, LCDM benchmarks, Eq.17 and §§2.3/4.15 kinematic mapping",
+      "verification": "VERSION_2_READ; marked not peer-reviewed"
+    },
+    {
+      "id": "M3",
+      "url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47446475661",
+      "scope": "Canonical GitHub Actions execution and publication of MULTING v25",
+      "verification": "SUCCESS; 101 OK, 0 MISMATCH; exact archived stdout match; Result 11 approximate flag retained"
     }
   ],
   "nonclaims": [
@@ -62,5 +92,50 @@
     "No full SPARC or BBN reproduction",
     "No accepted new substrate or mechanism",
     "No scientific status promotion"
+  ],
+  "extension": {
+    "id": "CCC_TL_EXTENSION_20261205",
+    "report": "analysis/CCC_TL_EXTENSION_20261205/REPORT.md",
+    "donor_commit": "0a1b208227def246b43c691569adb2ae88b44231",
+    "workflow": ".github/workflows/ccc-sparc-reproduction.yml",
+    "status": "AUTHOR_PIPELINE_REPRODUCED_FULL_COVERAGE",
+    "scientific_status_promoted": false,
+    "execution": {
+      "run_id": "47441573124",
+      "url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47441573124",
+      "main_seconds": 136.43730651799999,
+      "expected_seconds": 224.88344158500084,
+      "fitted_galaxies": 165,
+      "expected_eligible_galaxies": 165,
+      "coverage": "FULL",
+      "output_hash_match_run_id": "47441394113",
+      "scientific_status_promoted": false,
+      "owner_acceptance_required": true
+    }
+  },
+  "extensions": [
+    {
+      "id": "CCC_TL_MULTING_V25_20261205",
+      "path": "analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/REPORT.md",
+      "workflow": ".github/workflows/multing-v25-reproduction.yml",
+      "status": "COMPLETED_WITH_AUTHOR_FLAGGED_APPROXIMATION",
+      "author_zip_sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2",
+      "scientific_status_promoted": false,
+      "execution": {
+        "canonical_run_id": "47446475661",
+        "canonical_run_url": "https://github.com/IgorSabirov/vm-lab/actions/runs/47446475661",
+        "workflow_status": "SUCCESS",
+        "source_commit": "8d320830ba70e9963a5079a4dacce05194f3001e",
+        "publication_commit": "cebe3efbad380eaddca1b675cc3119bfc12749cd",
+        "source_zip_sha256": "fa0e5120b6df5b60eb60b233ec11c0f7f0cd4b8a09a274bb83baf05de8dd9fa2",
+        "source_zip_md5": "6e4b181560e94e7aefbca3846c3267f2",
+        "ok_markers": 101,
+        "mismatch_markers": 0,
+        "stdout_exact_archive_baseline": true,
+        "stdout_sha256": "58a9a632ecf141fdd8459cea3dba222cd9b7fcd0f1068deeedf1f74376f109bb",
+        "result_11_approximate": true,
+        "scientific_acceptance": "OWNER_ONLY"
+      }
+    }
   ]
 }
