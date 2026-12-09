@@ -1,0 +1,316 @@
+{
+  "route": {
+    "edge_ablation": {
+      "only": "1101",
+      "cut": "1111",
+      "uniform": "1101"
+    },
+    "edge_traces": [
+      {
+        "input": [
+          0,
+          0,
+          0
+        ],
+        "source_a1": 0,
+        "destination_words": [
+          0,
+          0
+        ]
+      },
+      {
+        "input": [
+          0,
+          0,
+          1
+        ],
+        "source_a1": 0,
+        "destination_words": [
+          0,
+          0
+        ]
+      },
+      {
+        "input": [
+          0,
+          1,
+          0
+        ],
+        "source_a1": 0,
+        "destination_words": [
+          0,
+          0
+        ]
+      },
+      {
+        "input": [
+          0,
+          1,
+          1
+        ],
+        "source_a1": 0,
+        "destination_words": [
+          0,
+          0
+        ]
+      },
+      {
+        "input": [
+          1,
+          0,
+          0
+        ],
+        "source_a1": 1,
+        "destination_words": [
+          2,
+          6
+        ]
+      },
+      {
+        "input": [
+          1,
+          0,
+          1
+        ],
+        "source_a1": 0,
+        "destination_words": [
+          2,
+          2
+        ]
+      },
+      {
+        "input": [
+          1,
+          1,
+          0
+        ],
+        "source_a1": 1,
+        "destination_words": [
+          6,
+          2
+        ]
+      },
+      {
+        "input": [
+          1,
+          1,
+          1
+        ],
+        "source_a1": 0,
+        "destination_words": [
+          6,
+          6
+        ]
+      }
+    ],
+    "direct_and_target": [
+      {
+        "flanks": [
+          0,
+          0
+        ],
+        "source_a1": 0,
+        "target_words_coarse_then_fine": [
+          [
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "flanks": [
+          0,
+          1
+        ],
+        "source_a1": 0,
+        "target_words_coarse_then_fine": [
+          [
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "flanks": [
+          1,
+          0
+        ],
+        "source_a1": 0,
+        "target_words_coarse_then_fine": [
+          [
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "flanks": [
+          1,
+          1
+        ],
+        "source_a1": 1,
+        "target_words_coarse_then_fine": [
+          [
+            5,
+            2
+          ],
+          [
+            7
+          ]
+        ]
+      }
+    ],
+    "independent_loading": "(l,2,4r) after one F; a2=lr after the next F"
+  },
+  "instrument": {
+    "preparations": 8,
+    "code_dimension": 5,
+    "echo_truth": [
+      {
+        "left": 0,
+        "right": 0,
+        "echo_central_flip": true
+      },
+      {
+        "left": 0,
+        "right": 1,
+        "echo_central_flip": true
+      },
+      {
+        "left": 1,
+        "right": 0,
+        "echo_central_flip": false
+      },
+      {
+        "left": 1,
+        "right": 1,
+        "echo_central_flip": true
+      }
+    ],
+    "single_bit": {
+      "000": 1,
+      "001": 0,
+      "010": 0,
+      "100": 0,
+      "101": 1
+    },
+    "checked_angles": [
+      "asin(1/phi)",
+      "-asin(1/phi)",
+      "pi/4",
+      "0.17"
+    ],
+    "recovery": [
+      1.0,
+      0.5
+    ],
+    "tomography": [
+      0.61803398875,
+      0.38196601125,
+      0.014131728243,
+      0.985868271757,
+      0.5,
+      0.5
+    ],
+    "equal_mixture": 0.5,
+    "report_vacuum_block": [
+      [
+        0.61803398875,
+        -0.485868271757
+      ],
+      [
+        -0.485868271757,
+        0.38196601125
+      ]
+    ]
+  },
+  "controls": {
+    "padded_readout": {
+      "000": 1,
+      "001": 1,
+      "010": 0,
+      "100": 0,
+      "101": 0
+    },
+    "padded_failures": [
+      "001",
+      "101"
+    ],
+    "bare_flip_horizons": [
+      "1111",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000",
+      "0000"
+    ],
+    "plain_readout_tests": 1176,
+    "exact_or_complement_matches": 0
+  },
+  "finite_filter": {
+    "8": {
+      "amplitudes": [
+        43,
+        33
+      ],
+      "p_exact": "1089/2938",
+      "ordinary_tail_positive_phase": 0.881818181818,
+      "report_plus": 0.01701837985,
+      "report_minus": 0.98298162015,
+      "signed_offdiagonal_exact": "-1419/2938",
+      "target_error": 0.002886651607
+    },
+    "12": {
+      "amplitudes": [
+        296,
+        232
+      ],
+      "p_exact": "841/2210",
+      "ordinary_tail_positive_phase": 0.881962864721,
+      "report_plus": 0.014479638009,
+      "report_minus": 0.985520361991,
+      "signed_offdiagonal_exact": "-1073/2210",
+      "target_error": 0.000347909766
+    },
+    "18": {
+      "amplitudes": [
+        5318,
+        4180
+      ],
+      "p_exact": "4368100/11438381",
+      "ordinary_tail_positive_phase": 0.881966001478,
+      "report_plus": 0.014152396218,
+      "report_minus": 0.985847603782,
+      "signed_offdiagonal_exact": "-5557310/11438381",
+      "target_error": 2.0667974e-05
+    },
+    "24": {
+      "amplitudes": [
+        95433,
+        75024
+      ],
+      "p_exact": "625400064/1637339785",
+      "ordinary_tail_positive_phase": 0.88196601122,
+      "report_plus": 0.014132927516,
+      "report_minus": 0.985867072484,
+      "signed_offdiagonal_exact": "-795529488/1637339785",
+      "target_error": 1.199272e-06
+    }
+  }
+}
