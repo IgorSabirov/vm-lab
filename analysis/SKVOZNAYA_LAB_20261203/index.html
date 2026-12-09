@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сквозная</title>
+<style>
+  :root { --bg:#f3efe6; --paper:#fffdf8; --ink:#1c1612; --muted:#6f675e; --accent:#9a3412; --line:rgba(28,22,18,.12); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.5 Georgia, "Times New Roman", serif; }
+  header, main { max-width:920px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:48px; line-height:1; margin:8px 0; }
+  h2 { font-size:28px; margin:0 0 8px; }
+  h3 { font-size:20px; margin:0 0 8px; }
+  p { margin:8px 0; }
+  .kicker { letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font:600 12px/1.4 "Segoe UI", sans-serif; }
+  .muted { color:var(--muted); font:15px/1.45 "Segoe UI", sans-serif; }
+  .bar { height:4px; background:var(--accent); }
+  nav { position:sticky; top:0; background:rgba(243,239,230,.94); border-bottom:1px solid var(--line); z-index:2; }
+  nav div { max-width:920px; margin:0 auto; padding:8px 16px; display:flex; gap:12px; overflow:auto; font:15px/1 "Segoe UI", sans-serif; }
+  nav a { color:var(--muted); text-decoration:none; padding:10px 0; white-space:nowrap; }
+  section { border-top:1px solid var(--line); padding:28px 0; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px; margin:12px 0; }
+  .grid { display:grid; gap:12px; }
+  .g2 { grid-template-columns:1fr 1fr; }
+  .g4 { grid-template-columns:repeat(4,1fr); }
+  .stat b { display:block; font-size:32px; font-variant-numeric:tabular-nums; }
+  .stat span, button, label, .seg { font-family:"Segoe UI", sans-serif; }
+  .stat span { color:var(--muted); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  button, .seg button { min-height:44px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--ink); padding:0 12px; cursor:pointer; }
+  button.primary { background:var(--accent); color:var(--paper); border-color:var(--accent); }
+  button.on { background:var(--ink); color:var(--paper); }
+  .seg { display:flex; flex-wrap:wrap; gap:4px; background:rgba(28,22,18,.05); padding:4px; border-radius:12px; }
+  .seg button[aria-checked="true"] { background:var(--paper); }
+  input[type=range] { width:100%; accent-color:var(--accent); height:44px; }
+  table { width:100%; border-collapse:collapse; font:14px/1.4 "Segoe UI", sans-serif; }
+  th, td { text-align:left; padding:6px 8px 6px 0; border-top:1px solid var(--line); vertical-align:top; }
+  .beads { display:flex; gap:4px; flex-wrap:wrap; }
+  .bead { width:32px; height:40px; display:grid; place-items:center; border-radius:6px; background:rgba(28,22,18,.08); }
+  .bead.t { background:var(--accent); color:var(--paper); }
+  .note { border-left:2px solid var(--accent); padding-left:12px; font:15px/1.45 "Segoe UI", sans-serif; }
+  .tag { display:inline-block; border-radius:99px; padding:4px 8px; font:600 12px/1 "Segoe UI", sans-serif; }
+  .pass { background:var(--accent); color:var(--paper); }
+  .fail { color:var(--accent); border:1px solid var(--accent); }
+  .open { color:var(--muted); border:1px dashed rgba(28,22,18,.35); }
+  svg text { font:12px "Segoe UI", sans-serif; fill:var(--muted); }
+  .scroll { overflow:auto; max-width:100%; }
+  @media (max-width:720px) { .g2, .g4 { grid-template-columns:1fr 1fr; } h1 { font-size:40px; } }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<nav><div>
+  <a href="#r140">R140</a><a href="#h6">H6</a><a href="#w">W</a><a href="#haar">Хаар</a><a href="#tree">Дерево</a><a href="#k2">K₂</a><a href="#v">Перенос</a>
+</div></nav>
+<header>
+  <p class="kicker">Инструмент, не результат</p>
+  <h1>Сквозная</h1>
+  <p>Замкнутые фрагменты R140 ↔ #223 ↔ H6. Дерево и K₂ рядом, отображение V не построено. 92 именованные истории здесь не переисполняются.</p>
+</header>
+<main>
+<section id="r140">
+  <p class="kicker">02 · кольцо</p>
+  <h2>Геометрия, не поле</h2>
+  <div class="card">
+    <div class="g2 grid">
+      <div><p class="muted">A = 33322222 · (−1+i)/16</p><div class="beads" id="beadsA"></div></div>
+      <div><p class="muted">B = 22223332 · (1−i)/16</p><div class="beads" id="beadsB"></div></div>
+    </div>
+    <p class="muted">A и B не зеркальны. Они интерферируют внутри одной подготовки. Сопоставление имён сделал RUN #223, не эта страница.</p>
+    <button class="primary" id="recordBtn" type="button">Когерентное объединение</button>
+    <div class="g4 grid" id="pairStats"></div>
+  </div>
+  <p class="note">Полный шаг F = QI на том же кольце даёт I₂ = 0. Это другой закон, не обнуление этих амплитуд. Совместный контроль с h = 1 в архиве равен −1/96 и сюда не подставляется. C(92,2) = 4186; C(90,2) = 4005.</p>
+</section>
+
+<section id="h6">
+  <p class="kicker">03 · поле</p>
+  <h2>−1/128 не заменяет −1/64</h2>
+  <div class="card">
+    <div class="seg" id="family"></div>
+    <div class="seg" id="mode" style="margin-top:8px"></div>
+    <label>Фаза φ <b id="phiLabel">0</b><input id="phi" type="range" min="0" max="200" value="0"></label>
+    <div class="g4 grid" id="fieldStats"></div>
+    <svg id="phasePlot" viewBox="0 0 640 180" width="100%" height="180" role="img" aria-label="Полевое I2"></svg>
+    <p class="muted" id="fieldNote"></p>
+  </div>
+</section>
+
+<section id="w">
+  <p class="kicker">04 · сжатие</p>
+  <h2>Срез W₊, не изоморфизм</h2>
+  <div class="card">
+    <div class="seg" id="scale"></div>
+    <div class="scroll"><table id="matrix"></table></div>
+    <p id="gramTag"></p>
+    <div class="g2 grid" id="gramStats"></div>
+    <p class="muted">Ошибка экспортёра отбрасывала вес √2/2 и подставляла 1/2. Архив #223 от этого не становится неверным. Матрица 12×24 здесь не пересобирается. Спуск d = q₁−q₂ живёт на той матрице, не на срезе 3×6.</p>
+    <h3>Знаки диагонали</h3>
+    <div id="signs"></div>
+    <p id="leakTag"></p>
+    <p class="muted" id="censusNote"></p>
+  </div>
+</section>
+
+<section id="haar">
+  <p class="kicker">05 · три меры</p>
+  <h2>Хаар не равен вероятности</h2>
+  <div class="card scroll">
+    <table>
+      <tr><th></th><th>R140</th><th>BT</th><th>K₂</th></tr>
+      <tr><td>Носитель</td><td>связи U(1), контроль ℤ₃</td><td>цилиндры ℤₚ</td><td>K₂/ℚ₂</td></tr>
+      <tr><td>Роль</td><td>мера на связях, не μ_Q</td><td>вес продолжения</td><td>инвариантность под σ</td></tr>
+      <tr><td>Выход</td><td>квантовая мера после входов</td><td>классическое ядро</td><td>[Uσ, Dˢ] = 0</td></tr>
+    </table>
+  </div>
+  <div class="card" id="z3"></div>
+  <div class="card">
+    <div class="seg" id="prime"></div>
+    <label>Глубина n <b id="depthLabel">2</b><input id="depth" type="range" min="0" max="15" value="2"></label>
+    <div class="g2 grid" id="cylStats"></div>
+    <p class="muted">Слайдер доходит до n = 15. На каждой глубине, включая 15, отношение равно 1/p. Это та же степень, не таблица призм Cₙ×K₂ и не строка из пакета #223.</p>
+  </div>
+</section>
+
+<section id="tree">
+  <p class="kicker">05 · дерево</p>
+  <h2>Релаксация не есть I₂</h2>
+  <div class="card">
+    <div class="seg" id="walk"></div>
+    <p>
+      <button type="button" id="stepBtn">Шаг</button>
+      <button type="button" id="playBtn">Пуск</button>
+      <button type="button" id="resetBtn">В корень</button>
+      <b id="tLabel">t = 0</b>
+    </p>
+    <svg id="treeFig" viewBox="0 0 360 240" width="100%" height="220" role="img" aria-label="Семь вершин"></svg>
+    <div class="g4 grid" id="walkStats"></div>
+    <p class="muted" id="edgeCurrents"></p>
+    <p class="note" id="walkNote">Поток на шаге и стационарный ток — разные величины. Ноль Jπ — детальный баланс π, не max|J|(t). С t ≥ 1 обычный шаг держит 1/6 на каждом из шести рёбер и не сходит с период-2 орбиты. Ленивый поток процесса вдвое меньше контраста pᵢ/dᵢ − pⱼ/dⱼ. ln 15 и ln 30 в этот расчёт не входят.</p>
+  </div>
+</section>
+
+<section id="k2">
+  <p class="kicker">05 · K₂</p>
+  <h2>Изометрия, не динамика R140</h2>
+  <div class="card">
+    <p>S = [[1, −1], [0, −1]], S² = I, det = −1.</p>
+    <label>a <b id="aLabel">3</b><input id="a" type="range" min="-12" max="12" value="3"></label>
+    <label>b <b id="bLabel">1</b><input id="b" type="range" min="-12" max="12" value="1"></label>
+    <div class="g2 grid" id="normStats"></div>
+    <p class="muted">Корневой вес источника ∝ ε^1.9944. Это рядом с ε² и не является шириной резонанса: для неё нужен полюс H_eff, которого здесь нет.</p>
+    <label>ε <b id="epsLabel">0.10</b><input id="eps" type="range" min="2" max="100" value="10"></label>
+    <div class="g2 grid" id="epsStats"></div>
+  </div>
+</section>
+
+<section id="v">
+  <p class="kicker">06 · не замкнуто</p>
+  <h2>Перенос всего опыта</h2>
+  <div class="card g2 grid">
+    <div><span class="tag pass">источник</span><h3>I₂ = −1/64</h3><p class="muted">геометрия пары A/B, θ = π/4</p></div>
+    <div><span class="tag open">образа нет</span><h3>—</h3><p class="muted">BT и K₂ этого числа не получают</p></div>
+  </div>
+  <div class="card">
+    <div class="seg" id="vkind"></div>
+    <p id="vtext"></p>
+  </div>
+  <p class="note">Инвариантная мера, симметрия, динамика и алгебра событий могут согласовываться на разных носителях. Эта страница держит один конечный пример и не строит общий механизм.</p>
+</section>
+</main>
+<script>
+const S = Math.SQRT1_2;
+const A = {re:-1/16, im:1/16}, B = {re:1/16, im:-1/16};
+const abs2 = z => z.re*z.re + z.im*z.im;
+const fmt = x => {
+  if (Math.abs(x) < 1e-12) return "0";
+  const sign = x < 0 ? "−" : "";
+  const ax = Math.abs(x);
+  const g = (a,b) => b ? g(b, a%b) : a;
+  for (let den = 1; den <= 4096; den++) {
+    const n = Math.round(ax * den);
+    if (Math.abs(ax * den - n) < 1e-8) {
+      const q = g(n, den);
+      const nn = n / q, dd = den / q;
+      return dd === 1 ? sign+nn : sign+nn+"/"+dd;
+    }
+  }
+  const body = ax.toFixed(6).replace(/\.?0+$/, "");
+  return sign+body;
+};
+const stat = (label, value) => `<div class="stat"><span>${label}</span><b>${value}</b></div>`;
+function beads(id, word) {
+  document.getElementById(id).innerHTML = [...word].map(ch => `<span class="bead ${ch==="3"?"t":""}">${ch}</span>`).join("");
+}
+beads("beadsA","33322222"); beads("beadsB","22223332");
+let record = false;
+function renderPair() {
+  const muA = abs2(A), muB = abs2(B);
+  const uni = record ? {re:0, im:0} : {re:A.re+B.re, im:A.im+B.im};
+  const muU = record ? muA+muB : abs2(uni);
+  document.getElementById("recordBtn").textContent = record ? "Запись пути включена" : "Когерентное объединение";
+  document.getElementById("recordBtn").className = record ? "on" : "primary";
+  document.getElementById("pairStats").innerHTML = [
+    stat("μ(A)", fmt(muA)), stat("μ(B)", fmt(muB)),
+    stat("μ(A∪B)", fmt(muU)), stat("I₂", fmt(muU-muA-muB))
+  ].join("");
+}
+document.getElementById("recordBtn").onclick = () => { record = !record; renderPair(); };
+renderPair();
+
+const prepReal = () => [{re:S,im:0},{re:S,im:0},{re:0,im:0}];
+const prepPhase = () => [{re:S,im:0},{re:0,im:S},{re:0,im:0}];
+const applyJ = v => [v[0], v[2], v[1]];
+const applyM = (v, inv) => inv ? [v[1], v[2], v[0]] : [v[2], v[0], v[1]];
+function dot(a,b){ let re=0, im=0; for (let i=0;i<3;i++){ re += a[i].re*b[i].re + a[i].im*b[i].im; im += a[i].re*b[i].im - a[i].im*b[i].re; } return {re, im}; }
+function field(family, mode, phi){
+  let prep = family==="phase" ? prepPhase() : prepReal();
+  const inverse = mode==="dynamics" || mode==="both";
+  if (mode==="state" || mode==="both") prep = applyJ(prep);
+  const s = dot(prep, applyM(prep, inverse));
+  const re = Math.cos(phi)*s.re - Math.sin(phi)*s.im;
+  const i2 = -re/64;
+  return {s, i2, p19: 1/64+i2};
+}
+let family="real", mode="as", phi=0;
+function seg(id, options, current, set){
+  const root = document.getElementById(id);
+  root.innerHTML = options.map(([v,l]) => `<button type="button" aria-checked="${v===current}" data-v="${v}">${l}</button>`).join("");
+  root.onclick = e => { const b = e.target.closest("button"); if (!b) return; set(b.dataset.v); };
+}
+function renderField(){
+  seg("family", [["real","c = (1,1,0)/√2"],["phase","c* = (1,i,0)/√2"]], family, v => { family=v; renderField(); });
+  seg("mode", [["as","как задано"],["state","только состояние"],["dynamics","только динамика"],["both","согласованный"]], mode, v => { mode=v; renderField(); });
+  const live = field(family, mode, phi);
+  document.getElementById("phiLabel").textContent = phi===0 ? "0" : fmt(phi/Math.PI)+" π";
+  const sTxt = Math.abs(live.s.im)<1e-9 ? fmt(live.s.re) : (Math.abs(live.s.re)<1e-9 ? (live.s.im<0?"−":"")+(Math.abs(Math.abs(live.s.im)-0.5)<1e-9?"i/2":fmt(Math.abs(live.s.im))+" i") : fmt(live.s.re));
+  document.getElementById("fieldStats").innerHTML = [stat("s", sTxt), stat("полевое I₂", fmt(live.i2)), stat("P₁₉", fmt(live.p19)), stat("геометрия", "−1/64")].join("");
+  document.getElementById("fieldNote").textContent = family==="real"
+    ? "У вещественной подготовки M и M⁻¹ не различаются. Это не подтверждение переноса."
+    : (Math.abs(phi)<0.02 ? "При φ = 0 оба направления дают нуль. Контроль слепой." : "При φ = π/2 знак отличает согласованный перенос от одностороннего.");
+  const pts = [];
+  for (let i=0;i<=64;i++){ const x=i/64*2*Math.PI; pts.push([x, field(family, mode, x).i2]); }
+  const ys = pts.map(p=>p[1]);
+  const min=-1/64, max=1/64;
+  const X = x => 64 + x/(2*Math.PI)*560;
+  const Y = y => 12 + (1-(y-min)/(max-min))*140;
+  let d = pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ");
+  document.getElementById("phasePlot").innerHTML =
+    `<line x1="64" x2="624" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".2"/>`+
+    `<path d="${d}" fill="none" stroke="#9a3412" stroke-width="2.4"/>`+
+    `<line x1="${X(phi)}" x2="${X(phi)}" y1="12" y2="152" stroke="#9a3412" stroke-dasharray="3 3"/>`+
+    `<text x="4" y="${Y(1/128)+4}">1/128</text><text x="4" y="${Y(-1/128)+4}">−1/128</text><text x="4" y="${Y(0)+4}">0</text>`;
+}
+document.getElementById("phi").oninput = e => { phi = Number(e.target.value)/100*Math.PI; renderField(); };
+renderField();
+
+const PATTERN = [[1,0,0,1,0,0],[0,0,1,0,1,0],[0,1,0,0,0,1]];
+let scale = Math.SQRT1_2;
+let signs = [1,1,1,1,1,1];
+function gramOf(m){
+  const g=[[0,0,0],[0,0,0],[0,0,0]];
+  for (let i=0;i<3;i++) for (let j=0;j<3;j++) for (let k=0;k<6;k++) g[i][j]+=m[i][k]*m[j][k];
+  return g;
+}
+function leakOf(m, diag){
+  const n=6, r=3, P=Array.from({length:n},()=>Array(n).fill(0));
+  for (let a=0;a<n;a++) for (let b=0;b<n;b++) for (let i=0;i<r;i++) P[a][b]+=m[i][a]*m[i][b];
+  let leak=0;
+  for (let i=0;i<r;i++) for (let b=0;b<n;b++){ let s=0; for (let a=0;a<n;a++) s+=m[i][a]*diag[a]*((a===b?1:0)-P[a][b]); leak=Math.max(leak, Math.abs(s)); }
+  return leak;
+}
+function columnGram(m){
+  const n=6, P=Array.from({length:n},()=>Array(n).fill(0));
+  for (let a=0;a<n;a++) for (let b=0;b<n;b++) for (let i=0;i<3;i++) P[a][b]+=m[i][a]*m[i][b];
+  return P;
+}
+function gramMatches(g, diag){
+  for (let i=0;i<3;i++) for (let j=0;j<3;j++){
+    if (Math.abs(g[i][j] - (i===j?diag:0)) > 1e-9) return false;
+  }
+  return true;
+}
+function census64(){
+  const m = PATTERN.map(row => row.map(v => v*Math.SQRT1_2));
+  const pairs = [[0,3],[2,4],[1,5]];
+  let descend = 0, exact = true;
+  for (let mask=0; mask<64; mask++){
+    const bits = [0,1,2,3,4,5].map(i => (mask>>i)&1 ? 1 : -1);
+    const leak = leakOf(m, bits);
+    const ok = leak < 1e-9;
+    const pred = pairs.every(([a,b]) => bits[a]===bits[b]);
+    if (ok !== pred) exact = false;
+    if (ok) descend++;
+  }
+  return {descend, exact};
+}
+function renderW(){
+  seg("scale", [["arch","1/√2, архив"],["bug","1/2, ошибка экспортёра"]], scale===0.5?"bug":"arch", v => { scale = v==="bug"?0.5:Math.SQRT1_2; renderW(); });
+  const m = PATTERN.map(row => row.map(v => v*scale));
+  document.getElementById("matrix").innerHTML = "<tbody>"+m.map(row => "<tr>"+row.map(v => `<td>${v===0?"0":fmt(v)}</td>`).join("")+"</tr>").join("")+"</tbody>";
+  const g = gramOf(m);
+  const target = scale===0.5 ? 0.5 : 1;
+  const nine = gramMatches(g, target);
+  document.getElementById("gramTag").innerHTML = `<span class="tag ${nine?"pass":"fail"}">${nine ? (scale===0.5 ? "W W† = ½I₃, 9/9" : "W W† = I₃, 9/9") : "грамм не сошёлся"}</span>`;
+  const cols = columnGram(m);
+  document.getElementById("gramStats").innerHTML = stat("W†W[0,3]", fmt(cols[0][3]))+stat("ранг среза", "3");
+  document.getElementById("signs").innerHTML = signs.map((v,i)=>`<button type="button" class="${v>0?"on":"primary"}" data-i="${i}">${v>0?"+":"−"} ${i}</button>`).join(" ");
+  document.getElementById("signs").onclick = e => { const b=e.target.closest("button"); if(!b) return; signs[b.dataset.i]*=-1; renderW(); };
+  const leak = leakOf(m, signs);
+  if (scale===0.5){
+    document.getElementById("leakTag").innerHTML = `<span class="tag open">диагностика, не проектор</span> остаток ${fmt(leak)}; W†W имеет 1/4, это не утечка коизометрии`;
+  } else {
+    document.getElementById("leakTag").innerHTML = `<span class="tag ${leak<1e-8?"pass":"fail"}">${leak<1e-8?"спуск есть":"спуска нет"}</span> утечка ${leak<1e-8?"0":"1/√2"} · пары s0=s3, s2=s4, s1=s5`;
+  }
+  const census = census64();
+  document.getElementById("censusNote").textContent = census.exact && census.descend===8
+    ? "Полный перебор 64 знаков правильного веса: спускаются 8. Критерий точен на всех 64. Утечки ровно {0, 1/√2}. Тумблеры показывают один набор, не заменяя перебор."
+    : "Перебор 64 разошёлся с критерием.";
+}
+renderW();
+
+function renderZ(){
+  const omega = {re:-0.5, im:Math.sin(2*Math.PI/3)};
+  const fs = [{re:2,im:0}, {re:1+omega.re, im:omega.im}, {re:1+omega.re, im:-omega.im}];
+  const w = fs.map(v => abs2({re:v.re/Math.SQRT2, im:v.im/Math.SQRT2}));
+  const t = w.reduce((s,x)=>s+x,0);
+  const labels = ["h = 1","h = ω","h = ω²"];
+  document.getElementById("z3").innerHTML = "<h3>Состояние на ℤ₃</h3>"+labels.map((l,i)=>`<p>${l}: состояние ${fmt(w[i]/t)}, Хаар 1/3</p><div style="height:10px;background:rgba(28,22,18,.1);border-radius:8px"><div style="height:10px;width:${(w[i]/t)*100}%;background:#9a3412;border-radius:8px"></div></div>`).join("");
+}
+renderZ();
+let prime=2, depth=2;
+function renderCyl(){
+  seg("prime", [["2","p=2"],["3","p=3"],["5","p=5"]], String(prime), v => { prime=Number(v); renderCyl(); });
+  document.getElementById("depthLabel").textContent = depth;
+  const mu = prime**(-depth), child = prime**(-(depth+1));
+  document.getElementById("cylStats").innerHTML = stat("μ", fmt(mu))+stat("дочерний", fmt(child))+stat("отношение", fmt(child/mu));
+}
+document.getElementById("depth").oninput = e => { depth=Number(e.target.value); renderCyl(); };
+renderCyl();
+
+const NB = [[1,2],[0,3,4],[0,5,6],[1],[1],[2],[2]];
+const EDGES = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+const POS = [[180,28],[96,110],[264,110],[36,200],[120,200],[240,200],[324,200]];
+const PI = [2,3,3,1,1,1,1].map(d => d/12);
+let lazy=false, steps=0, timer=null;
+function stepOf(p){
+  const n = Array(7).fill(0);
+  p.forEach((mass,i) => {
+    if (!mass) return;
+    const deg = NB[i].length;
+    if (lazy) { n[i]+=mass*0.5; NB[i].forEach(j => n[j]+=mass*0.5/deg); }
+    else NB[i].forEach(j => n[j]+=mass/deg);
+  });
+  return n;
+}
+function stateAt(t){ let p=[1,0,0,0,0,0,0]; for(let i=0;i<t;i++) p=stepOf(p); return p; }
+function edgeCurrents(p){
+  const scale = lazy ? 0.5 : 1;
+  return EDGES.map(([i,j]) => Math.abs(scale * (p[i]/NB[i].length - p[j]/NB[j].length)));
+}
+function renderTree(){
+  seg("walk", [["plain","обычное"],["lazy","ленивое"]], lazy?"lazy":"plain", v => { lazy=v==="lazy"; steps=0; renderTree(); });
+  const p = stateAt(steps);
+  document.getElementById("tLabel").textContent = "t = "+steps;
+  const js = edgeCurrents(p);
+  const circles = p.map((m,i) => {
+    const r = 10+16*Math.sqrt(m);
+    const fill = m>0.02 ? "#9a3412" : "#fffdf8";
+    const ink = m>0.02 ? "#fffdf8" : "#1c1612";
+    return `<circle cx="${POS[i][0]}" cy="${POS[i][1]}" r="${r.toFixed(1)}" fill="${fill}" stroke="#1c1612"/><text x="${POS[i][0]}" y="${POS[i][1]+4}" text-anchor="middle" fill="${ink}">${i}</text>`;
+  }).join("");
+  const lines = EDGES.map(([a,b],k) => {
+    const width = (1+14*js[k]).toFixed(2);
+    return `<line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[b][0]}" y2="${POS[b][1]}" stroke="#1c1612" stroke-width="${width}" opacity=".45"/>`;
+  }).join("");
+  document.getElementById("treeFig").innerHTML = lines+circles;
+  const kld = p.reduce((s,v,i)=> v>1e-15 ? s+v*Math.log(v/PI[i]) : s, 0);
+  const l1 = p.reduce((s,v,i)=>s+Math.abs(v-PI[i]),0);
+  const even = p[0]+p[3]+p[4]+p[5]+p[6];
+  const klText = Math.abs(kld-Math.log(2))<1e-8 ? "ln 2" : (Math.abs(kld-Math.log(6))<1e-8 ? "ln 6" : fmt(kld));
+  const flow = Math.max(...js, 0);
+  document.getElementById("walkStats").innerHTML = stat("KL", klText)+stat("‖p−π‖₁", fmt(l1))+stat("чётные", fmt(even))+stat(lazy?"поток процесса":"поток", fmt(flow))+stat("Jπ", "0");
+  document.getElementById("edgeCurrents").textContent = "Рёбра "+EDGES.map(([a,b],k)=>a+"–"+b+" "+fmt(js[k])).join(" · ")+(lazy?" · контраст без 1/2 вдвое больше потока":"");
+}
+document.getElementById("stepBtn").onclick = () => { steps=Math.min(48, steps+1); renderTree(); };
+document.getElementById("resetBtn").onclick = () => { steps=0; if(timer){clearInterval(timer); timer=null; document.getElementById("playBtn").textContent="Пуск";} renderTree(); };
+document.getElementById("playBtn").onclick = () => {
+  if (timer) { clearInterval(timer); timer=null; document.getElementById("playBtn").textContent="Пуск"; return; }
+  document.getElementById("playBtn").textContent = "Стоп";
+  timer = setInterval(() => { if (steps>=48){ clearInterval(timer); timer=null; document.getElementById("playBtn").textContent="Пуск"; return;} steps++; renderTree(); }, 650);
+};
+renderTree();
+
+function v2(n){ n=Math.abs(n|0); if(!n) return 99; let v=0; while(n%2===0){n/=2; v++;} return v; }
+function nrm(v){ const k=v2(v); return k>=99?0:2**(-k); }
+function renderK(){
+  const a = Number(document.getElementById("a").value), b = Number(document.getElementById("b").value);
+  document.getElementById("aLabel").textContent = a;
+  document.getElementById("bLabel").textContent = b;
+  const left = Math.max(nrm(a), nrm(b));
+  const ap = a-b, bp = -b;
+  const right = Math.max(nrm(ap), nrm(bp));
+  document.getElementById("normStats").innerHTML = stat("|x|", fmt(left))+stat("|σx|", fmt(right))+stat("σx", ap+", "+bp);
+  const eps = Number(document.getElementById("eps").value)/100;
+  document.getElementById("epsLabel").textContent = eps.toFixed(2);
+  const square = eps**2, fitted = eps**1.9944;
+  document.getElementById("epsStats").innerHTML = stat("ε²", fmt(square))+stat("ε^1.9944", fitted.toFixed(6))+stat("отношение", (fitted/square).toFixed(4));
+}
+document.getElementById("a").oninput = renderK;
+document.getElementById("b").oninput = renderK;
+document.getElementById("eps").oninput = renderK;
+renderK();
+
+const vcopy = {
+  missing: "V не задан. Переносить I₂ некуда. Совпадение нормировки мерой не является переносом опыта.",
+  iso: "Если V — изометрия, всё равно нужно V K_A = K′ V, ρ′ = VρV† и E′ = VEV†. Такого отображения между R140, K и Dˢ нет.",
+  co: "Если V — коизометрия, как W, добавляется условие: отброшенный сектор не входит в событие, Tr(E K_A ρ K_B† (I−P)) = 0. Одного V U = U′ V недостаточно."
+};
+function bindV(current){
+  seg("vkind", [["missing","не задан"],["iso","изометрия"],["co","коизометрия"]], current, v => {
+    document.getElementById("vtext").textContent = vcopy[v];
+    bindV(v);
+  });
+}
+bindV("missing");
+document.getElementById("vtext").textContent = vcopy.missing;
+</script>
+</body>
+</html>
