@@ -113,11 +113,14 @@ def main():
         label=("fine_" if fine else "")+f"wave_{x:.7f}"
         w,phi=wave_spectra(10**x,label,fine)
         p=np.array([curve(i,k) for i in w])
-        kw=crossing(k,p[-1]/ref[-1])
+        ratio = p[-1]/ref[-1]
+        # The bracket may extend above the tabulated k range. Its sign at
+        # the target is sufficient to bracket the physical first crossing.
+        kw = crossing(k,ratio) if np.any(ratio <= .5) else None
         history.append(dict(mass_eV=10**x,k_half=kw,fine=fine,phi_reduced_Mpl=phi))
         write("root_history.json",history)
-        return np.log(kw/kf),p,phi
-    x=brentq(lambda v:evalmass(v,False)[0],-23.4,-21,xtol=.0008)
+        return np.log((kw if kw is not None else k[-1])/kf),p,phi
+    x=brentq(lambda v:evalmass(v,False)[0],-23.35,-21.55,xtol=.0008)
     cf=class_spectra("cdm_fine",False,True)
     ff=class_spectra("fermion_fine",True,True)
     ref=np.array([curve(i,k) for i in cf])
