@@ -1,0 +1,49 @@
+name: p-adic C1-C2 tests
+
+on:
+  push:
+    branches:
+      - "research/padic-c1-c2-bridge-20261205"
+    paths:
+      - ".github/workflows/padic-c1-c2-tests.yml"
+      - "analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205/**"
+      - "analysis/ADD_C1_AUTHOR_REPRO_20261116/**"
+  pull_request:
+    paths:
+      - ".github/workflows/padic-c1-c2-tests.yml"
+      - "analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205/**"
+      - "analysis/ADD_C1_AUTHOR_REPRO_20261116/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify C1/C2 and 2-adic constructions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out PR code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Verify C1 finite reproduction
+        working-directory: analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205
+        run: python verify_c1_repro.py
+
+      - name: Verify C2 Frobenius conjugacy
+        working-directory: analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205
+        run: python verify_frob.py
+
+      - name: Verify 2-adic name cylinders
+        working-directory: analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205
+        run: python verify_cylinders.py
+
+      - name: Verify semilinear fixed-point obstruction
+        working-directory: analysis/ADD_P_ADIC_C1_C2_BRIDGE_20261205
+        run: python verify_semilinear.py
