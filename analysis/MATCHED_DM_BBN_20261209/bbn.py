@@ -25,10 +25,13 @@ HBAR = 6.582119569e-16
 MPL_EV = 2.43532346e27
 
 
-def background(pair, params, model):
+def background(pair, params, model, relic_quadrature=None):
     c, jp = pair.c, pair.jp
-    q, w = roots_laguerre(80)
-    weights = w*q**2/(1+np.exp(-q))/np.pi**2
+    if relic_quadrature is None:
+        q, w = roots_laguerre(80)
+        weights = w*q**2/(1+np.exp(-q))/np.pi**2
+    else:
+        q, weights = relic_quadrature
     mf = params["fermion_mass_eV"]*1e-6
     tx0 = params["T_x0_eV"]*1e-6
     mass = params["scalar_mass_eV"]

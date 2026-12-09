@@ -17,12 +17,9 @@ HERE=Path(__file__).resolve().parent
 INPUT=Path(os.environ["RUNNER_TEMP"])/"matched-raw-bbn"
 OUT=Path(os.environ["GITHUB_WORKSPACE"])/"results/native"
 OUT.mkdir(parents=True,exist_ok=True)
-common=json.loads((HERE/"results/bbn/summary.json").read_text())
-net=AbundanceModel(NuclearRates(nuclear_net="key_PRIMAT_2023",interp_type="linear"))
-summary={}
-for model in ("fermion","wave"):
-    with np.load(INPUT/f"{model}_tight/cases/common_tight/background.npz") as f:
-        h={k:f[k].copy() for k in f.files}
+
+def solve_native(model, h, out, net):
+    """Evaluate both native abundance networks on a supplied physical history."""
     tg,tn,a,t=h["T_gamma_MeV"],h["T_nu_MeV"],h["scale_factor"],h["time_s"]
     rx,px=h["rho_X_MeV4"],h["p_X_MeV4"]
     # The native PRIMAT plasma already supplies EM and active-neutrino densities.
@@ -49,7 +46,7 @@ for model in ("fermion","wave"):
         if isinstance(value,dict):
             arrays={k:np.asarray(v) for k,v in value.items()
                     if isinstance(v,(list,np.ndarray)) and np.asarray(v).dtype.kind in "fiu"}
-            if arrays: np.savez_compressed(OUT/f"{model}_primat_{key}.npz",**arrays)
+            if arrays: np.savez_compressed(out/f"{model}_primat_{key}.npz",**arrays)
     print(model,"native PRIMAT",pobs,flush=True)
     # LINX's public abundance solver consumes the computed time and scale factor.
     rg=(np.pi**2/15)*tg**4
@@ -59,15 +56,29 @@ for model in ("fermion","wave"):
     times=np.geomspace(float(sol.t0),float(sol.t1),384)
     Y=np.asarray(jax.vmap(sol.evaluate)(jp.asarray(times))).T
     assert np.isfinite(Y).all()
-    np.savez_compressed(OUT/f"{model}_linx.npz",time_s=times,Y=Y)
+    np.savez_compressed(out/f"{model}_linx.npz",time_s=times,Y=Y)
     lobs={"Yp":float(4*Y[-1,5]),"D_H":float(Y[-1,2]/Y[-1,1])}
-    summary[model]={"primat":pobs,"linx":lobs}
-    print(model,"native LINX",lobs,flush=True)
-    (OUT/"checkpoints.json").write_text(json.dumps(summary,indent=2)+"\n")
-delta={e:{v:summary["fermion"][e][v]-summary["wave"][e][v] for v in ("Yp","D_H")} for e in ("primat","linx")}
-spread={e:{v:delta[e][v]/common["fermi_minus_wave"]["tight"][e][v]-1 for v in delta[e]} for e in delta}
-report={"models":summary,"fermi_minus_wave":delta,"native_over_common_delta_minus_one":spread,
-        "primat_options":options,"linx_network":"key_PRIMAT_2023",
-        "primat_extra_density":"rho_X(T_gamma)+rho_b(T_gamma), tabulated thermal history; native NEVO plasma"}
-(OUT/"summary.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
-print(json.dumps(report,indent=2),flush=True)
+    return {"primat":pobs,"linx":lobs}, options
+
+
+def main():
+    common=json.loads((HERE/"results/bbn/summary.json").read_text())
+    net=AbundanceModel(NuclearRates(nuclear_net="key_PRIMAT_2023",interp_type="linear"))
+    summary={}
+    for model in ("fermion","wave"):
+        with np.load(INPUT/f"{model}_tight/cases/common_tight/background.npz") as f:
+            h={k:f[k].copy() for k in f.files}
+        summary[model],options=solve_native(model,h,OUT,net)
+        print(model,summary[model],flush=True)
+        (OUT/"checkpoints.json").write_text(json.dumps(summary,indent=2)+"\n")
+    delta={e:{v:summary["fermion"][e][v]-summary["wave"][e][v] for v in ("Yp","D_H")} for e in ("primat","linx")}
+    spread={e:{v:delta[e][v]/common["fermi_minus_wave"]["tight"][e][v]-1 for v in delta[e]} for e in delta}
+    report={"models":summary,"fermi_minus_wave":delta,"native_over_common_delta_minus_one":spread,
+            "primat_options":options,"linx_network":"key_PRIMAT_2023",
+            "primat_extra_density":"rho_X(T_gamma)+rho_b(T_gamma), tabulated thermal history; native NEVO plasma"}
+    (OUT/"summary.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+    print(json.dumps(report,indent=2),flush=True)
+
+
+if __name__=="__main__":
+    main()
