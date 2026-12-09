@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "status": "ALGEBRA_AND_SPECTRAL_REPRODUCED",
+  "mode": "reproduction of session results",
+  "command": "OPENBLAS_NUM_THREADS=1 python reproduce.py > RESULTS.json",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "code_sha256": "b1fe4e09b61079afbded0180ac207b9e5a0917355fd430df686e3eab03e4d8cb",
+  "raw_stdout_sha256": "eb3c4c5e9cb5664c8b5595537097b7e7a4a801fc39141179696c73122bdf73fd",
+  "raw_stdout_note": "Raw stdout can be regenerated; committed CSV tables are its selected columns.",
+  "checks": {
+    "reduced_depths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "spectral_depths": "1..20",
+    "tolerance": 1e-12,
+    "max_marginal_error": 1.1102230246251565e-16,
+    "max_phase_overlap": 2.2371143170757382e-17,
+    "max_phase_probability_error": 0,
+    "analytic_quantities": [
+      "zero compressed H",
+      "t_after_limit",
+      "zero_dark_dim"
+    ],
+    "dynamic_experiment_executed": false
+  },
+  "sources": {
+    "ToV_122": "40e2c377e5bd975f74c9019ddfdbda8cb5e6e3c0",
+    "ToV_125": "9680d24f942dc6a12d944592dda4f29870eda5df",
+    "ToV_126": "ead547db4bce994ee2d885fd466f9a9209c687a3",
+    "ToV_117": "49a5187969eb3c15f726f26306ec4b31c1eea1f1",
+    "vacuum_2": "ec95d779ce49d2e8da241fbc639dccaa0fc6976b"
+  },
+  "open_questions": [
+    "finite-wavepacket phase protocol",
+    "physical recursion feedback",
+    "BT/DtN transfer",
+    "symmetry breaking"
+  ]
+}
