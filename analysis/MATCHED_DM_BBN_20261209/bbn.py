@@ -74,7 +74,11 @@ def background(pair, params, model):
         if not sol.success: raise RuntimeError(sol.message)
         scale=float(c.T0CMB)/(a0*np.exp(sol.t[-1])*sol.y[1,-1])
         print(model,"scale normalization",attempt,scale-1,flush=True)
-        if abs(scale-1)<8e-9: break
+        # Final rescaling enforces a(T_end)*T_end=T0. Its residual
+        # changes the dark density by <= 4 times this fractional bound.
+        if abs(scale-1)<2e-7:
+            a0*=scale
+            break
         a0*=scale
     else: raise RuntimeError("a=1 normalization failed")
     def sample(n):
