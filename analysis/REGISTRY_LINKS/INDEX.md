@@ -4,7 +4,7 @@
 
 [Результаты](../NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.md) · [66 предпосылок](../FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.md) · [Вопросы](../NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.md)
 
-Число записей: result=135, construct=42, link=10, question=12, premise=66, obligation=9, review=16, component=45, external=18, decision=3, source=149.
+Число записей: result=135, construct=42, link=10, question=12, premise=66, obligation=9, review=16, component=45, external=19, decision=3, source=153.
 
 ## Предпосылка → результаты
 
@@ -160,7 +160,7 @@ ATLAS_TOP: отдельный HNL-анализ — [исходная карто�
 
 Наблюдения abundances и CMB — [исходная карточка](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md#bbn_cmb_observations).
 
-**Входящие:** [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `operational_requirement`; [NEIGHBOR_COLLIDER_20261118](#review-neighbor_collider_20261118) `scope_boundary`.
+**Входящие:** [CLASS_TWIN](#external-class_twin) `candidate_source_context_not_evidence`; [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `operational_requirement`; [NEIGHBOR_COLLIDER_20261118](#review-neighbor_collider_20261118) `scope_boundary`.
 **Исходящие:** [GW_BBN_ENERGY_CONSISTENCY](#component-gw_bbn_energy_consistency) `derived_consistency_not_independent`; [JOINT_INFERENCE](#component-joint_inference) `input_contract_dependency`; [analysis/NEUTRINO_GW_ARCHITECTURE_20261118/SOURCES.json](#source-analysis-neutrino_gw_architecture_20261118-sources-json) `source_catalog_not_execution_evidence`.
 
 <a id="component-bbn_response_bridge"></a>
@@ -340,7 +340,7 @@ KM3NeT: вспышки сверхновых — [исходная карточк
 
 Поздняя нейтринная космология — [исходная карточка](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md#late_cosmology_response).
 
-**Входящие:** [COSMOLOGICAL_BACKGROUND](#component-cosmological_background) `input_contract_dependency`; [NEUTRINO_KINETIC_BRIDGE](#component-neutrino_kinetic_bridge) `input_contract_dependency`; [CLASS_NEUTRINOPHILIC](#external-class_neutrinophilic) `candidate_source_context_not_evidence`; [CLASS_NEUTRINOPHILIC](#external-class_neutrinophilic) `implementation_candidate_not_execution`.
+**Входящие:** [COSMOLOGICAL_BACKGROUND](#component-cosmological_background) `input_contract_dependency`; [NEUTRINO_KINETIC_BRIDGE](#component-neutrino_kinetic_bridge) `input_contract_dependency`; [CLASS_NEUTRINOPHILIC](#external-class_neutrinophilic) `candidate_source_context_not_evidence`; [CLASS_NEUTRINOPHILIC](#external-class_neutrinophilic) `implementation_candidate_not_execution`; [CLASS_TWIN](#external-class_twin) `candidate_source_context_not_evidence`.
 **Исходящие:** [JOINT_INFERENCE](#component-joint_inference) `input_contract_dependency`; [analysis/NEUTRINO_GW_ARCHITECTURE_20261118/SOURCES.json](#source-analysis-neutrino_gw_architecture_20261118-sources-json) `source_catalog_not_execution_evidence`.
 
 <a id="component-lhcb_hnl_b_decays"></a>
@@ -954,6 +954,15 @@ CLASS_neutrinophilic: поздняя ν–скалярная космологи�
 
 **Входящие:** нет.
 **Исходящие:** [LATE_COSMOLOGY_RESPONSE](#component-late_cosmology_response) `candidate_source_context_not_evidence`; [LATE_COSMOLOGY_RESPONSE](#component-late_cosmology_response) `implementation_candidate_not_execution`.
+
+<a id="external-class_twin"></a>
+
+### external:CLASS_TWIN
+
+Mirror Twin Higgs — расчёт зеркальной рекомбинации и спектров CLASS — [исходная карточка](../../infra/external/contracts/CLASS_TWIN.json).
+
+**Входящие:** нет.
+**Исходящие:** [BBN_CMB_OBSERVATIONS](#component-bbn_cmb_observations) `candidate_source_context_not_evidence`; [LATE_COSMOLOGY_RESPONSE](#component-late_cosmology_response) `candidate_source_context_not_evidence`; [R135](#result-r135) `candidate_source_context_not_evidence`; [analysis/MIRROR_TWIN_HIGGS_20261207/README.md](#source-analysis-mirror_twin_higgs_20261207-readme-md) `external_metadata_not_execution_evidence`; [analysis/MIRROR_TWIN_HIGGS_20261207/probe.py](#source-analysis-mirror_twin_higgs_20261207-probe-py) `external_metadata_not_execution_evidence`; [analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip](#source-analysis-mirror_twin_higgs_20261207-spectra-zip) `external_metadata_not_execution_evidence`; [analysis/MIRROR_TWIN_HIGGS_20261207/summary.json](#source-analysis-mirror_twin_higgs_20261207-summary-json) `external_metadata_not_execution_evidence`.
 
 <a id="external-fortepiano_qke"></a>
 
@@ -3148,7 +3157,7 @@ ADD: воспроизведение C1/A, симметрия C2 и активн�
 
 Физический сектор X и многоконтурная различимость — [исходная карточка](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.md#r135).
 
-**Входящие:** [R130](#result-r130) `parent`; [R131](#result-r131) `parent`; [R132](#result-r132) `parent`; [R133](#result-r133) `parent`; [R134](#result-r134) `parent`.
+**Входящие:** [CLASS_TWIN](#external-class_twin) `candidate_source_context_not_evidence`; [R130](#result-r130) `parent`; [R131](#result-r131) `parent`; [R132](#result-r132) `parent`; [R133](#result-r133) `parent`; [R134](#result-r134) `parent`.
 **Исходящие:** [X_MICROPHYSICS](#component-x_microphysics) `methodological_parent_not_physical_evidence`; [C037](#construct-c037) `addresses`; [U006](#question-u006) `informs_not_closes`; [analysis/R135_PHYSICAL_SECTOR_X_20261120/CHECKS.json](#source-analysis-r135_physical_sector_x_20261120-checks-json) `managed_evidence_source`; [analysis/R135_PHYSICAL_SECTOR_X_20261120/NEIGHBOR_ORIGINAL.txt](#source-analysis-r135_physical_sector_x_20261120-neighbor_original-txt) `managed_evidence_source`; [analysis/R135_PHYSICAL_SECTOR_X_20261120/REPORT.md](#source-analysis-r135_physical_sector_x_20261120-report-md) `managed_evidence_source`; [analysis/R135_PHYSICAL_SECTOR_X_20261120/verify.py](#source-analysis-r135_physical_sector_x_20261120-verify-py) `managed_evidence_source`.
 
 <a id="review-add_bbn_symmetry_20261115"></a>
@@ -4178,6 +4187,42 @@ analysis/HP_BRANCH_BALANCE_REVIEW_20261115/VALIDATION.json — [исходная
 analysis/HP_BRANCH_BALANCE_REVIEW_20261115/verify_algebra.py — [исходная карточка](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/verify_algebra.py).
 
 **Входящие:** [HP_BRANCH_BALANCE_20261115](#review-hp_branch_balance_20261115) `review_source_not_attestation`.
+**Исходящие:** нет.
+
+<a id="source-analysis-mirror_twin_higgs_20261207-readme-md"></a>
+
+### source:analysis/MIRROR_TWIN_HIGGS_20261207/README.md
+
+analysis/MIRROR_TWIN_HIGGS_20261207/README.md — [исходная карточка](../../analysis/MIRROR_TWIN_HIGGS_20261207/README.md).
+
+**Входящие:** [CLASS_TWIN](#external-class_twin) `external_metadata_not_execution_evidence`.
+**Исходящие:** нет.
+
+<a id="source-analysis-mirror_twin_higgs_20261207-probe-py"></a>
+
+### source:analysis/MIRROR_TWIN_HIGGS_20261207/probe.py
+
+analysis/MIRROR_TWIN_HIGGS_20261207/probe.py — [исходная карточка](../../analysis/MIRROR_TWIN_HIGGS_20261207/probe.py).
+
+**Входящие:** [CLASS_TWIN](#external-class_twin) `external_metadata_not_execution_evidence`.
+**Исходящие:** нет.
+
+<a id="source-analysis-mirror_twin_higgs_20261207-spectra-zip"></a>
+
+### source:analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip
+
+analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip — [исходная карточка](../../analysis/MIRROR_TWIN_HIGGS_20261207/spectra.zip).
+
+**Входящие:** [CLASS_TWIN](#external-class_twin) `external_metadata_not_execution_evidence`.
+**Исходящие:** нет.
+
+<a id="source-analysis-mirror_twin_higgs_20261207-summary-json"></a>
+
+### source:analysis/MIRROR_TWIN_HIGGS_20261207/summary.json
+
+analysis/MIRROR_TWIN_HIGGS_20261207/summary.json — [исходная карточка](../../analysis/MIRROR_TWIN_HIGGS_20261207/summary.json).
+
+**Входящие:** [CLASS_TWIN](#external-class_twin) `external_metadata_not_execution_evidence`.
 **Исходящие:** нет.
 
 <a id="source-analysis-neighbor_cern_review_20261118-report-md"></a>

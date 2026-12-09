@@ -1,0 +1,29 @@
+{
+  "schema": "vm-lab-external-contract-v1",
+  "id": "CONTROL_CLASS_TWIN",
+  "source_id": "CLASS_TWIN",
+  "state": "DRAFT",
+  "execution_enabled": false,
+  "analysis_mode": "engineering_check",
+  "question": "При согласованной фоновой истории отличаются ли спектры свободной радиации и взаимодействующей зеркальной плазмы?",
+  "scope_limit": "Локальная инженерная проверка внешнего решателя проведена. Контракт для физического переноса R135/H-MIRROR остаётся черновиком.",
+  "outcomes_already_inspected": true,
+  "pre_execution_receipt_required": true,
+  "acm_badge_awarded": false,
+  "decision_points": [
+    {
+      "choice": "Физическое задание r_all_twin, Delta_N_twin, ratio_vev_twin",
+      "state": "OPEN",
+      "rationale": "Для R135 и геометрии H-MIRROR нужны независимая нормировка плотностей, эпоха и модель межсекторного переноса."
+    }
+  ],
+  "criteria": [],
+  "numerical_configurations": [],
+  "budget": {
+    "max_seconds": null,
+    "executor": null
+  },
+  "next_action": "analysis/MIRROR_TWIN_HIGGS_20261207/README.md",
+  "scientific_acceptance": false,
+  "engineering_probe": "analysis/MIRROR_TWIN_HIGGS_20261207/summary.json"
+}

@@ -1,0 +1,29 @@
+diff --git a/source/perturbations.c b/source/perturbations.c
+index e73778b..b5df4ec 100644
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -5884,7 +5884,8 @@ int perturb_approximations(
+ 
+     if(pba->has_idm_dr == _TRUE_){
+ 
+-      if(ppw->pvecthermo[pth->index_th_dmu_idm_dr] == 0.){
++      if(ppw->pvecthermo[pth->index_th_dmu_idm_dr] == 0. ||
++         pba->a_today/ppw->pvecback[pba->index_bg_a]-1. < 40000.){
+         ppw->approx[ppw->index_ap_tca_idm_dr] = (int)tca_idm_dr_off;
+       }
+       else{
+@@ -8434,6 +8435,14 @@ int perturb_derivs(double tau,
+   if((pba->has_idm_dr==_TRUE_)){
+     Sinv = 4./3. * pvecback[pba->index_bg_rho_idr]/ pvecback[pba->index_bg_rho_idm_dr];
+     dmu_idm_dr = pvecthermo[pth->index_th_dmu_idm_dr];
++#ifndef MTH_KEEP_COLLISIONS
++    /* Both comparison arms use the unreduced equations before this taper. */
++    double z_drag = pba->a_today/pvecback[pba->index_bg_a] - 1.;
++    if (z_drag < 30000.) {
++      double f = fmax(0.,(z_drag-20000.)/10000.);
++      dmu_idm_dr *= f*f*(3.-2.*f);
++    }
++#endif
+     dmu_idr = pth->b_idr/pth->a_idm_dr*pba->Omega0_idr/pba->Omega0_idm_dr*dmu_idm_dr;
+   }
+ 

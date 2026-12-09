@@ -1,0 +1,27 @@
+diff --git a/source/perturbations.c b/source/perturbations.c
+index e73778b..bc225b0 100644
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -8916,6 +8916,22 @@ int perturb_derivs(double tau,
+       }
+     }
+ 
++    /* Counterfactual for the two mirror Euler equations. The opposite
++       forces cancel in the total enthalpy-weighted momentum equation. */
++    if (pba->has_idm_dr && pba->has_idr &&
++        ppw->approx[ppw->index_ap_rsa_idr] == (int)rsa_idr_off) {
++      double z_control = pba->a_today/a - 1.;
++      if (z_control > 10000.) {
++        double x = fmin(1., (z_control - 10000.)/2000.);
++        double weight = x*x*(3. - 2.*x);
++        double acc_b = dy[pv->index_pt_theta_idm_dr];
++        double acc_g = dy[pv->index_pt_theta_idr];
++        double mean_acc = (acc_b + Sinv*acc_g)/(1. + Sinv);
++        dy[pv->index_pt_theta_idm_dr] = (1.-weight)*acc_b + weight*mean_acc;
++        dy[pv->index_pt_theta_idr] = (1.-weight)*acc_g + weight*mean_acc;
++      }
++    }
++
+     /** - ---> ultra-relativistic neutrino/relics (ur) */
+ 
+     if (pba->has_ur == _TRUE_) {
