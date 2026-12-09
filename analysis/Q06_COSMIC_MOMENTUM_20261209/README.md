@@ -2,6 +2,8 @@
 
 [Исходный протокол Q06](https://github.com/IgorSabirov/ToV/blob/ed9cff11710651f302d05587172544934cd7cb8a/experiments/EXP-q06-fock-exchange/PROTOCOL.md) · [парный расчёт FD и волновой материи, #259](https://github.com/IgorSabirov/vm-lab/pull/259) · [постановка #260](https://github.com/IgorSabirov/vm-lab/issues/260).
 
+[Скан шести Γ-карт и контроль c=2,4 при той же FD-цели](scan/README.md) · [выходы PRIMAT и LINX для всех восьми карт](scan/results/summary.csv).
+
 ## Результаты при одинаковом масштабе подавления
 
 Для выбранного отображения CLASS даёт $m=1.01435$ кэВ, $Q=5.85419e-05$ эВ и $n_{X,0}=1.246517$ см⁻³. Первый срез мощности равен 6.229620 h/Мпк при z=0. Эталон FD даёт 6.229006 h/Мпк, волновой эталон — 6.229248 h/Мпк.
