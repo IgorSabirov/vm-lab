@@ -1,0 +1,51 @@
+{
+  "schema": "bh-vacancy-publication-check-v1",
+  "plan": {
+    "mode": "engineering_check",
+    "scope": "Exact reproduction of reported algebra for publication; no physical simulation",
+    "workload": {
+      "tensor_states": 2,
+      "particles_per_state": 4,
+      "mass_polynomial_witnesses": 2,
+      "potential_identities": 1
+    },
+    "forecast_seconds": {
+      "central": 0.05,
+      "lower": 0.005,
+      "upper": 1.0,
+      "basis": "Uncalibrated engineering estimate for one short standard-library process; not a scientific execution forecast"
+    },
+    "calibration_performed": false
+  },
+  "started_utc": "2026-12-07T12:31:15.761861+00:00",
+  "command": [
+    "python3",
+    "analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/reproduce.py",
+    "--output",
+    "analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/RESULTS.json"
+  ],
+  "execution": {
+    "exit_code": 0,
+    "wall_seconds": 0.05832205699880433,
+    "cpu_user_seconds": 0.046987,
+    "cpu_system_seconds": 0.010914,
+    "process_maxrss_kib": 10880,
+    "stdout": "",
+    "stderr": ""
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpu_count": 9,
+    "available_cpu_count": 9,
+    "dependencies": "Python standard library"
+  },
+  "runtime_gate": {
+    "status": "NOT_EVALUABLE",
+    "reason": "No calibrated physical execution was scheduled. The uncalibrated publication-check estimate and observed process time are preserved separately.",
+    "within_engineering_estimate": true
+  },
+  "physical_simulations_executed": false,
+  "scientific_status_promoted": false
+}

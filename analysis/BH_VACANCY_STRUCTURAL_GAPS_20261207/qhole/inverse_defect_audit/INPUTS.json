@@ -1,0 +1,64 @@
+{
+  "model": "V(f)=f^2-3*max(f-1,0); epsilon=1.5; M=v=1; 3 spatial dimensions for radial profiles; flat spacetime",
+  "omega_vacancy": "0.22331315034227964",
+  "omega_dual_definition": "sqrt(1/2-omega_vacancy^2)",
+  "boundary_conditions": {
+    "vacancy": "f(infinity)=epsilon/(1-omega^2); subtract homogeneous background",
+    "qball": "f(infinity)=0"
+  },
+  "quadrature": {
+    "epsabs": 1e-10,
+    "epsrel": 1e-10,
+    "split_at": "R",
+    "outer_bound": "infinity"
+  },
+  "radial_mode": {
+    "n_inner": [
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "nominal_L": 35,
+    "box_test_n": 512,
+    "box_test_L": [
+      20,
+      25,
+      50
+    ],
+    "s_reference": 0.328550787378,
+    "heaviside_at_interface": 0.5
+  },
+  "random_phase": {
+    "seed_legacy": 42,
+    "seed_generator": 20261208,
+    "N": 1000,
+    "realizations": 10000,
+    "weighted_sample": "lognormal weights"
+  },
+  "charge_derivative_steps": [
+    0.001,
+    0.0001,
+    0.00001,
+    0.000001,
+    1e-7
+  ],
+  "rate_c": [
+    0.5,
+    0.8,
+    0.9,
+    0.95,
+    0.99,
+    0.999,
+    0.9999
+  ],
+  "trial_core_radius": 2,
+  "trial_separations": [
+    5,
+    6,
+    7,
+    8,
+    10
+  ]
+}

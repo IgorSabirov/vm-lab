@@ -1,0 +1,240 @@
+diff --git a/source/cosmos.h b/source/cosmos.h
+index ce2d525..3229134 100644
+--- a/source/cosmos.h
++++ b/source/cosmos.h
+@@ -25,6 +25,8 @@ class Fmv0{
+ 
+ protected:
+ 	///////////////  general parameters and variables ////////////////////////
++	// A negative coupling selects the upstream real scalar. Zero is a test field.
++	double q253_alpha, q253_scale, q253_width;
+ 	bool fluidevo,scalarevo;									// on/off for fluid, scalar evolution
+ 	bool curveval;												// on/off for curvature evaluation
+ 	bool hform;													// horizon formation
+@@ -152,7 +154,7 @@ protected:
+ 
+ public:
+ 	Fmv0(int tabs,int jupper,int jlower,int kupper,int klower,int lupper,int llower,
+-	double xupper,double xlower,double yupper,double ylower,double zupper,double zlower,double am,bool fld, bool scl, bool cuev)
++	double xupper,double xlower,double yupper,double ylower,double zupper,double zlower,double am,bool fld, bool scl, bool cuev, double coupling=-1., double width=0.)
+ 	{
+ 		
+ 		///////////////  coordinate settings /////////////////////////////////////////////
+@@ -202,6 +204,9 @@ public:
+ 
+ 		///////////////  equations on/off ////////////////////////////////////////////////
+ 		fluidevo=fld;									// for fluid
++		q253_alpha=coupling;
++		q253_scale=coupling>0. ? sqrt(coupling/(4.*M_PI)) : 1.;
++		q253_width=width;
+ 		scalarevo=scl;									// for sclar
+ 		curveval=cuev;									// for curvareu evaluation
+ 		///////////////  equations on/off ////////////////////////////////////////////////
+@@ -216,7 +221,7 @@ public:
+ 		{
+ 			nsc=nn;
+ 			nscp=nsc+1;
+-			nn+=2;									// for scalar
++			nn+=(q253_alpha>=0. ? 4 : 2);									// for scalar
+ 		}
+ 		else
+ 		{
+@@ -2197,9 +2202,9 @@ private:
+ 
+ public:
+ 	Fmv(int tabs,int jupper,int jlower,int kupper,int klower,int lupper,int llower,
+-	double xupper,double xlower,double yupper,double ylower,double zupper,double zlower,double am,bool fld, bool scl, bool cuev) : 
++	double xupper,double xlower,double yupper,double ylower,double zupper,double zlower,double am,bool fld, bool scl, bool cuev, double coupling=-1., double width=0.) :
+ 	Fmv0(tabs,jupper,jlower,kupper,klower,lupper,llower,
+-	xupper,xlower,yupper,ylower,zupper,zlower,am,fld, scl, cuev){
++	xupper,xlower,yupper,ylower,zupper,zlower,am,fld, scl, cuev,coupling,width){
+ 		layn=0;
+ 	}
+ 
+diff --git a/source/cosmos_bssn.cpp b/source/cosmos_bssn.cpp
+index f0dc1de..583a8c5 100644
+--- a/source/cosmos_bssn.cpp
++++ b/source/cosmos_bssn.cpp
+@@ -5,6 +5,7 @@
+ /*-------------------------------------------------------------------------------------------------------*/
+ /*********************************************************************************************************/
+ #include "cosmos.h"
++#include "q253_potential.hpp"
+ //#include "omp.h"
+ #include <algorithm>
+ 
+@@ -1039,8 +1040,15 @@ void Fmv0::BSSN(int itype)
+ 				divbeta23=2./3.*divbeta;
+ 
+ 				////////////// for scalar field ///////////////////
+-				if(scalarevo)
++				const int components = q253_alpha >= 0. ? 2 : 1;
++				q253::Potential joint{};
++				if (scalarevo && components == 2) {
++					const double f = hypot(get_bv(l,k,j,nsc), get_bv(l,k,j,nsc+2))/q253_scale;
++					joint = q253::potential(f, q253_width);
++				}
++				for (int component=0; scalarevo && component<components; ++component)
+ 				{
++					const int field_index=nsc+2*component, momentum_index=field_index+1;
+ 					//time forward values for scalar field and conjugate momentum
+ 					double fphi,fPi;
+ 					
+@@ -1062,18 +1070,18 @@ void Fmv0::BSSN(int itype)
+ 					double Vpot,dVpot;
+ 					
+ 					//substitution start
+-					phi=get_bv(l,k,j,nsc);
+-					Pi=get_bv(l,k,j,nscp);
+-					
+-					phi_x=get_f_x(l,k,j,nsc);
+-					phi_y=get_f_y(l,k,j,nsc);
+-					phi_z=get_f_z(l,k,j,nsc);
+-					phi_xx=get_f_xx(l,k,j,nsc);
+-					phi_yy=get_f_yy(l,k,j,nsc);
+-					phi_zz=get_f_zz(l,k,j,nsc);
+-					phi_xy=get_f_xy(l,k,j,nsc);
+-					phi_xz=get_f_xz(l,k,j,nsc);
+-					phi_yz=get_f_yz(l,k,j,nsc);
++					phi=get_bv(l,k,j,field_index);
++					Pi=get_bv(l,k,j,momentum_index);
++
++					phi_x=get_f_x(l,k,j,field_index);
++					phi_y=get_f_y(l,k,j,field_index);
++					phi_z=get_f_z(l,k,j,field_index);
++					phi_xx=get_f_xx(l,k,j,field_index);
++					phi_yy=get_f_yy(l,k,j,field_index);
++					phi_zz=get_f_zz(l,k,j,field_index);
++					phi_xy=get_f_xy(l,k,j,field_index);
++					phi_xz=get_f_xz(l,k,j,field_index);
++					phi_yz=get_f_yz(l,k,j,field_index);
+ 				
+ 					// \tilde D_i D_j \phi = \phi,ij -\tilde{\Gamma}^k_ij \phi_k
+ 					// ok even for non-Cartesian
+@@ -1108,8 +1116,14 @@ void Fmv0::BSSN(int itype)
+ 						+giyx_p*alpha_y_p*phi_x +giyy_p*alpha_y_p*phi_y +giyz_p*alpha_y_p*phi_z
+ 						+gizx_p*alpha_z_p*phi_x +gizy_p*alpha_z_p*phi_y +gizz_p*alpha_z_p*phi_z;
+ 					
+-					Vpot=funcV(phi);
+-					dVpot=funcdV(phi);
++					if (components == 2) {
++						// The joint potential enters the total stress tensor exactly once.
++						Vpot = component == 0 ? 0.5*q253_scale*q253_scale*joint.value : 0.;
++						dVpot = joint.force*phi;
++					} else {
++						Vpot=funcV(phi);
++						dVpot=funcdV(phi);
++					}
+ 
+ 					///////////////////////////////
+ 					// Scalar field evolution 
+@@ -1118,25 +1132,26 @@ void Fmv0::BSSN(int itype)
+ 					fphi=-alpha_p*Pi;
+ 					fPi=-ewa4i*(alpha_p*(2.*dpsidphi+phi_lap)+dalphadphi)+alpha_p*(ek_p*Pi+dVpot);
+ 					
+-					set_dbv(l,k,j,nsc)=get_dbv(l,k,j,nsc)+fphi;
+-					set_dbv(l,k,j,nscp)=get_dbv(l,k,j,nscp)+fPi;
++					set_dbv(l,k,j,field_index)=get_dbv(l,k,j,field_index)+fphi;
++					set_dbv(l,k,j,momentum_index)=get_dbv(l,k,j,momentum_index)+fPi;
+ 					
+ 					//////////////////////////////////////////////////////
+ 					// scalar field contribution to stress energy tensor
+ 					//////////////////////////////////////////////////////
+ 					
+-					Ene=0.5*(pow(Pi,2)+ewa4i*dphidphi)+Vpot;
++					if (q253_alpha == 0.) continue;  // evolve KG on the vacuum metric
++					Ene+=0.5*(pow(Pi,2)+ewa4i*dphidphi)+Vpot;
+ 					
+-					p_x=Pi*phi_x;
+-					p_y=Pi*phi_y;
+-					p_z=Pi*phi_z;
++					p_x+=Pi*phi_x;
++					p_y+=Pi*phi_y;
++					p_z+=Pi*phi_z;
+ 					
+-					sxx=phi_x*phi_x+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gxx_p;
+-					syy=phi_y*phi_y+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gyy_p;
+-					szz=phi_z*phi_z+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gzz_p;
+-					sxy=phi_x*phi_y+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gxy_p;
+-					sxz=phi_x*phi_z+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gxz_p;
+-					syz=phi_y*phi_z+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gyz_p;
++					sxx+=phi_x*phi_x+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gxx_p;
++					syy+=phi_y*phi_y+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gyy_p;
++					szz+=phi_z*phi_z+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gzz_p;
++					sxy+=phi_x*phi_y+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gxy_p;
++					sxz+=phi_x*phi_z+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gxz_p;
++					syz+=phi_y*phi_z+((0.5*Pi*Pi-Vpot)/ewa4i-0.5*dphidphi)*gyz_p;
+ 				}
+ 				
+ 				if(fluidevo)
+@@ -1604,7 +1619,7 @@ void Fmv0::BSSN(int itype)
+ 				///////////////////////////////
+ 				
+ 				//modified 1+log
+-				falpha=-etaa*(ek_p+2./(1.+fluidw)/tt)*alpha_p;
++				falpha=q253_alpha>=0. ? 0. : -etaa*(ek_p+2./(1.+fluidw)/tt)*alpha_p;
+ 				
+ 				//synchronous
+ 				//falpha=0.;
+@@ -1622,9 +1637,9 @@ void Fmv0::BSSN(int itype)
+ 				//fbbz=fzgz -etab*get_bv(l,k,j,6);
+ 				
+ 				//for Lattice Uni
+-				fbbx=fzgx -2./(1.+fluidw)/tt*get_bv(l,k,j,4);
+-				fbby=fzgy -2./(1.+fluidw)/tt*get_bv(l,k,j,5);
+-				fbbz=fzgz -2./(1.+fluidw)/tt*get_bv(l,k,j,6);
++				fbbx=q253_alpha>=0. ? 0. : fzgx -2./(1.+fluidw)/tt*get_bv(l,k,j,4);
++				fbby=q253_alpha>=0. ? 0. : fzgy -2./(1.+fluidw)/tt*get_bv(l,k,j,5);
++				fbbz=q253_alpha>=0. ? 0. : fzgz -2./(1.+fluidw)/tt*get_bv(l,k,j,6);
+ 				
+ 				//zero shift gauge
+ 				//fbx=0.;
+@@ -2539,7 +2554,7 @@ void Fmv0::BSSN_adv()
+ 				{
+ 					double adv_x,adv_y,adv_z;
+ 
+-					for(int i=nsc;i<=nscp;i++)
++					for(int i=nsc;i<nn;i++)
+ 					{
+ 						if(bx_p<0){
+ 							adv_x=( -get_bv(l,k,j-3,i)
+@@ -2658,38 +2673,8 @@ void Fmv0::KOdiss()
+ 				}
+ 				
+ 				//for scalar field
+-				if(scalarevo)
++				for(int i=nsc;scalarevo && i<nn;i++)
+ 				{
+-					int i=nsc;
+-					diss_x=( get_bv(l,k,j-3,i)
+-							 	-6.*get_bv(l,k,j-2,i)
+-									+ 15.*get_bv(l,k,j-1,i)
+-										-20.*get_bv(l,k,j,i)
+-									+ 15.*get_bv(l,k,j+1,i)
+-								-6.*get_bv(l,k,j+2,i)
+-							+get_bv(l,k,j+3,i)
+-							)*dxi;
+-					diss_y=( get_bv(l,k-3,j,i)
+-							 	-6.*get_bv(l,k-2,j,i)
+-									+ 15.*get_bv(l,k-1,j,i)
+-										-20.*get_bv(l,k,j,i)
+-									+ 15.*get_bv(l,k+1,j,i)
+-								-6.*get_bv(l,k+2,j,i)
+-							+get_bv(l,k+3,j,i)
+-							)*dyi;
+-					diss_z=( get_bv(l-3,k,j,i)
+-							 	-6.*get_bv(l-2,k,j,i)
+-									+ 15.*get_bv(l-1,k,j,i)
+-										-20.*get_bv(l,k,j,i)
+-									+ 15.*get_bv(l+1,k,j,i)
+-								-6.*get_bv(l+2,k,j,i)
+-							+get_bv(l+3,k,j,i)
+-							)*dzi;
+-				        
+-					set_dbv(l,k,j,i)=get_dbv(l,k,j,i) + KOep*(diss_x+diss_y+diss_z)/64.;
+-					
+-					
+-					i=nscp;
+ 					diss_x=( get_bv(l,k,j-3,i)
+ 							 	-6.*get_bv(l,k,j-2,i)
+ 									+ 15.*get_bv(l,k,j-1,i)
