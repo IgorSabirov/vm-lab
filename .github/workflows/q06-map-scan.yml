@@ -1,0 +1,114 @@
+name: Q06 matched momentum map scan
+on:
+  push:
+    branches: [research/q06-momentum-normalization]
+    paths:
+      - analysis/Q06_COSMIC_MOMENTUM_20261209/scan/*.py
+      - .github/workflows/q06-map-scan.yml
+permissions:
+  contents: read
+jobs:
+  compute:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [g3, g3.5, g4, g5, g6, g8, c2, c4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: |
+            analysis/MATCHED_DM_BBN_20261209
+            analysis/Q06_COSMIC_MOMENTUM_20261209
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: prior
+          ref: d503ee0f1f89c99c8560803dc46277d544ef15ba
+          sparse-checkout: |
+            reproductions/BBN_COSMO_20261120/runtime
+            reproductions/BBN_COSMO_20261120/results/44719756079/cases/baseline
+            analysis/PRIMAT_LINX_BBN_BRIDGE_20261117
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: cgiovanetti/LINX
+          ref: bfba07c77a5fcba1cc772d42f2d9e9be8a542df8
+          path: vendor/linx
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: CyrilPitrou/primat
+          ref: 6f7e5680614fb119d65a6c9c65a292240b27c61e
+          path: vendor/primat
+          persist-credentials: false
+      - run: python -m pip install -r prior/reproductions/BBN_COSMO_20261120/requirements.lock
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: lesgourg/class_public
+          ref: e85808324f51fc694d12e3ed7439552a3c3f9540
+          path: vendor/class
+          persist-credentials: false
+      - run: make -C vendor/class -j2 class
+      - name: Match CLASS, integrate native PRIMAT and LINX
+        env:
+          PROFILE: ${{ matrix.profile }}
+          PYTHONPATH: ${{ github.workspace }}/vendor/linx:${{ github.workspace }}/vendor/primat
+          JAX_PLATFORMS: cpu
+          JAX_ENABLE_X64: 'true'
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -eu
+          base=analysis/MATCHED_DM_BBN_20261209/results
+          (cd "$base/spectra" && sha256sum -c SHA256SUMS)
+          (cd "$base/native" && sha256sum -c SHA256SUMS)
+          p=analysis/Q06_COSMIC_MOMENTUM_20261209/scan
+          out="$GITHUB_WORKSPACE/map-results/$PROFILE"
+          python -u "$p/transfer.py" "$PROFILE" vendor/class/class "$out"
+          python -u "$p/abundances.py" "$out"
+          tar czf "$out/histories.tar.gz" -C "$out/raw" .
+          rm -r "$out/raw"
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT" > "$out/source_run.txt"
+          (cd "$out" && sha256sum *.json *.csv *.gz source_run.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: map-${{ matrix.profile }}
+          path: map-results/${{ matrix.profile }}/
+          if-no-files-found: warn
+  preserve:
+    runs-on: ubuntu-24.04
+    needs: compute
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: research/q06-momentum-normalization
+          sparse-checkout: analysis/Q06_COSMIC_MOMENTUM_20261209
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: map-*
+          path: staged
+      - run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          p=analysis/Q06_COSMIC_MOMENTUM_20261209/scan
+          mkdir -p "$p/results"
+          for src in staged/map-*; do
+            name="$(basename "$src")"
+            (cd "$src" && sha256sum -c SHA256SUMS)
+            mkdir -p "$p/results/${name#map-}"
+            cp "$src/"* "$p/results/${name#map-}/"
+          done
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+          python "$p/collect.py" "$p/results"
+          git add "$p/results"
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Archive eight matched CLASS and native BBN runs $GITHUB_RUN_ID"
+          git push origin HEAD:research/q06-momentum-normalization
