@@ -1,0 +1,102 @@
+name: Q06 momentum and matched native abundances
+on:
+  push:
+    branches: [research/q06-momentum-normalization]
+    paths:
+      - analysis/Q06_COSMIC_MOMENTUM_20261209/*.py
+      - analysis/MATCHED_DM_BBN_20261209/bbn.py
+      - analysis/MATCHED_DM_BBN_20261209/native.py
+      - .github/workflows/q06-momentum.yml
+permissions:
+  contents: read
+jobs:
+  compute:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: |
+            analysis/MATCHED_DM_BBN_20261209
+            analysis/Q06_COSMIC_MOMENTUM_20261209
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: prior
+          ref: d503ee0f1f89c99c8560803dc46277d544ef15ba
+          sparse-checkout: |
+            reproductions/BBN_COSMO_20261120/runtime
+            reproductions/BBN_COSMO_20261120/results/44719756079/cases/baseline
+            analysis/PRIMAT_LINX_BBN_BRIDGE_20261117
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: cgiovanetti/LINX
+          ref: bfba07c77a5fcba1cc772d42f2d9e9be8a542df8
+          path: vendor/linx
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: CyrilPitrou/primat
+          ref: 6f7e5680614fb119d65a6c9c65a292240b27c61e
+          path: vendor/primat
+          persist-credentials: false
+      - run: python -m pip install -r prior/reproductions/BBN_COSMO_20261120/requirements.lock
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: lesgourg/class_public
+          ref: e85808324f51fc694d12e3ed7439552a3c3f9540
+          path: vendor/class
+          persist-credentials: false
+      - run: make -C vendor/class -j2 class
+      - name: Compute the matched transfer and native abundance shifts
+        env:
+          PYTHONPATH: ${{ github.workspace }}/vendor/linx:${{ github.workspace }}/vendor/primat
+          JAX_PLATFORMS: cpu
+          JAX_ENABLE_X64: 'true'
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -eu
+          (cd analysis/MATCHED_DM_BBN_20261209/results/bbn && sha256sum -c SHA256SUMS)
+          (cd analysis/MATCHED_DM_BBN_20261209/results/native && sha256sum -c SHA256SUMS)
+          p=analysis/Q06_COSMIC_MOMENTUM_20261209
+          python -u "$p/match.py" vendor/class/class --out results/q06
+          python -u "$p/yields.py" --out results/q06
+          echo "$GITHUB_SHA $GITHUB_RUN_ID" > results/q06/source_run.txt
+          tar czf results/q06/native_histories.tar.gz -C "$RUNNER_TEMP/q06-native-raw" .
+          (cd results/q06 && sha256sum *.json *.csv *.gz source_run.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: q06-results
+          path: results/q06/
+          if-no-files-found: warn
+  preserve:
+    needs: compute
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: research/q06-momentum-normalization
+          sparse-checkout: analysis/Q06_COSMIC_MOMENTUM_20261209
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: q06-results
+          path: staged-results
+      - run: |
+          set -eu
+          (cd staged-results && sha256sum -c SHA256SUMS)
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=analysis/Q06_COSMIC_MOMENTUM_20261209/results
+          mkdir -p "$dest"
+          cp staged-results/* "$dest/"
+          git add "$dest"
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Preserve Q06 momentum and native BBN run $GITHUB_RUN_ID"
+          git push origin HEAD:research/q06-momentum-normalization
