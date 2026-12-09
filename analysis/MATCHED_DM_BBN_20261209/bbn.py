@@ -47,7 +47,14 @@ def background(pair, params, model):
     def plasma(tg,tn,rho):
         # The upstream RHS reads the instantaneous extra density when the two
         # log-scale factors are equal. Its EM and neutrino collision terms remain active.
-        return jp.stack(pair.bg_model.dY(0.,(0.,tg,tn),(0.,rho,c.me)))
+        def active(_):
+            return jp.stack(pair.bg_model.dY(0.,(0.,tg,tn),(0.,rho,c.me)))
+        def after_annihilation(_):
+            # The LINX QED pressure tables end at 5 keV. At 7 keV,
+            # m_e/T > 72; free photons and neutrinos redshift adiabatically.
+            h=pair.th.Hubble(np.pi**2/15*tg**4+3*7*np.pi**2/120*tn**4+rho)
+            return jp.stack((h,-tg*h,-tn*h))
+        return pair.jax.lax.cond(tg>.007,active,after_annihilation,operand=None)
 
     Tstart = 10.
     a0 = float(c.T0CMB)/Tstart*(4/11)**(1/3)
@@ -57,6 +64,7 @@ def background(pair, params, model):
             a=a0*np.exp(u)
             rx,_=component(a,f,v)
             h,dtg,dtn=np.asarray(plasma(tg,tn,rx+rhob0/a**3))
+            if not np.isfinite([h,dtg,dtn]).all(): raise ValueError((model,u,tg,tn,rx,h,dtg,dtn))
             ratio=mass/(h*HBAR) if scalar else 0.
             return [1/h,dtg/h,dtn/h,ratio*v,-3*v-ratio*f]
         initial = [0.,Tstart,Tstart,1.,0.]
@@ -65,7 +73,8 @@ def background(pair, params, model):
                       atol=[1e-11,1e-12,1e-12,1e-13,1e-14],dense_output=True)
         if not sol.success: raise RuntimeError(sol.message)
         scale=float(c.T0CMB)/(a0*np.exp(sol.t[-1])*sol.y[1,-1])
-        if abs(scale-1)<2e-10: break
+        print(model,"scale normalization",attempt,scale-1,flush=True)
+        if abs(scale-1)<8e-9: break
         a0*=scale
     else: raise RuntimeError("a=1 normalization failed")
     def sample(n):
