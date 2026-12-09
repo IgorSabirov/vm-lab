@@ -1,0 +1,95 @@
+name: R140 Aharonov–Arrighi full reproduction
+
+on:
+  push:
+    branches:
+      - research/r140-aharonov-arrighi-20261209
+    paths:
+      - 'analysis/R140_AHARONOV_ARRIGHI_20261209/**'
+      - '.github/workflows/r140-aharonov-arrighi.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    env:
+      PACKAGE: analysis/R140_AHARONOV_ARRIGHI_20261209
+      MPLBACKEND: Agg
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/R140_AHARONOV_ARRIGHI_20261209
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.16'
+
+      - name: Install dependencies and verify reference files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --only-binary=:all: \
+            numpy==2.3.5 mpmath==1.3.0 matplotlib==3.10.8 pillow==13.0.0 \
+            pyparsing==3.3.2 contourpy==1.3.3 fonttools==4.61.1 kiwisolver==1.4.9 \
+            cycler==0.12.1
+          dest="$RUNNER_TEMP/r140-reproduction"
+          mkdir -p "$dest"/{aharonov_elitzur,arrighi_c1,r140,logs}
+          python -VV > "$dest/logs/environment.txt"
+          uname -a >> "$dest/logs/environment.txt"
+          python -m pip freeze >> "$dest/logs/environment.txt"
+          echo "$GITHUB_SHA" > "$dest/tested-commit.txt"
+          cd "$PACKAGE"
+          sha256sum -c SHA256SUMS
+          cp aharonov_elitzur/reproduce.py "$dest/aharonov_elitzur/"
+          cp arrighi_c1/compare.py "$dest/arrighi_c1/"
+          cp r140/verify*.py "$dest/r140/"
+          cp -R r140/inputs "$dest/r140/"
+
+      - name: Run both arXiv scripts and the independent atomic calculation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/r140-reproduction/aharonov_elitzur"
+          python reproduce.py --source-dir "$RUNNER_TEMP/r140-arxiv-v1" | tee ../logs/atomic.log
+
+      - name: Run C1 and both R140 calculations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/r140-reproduction"
+          python arrighi_c1/compare.py | tee logs/c1.log
+          python r140/verify.py | tee logs/r140.log
+          python r140/verify_haar.py | tee logs/haar.log
+
+      - name: Compare all regenerated outputs with the baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline="$GITHUB_WORKSPACE/$PACKAGE/SHA256SUMS"
+          cd "$RUNNER_TEMP/r140-reproduction"
+          awk '$2 ~ /^(aharonov_elitzur\/results\/|arrighi_c1\/[^/]+\.csv$|r140\/results\/)/ {print}' \
+            "$baseline" > expected.sha256
+          test "$(wc -l < expected.sha256)" -eq 15
+          while read -r hash path; do sha256sum "$path"; done < expected.sha256 > observed.sha256
+          cat observed.sha256
+          diff -u expected.sha256 observed.sha256
+          echo "All 15 generated outputs match the reference byte for byte." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save generated data, logs and checksums
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r140-full-reproduction-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/r140-reproduction/tested-commit.txt
+            ${{ runner.temp }}/r140-reproduction/logs/
+            ${{ runner.temp }}/r140-reproduction/*.sha256
+            ${{ runner.temp }}/r140-reproduction/aharonov_elitzur/results/
+            ${{ runner.temp }}/r140-reproduction/arrighi_c1/*.csv
+            ${{ runner.temp }}/r140-reproduction/r140/results/
