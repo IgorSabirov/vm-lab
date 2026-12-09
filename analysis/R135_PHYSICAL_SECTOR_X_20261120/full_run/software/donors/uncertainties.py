@@ -3,7 +3,10 @@
 import math
 import re
 
-from extract import article, one, measurement, NUMBER, WITH_ERROR
+try:  # Package use by the executable stages; retain the standalone CLI.
+    from .extract import article, one, measurement, NUMBER, WITH_ERROR
+except ImportError:
+    from extract import article, one, measurement, NUMBER, WITH_ERROR
 
 
 def scales(p, files):

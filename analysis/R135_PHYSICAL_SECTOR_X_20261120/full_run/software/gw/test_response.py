@@ -1,8 +1,10 @@
 import copy
 import json
 import math
+import hashlib
 from pathlib import Path
 import unittest
+import tempfile
 
 import numpy as np
 from response import spectrum, transfer
@@ -61,3 +63,28 @@ class WaveTransfer(unittest.TestCase):
         self.assertEqual(coverage([point], {}, Path("."))[0]["status"], "OPEN_INPUT")
         with self.assertRaises(ValueError):
             coverage([point], {"not-X": {}}, Path("."))
+        with self.assertRaisesRegex(ValueError,"Duplicate"):
+            coverage([point,point], {}, Path("."))
+
+    def test_new_checksums_do_not_validate_wrong_transfer(self):
+        self.h.update(model_id="diagnostic-SU3",thermal_path="isolated_during_transition")
+        point={k:self.h[k] for k in ("point_id","model_id","thermal_path")}
+        point["role"]="diagnostic"
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            def save(name,value):
+                path=root/name
+                path.write_text(json.dumps(value))
+                return dict(file=name,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            history=save("history.json",self.h)
+            f,omega,budget=transfer(self.h)
+            response=dict(history_id=self.h["history_id"],point_id=point["point_id"],
+                          input_sha256=history["sha256"],f_today_Hz=f.tolist(),
+                          Omega_GW_today=omega.tolist(),bbn_budget=budget,
+                          detectors={"scope":"diagnostic artifact; no likelihood claim"})
+            submissions={point["point_id"]:dict(history=history,response=save("response.json",response))}
+            self.assertEqual(coverage([point],submissions,root)[0]["status"],"CONDITIONAL")
+            response["Omega_GW_today"][0]*=2
+            submissions[point["point_id"]]["response"]=save("response.json",response)
+            with self.assertRaisesRegex(ValueError,"independent reconstruction"):
+                coverage([point],submissions,root)

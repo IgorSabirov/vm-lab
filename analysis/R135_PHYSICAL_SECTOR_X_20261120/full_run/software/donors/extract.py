@@ -2,6 +2,7 @@
 import re
 import subprocess
 import tarfile
+import math
 
 NUMBER = r'(-?\d+(?:\.\d+)?)'
 WITH_ERROR = NUMBER + r'\s*\((\d+)\)'
@@ -90,6 +91,23 @@ def physics(files):
                 Tc_over_sqrt_sigma=measurement(one(r'T_c/\\sqrt\{\\sigma\} = '+WITH_ERROR,short)))
 
 
+def scalar_portal(files):
+    """The sourced scalar matrix element and one partonic coefficient, not a total width."""
+    source = article(files['fms-portals'], 'draft-v3.tex')
+    scalar = measurement(one(r'4\\pi\\alpha_xF_\{\\zpp\}\^S = '+WITH_ERROR+r'\\,m_x\^3', source))
+    a, b = one(r'\\frac\{\\alpha_3\^2\}\{16\\pi\}\\lrf\{(\d+)\}\{(\d+)\}\^2', source)
+    coefficient = 8/(16*math.pi)*(int(a)/int(b)/(4*math.pi))**2
+    return {'scalar_4pi_alpha_F_over_m0_cubed': scalar,
+            'K_gg': coefficient*scalar['value']**2,
+            'K_gg_one_sigma_input_range': [coefficient*(scalar['value']+sign*scalar['sigma'])**2
+                                         for sign in (-1, 1)],
+            'convention': 'Gamma(0++ -> gg) = K_gg alpha_3^2 chi_3^2 m0^9/M^8; partonic EFT',
+            'physical_width_status': 'OPEN_INPUT',
+            'missing': ['portal Wilson coefficients and mediator scale',
+                        'EFT energy and temperature domain', 'hadronic matching and branching fractions',
+                        'C-odd matrix elements and other populated species']}
+
+
 def observations(files):
     pdg = subprocess.run(['pdftotext','-layout',str(files['pdg']),'-'], check=True,
                          capture_output=True, encoding='utf-8').stdout
@@ -130,3 +148,30 @@ def baseline_observations(files):
         'Cooke-DH': dict(value=float(d[0]),sigma=float(d[1]),observable='log10_D_over_H',units='log10 number ratio'),
         'Aver-Yp': dict(value=float(y[0]),sigma=float(y[1]),observable='Y_p',units='mass fraction')
     }
+
+
+def continuum_spin_spectrum(path):
+    """Athenodorou–Teper v2, continuum table_MK_J, with spin-identification flags."""
+    text = article(path, "paper.tex")
+    tables = re.findall(r"\\begin\{table\}.*?\\end\{table\}", text, re.S)
+    chosen = [table for table in tables if r"\label{table_MK_J}" in table]
+    if len(chosen) != 1 or "P=+,C=+ & P=-,C=+ &  P=+,C=-   &  P=-,C=-" not in chosen[0]:
+        raise ValueError("unexpected continuum spin table or column order")
+    states = []
+    for spin, level, cells in re.findall(r"^\s*([0-4]) (gs|ex[12])\s*&([^\\]+)\\\\", chosen[0], re.M):
+        for sign, entry in zip(("++","-+","+-","--"),cells.split("&"),strict=True):
+            if not entry.strip():
+                continue
+            m = re.fullmatch(r"\s*(\d+\.\d+)\((\d+)\)(\**)\s*",entry)
+            if not m:
+                raise ValueError("unreadable continuum glueball mass")
+            mass, error, stars = m.groups()
+            states.append({"JPC":spin+"^{"+sign+"}", "spin":int(spin), "level":level,
+                           "m_over_sqrt_sigma":float(mass),"sigma_m_over_sqrt_sigma":uncertainty(mass,error),
+                           "spin_uncertainty_stars":len(stars)})
+    scalar = next(row for row in states if row["JPC"]=="0^{++}" and row["level"]=="gs")
+    if len(states) != 20:
+        raise ValueError(f"unexpected number of resolved spin states: {len(states)}")
+    for state in states:
+        state["m_over_m0"] = state["m_over_sqrt_sigma"]/scalar["m_over_sqrt_sigma"]
+    return states

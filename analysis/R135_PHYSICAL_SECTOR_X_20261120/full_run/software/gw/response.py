@@ -98,12 +98,41 @@ def transfer(history):
 
 
 def detector_projection(f, omega, h0, paths):
+    f = np.asarray(f, float)
+    omega = np.asarray(omega, float)
+    if (f.ndim != 1 or len(f) < 2 or omega.shape != f.shape
+            or not np.isfinite(f).all() or np.any(f <= 0) or np.any(np.diff(f) <= 0)
+            or not np.isfinite(omega).all() or np.any(omega < 0)):
+        raise ValueError("Invalid nodal present-day GW spectrum")
+    return _detector_projection(
+        lambda freq: np.interp(np.log(freq), np.log(f), omega, left=0, right=0),
+        float(f[0]), float(f[-1]), h0, paths)
+
+
+def detector_projection_cells(edges, omega, h0, paths):
+    """Project cell-constant d rho/d ln f without changing its finite support."""
+    edges = np.asarray(edges, float)
+    omega = np.asarray(omega, float)
+    if (edges.ndim != 1 or len(edges) < 2 or omega.shape != (len(edges)-1,)
+            or not np.isfinite(edges).all() or np.any(edges <= 0)
+            or np.any(np.diff(edges) <= 0) or not np.isfinite(omega).all()
+            or np.any(omega < 0)):
+        raise ValueError("Invalid cell-constant present-day GW spectrum")
+    def predict(freq):
+        freq = np.asarray(freq, float)
+        indexes = np.searchsorted(edges, freq, side="right")-1
+        result = np.zeros_like(freq)
+        inside = (indexes >= 0) & (indexes < len(omega))
+        result[inside] = omega[indexes[inside]]
+        return result
+    return _detector_projection(predict,float(edges[0]),float(edges[-1]),h0,paths)
+
+
+def _detector_projection(predict, low_frequency, high_frequency, h0, paths):
+    h0 = positive(h0)
     # G2502630 used H0=67.9 km/s/Mpc. C and its sigma are per-frequency-bin estimates.
     grid, c, err, mask = np.loadtxt(paths["lvk-o4a-hl"], unpack=True)
-    use = (mask == 1) & np.isfinite(c) & np.isfinite(err) & (err > 0)
-
-    def predict(freq):
-        return np.interp(np.log(freq), np.log(f), omega, left=0, right=0)
+    use = (mask == 1) & np.isfinite(c) & np.isfinite(err) & (err > 0) & np.isfinite(grid) & (grid > 0)
 
     o = predict(grid[use]) * (h0 / (0.679 * H100)) ** 2
     dll = np.sum((c[use] * o - 0.5 * o * o) / err[use] ** 2)
@@ -129,13 +158,15 @@ def detector_projection(f, omega, h0, paths):
         LVK_O1_O4c1_published_loguniform_UL95_at_25Hz=references,
         LVK_O4a_HL=dict(
             unmasked_bins=int(sum(use)),
-            overlap_bins=int(sum((grid[use] >= f[0]) & (grid[use] <= f[-1]))),
+            overlap_bins=int(sum((grid[use] >= low_frequency) & (grid[use] <= high_frequency))),
             conditional_delta_logL_vs_zero=float(dll),
+            inference_scope="diagonal Gaussian delta log L at fixed foreground and calibration",
         ),
         NG15_HD=dict(
             f_Hz=pta.tolist(),
             rms_residual_s=residual.tolist(),
-            overlap_bins=int(sum((pta >= f[0]) & (pta <= f[-1]))),
+            overlap_bins=int(sum((pta >= low_frequency) & (pta <= high_frequency))),
+            inference_scope="predicted Fourier-bin RMS only; not an HD likelihood",
         ),
     )
 

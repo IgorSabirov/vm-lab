@@ -2,8 +2,11 @@
 
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
+
+import numpy as np
 
 
 def load(path):
@@ -22,6 +25,8 @@ def linked(root, ref):
 
 def coverage(points, submissions, root):
     known = {p["point_id"] for p in points}
+    if len(known) != len(points):
+        raise ValueError("Duplicate GW point in the frozen matrix")
     if submissions.keys() - known:
         raise ValueError("Unknown GW point")
     rows = []
@@ -38,6 +43,8 @@ def coverage(points, submissions, root):
                 ],
             )
         elif "response" in entry:
+            if "inapplicability_evidence" in entry:
+                raise ValueError("GW response and inapplicability cannot replace each other implicitly")
             history = linked(root, entry["history"])
             response = linked(root, entry["response"])
             if (
@@ -54,10 +61,23 @@ def coverage(points, submissions, root):
                 raise ValueError(
                     "GW response belongs to a different history or lacks outputs"
                 )
+            # A hash only identifies bytes. Reconstruct the actual transfer and
+            # epoch budget before treating the supplied response as computed.
+            spec = importlib.util.spec_from_file_location("r135_legacy_gw_transfer",Path(__file__).with_name("response.py"))
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            frequency, omega, budget = module.transfer(history)
+            if (not np.array_equal(np.asarray(response.get("f_today_Hz")),frequency)
+                    or not np.allclose(np.asarray(response.get("Omega_GW_today")),omega,rtol=1e-12,atol=0)
+                    or budget != response["bbn_budget"]):
+                raise ValueError("GW transfer or BBN budget failed independent reconstruction")
             row.update(
                 status="CONDITIONAL",
                 response=entry["response"],
                 history=entry["history"],
+                physical_completion=False,
+                remaining=["legacy end-spectrum input does not reconstruct coupled P7 energy debit",
+                           "PTA full likelihood and LVK foreground/systematics remain open"],
             )
         else:
             # Scientific exclusion needs an identified, inspectable upstream result.
