@@ -49,6 +49,7 @@ def main(s):
         call(['-m','unittest','discover','-s','tests','-p','test_dependency_evidence.py'])
         call(['-m','unittest','discover','-s','tests','-p','test_external*.py'])
         call(['-m','unittest','discover','-s','tests','-p','test_registry_links.py'])
+        call(['-m','unittest','discover','-s','tests','-p','test_repository_tree_inventory.py'])
         call(['-m','unittest','discover','-s','tests','-p','test_ci_policy.py'])
     elif s=='infra':
         for name in infra_modules(False):
