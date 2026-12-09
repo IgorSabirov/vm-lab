@@ -1,0 +1,67 @@
+name: Matched dark matter linear spectra
+on:
+  push:
+    branches: [research/matched-half-power-bbn]
+    paths:
+      - analysis/MATCHED_DM_BBN_20261209/spectra.py
+      - .github/workflows/matched-dm-spectra.yml
+permissions:
+  contents: read
+jobs:
+  compute:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: analysis/MATCHED_DM_BBN_20261209
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: lesgourg/class_public
+          ref: e85808324f51fc694d12e3ed7439552a3c3f9540
+          path: vendor/class
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Ra-yne/AxiECAMB
+          ref: 9f9a9a077c644081f804214b60456040b4681214
+          path: vendor/ax
+          persist-credentials: false
+      - run: |
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+          make -C vendor/class -j2 class
+          make -C vendor/ax camb
+      - run: OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python analysis/MATCHED_DM_BBN_20261209/spectra.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: spectra
+          path: results/spectra/
+          if-no-files-found: warn
+  preserve:
+    needs: compute
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: research/matched-half-power-bbn
+          sparse-checkout: analysis/MATCHED_DM_BBN_20261209
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: spectra
+          path: result
+      - run: |
+          set -eu
+          dest=analysis/MATCHED_DM_BBN_20261209/results/spectra
+          mkdir -p "$dest"
+          cp result/summary.json result/root_history.json result/calibration.json result/spectra_z*.csv "$dest/"
+          tar czf "$dest/raw_spectra.tar.gz" -C result .
+          echo "$GITHUB_SHA $GITHUB_RUN_ID" > "$dest/source_run.txt"
+          (cd "$dest" && sha256sum *.json *.csv *.gz source_run.txt > SHA256SUMS)
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add "$dest"
+          git commit -m "Preserve matched Boltzmann spectra from run $GITHUB_RUN_ID"
+          git push origin HEAD:research/matched-half-power-bbn
