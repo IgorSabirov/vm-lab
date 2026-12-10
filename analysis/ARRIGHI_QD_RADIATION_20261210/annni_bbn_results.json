@@ -1,0 +1,144 @@
+{
+    "words": {
+        "A": "111111221212222222112121",
+        "B": "111112111121222221222212"
+    },
+    "emission_band_J1": [
+        6.0,
+        9.0
+    ],
+    "normalization": 0.37991069434719466,
+    "source": {
+        "A": {
+            "R0": 4,
+            "lines_minus_deltaE_over_J1": {
+                "-4.0": 4,
+                "0.16": 6,
+                "0.0": 4,
+                "-4.16": 2,
+                "4.0": 4,
+                "8.16": 2,
+                "4.16": 2
+            },
+            "emitted_J1_per_cell": 0.68
+        },
+        "B": {
+            "R0": 0,
+            "lines_minus_deltaE_over_J1": {
+                "4.16": 8,
+                "-4.0": 8,
+                "0.16": 2,
+                "-0.16": 2,
+                "4.0": 4
+            },
+            "emitted_J1_per_cell": 0.0
+        }
+    },
+    "LINX_delta_initial": {
+        "A": 1.1375206876538322,
+        "B": 0.0
+    },
+    "mode": "reference",
+    "rho_dr_over_rho_gamma_initial": {
+        "A": 0.25833927215609237,
+        "B": 0.0
+    },
+    "broadband_emitted_J1_per_cell": {
+        "A": 1.7333333333333332,
+        "B": 2.0666666666666664
+    },
+    "open_L8_kernel_energy_per_cell_J1": {
+        "-3.08": {
+            "selected": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "broadband": [
+                0.25999999999999984,
+                0.25999999999999984,
+                0.6549999999999996,
+                0.6549999999999997,
+                0.6549999999999997,
+                0.655
+            ]
+        },
+        "-1.08": {
+            "selected": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "broadband": [
+                1.0249999999999992,
+                1.0249999999999992,
+                1.0249999999999995,
+                1.0249999999999995,
+                1.2599999999999993,
+                1.26
+            ]
+        }
+    },
+    "assumptions": [
+        "One uniformly sampled flip per prepared word; a common acceptance probability in band.",
+        "Energy emitted before BBN becomes decoupled massless radiation with adiabatic perturbations.",
+        "The density normalization is externally specified on a post-preparation temperature slice."
+    ],
+    "provenance": {
+        "vm_lab_revision": "d503ee0f1f89c99c8560803dc46277d544ef15ba",
+        "PRIMAT_revision": "6f7e5680614fb119d65a6c9c65a292240b27c61e",
+        "reference_directory": "reproductions/BBN_COSMO_20261120/results/44719756079"
+    },
+    "outputs": {
+        "A": {
+            "reference_case": "extra",
+            "PRIMAT_reintegrated": {
+                "Yp": 0.251143034449297,
+                "D_H": 2.5340688193130932e-05,
+                "baryon_residual": 7.710720950626637e-12
+            },
+            "LINX_archived": {
+                "Yp": 0.25114318927579543,
+                "D_H": 2.534066939732791e-05
+            },
+            "CLASS_archived_D200_TT": 7.641210805885e-10,
+            "late_Neff": 3.3426732356645688,
+            "H_s_inv_at_1_MeV": 0.6882070292890895,
+            "CLASS_recomputed": {
+                "YHe_input": 0.24980201019139675,
+                "N_ur_input": 3.3426732356645688,
+                "D200_TT": 7.641210805885e-10,
+                "multipoles": 2499,
+                "max_relative_TT_difference": 0.0
+            }
+        },
+        "B": {
+            "reference_case": "baseline",
+            "PRIMAT_reintegrated": {
+                "Yp": 0.2472484099457193,
+                "D_H": 2.4364850898812184e-05,
+                "baryon_residual": 7.710276861416787e-12
+            },
+            "LINX_archived": {
+                "Yp": 0.24724876920126587,
+                "D_H": 2.436484768407836e-05
+            },
+            "CLASS_archived_D200_TT": 7.557345661952e-10,
+            "late_Neff": 3.045282515443697,
+            "H_s_inv_at_1_MeV": 0.6723200259499542,
+            "CLASS_recomputed": {
+                "YHe_input": 0.24592155770616367,
+                "N_ur_input": 3.045282515443697,
+                "D200_TT": 7.557345661952e-10,
+                "multipoles": 2499,
+                "max_relative_TT_difference": 0.0
+            }
+        }
+    }
+}
