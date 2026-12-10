@@ -1,0 +1,46 @@
+name: BH1 four consecutive rail impulses
+on:
+  push:
+    branches: [research/metronome-inverse-defect-20261209]
+    paths:
+      - 'analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/bh1_sequence/run.py'
+      - '.github/workflows/bh1-four-impulses.yml'
+permissions:
+  contents: write
+jobs:
+  simulate:
+    runs-on: ubuntu-24.04
+    env:
+      PACK: analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/bh1_sequence
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: |
+            analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/relay_slip
+            analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/bh1_sequence
+            analysis/BH1_YANG_MILLS_COMPARISON_20261119
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.3.3 scipy==1.16.3
+      - name: Integrate both grids and check all cuts
+        run: python "$PACK/run.py"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: bh1-four-impulses
+          path: analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/bh1_sequence/output/
+      - name: Record verified results on the experiment branch
+        run: |
+          set -eu
+          dst="$PACK/results/$GITHUB_SHA"
+          mkdir -p "$dst"
+          cp "$PACK"/output/*.csv "$PACK/output/summary.json" "$dst/"
+          (cd "$dst" && sha256sum *.csv *.json > SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$dst"
+          git commit -m "Record the BH1 four-impulse histories from Actions run $GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
