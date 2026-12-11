@@ -1,0 +1,333 @@
+[
+  {
+    "id": 48697223895,
+    "name": "Development checks",
+    "jobs": [
+      {
+        "id": 149687439076,
+        "name": "plan",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run if [ \"$EVENT\" = workflow_dispatch ] || ! git cat-file -e \"${BASE_SHA}^{commit}\" 2>/dev/null; then",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 149687439692,
+        "name": "external-contracts / contracts",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Require exact identity",
+            "success"
+          ],
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run python tools/external_sources.py validate",
+            "success"
+          ],
+          [
+            "Run python -m unittest discover -s tests -p 'test_external*.py'",
+            "success"
+          ],
+          [
+            "Run python tools/evidence_compendium.py",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 149687573511,
+        "name": "test-evidence",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Numerical dependencies",
+            "skipped"
+          ],
+          [
+            "Workflow parser",
+            "skipped"
+          ],
+          [
+            "Run explicit active suite",
+            "success"
+          ],
+          [
+            "Run skvoznaya verify.py",
+            "skipped"
+          ],
+          [
+            "Execution summary",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 149687774447,
+        "name": "merge-gate",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run test \"$PLAN\" = success && test \"$TESTS\" = success && test \"$EXTERNAL\" = success",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48697223936,
+    "name": "Dependency review",
+    "jobs": [
+      {
+        "id": 149687438581,
+        "name": "dependencies",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
+            "success"
+          ],
+          [
+            "Run actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec",
+            "skipped"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Audit pinned CI Python requirements independently",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48697223927,
+    "name": "Research change events",
+    "jobs": [
+      {
+        "id": 149687438968,
+        "name": "signal",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Preserve event data without checking out or executing branch code",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48697223893,
+    "name": "Copilot advisory tests",
+    "jobs": [
+      {
+        "id": 149687438566,
+        "name": "diagnostics",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Run python -m pip install --disable-pip-version-check PyYAML==6.0.3 packaging==25.0",
+            "success"
+          ],
+          [
+            "Run python tools/ci_suite.py copilot",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48697223913,
+    "name": "Project events",
+    "jobs": [
+      {
+        "id": 149687438598,
+        "name": "notify",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run echo 'Project metadata refresh requested; no checkout, secrets, or PR code execution.'",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48697216221,
+    "name": "Research change events",
+    "jobs": [
+      {
+        "id": 149687411676,
+        "name": "signal",
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Preserve event data without checking out or executing branch code",
+            "success"
+          ],
+          [
+            "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  }
+]

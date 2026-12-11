@@ -89,3 +89,7 @@ git archive "$rev" "$raw" | tar -x -C "$out"
 python3 analysis/ADD_C1_BLOCK_BOUND_20261211/check_november.py "$out/$raw"
 git diff --exit-code -- analysis/ADD_C1_BLOCK_BOUND_20261211/blocks.csv analysis/ADD_C1_BLOCK_BOUND_20261211/check.json analysis/ADD_C1_BLOCK_BOUND_20261211/november_curves.json
 ```
+
+## Независимая проверка и насыщение оценки
+
+Два движка сверили 114 376 окон, данные четырёх двусторонних траекторий и снимок ноябрьского запуска. Для периодического семейства с равными популяциями выведено условие достижения верхней границы. [Аудит и различия](audit/REPORT.md) · [Доказательство порога, данные и команды](audit/saturation/REPORT.md) · [Навык проверки vm-lab и ToV](../../.agents/skills/audit-scientific-results/SKILL.md).
