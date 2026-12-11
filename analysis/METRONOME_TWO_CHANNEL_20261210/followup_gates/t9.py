@@ -19,7 +19,7 @@ def expected(rows,r):
 o['expected_many_at_RR5']=expected(o,5)
 o.to_csv(base/'results/hazard_by_tick.csv')
 out=[]
-for label,v in [('all',o),('0_to_4',o[o.index<5]),('5_to_49',o[o.index>=5]),('1_to_4',o[(o.index>=1)&(o.index<5)])]:
+for label,v in [('all',o),('1_to_49',o[o.index>=1]),('0_to_4',o[o.index<5]),('5_to_49',o[o.index>=5]),('1_to_4',o[(o.index>=1)&(o.index<5)])]:
     n0,n1,d0,d1=v[['n_one','n_many','d_one','d_many']].sum()
     N=v.n_one+v.n_many
     # Mantel-Haenszel common risk ratio, not a ratio of pooled odds.

@@ -10,6 +10,9 @@ g++ -std=c++17 -O3 t8.cpp -o "$build_dir/t8"
 "$build_dir/t8"
 g++ -std=c++17 -O3 failures.cpp -o "$build_dir/failures"
 "$build_dir/failures"
+g++ -std=c++17 -O3 audit_current.cpp -o "$build_dir/current"
+"$build_dir/current"
+python3 reconcile.py
 python3 check_t8.py
 python3 s4.py
 python3 budget.py
