@@ -1,0 +1,325 @@
+{
+  "graph": {
+    "step": {
+      "P": "P",
+      "T": "A",
+      "A": "B",
+      "B": "A"
+    },
+    "automorphisms": [
+      {
+        "P": "P",
+        "T": "T",
+        "A": "A",
+        "B": "B"
+      }
+    ],
+    "square_classes_by_opposite_of_P": {
+      "B": {
+        "paint": {
+          "P": "00",
+          "T": "01",
+          "A": "10",
+          "B": "11"
+        },
+        "step": {
+          "00": "00",
+          "01": "10",
+          "10": "11",
+          "11": "10"
+        },
+        "signed_copies_out_in_flip": [],
+        "uniform_information_bits": {
+          "I_input_output": 1.5,
+          "I_v_next_u_given_u": 0.5,
+          "I_u_next_v_given_v": 0.5,
+          "I_u_next_v": 0.311278124459,
+          "I_v_next_v": 0.311278124459
+        },
+        "size": 8
+      },
+      "A": {
+        "paint": {
+          "P": "00",
+          "T": "01",
+          "A": "11",
+          "B": "10"
+        },
+        "step": {
+          "00": "00",
+          "01": "11",
+          "10": "11",
+          "11": "10"
+        },
+        "signed_copies_out_in_flip": [],
+        "uniform_information_bits": {
+          "I_input_output": 1.5,
+          "I_v_next_u_given_u": 0.5,
+          "I_u_next_v_given_v": 1.0,
+          "I_u_next_v": 0.0,
+          "I_v_next_v": 0.0
+        },
+        "size": 8
+      },
+      "T": {
+        "paint": {
+          "P": "00",
+          "T": "11",
+          "A": "01",
+          "B": "10"
+        },
+        "step": {
+          "00": "00",
+          "01": "10",
+          "10": "01",
+          "11": "01"
+        },
+        "signed_copies_out_in_flip": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "uniform_information_bits": {
+          "I_input_output": 1.5,
+          "I_v_next_u_given_u": 0.5,
+          "I_u_next_v_given_v": 1.0,
+          "I_u_next_v": 1.0,
+          "I_v_next_v": 0.0
+        },
+        "size": 8
+      }
+    },
+    "partitions": 15,
+    "congruences": [
+      [
+        [
+          "P",
+          "T",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "P",
+          "A",
+          "B"
+        ],
+        [
+          "T"
+        ]
+      ],
+      [
+        [
+          "P"
+        ],
+        [
+          "T",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "P"
+        ],
+        [
+          "T",
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      [
+        [
+          "P"
+        ],
+        [
+          "T"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "P"
+        ],
+        [
+          "T"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ]
+    ],
+    "delay_observables": {
+      "TA": {
+        "time_pairs": {
+          "P": "00",
+          "T": "11",
+          "A": "10",
+          "B": "01"
+        },
+        "distinct": 4
+      },
+      "TB": {
+        "time_pairs": {
+          "P": "00",
+          "T": "10",
+          "A": "01",
+          "B": "10"
+        },
+        "distinct": 3
+      },
+      "AB": {
+        "time_pairs": {
+          "P": "00",
+          "T": "01",
+          "A": "11",
+          "B": "11"
+        },
+        "distinct": 3
+      }
+    }
+  },
+  "register": {
+    "states": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "commands": [
+      "none",
+      "flip_u",
+      "flip_v",
+      "flip_both"
+    ],
+    "next_state_by_command": [
+      [
+        "00",
+        "01",
+        "10",
+        "01"
+      ],
+      [
+        "10",
+        "01",
+        "00",
+        "01"
+      ],
+      [
+        "01",
+        "00",
+        "01",
+        "10"
+      ],
+      [
+        "01",
+        "10",
+        "01",
+        "00"
+      ]
+    ],
+    "trit_encodings_tested": 81,
+    "passive_encodings": [
+      [
+        0,
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ]
+    ],
+    "controlled_encodings": [],
+    "cycle_information_bits": {
+      "I_input_output": 1.0,
+      "I_v_next_u_given_u": 0.0,
+      "I_u_next_v_given_v": 0.0,
+      "I_u_next_v": 1.0,
+      "I_v_next_v": 1.0
+    }
+  },
+  "elementary_CA": {
+    "sensitivity": {
+      "constant": 2,
+      "both": 228,
+      "one": 24,
+      "center": 2
+    },
+    "uniform_N2_encodings_checked": 6144,
+    "uniform_N2_matches": [],
+    "nonuniform_N2_rules_48_170": {
+      "00": "00",
+      "01": "10",
+      "10": "01",
+      "11": "01"
+    },
+    "N6_cycles_by_period": {
+      "48": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "6": 2
+      },
+      "34": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "6": 2
+      },
+      "204": {
+        "1": 64
+      },
+      "170": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "6": 9
+      },
+      "15": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "6": 9
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+name: Two local writes on the BH1 moving base
+on:
+  push:
+    branches: [research/bh1-two-ports-20261211]
+    paths:
+      - 'analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/two_ports/**'
+      - '.github/workflows/bh1-two-ports.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: |
+            analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/relay_slip
+            analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/two_ports
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.3.3 scipy==1.16.3
+      - run: python analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/two_ports/two_ports.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: two-ports
+          path: two_ports.json
