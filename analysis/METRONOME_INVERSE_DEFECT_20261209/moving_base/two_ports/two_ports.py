@@ -10,6 +10,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "relay_slip"))
 from full import run
 from threshold import orbit, state
+from replay import replay_forks
 
 DELTA = .01
 N = 1000
@@ -43,7 +44,13 @@ def run_grid(h):
     initial, period = prepare(h)
     times = {k: observe(initial, period, h, k) for k in FORKS}
     baseline = times[0,0]
-    return dict(h=h, period=period, initial_tag_velocities=initial[1+N+np.array(TAGS)].tolist(),
+    replay = replay_forks(initial, period, h, FORKS, TAGS, DELTA)
+    sham_error = float(np.max(np.abs(replay[0,0] - baseline)))
+    assert sham_error < 1e-9, sham_error
+    assert replay[1,0][1] == replay[0,0][1] and replay[0,1][0] == replay[0,0][0]
+    return dict(h=h, period=period, replay_sham_error=sham_error,
+                replay_shifts_in_P={f"{a}{b}": (v-replay[0,0]).tolist() for (a,b),v in replay.items()},
+                initial_tag_velocities=initial[1+N+np.array(TAGS)].tolist(),
                 first_ticks_in_P={f"{a}{b}": v.tolist() for (a,b),v in times.items()},
                 tick_shifts_in_P={f"{a}{b}": (v-baseline).tolist() for (a,b),v in times.items()})
 
