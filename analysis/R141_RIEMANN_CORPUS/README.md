@@ -1,5 +1,7 @@
 # Воспроизведение R141
 
+[Спектральный аудит полного кольца и 657 нулей](spectral_audit/RESULT.md) · [Код, данные и команды проверки](spectral_audit/README.md).
+
 [Итог по Риману с разбором отзыва и сравнением выборок длины 24 и 3–24](review/RIEMANN_FIBONACCI_SYNTHESIS.md).
 
 [Обзор по Риману и Конну](REPORT.md#riemann-synthesis) · [Минимальная запись исходного спектра и две вероятности потери](spectral/FIBONACCI.md#conditional).
