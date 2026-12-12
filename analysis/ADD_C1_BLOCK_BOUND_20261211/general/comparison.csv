@@ -1,0 +1,16 @@
+claim_id,attempt,evidence,quantity,expected,actual,unit,atol,status
+prior,01,runs/01/prior/blocks.csv,original classes,3360,3360,classes,0,pass
+prior,01,runs/01/prior/check.json,all complete windows,114376,114376,windows,0,pass
+periodic,01,runs/01/prior/saturation.csv,original periodic cases,60,60,rows,0,pass
+first_hit,01,runs/01/checks/classes.csv,errors against labelled steps,0,0,classes,0,pass
+minimum,01,runs/01/checks/populations.csv,errors in existence,0,0,population-length cases,0,pass
+orders,01,runs/01/orders/order_minima.csv,errors at fixed r,0,0,triples,0,pass
+witness,01,runs/01/checks/constructions.csv,nonattaining constructions,0,0,words,0,pass
+pair_clock,01,runs/01/checks/summary.json,wrong predictions from last two hits,0,0,hits,0,pass
+curves,01,runs/01/curves/summary.json,length or split disagreements,0,0,rows,0,pass
+m1,01,runs/01/meter/compare.csv,disagreement with decision bits,0,0,bits,0,pass
+silent_examples,01,runs/01/history.log,expected intermediate geometry h=1,matching,different,word,0,failed_preparation
+silent_examples,02,runs/02/history/ambiguity.csv,correct pairs after correction,65,65,pairs,0,pass
+unlabelled,02,runs/02/history/tail.csv,maximum absolute difference,0,0,steps,0,pass
+quiet,01,runs/01/quiet/guarantee.csv,missed maximum after qualifying quiet,0,0,words,0,pass
+sharpness,01,runs/01/quiet/sharpness.csv,pairs at threshold minus one,120,120,pairs,0,pass

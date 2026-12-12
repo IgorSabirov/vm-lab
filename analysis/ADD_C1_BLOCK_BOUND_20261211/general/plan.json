@@ -1,0 +1,10 @@
+{
+ "date":"2026-12-12","scope":"Direct clarified A. First interaction is step 0. No further mergers. Windows [0,L).",
+ "prior":"Observed #270 claims 114376 windows, periodic k and ell, November endpoints and counts; saw M1 summary and first rows. Retrospective consistency checks. No randomness.",
+ "prediction_before_tests":["tau = distance + count of b'<=a' strictly inside the lifted endpoints", "tau(k+2)-2 tau(k+1)+tau(k) = p*q", "gain=count(tau(0)<L)","min L for existence: min(p,q)=1 -> pq, (3,3)->6, else pq-2", "the registers on the previous two hits for each label predict the next exactly"],
+ "series":["original verify.py including 20000 steps for singletons, original periodic check 60 rows","all words lengths 1..9; test each no-merge word with both species; exhaust labelled dynamics up to the right endpoint for all rotation classes; extend through at least three occurrences per pair on lengths 1..7","independent order/gap enumeration for p,q<=9; constructed threshold rings p,q<=16","original four forward curves 0..4096; simulate original short transient through last merge then use exact times only; match length and split columns","repeat M1 meter.cpp for all 56 parameter tuples at N=1024,2048, compare bits and recompute from internal t,v at 1/3/6. No external field observation as input to readout."],
+ "controls":["excluded equality gives missing event; singleton with second event exactly at L","3^k, (30)^3","two preparations with same length history and different gains", "M1 without third tick correction"],
+ "tolerance":"zero for integer times, lengths, decisions, counts and table cells. M1 raw continuous signals used only for decision signs, not required bitwise identical across compilers.",
+ "tools":"Python 3.12 standard library, g++ -O3 -std=c++17, all local, serial. See reproduce.sh.",
+ "start":"before independent calculations. Inputs, SHA-256 and Git IDs in sources.json."
+}
