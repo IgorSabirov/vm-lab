@@ -1,0 +1,104 @@
+A_fit_250.npz 512 rows 6.06 s
+near_fit_250.npz 128 rows 2.55 s
+wide_fit_250.npz 128 rows 2.56 s
+A_select_250.npz 192 rows 2.24 s
+near_select_250.npz 64 rows 1.27 s
+wide_select_250.npz 64 rows 1.29 s
+Pv val rms us 86.42184107783972 widths [2, 4, 6, 8, 10, 12, 14, 16, 17, 18, 22, 22, 25, 26, 28, 32, 26, 34, 30, 35, 42, 38, 39, 48]
+currentPv val rms us 521.0118275833302 widths [2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]
+P val rms us 114.25554374463391 widths [1, 2, 3, 4, 5, 6, 7, 8, 8, 10, 10, 9, 12, 14, 11, 16, 17, 16, 17, 14, 20, 20, 23, 24]
+currentP val rms us 608.8047407397851 widths [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+near own [('choice', 1, 32, 2, 6.1606), ('passive', 0, 0, 1, 14009.1384), ('forced', 1, 32, 2, 6.1606)]
+near twin [('choice', 1, 32, 2, 6.2117), ('passive', 0, 0, 1, 14009.1384), ('forced', 1, 32, 2, 6.2117)]
+wide own [('choice', 2, 36, 3, 7550.0503), ('passive', 0, 36, 3, 7566.1306), ('forced', 2, 36, 3, 7550.0503)]
+wide twin [('choice', 0, 36, 3, 7566.1306), ('passive', 0, 36, 3, 7566.1306), ('forced', 2, 36, 3, 7566.1306)]
+k on validation 14 rms(us) [4340.03407937  880.20492578  489.51596512  183.29052434   99.18389216
+   89.92669452   87.8450704    86.67844311   86.59181976   86.50737554
+   86.46403441   86.44101158   86.42651862   86.42243531   86.42181585
+   86.42183493   86.42184108]
+A_test_250.npz 256 rows 3.04 s
+near_test_250.npz 96 rows 1.83 s
+wide_test_250.npz 96 rows 1.87 s
+A_test_500.npz 32 rows 0.24 s
+near_test_500.npz 96 rows 0.96 s
+wide_test_500.npz 96 rows 0.98 s
+A_test_125.npz 32 rows 1.0 s
+near_test_125.npz 96 rows 3.69 s
+wide_test_125.npz 96 rows 3.66 s
+A_transfer_250.npz 128 rows 1.58 s
+test Pv {'rmse_us': 88.02032618780731, 'mae_us': 23.87223615629388, 'worst_us': 1198.7047806012451, 'ratio': 0.16075885866168366, 'ratio_boot': [0.14969802450515493, 0.1720545554183023], 'wins_prep': 256, 'wins_pos': 23}
+test currentPv {'rmse_us': 547.5301760697724, 'mae_us': 412.2988089079354, 'worst_us': 3521.77507133844}
+test P {'rmse_us': 118.91454009188507, 'mae_us': 39.34038589360143, 'worst_us': 1320.3214701155152, 'ratio': 0.18815963829894475, 'ratio_boot': [0.17918303872623945, 0.19643360464191334], 'wins_prep': 256, 'wins_pos': 23}
+test currentP {'rmse_us': 631.987503626871, 'mae_us': 482.6005572172212, 'worst_us': 2879.445457629637}
+test repeat {'rmse_us': 3645.392388820797, 'mae_us': 3221.626850128751, 'worst_us': 6859.077866420371}
+test k14 {'rmse_us': 88.0197528446048, 'mae_us': 23.872687376628193, 'worst_us': 1198.7047806012451, 'ratio': 0.1607578115172018, 'ratio_boot': [0.14969666248953814, 0.17205501597054237], 'wins_prep': 256, 'wins_pos': 23}
+test exact_check_s 6.661338147750939e-16
+transfer Pv {'rmse_us': 204.12897169852212, 'mae_us': 106.14570871391328, 'worst_us': 1755.6054330865045, 'ratio': 0.2048085184006213, 'ratio_boot': [0.17881118716175864, 0.22915616660806193], 'wins_prep': 128, 'wins_pos': 23}
+transfer currentPv {'rmse_us': 996.682038875112, 'mae_us': 709.1202536166065, 'worst_us': 4595.473601990197}
+transfer P {'rmse_us': 234.4040632774203, 'mae_us': 110.12725285434306, 'worst_us': 3401.851105668707, 'ratio': 0.2382223701696001, 'ratio_boot': [0.2053783660480138, 0.27137144970096355], 'wins_prep': 128, 'wins_pos': 23}
+transfer currentP {'rmse_us': 983.9716694554697, 'mae_us': 720.3878760105227, 'worst_us': 3839.9473532715333}
+transfer repeat {'rmse_us': 3765.28454094433, 'mae_us': 3291.025818131508, 'worst_us': 8743.202061592292}
+transfer k14 {'rmse_us': 204.15958040170105, 'mae_us': 105.9985916789473, 'worst_us': 1759.876298859764, 'ratio': 0.20483922900037632, 'ratio_boot': [0.17882425675460886, 0.2291930166367819], 'wins_prep': 128, 'wins_pos': 23}
+transfer exact_check_s 6.661338147750939e-16
+near own choice {'action': 1, 'mask': 32, 'unseen': 0, 'rmse_ns': 6.105914732293053, 'max_abs_ns': 13.694956169096884, 'ratio': 0.0004358312433193596, 'ci': [0.0003901026354165005, 0.0004824463499332093], 'own_effect_rms_ns': 15726.650532901855, 'oracle_rmse_ns': 6.045734650035851, 'minimax_ns': 13.5231563724858, 'classes': 2}
+near own passive {'action': 0, 'mask': 0, 'unseen': 0, 'rmse_ns': 14009.814178968543, 'max_abs_ns': 14021.917751350087, 'ratio': 1.0, 'ci': [1.0, 1.0], 'own_effect_rms_ns': 0.0, 'oracle_rmse_ns': 14009.814177462495, 'minimax_ns': 14020.128911385043, 'classes': 1}
+near own oracle_full_log_adaptive_ns [np.float64(6.045734650035851), 13.119771491432175]
+near twin choice {'action': 1, 'mask': 32, 'unseen': 0, 'rmse_ns': 6.244830049531519, 'max_abs_ns': 12.934084026028358, 'ratio': 0.00044574681503672074, 'ci': [0.00040163301715367505, 0.0004885937610842742], 'own_effect_rms_ns': 15726.650532901855, 'oracle_rmse_ns': 6.186131524366968, 'minimax_ns': 12.770289936625545, 'classes': 2}
+near twin passive {'action': 0, 'mask': 0, 'unseen': 0, 'rmse_ns': 14009.814178968543, 'max_abs_ns': 14021.917751350087, 'ratio': 1.0, 'ci': [1.0, 1.0], 'own_effect_rms_ns': 0.0, 'oracle_rmse_ns': 14009.814177462495, 'minimax_ns': 14020.128911385043, 'classes': 1}
+near twin oracle_full_log_adaptive_ns [np.float64(6.186131524366968), 12.770289936625545]
+wide own choice {'action': 2, 'mask': 36, 'unseen': 0, 'rmse_ns': 8316.461525646666, 'max_abs_ns': 16514.58577045517, 'ratio': 0.9999439604438121, 'ci': [0.9974905802876145, 1.00220742438279], 'own_effect_rms_ns': 12498.349542114394, 'oracle_rmse_ns': 8298.53347283923, 'minimax_ns': 15108.041364841896, 'classes': 3}
+wide own passive {'action': 0, 'mask': 36, 'unseen': 0, 'rmse_ns': 8316.927602578362, 'max_abs_ns': 16399.617306150914, 'ratio': 1.0, 'ci': [1.0, 1.0], 'own_effect_rms_ns': 0.0, 'oracle_rmse_ns': 8297.1183534319, 'minimax_ns': 15109.029752657932, 'classes': 3}
+wide own oracle_full_log_adaptive_ns [np.float64(8295.878799681252), 15095.440721868414]
+wide twin choice {'action': 0, 'mask': 36, 'unseen': 0, 'rmse_ns': 8316.927602578362, 'max_abs_ns': 16399.617306150914, 'ratio': 1.0, 'ci': [1.0, 1.0], 'own_effect_rms_ns': 0.0, 'oracle_rmse_ns': 8297.1183534319, 'minimax_ns': 15109.029752657932, 'classes': 3}
+wide twin passive {'action': 0, 'mask': 36, 'unseen': 0, 'rmse_ns': 8316.927602578362, 'max_abs_ns': 16399.617306150914, 'ratio': 1.0, 'ci': [1.0, 1.0], 'own_effect_rms_ns': 0.0, 'oracle_rmse_ns': 8297.1183534319, 'minimax_ns': 15109.029752657932, 'classes': 3}
+wide twin oracle_full_log_adaptive_ns [np.float64(8297.1183534319), 15109.029752657932]
+near_fit_250.npz 128 rows 2.55
+wide_fit_250.npz 128 rows 2.5
+near_select_250.npz 64 rows 1.32
+wide_select_250.npz 64 rows 1.28
+near own [('choice', 1, 32, 2, 6.5679), ('passive', 0, 0, 1, 14252.7193), ('forced', 1, 32, 2, 6.5679)]
+near twin [('choice', 1, 32, 2, 6.8063), ('passive', 0, 0, 1, 14252.7193), ('forced', 1, 32, 2, 6.8063)]
+wide own [('choice', 1, 36, 3, 7728.2934), ('passive', 0, 36, 3, 7748.7196), ('forced', 1, 36, 3, 7728.2934)]
+wide twin [('choice', 0, 36, 3, 7748.7196), ('passive', 0, 36, 3, 7748.7196), ('forced', 1, 36, 3, 7748.7196)]
+old_near_test_250.npz 96 rows 1.88
+old_near_test_1.npz 12 rows 0.49
+old_wide_test_250.npz 96 rows 1.79
+old_wide_test_1.npz 12 rows 0.49
+old_A_test_250.npz 256 rows 4.58
+old_A_test_1.npz 32 rows 1.17
+old_A_transfer_250.npz 128 rows 2.33
+near_test_250.npz 96 rows 1.84
+near_test_1.npz 12 rows 0.5
+wide_test_250.npz 96 rows 1.86
+wide_test_1.npz 12 rows 0.5
+det mod 1000000007 487701877
+near_test_250.npz 96 rows 2.14
+near_test_1.npz 12 rows 0.67
+max interval discrepancy ns 0.0009356959651540819
+wide_test_250.npz 96 rows 2.12
+wide_test_1.npz 12 rows 0.63
+max interval discrepancy ns 0.0008331113576787175
+old_near_test_250.npz 96 rows 2.22
+old_near_test_1.npz 12 rows 0.64
+max interval discrepancy ns 0.00012301271112846734
+old_wide_test_250.npz 96 rows 2.14
+old_wide_test_1.npz 12 rows 0.65
+max interval discrepancy ns 0.0009001688283660769
+old_A_test_250.npz 256 rows 5.04
+old_A_test_1.npz 32 rows 1.53
+max interval discrepancy ns 0.001162625551387464
+old_A_transfer_250.npz 128 rows 2.72
+old_A_transfer_1.npz 16 rows 1.04
+max interval discrepancy ns 0.00042810199829546036
+det mod 1000000007 487701877
+Held-out inputs unique. All 256 current periods distinct at every position.
+50 array archives matched, 458 arrays
+byte match freeze/rules.json
+byte match refined/freeze/rules.json
+byte match results/guard_A.csv
+byte match results/guard_B.csv
+byte match results/guard_bounds.csv
+byte match results/guard_convergence.csv
+byte match results/rank_certificate.json
+byte match results/phase.json
+byte match results/scores.json
