@@ -1,0 +1,38 @@
+from pathlib import Path
+import numpy as np,pandas as pd,sys
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+p=Path(sys.argv[1])/'results'
+a=pd.read_csv(p/'differences.csv').query("N==8192 and test=='main'")
+noise=pd.read_csv(p/'noise.csv');k=pd.read_csv(p/'kernel.csv').query("case=='A'")
+navy='#102c43';grey='#465d70';blue='#005ca2';orange='#ad4300'
+plt.rcParams.update({'font.size':12,'text.color':navy,'xtick.color':grey,'axes.labelcolor':grey,'ytick.color':grey,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False})
+fig=plt.figure(figsize=(9,9.3))
+fig.text(.065,.942,'Разница вернулась на восьмом тике',weight='bold',size=21)
+fig.text(.065,.902,'M1   /   64 интервала после обмена памятью   /   41,575 мкрад   /   τ = 5 мс',color=grey)
+fig.text(.065,.846,'Разность периодов CA − AC, нс',weight='bold',size=14)
+ax=fig.add_axes([.127,.562,.82,.253])
+ax.axhline(0,color=grey,lw=.8)
+ax.fill_between(noise.tick.to_numpy(),noise.q025.to_numpy(),noise.q975.to_numpy(),color='#c7deee',label='95% шумовых реализаций')
+ax.plot(a.tick,a.delta_P_ns,color=blue,lw=2,marker='o',ms=2.9)
+ax.scatter([8],[262.055],s=56,color=orange,zorder=3)
+ax.annotate('+262,06 нс',(8,262.055),xytext=(12,243),arrowprops=dict(arrowstyle='-',color=orange),color=orange,weight='bold')
+ax.annotate('7-й тик   +0,002 нс',(7,0),xytext=(23,114),arrowprops=dict(arrowstyle='->',color=grey),color=grey)
+ax.set_xlim(6,70);ax.set_ylim(-28,285);ax.set_xticks([7,10,15,20,30,40,50,60,70])
+ax.tick_params(length=0,pad=6);ax.grid(axis='y',alpha=.16);ax.legend(loc='upper right',frameon=False,fontsize=11)
+ax.set_xlabel('Номер тика',labelpad=6)
+fig.text(.065,.455,'Вклад в разность на восьмом тике, нс',weight='bold',size=14)
+ax=fig.add_axes([.075,.371,.86,.036]);ax.set_xlim(0,262.056)
+for left,w,color in [(0,220.288,blue),(220.288,41.479,orange),(261.767,.288,navy)]:ax.barh([0],w,left=left,color=color,height=.8)
+ax.set_axis_off()
+fig.text(.075,.337,'Поле и фаза   220,29',weight='bold',color=blue)
+fig.text(.43,.337,'Скорость   41,48',weight='bold',color=orange)
+fig.text(.756,.337,'Анкер   0,29',weight='bold',color=navy)
+fig.text(.065,.264,'Когда сдвиг окна влияет на период',weight='bold',size=14)
+ax=fig.add_axes([.085,.105,.85,.132]);ax.plot(1e3*k.t,k.K,color=blue,lw=1.5)
+ax.fill_between(k.t.to_numpy()*1e3,0,k.K.to_numpy(),color='#c7deee')
+ax.set_xlim(0,565);ax.set_yticks([]);ax.set_xticks([0,100,200,300,400,500,565]);ax.tick_params(length=0,pad=4)
+ax.set_xlabel('Время после шестого тика, мс',labelpad=5)
+fig.text(.07,.019,'Внизу показана чувствительность периода к малому сдвигу спуска на траектории A.',size=10,color=grey)
+fig.savefig(p/'M1_64.png',dpi=180)
