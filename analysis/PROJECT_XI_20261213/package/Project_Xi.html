@@ -1,0 +1,91 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проект и реализация · Блок ξ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1eb;color:#183142;font:16px/1.5 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:32px 25px}header{border-bottom:1px solid #bbcac7;padding-bottom:16px}small{font-size:12px;letter-spacing:.14em;font-weight:700;color:#11665d}h1{font:normal clamp(32px,5vw,49px)/1.1 Georgia,serif;margin:7px 0 12px}p{margin:6px 0 14px}h2{font-size:20px;margin:4px 0 8px}section{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:22px 0}article,figure{background:#fff;border:1px solid #d0dbd7;border-radius:14px;margin:0}article{padding:20px 24px}figure{padding:8px;align-self:start}figcaption{padding:3px 15px 14px;color:#475f69;font-size:14px}svg{display:block;width:100%}.node{cursor:pointer;outline:none}.node:focus circle,.node:hover circle{stroke:#cf682b;stroke-width:4}button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #a3bcb7;border-radius:8px;background:white;padding:10px 14px;color:#183142}button:hover,button:focus-visible{border-color:#006862;background:#eff8f6}button.active{background:#14584f;border-color:#14584f;color:white}nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.out{margin:12px 0 16px;background:#edf6f3;border-radius:8px;padding:12px 16px;min-height:108px}.out b{display:block;color:#07584d;font-size:18px}#explain{font-size:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.grid button{display:flex;justify-content:space-between;font-size:15px;align-items:center;font-variant-numeric:tabular-nums}.grid b{font-size:17px}#score{font-weight:bold;font-size:20px;color:#09645b}details{padding:16px 22px;background:#fff;border-radius:12px;border:1px solid #d0dbd7;margin-bottom:15px}summary{font-weight:600;cursor:pointer}summary+p{margin-top:14px}.aside{font-size:14px;color:#435e61}svg text{font-family:system-ui,sans-serif;text-anchor:middle}text{user-select:none}@media(max-width:760px){main{padding:18px 12px}section{grid-template-columns:1fr;gap:12px;margin:14px 0}h1{font-size:32px}header{padding-bottom:8px}article{padding:14px}figure{max-width:490px;justify-self:center}figcaption{font-size:13px}nav button{font-size:13px;padding:9px 11px}h2{font-size:18px}}
+</style>
+<main>
+<header><small>СТРУКТУРА ξ  /  КОНЕЧНАЯ МОДЕЛЬ</small><h1>Проект и реализация</h1>
+<p>Выберите любой узел. В нём изменится способ соединить два входа с двумя выходами. Остальные узлы сохранят свои правила.</p>
+<nav><button id="project">Проект T</button><button id="control">Контроль T₀</button><button id="all">Четыре реализации</button></nav>
+</header>
+<section>
+<figure>
+<svg viewBox="0 0 440 390" aria-label="Четыре узла и 16 состояний. У каждого цикла свой цвет.">
+<g id="draw"></g>
+<text x="220" y="164" font-size="12" fill="#53706c" font-weight="600" letter-spacing="1.5">ДЛИНЫ ЦИКЛОВ</text>
+<text id="cycles" x="220" y="208" font-weight="700" font-size="32" fill="#183142"></text>
+<text id="mask" x="220" y="235" font-size="16" fill="#53706c"></text>
+<g id="buttons"></g>
+</svg>
+<figcaption>Каждая точка обозначает состояние. Цвет объединяет состояния одного цикла. В тёмном узле путь разворачивается, в светлом продолжается. Буквы A, B, C, D соответствуют узлам 00, 01, 11, 10.</figcaption>
+</figure>
+<article><small>СЕЙЧАС</small><h2 id="head"></h2>
+<div class="out" aria-live="polite"><b id="status"></b><span id="explain"></span></div>
+<small>СЛЕДУЮЩАЯ ПЕРЕСТРОЙКА</small>
+<p>Сколько узлов при переключении дадут полный обход?</p>
+<p id="score"></p>
+<div class="grid" id="options"></div>
+<p class="aside" style="margin-top:14px">Справа от каждой буквы показаны длины циклов после переключения этого узла. Новое соединение сохраняется при повторных проходах.</p>
+</article>
+</section>
+<details open><summary>Что проверяет опыт</summary>
+<p>Целое здесь означает один обход всех 16 состояний. При таком обходе каждая из восьми одиночных стрелок исходного блока проходится один раз, каждая из четырёх двойных — дважды.</p>
+<p>Сам проект T состоит из двух встречных циклов. Каждый из четырёх способов изменить один узел объединяет их. Схема T₀ состоит из четырёх циклов. Одна перестройка объединяет только два из них. Оба правила воспроизводят одни и те же суммарные числа переходов.</p>
+<p>Этот опыт сравнивает возможности схемы. Он не моделирует самостоятельный выбор узла. Кнопка «Четыре реализации» по очереди показывает четыре результата из T.</p></details>
+<details><summary>Как из разбиений получился квадрат</summary>
+<p>В исходном блоке у четырёх узлов есть пары m, которые на рисунке лежат напротив друг друга. Два последовательных перехода Gᵥ → Dₘᵥ → Gᵥ′ допускают оба узла v′ вне пары. Это даёт четыре стороны квадрата с двумя направлениями. Каждому направленному отрезку соответствует пара исходных состояний. При сжатии пути вдвое сохраняется число циклов, а на рисунке показаны их исходные длины.</p>
+<p>Использованное расположение квадратом служит визуализацией полученного отношения. Числа в центре вычисляются заново из выбранных соединений.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id), names='ABCD',points=[[79,77],[361,77],[361,313],[79,313]],colors=['#087766','#ad4926','#5747a1','#3476b1'];
+let mask=0,ex=0;
+function orbits(m){
+ let seen=new Set(),all=[];
+ for(let i=0;i<4;i++)for(let d of [1,-1]){
+ let a=i,b=(i+d+4)%4;if(seen.has(4*a+b))continue;let row=[];
+ while(!seen.has(4*a+b)){seen.add(4*a+b);row.push([a,b]);let c=(m>>b)&1?a:(2*b-a+4)%4;a=b;b=c}
+ all.push(row)}return all
+}
+function sizes(m){return orbits(m).map(x=>2*x.length).sort((a,b)=>a-b).join('+')}
+function path(a,b){
+ let [x,y]=points[a], [u,v]=points[b],dx=Math.sign(u-x),dy=Math.sign(v-y);
+ let P=[x+dx*60-dy*14,y+dy*60+dx*14], Q=[u-dx*60-dy*14,v-dy*60+dx*14];
+ return {P,Q,dx,dy}
+}
+function add(p,x,y){return [p[0]+x,p[1]+y]}
+function group(row,color){
+ let g='';
+ row.forEach(([a,b],i)=>{
+ let {P,Q,dx,dy}=path(a,b),next=path(...row[(i+1)%row.length]),reach=(mask>>b)&1?39:((dx*next.dy-dy*next.dx)>0?25:41);
+ let c=add(Q,reach*dx,reach*dy),e=add(next.P,-reach*next.dx,-reach*next.dy);
+ g+='<path d="M'+P+' L'+Q+' C'+c+' '+e+' '+next.P+'" fill="none" stroke="'+color+'" stroke-width="3.5"/>';
+ for(let t of [.23,.77])g+='<circle cx="'+(P[0]*(1-t)+Q[0]*t)+'" cy="'+(P[1]*(1-t)+Q[1]*t)+'" r="5.8" fill="'+color+'" stroke="white" stroke-width="1.6"/>';
+ let mid=[(P[0]+Q[0])/2,(P[1]+Q[1])/2];
+ g+='<polygon points="'+add(mid,7*dx,7*dy)+' '+add(mid,-5*dx-6*dy,-5*dy+6*dx)+' '+add(mid,-5*dx+6*dy,-5*dy-6*dx)+'" fill="'+color+'"/>';
+ });
+ return g
+}
+for(let i=0;i<4;i++){
+ let el=document.createElementNS('http://www.w3.org/2000/svg','g');el.classList.add('node');el.setAttribute('tabindex',0);el.setAttribute('role','button');el.setAttribute('aria-label','Переключить узел '+names[i]);el.setAttribute('transform','translate('+[i===0||i===3?41:399,i<2?39:351]+')');
+ el.innerHTML='<circle r="23" stroke="#14584f" stroke-width="1.7"/><text y="6" font-size="18" font-weight="700">'+names[i]+'</text>';
+ el.onclick=()=>show(mask^(1<<i));el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}};
+ $('buttons').appendChild(el);
+ let btn=document.createElement('button');btn.id='b'+i;btn.onclick=el.onclick;$('options').appendChild(btn)
+}
+function show(m){
+ mask=m;
+ let rs=orbits(m),s=sizes(m),count=0;
+ $('draw').innerHTML=rs.map((row,i)=>group(row,colors[i])).join('');
+ for(let i=0;i<4;i++){
+ let t=(m>>i)&1,node=$('buttons').children[i];node.firstElementChild.setAttribute('fill',t?'#14584f':'white');node.lastElementChild.setAttribute('fill',t?'white':'#14584f');node.setAttribute('aria-pressed',String(Boolean(t)));
+ let out=sizes(m^(1<<i));if(out==='16')count++;
+ $('b'+i).innerHTML='<b>'+names[i]+'</b><span>'+out+'</span>';
+ }
+ $('project').classList.toggle('active',m===0);$('control').classList.toggle('active',m===15);
+ $('cycles').textContent=s;$('mask').textContent='ABCD  ·  '+[0,1,2,3].map(i=>(m>>i)&1).join('');
+ $('score').textContent=count+' из 4';
+ $('head').textContent=m===0?'Проект T':m===15?'Контроль T₀':rs.length===1?'Полная реализация':'Промежуточная схема';
+ $('status').textContent=rs.length===1?'Один обход всех 16 состояний':'Отдельных циклов — '+rs.length;
+ $('explain').textContent=m===0?'Оба цикла соединятся при выборе любого одного узла.':m===15?'Ни одна одиночная перестройка не соединит все четыре цикла.':rs.length===1?'Всё соединено. Любое следующее одиночное изменение снова разделит путь.':count?'Если убрать один из двух разворотов, все состояния опять соединятся.':'Здесь нужно изменить хотя бы два узла для получения полного обхода.';
+}
+$('project').onclick=()=>show(0);$('control').onclick=()=>show(15);$('all').onclick=()=>{show(1<<ex);ex=(ex+1)%4};show(0)
+</script></html>
