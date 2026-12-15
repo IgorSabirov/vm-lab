@@ -29,3 +29,30 @@ REBUILD=1 bash run.sh ../M1_clean
 Для интерактивного выбора датчиков скачайте [M1_signs.html](M1_signs.html) и откройте в браузере. Исходные матрицы находятся в [input](input), код восстановления механики — в [предыдущем пакете](previous/M1_phase_test.zip). Проверки повторного расчёта записаны в [log/new_compare.csv](log/new_compare.csv).
 
 Исходный архив M1_signs.zip имеет SHA-256 `7eb5bc4f8843a12f9cd27368df5d51c2f4aa5d89a9902b25616ee5ae76294792`. Для GitHub расширен README, сокращены локальные пути в журнале проверки браузера и обновлён [манифест](SHA256SUMS.json). Код, результаты, исходные данные и прогнозы сохранены побайтно.
+
+## Упаковка для GitHub
+
+Из-за ограничения размера запроса в `previous/M1_phase_test.zip` для одного файла `model7/out/plane.npz` применено сжатие ZIP-LZMA. Все 93 файла после извлечения совпадают побайтно с прежними, включая вложенный `previous/M1_exchange_test.zip`. Оба внутренних манифеста проверены. Для извлечения достаточно стандартного Python с модулем lzma, как в команде воспроизведения выше.
+
+- SHA-256 ZIP в этой ветке — `6a6c8a0ad24b295f30c72583a06d71377dc106c45e2280be1ad41c8400bbf338` (11 972 700 байт).
+- Исторический SHA-256 в неизменённом `freeze/inputs.sha256` — `dfb71d36d038eaa1688cace1858dcd2d5988dcbbf6f193c26f894e53675f5ba9` (13 845 529 байт). Для текущего состояния используйте корневой `SHA256SUMS.json`.
+
+При необходимости исторический ZIP восстанавливается побайтно. Проверено на Python 3.12.16 с zlib 1.4. Другие версии компрессора могут иначе упаковать те же данные. Для обычного повтора эта операция не нужна.
+
+```python
+import copy, hashlib, io, zipfile
+from pathlib import Path
+
+buf = io.BytesIO()
+with zipfile.ZipFile("previous/M1_phase_test.zip") as src, zipfile.ZipFile(buf, "w") as dst:
+    for member in src.infolist():
+        info = copy.copy(member)
+        if info.filename == "model7/out/plane.npz":
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_version = info.extract_version = 20
+        dst.writestr(info, src.read(member), compresslevel=6)
+payload = buf.getvalue()
+assert hashlib.sha256(payload).hexdigest() == "dfb71d36d038eaa1688cace1858dcd2d5988dcbbf6f193c26f894e53675f5ba9"
+with Path("../M1_phase_restored.zip").open("xb") as output:
+    output.write(payload)
+```
