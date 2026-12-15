@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M1 · Семь знаков</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:24px 18px 48px;background:#f3f5f5;color:#172e41;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1{font:600 clamp(27px,5vw,44px)/1.11 Georgia,serif;margin:9px 0 15px}h2{font-size:19px;margin:6px 0 9px}p{margin:8px 0 14px}.meta{letter-spacing:1.7px;font-size:12px;color:#026b66;font-weight:700}section{background:white;border:1px solid #dce3e5;padding:17px;border-radius:12px;margin:14px 0}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}button,select{font:inherit;line-height:1.4;color:#173246;background:white;cursor:pointer;border:1px solid #b4c7ce;border-radius:7px;padding:7px 10px}select{font-weight:550}label{font-size:14px;display:grid;gap:4px}button:hover{border-color:#006858;background:#f0faf5}button.on{background:#02675f;color:white;border-color:#02675f}#bits button{flex:1;font-size:21px;font-weight:650;padding:11px 4px}#bits{gap:5px;margin:9px 0 14px}small,.note{color:#506475;font-size:14px}.keys{margin:12px 0}.keys button{padding:5px 8px;font-size:14px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{font-size:15px;text-align:right;padding:9px 7px;border-bottom:1px solid #e8edef}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-size:13px;color:#415866}td button{padding:3px 9px;min-width:62px;font-size:14px}#stats tr:first-child{color:#006858;font-weight:650}tr.sel{background:#eaf4f3}#title{color:#006858}#maj{border-left:4px solid #bd6527;padding:8px 14px;background:#fff5e9}#tim{max-width:225px}summary{cursor:pointer;font-weight:600}@media(max-width:540px){body{padding:18px 10px}section{padding:12px}th,td{font-size:13px;padding:8px 5px}#tim{max-width:206px}.note{font-size:13px}td button{min-width:43px;padding:4px}}
+</style>
+<div class="meta">M1 &nbsp; / &nbsp; ПАССИВНАЯ ОПОРА &nbsp; / &nbsp; 0 К</div>
+<h1>Какие знаки выдают фазу?</h1>
+<p>Сравниваются (|A⟩ ± i|B⟩)/√2. Выберите маятники для одновременного считывания. Каждый даёт один знак угла с нулевым порогом.</p>
+<section>
+<div class="row"><label>Слова<select id="pair"><option>135/246</option><option selected>156/237</option></select></label><label>Время, с<select id="tim"></select></label></div>
+<div class="row keys"><button id="star">Своё t*</button><button id="peak">Лучшая пара на сетке</button><button id="six">Исходная шестёрка</button><button id="majbtn">Большинство · 645 с</button><button id="clear">Снять все</button></div>
+<div class="note">Номера считываемых маятников</div><div id="bits" class="row"></div>
+<h2 id="title"></h2>
+<div class="scroll"><table><thead><tr><th>Связь</th><th>Δ произведения</th><th>TV набора</th><th>Успех, %</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="note" id="explain"></p>
+<div id="maj" hidden></div></section>
+<section><h2>Лучшие наборы при включённой связи</h2><p class="note">Два отдельных перебора. Нажмите номер набора, чтобы увидеть его сравнение с отключённой связью.</p>
+<div class="scroll"><table><thead><tr><th>Знаков</th><th>Узлы</th><th>Макс. |Δ|</th><th>Узлы</th><th>Макс. TV</th></tr></thead><tbody id="best"></tbody></table></div></section>
+<section><details open><summary>Как читать результат</summary>
+<p>Δ — разность средних произведения выбранных знаков для «+i» и «−i». Для нечётного числа множителей Δ равна нулю в силу симметрии. Пустое произведение равно 1 в обоих состояниях.</p>
+<p>TV — половина суммы модулей разностей вероятностей всех рисунков выбранных знаков. Вероятность угадать фазу с одной попытки при равных шансах равна (1 + TV)/2. Для двух входов TV = |Δ|/2. Для большего набора в решение могут войти несколько произведений.</p>
+<p class="note">В расчёте 136 разных моментов, 128 наборов на каждый. Контроль b = 0 сохраняет собственные частоты. t* определено по свободным частотам. Для близких к нулю величин ниже 10⁻¹³ ориентируйтесь на симметрии и численные проверки отчёта. Между отсчётами интерполяции нет. У равных максимумов показан один из вариантов.</p></details></section>
+<script>
+const data=__DATA__, ts=data.t, $=id=>document.getElementById(id), pairs=$('pair'), tim=$('tim')
+let h=71
+const card=i=>i.toString(2).split('1').length-1, sites=i=>Array.from({length:7},(_,j)=>i&(1<<j)?j+1:'').join('')||'∅'
+const fmt=x=>x===0?'0':(Math.abs(x)<.0001?x.toExponential(4):x.toFixed(7)).replace('.',',').replace('-','−')
+function mask(n){h=n;show()}
+function time(){return +tim.value}
+ts.forEach((t,k)=>tim.add(new Option(String(+t.toFixed(11)).replace('.',','),k)))
+for(let j=0;j<7;j++){let b=document.createElement('button');b.textContent=j+1;b.onclick=()=>mask(h^(1<<j));$('bits').append(b)}
+function link(n,x){return x===0?'—':'<button onclick="mask('+n+')">'+sites(n)+'</button>'}
+function show(){
+const p=pairs.selectedIndex,k=time(), a=data.d[p][k], t=ts[k]
+Array.from($('bits').children).forEach((b,j)=>{let b1=!!(h&(1<<j));b.className=b1?'on':'';b.setAttribute('aria-pressed',String(b1))})
+$('title').textContent='Набор '+sites(h)+'  ·  '+card(h)+' из 7'
+$('stats').innerHTML=[0,1].map((i)=>'<tr><td>'+(i?'Выкл.':'Вкл.')+'</td><td>'+fmt(a[i][h][0])+'</td><td>'+fmt(a[i][h][1])+'</td><td>'+((1+a[i][h][1])*50).toFixed(8).replace('.',',')+'</td></tr>').join('')
+$('explain').textContent=(t===data.star[p]?'Опорное время t*. ':'')+(card(h)===1?'Один сырой знак равновероятен при обеих фазах.':card(h)===0?'Ни одного измерения.':card(h)%2?'Всё произведение слепо. В наборе остаются чётные сочетания.':a[0][h][1]>Math.abs(a[0][h][0])*.5+1e-12?'Совместное чтение даёт больше, чем одно произведение.':'Одного произведения достаточно для оптимального решения по этому набору с точностью расчёта.')
+$('maj').hidden=!(p===1&&data.local.includes(t))
+$('maj').textContent='Для этих слов в этот момент достаточно узлов 1, 2, 3, 7. Выбирайте +i, если знак 7 '+(t<655?'совпадает':'расходится')+' с большинством первых трёх. Проверены все 128 исходов.'
+let tab=''
+for(let m=0;m<=7;m++){let best=[-1,-1],ids=[0,0]
+a[0].forEach((r,n)=>{if(card(n)===m)for(let j=0;j<2;j++){if(Math.abs(r[j])>best[j]){best[j]=Math.abs(r[j]);ids[j]=n}}})
+tab+='<tr class="'+(card(h)===m?'sel':'')+'"><td>'+m+'</td>'+best.map((v,j)=>'<td>'+link(ids[j],v)+'</td><td>'+fmt(v)+'</td>').join('')+'</tr>'}
+$('best').innerHTML=tab
+}
+$('star').onclick=()=>{tim.value=ts.indexOf(data.star[pairs.selectedIndex]);$('six').click()}
+$('six').onclick=()=>mask(pairs.selectedIndex?119:63)
+$('clear').onclick=()=>mask(0)
+$('peak').onclick=()=>{let p=pairs.selectedIndex;tim.value=ts.indexOf(p?655:735);mask(p?36:68)}
+$('majbtn').onclick=()=>{pairs.selectedIndex=1;tim.value=ts.indexOf(645);mask(71)}
+pairs.onchange=()=>show();tim.onchange=show;$('majbtn').click()
+</script></html>
