@@ -1,0 +1,63 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ξ · Где появляется различие</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#173848;font:16px/1.42 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{margin:0 auto;max-width:1000px;padding:28px 24px}header{display:flex;gap:10px;justify-content:space-between;align-items:center;border-top:3px solid #173848;padding-top:10px}h1{letter-spacing:-.034em;font:normal clamp(28px,4.7vw,46px)/1.03 Georgia,serif;margin:18px 0 10px}h2{font-size:17px;margin:0 0 8px}.k{font:600 12px/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}p{margin:8px 0}.lead{max-width:750px;color:#3f5a65}.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}section{min-width:0}select,button{color:inherit;border:1px solid #a8bbb9;background:#fffef9;border-radius:6px;cursor:pointer;font:inherit;min-height:37px}select{width:100%;margin-top:6px;font-size:16px;font-weight:550;padding:7px 9px}button{min-width:40px;font-size:16px}button:disabled{opacity:.4}.bar,.leg{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{justify-content:space-between;margin:12px 0}output{font-weight:700;min-width:76px}input{min-width:60px;flex:1;accent-color:#006958}.leg{font-size:13px;color:#374f5b;padding:7px 0;gap:12px}.leg span{display:inline-flex;align-items:center;gap:5px}.leg i{width:11px;height:11px;display:inline-block;border-radius:2px}.plus{background:#087568;color:white}.minus{background:#bf472d;color:white}.zero{background:#e2e7e3;color:#607379}.on{background:#efbf51;color:#263a3d}.new{box-shadow:inset 0 0 0 2px #bd7c0f;background:#fff8e4;color:#835001}.row{display:grid;grid-template-columns:24px repeat(12,minmax(0,1fr));gap:2px;border:0;padding:0;min-height:0;width:100%;border-radius:1px;background:none;margin-bottom:2px}.row b,.row span{display:grid;place-items:center;font:600 13px/1 ui-monospace,monospace;min-height:23px;border-radius:2px}.row b{font-size:12px;font-weight:500;color:#54707b}.row.sel{outline:2px solid #163747;outline-offset:0}.row.sel b{background:#163747;color:white}.grid .row span{min-height:31px;letter-spacing:-1px}.grid .row b{font-size:13px}.fine{font-size:13px;color:#4b626a}.result{background:#e3ece6;border-left:3px solid #087568;padding:10px 13px;margin:13px 0;font-size:15px;min-height:82px}.paper{border-top:1px solid #a4b3b1;padding-top:14px;margin:16px 0}.box{font-size:13px;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #bdc9c6;margin:7px 0;padding:5px 0}.box strong{font-size:16px}.head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:8px}.head button{font-size:13px;min-height:30px}details{font-size:14px;color:#395260;margin:14px 0}summary{cursor:pointer;font-weight:bold}#timeline .row:hover{outline:1px solid #163747}.x{margin:12px 0;font-weight:600}.pane{border-top:1px solid #91aaa9;padding-top:12px}
+@media(max-width:720px){main{padding:16px 12px}.cols{grid-template-columns:1fr;gap:16px}.lead{font-size:14px}.leg{gap:8px;font-size:12px}.k{font-size:10px}.result{min-height:0}.row span{min-height:22px}.grid .row span{min-height:26px}h1{margin:13px 0 7px}}
+</style>
+<main><header><div class="k">ξ &nbsp; / &nbsp; Опыт на кольце</div><div class="k">12 узлов &nbsp;·&nbsp; 48 знаков</div></header>
+<h1>Где появляется различие</h1>
+<p class="lead">В каждом узле встречаются два направления. Их среднее даёт показание. Противоположные знаки дают ноль, хотя порядок знаков может меняться.</p>
+<div class="cols">
+<section class="pane"><label class="k" for="mode">Условия опыта</label><select id="mode">
+<option value="seed">Сохранить первую запись</option><option value="erase">Стереть запись при возврате фона</option><option value="write">Внести только запись на фоне</option><option value="shift">Перенести запись в узел 1</option><option value="free">Отключить запись с начала</option><option value="untouched">Оставить исходный фон</option></select>
+<div class="bar"><button id="prev" aria-label="На такт назад">−</button><output id="time" for="step"></output><input id="step" aria-label="Такт" type="range" min="0" max="48" step="1" value="3"><button id="next" aria-label="На такт вперёд">+</button></div>
+<div class="leg"><span><i class="plus"></i>+1</span><span><i class="minus"></i>−1</span><span><i class="zero"></i>Ноль</span><span><i class="on"></i>Запись</span><span><i class="new"></i>Включение</span></div>
+<div id="grid" class="grid"></div>
+<div class="fine">Вверху исходные пары входа G и выхода E. Ниже их средние g и e. Строка B показывает память до переноса и новые включения в этот такт.</div>
+<div id="info" aria-live="polite"></div><div class="result" id="story"></div>
+</section>
+<section class="pane"><div class="head"><h2>Показания по тактам</h2><button id="layer">Слой G ⇄ E</button></div>
+<p id="which" class="fine"></p><div id="timeline"></div>
+<div class="fine">Строка — такт, столбец — адрес узла. После 11 снова идёт 0. Выберите строку, чтобы рассмотреть состояние. Показано окно из 16 тактов.</div>
+</section></div>
+<div class="paper"><h2>Сравнение в момент возврата</h2><p>На такте 1 после скрытой перестановки в узле 0 все 48 знаков возвращаются к фону. При сохранении записи соседи 11 и 1 на такте 3 показывают +1 и −1. При стирании записи показания навсегда остаются нулевыми.</p>
+<p>Если отключить запись с самого начала, возврата к фону не происходит. Видимая пара появляется раньше, но не закрепляется.</p>
+<details><summary>Что именно показано</summary><p>Данные из trace12.csv, 6 опытов по 49 состояний. Состояние показано перед проверкой правила. Новое включение означает разворот выходной пары при переносе из выбранного такта в следующий. Запись сохраняется. Стирание, внесение и перенос записи выполняются однократно перед проверкой на такте 1.</p><p>Нулевое показание означает компенсацию двух знаков. Никакие компоненты поля не добавляются. Роли запуска и закрепления определяются состоянием системы при одном и том же локальном правиле.</p></details>
+<div class="k">XiBirth &nbsp; / &nbsp; 15 декабря 2026</div></div></main>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id);
+let layer=3;
+const range=Array.from({length:12},(_,i)=>i);
+const convert=s=>s.replaceAll('-','−');
+const cls=x=>x=='+'?'plus':x=='-'?'minus':'zero';
+const lines=(name,array,style,pre='')=>'<div class="row"><b>'+name+'</b>'+array.map((x,i)=>'<span class="'+style(x,i)+'" title="Узел '+i+'">'+pre+convert(x)+'</span>').join('')+'</div>';
+const header=lines('№',range.map(String),()=>'');
+function render(){
+ const mode=$('mode').value,t=+$('step').value,rows=data[mode],a=rows[t],has=(s,i)=>s.split(' ').includes(String(i));
+ $('time').textContent='Такт '+t;$('prev').disabled=t==0;$('next').disabled=t==48;
+ let h=header;
+ for(let j=0;j<2;j++)h+=lines(j?'E':'G',range.map(i=>a[0].slice(4*i+2*j,4*i+2*j+2)),(x,i)=>cls(a[3+j][i]));
+ h+=lines('g',[...a[3]],cls)+lines('e',[...a[4]],cls)+lines('B',range.map(i=>has(a[2],i)?'↱':has(a[1],i)?'●':'·'),(x,i)=>x=='●'?'on':x=='↱'?'new':'');
+ $('grid').innerHTML=h;
+ $('info').innerHTML='<div class="box"><span>Видимых узлов <strong>'+a[6]+'/12</strong></span><span>Отличий от фона <strong>'+a[5]+'/48</strong></span></div>';
+ let txt;
+ if(t===0)txt=mode=='write'||mode=='untouched'?'Однородный фон. В каждой паре стоят противоположные знаки.':'У входной пары в узле 0 поменялся порядок знаков. Все показания по-прежнему равны нулю.';
+ else if(mode=='untouched'||mode=='erase')txt=mode=='erase'?'Поле вернулось к фону, запись стёрта. Ничего больше не меняется.':'Однородный фон неподвижен. Новых записей нет.';
+ else if(mode=='free')txt='Без записи два отличия от фона движутся по кольцу. Стабилизации нет.';
+ else if(t==1)txt='Все 48 знаков совпадают с фоном. Изменение хранится только в правиле узла '+a[1]+'.';
+ else if(t==2)txt='В выходной паре поменялись местами два знака. Их среднее осталось нулевым.';
+ else if(t==3)txt='Первое показание. Узел '+a[3].indexOf('+')+' даёт +1, узел '+a[3].indexOf('-')+' даёт −1. В месте записи по-прежнему ноль.';
+ else if(t<13)txt='Области с противоположными показаниями растут навстречу друг другу. Сумма показаний остаётся нулевой.';
+ else if(t===13)txt='В узле '+a[2]+' включается второй разворот. Он закрепляет достигнутую форму.';
+ else txt='Форма неподвижна. Оба места записи имеют нулевые показания, остальные десять узлов видимы.';
+ $('story').textContent=txt;
+ $('which').textContent=layer==3?'Показан входной слой G':'Показан выходной слой E';
+ const start=Math.min(33,Math.max(0,t-14));let content=header;
+ for(let j=start;j<start+16;j++)content+='<button aria-label="Такт '+j+'" data-t="'+j+'" class="row '+(j==t?'sel':'')+'"><b>'+j+'</b>'+[...rows[j][layer]].map(x=>'<span class="'+cls(x)+'">'+convert(x)+'</span>').join('')+'</button>';
+ $('timeline').innerHTML=content;
+}
+function go(t){$('step').value=t;render()}
+$('mode').onchange=render;$('step').oninput=render;$('prev').onclick=()=>go(+$('step').value-1);$('next').onclick=()=>go(+$('step').value+1);
+$('layer').onclick=()=>{layer=7-layer;render()};$('timeline').onclick=e=>{let b=e.target.closest('button');if(b)go(+b.dataset.t)}; render();
+</script></html>
