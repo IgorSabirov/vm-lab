@@ -17,6 +17,7 @@
 | [Подготовки ξ](xi/Xi_hole/README.md) · [дополнительный выбор](xi/Xi_F/REPORT.md) | Замыкание в блоке из четырёх узлов, условия возврата и обратная задача |
 | [Дополнение на кольце](xi/XiSnow/Xi_snow.md) · [городской пример](xi/XiSnow/Moscow_snow.pdf) | Геометрия минимального дополнения и одновременная доступность участков маршрута. Данные городской модели синтетические |
 | [Малое возмущение](xi/XiSeed/XiSeed.md) | Роль памяти в росте возмущения, счёт начальных конфигураций |
+| [XiReturn, §3](https://github.com/IgorSabirov/vm-lab/blob/0c275e54d09378a7456eb5757980807e6b3ddb95/analysis/XI_CLASSES_20261215/XiReturn/REPORT.md#3-когда-память-перестаёт-быть-необходимой) · [XiTrigger](https://github.com/IgorSabirov/vm-lab/blob/0c275e54d09378a7456eb5757980807e6b3ddb95/analysis/XI_CLASSES_20261215/XiTrigger/Xi_trigger.md) · [CSV](https://github.com/IgorSabirov/vm-lab/blob/0c275e54d09378a7456eb5757980807e6b3ddb95/analysis/XI_CLASSES_20261215/XiTrigger/Xi_trigger.csv) | Дополнение в [PR №285](https://github.com/IgorSabirov/vm-lab/pull/285). Накопление записей, пересчёт по текущему полю и запрет разворотов. Полный перебор 47 300 начальных пар для первых двух правил |
 | [Восстановление ξ](xi/XiRead/XiRead.md) · [программы](xi/XiRead/code) | Ранги и неизвестный адрес. Девять CSV генерируются из математической модели и сверяются по SHA-256 |
 | [Обезличенные сводки](aggregate/README.md) | Средние пяти серий, три счётчика на серию и проверка замены координат на синтетических сигналах |
 
