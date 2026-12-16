@@ -18,4 +18,5 @@ for d in Tau232 xi/{Xi_F,XiSnow,XiSeed,XiRead}; do
    bash "$d/reproduce.sh"
 done
 sha256sum --quiet -c SHA256SUMS.txt
+python3 aggregate/check.py
 echo 'PASS: all'
