@@ -4,7 +4,7 @@
 
 [Результаты](../NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.md) · [66 предпосылок](../FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.md) · [Вопросы](../NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.md)
 
-Число записей: result=135, construct=42, link=10, question=12, premise=66, obligation=9, review=16, component=45, external=19, decision=3, source=153.
+Число записей: result=135, construct=42, link=10, question=12, premise=66, obligation=9, review=16, component=45, external=20, decision=3, source=158.
 
 ## Предпосылка → результаты
 
@@ -169,7 +169,7 @@ ATLAS_TOP: отдельный HNL-анализ — [исходная карто�
 
 BBN: PRIMAT, LINX, PRyMordial — [исходная карточка](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md#bbn_response_bridge).
 
-**Входящие:** [COSMOLOGICAL_BACKGROUND](#component-cosmological_background) `input_contract_dependency`; [NUCLEAR_RATE_INPUTS](#component-nuclear_rate_inputs) `input_contract_dependency`; [WEAK_RATE_BRIDGE](#component-weak_rate_bridge) `input_contract_dependency`; [LINX](#external-linx) `candidate_source_context_not_evidence`; [LINX](#external-linx) `input_contract_dependency`; [PRIMAT](#external-primat) `input_contract_dependency`; [PRYMORDIAL](#external-prymordial) `candidate_source_context_not_evidence`; [PRYMORDIAL](#external-prymordial) `implementation_candidate_not_execution`; [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `operational_requirement`; [NEIGHBOR_INTEGRATION_FOLLOWUP_20261118](#review-neighbor_integration_followup_20261118) `scope_boundary`; [NOW_PROJECT_INTEGRATION_20261119](#review-now_project_integration_20261119) `scope_boundary`.
+**Входящие:** [COSMOLOGICAL_BACKGROUND](#component-cosmological_background) `input_contract_dependency`; [NUCLEAR_RATE_INPUTS](#component-nuclear_rate_inputs) `input_contract_dependency`; [WEAK_RATE_BRIDGE](#component-weak_rate_bridge) `input_contract_dependency`; [LINX](#external-linx) `candidate_source_context_not_evidence`; [LINX](#external-linx) `input_contract_dependency`; [PRIMAT](#external-primat) `input_contract_dependency`; [PROFUMO_DM](#external-profumo_dm) `candidate_source_context_not_evidence`; [PRYMORDIAL](#external-prymordial) `candidate_source_context_not_evidence`; [PRYMORDIAL](#external-prymordial) `implementation_candidate_not_execution`; [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `operational_requirement`; [NEIGHBOR_INTEGRATION_FOLLOWUP_20261118](#review-neighbor_integration_followup_20261118) `scope_boundary`; [NOW_PROJECT_INTEGRATION_20261119](#review-now_project_integration_20261119) `scope_boundary`.
 **Исходящие:** [JOINT_INFERENCE](#component-joint_inference) `input_contract_dependency`; [analysis/NEUTRINO_GW_ARCHITECTURE_20261118/SOURCES.json](#source-analysis-neutrino_gw_architecture_20261118-sources-json) `source_catalog_not_execution_evidence`.
 
 <a id="component-bh1_thermodynamics"></a>
@@ -313,7 +313,7 @@ HNL: от лабораторной модели к космологическо�
 
 Совместная проверка одной физической модели — [исходная карточка](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md#joint_inference).
 
-**Входящие:** [ARCA_EVENT_CONSTRAINTS](#component-arca_event_constraints) `input_contract_dependency`; [BBN_CMB_OBSERVATIONS](#component-bbn_cmb_observations) `input_contract_dependency`; [BBN_RESPONSE_BRIDGE](#component-bbn_response_bridge) `input_contract_dependency`; [CERN_PARTICLE_CONSTRAINTS](#component-cern_particle_constraints) `input_contract_dependency`; [FIRAS_CONSTRAINTS](#component-firas_constraints) `input_contract_dependency`; [GW_RESPONSE_BRIDGE](#component-gw_response_bridge) `input_contract_dependency`; [HNL_COSMOLOGY_MAPPING](#component-hnl_cosmology_mapping) `input_contract_dependency`; [KM3NET_NEUTRINO_CONSTRAINTS](#component-km3net_neutrino_constraints) `input_contract_dependency`; [KM3NET_SUPERNOVA](#component-km3net_supernova) `input_contract_dependency`; [LATE_COSMOLOGY_RESPONSE](#component-late_cosmology_response) `input_contract_dependency`; [LHC_FORWARD_NEUTRINO_DATA](#component-lhc_forward_neutrino_data) `input_contract_dependency`; [LVK_CONSTRAINTS](#component-lvk_constraints) `input_contract_dependency`; [MULTIMESSENGER_LVK_ICECUBE](#component-multimessenger_lvk_icecube) `input_contract_dependency`; [PTA_CONSTRAINTS](#component-pta_constraints) `input_contract_dependency`; [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `operational_requirement`; [NEIGHBOR_COLLIDER_20261118](#review-neighbor_collider_20261118) `scope_boundary`; [NEIGHBOR_INTEGRATION_FOLLOWUP_20261118](#review-neighbor_integration_followup_20261118) `scope_boundary`.
+**Входящие:** [ARCA_EVENT_CONSTRAINTS](#component-arca_event_constraints) `input_contract_dependency`; [BBN_CMB_OBSERVATIONS](#component-bbn_cmb_observations) `input_contract_dependency`; [BBN_RESPONSE_BRIDGE](#component-bbn_response_bridge) `input_contract_dependency`; [CERN_PARTICLE_CONSTRAINTS](#component-cern_particle_constraints) `input_contract_dependency`; [FIRAS_CONSTRAINTS](#component-firas_constraints) `input_contract_dependency`; [GW_RESPONSE_BRIDGE](#component-gw_response_bridge) `input_contract_dependency`; [HNL_COSMOLOGY_MAPPING](#component-hnl_cosmology_mapping) `input_contract_dependency`; [KM3NET_NEUTRINO_CONSTRAINTS](#component-km3net_neutrino_constraints) `input_contract_dependency`; [KM3NET_SUPERNOVA](#component-km3net_supernova) `input_contract_dependency`; [LATE_COSMOLOGY_RESPONSE](#component-late_cosmology_response) `input_contract_dependency`; [LHC_FORWARD_NEUTRINO_DATA](#component-lhc_forward_neutrino_data) `input_contract_dependency`; [LVK_CONSTRAINTS](#component-lvk_constraints) `input_contract_dependency`; [MULTIMESSENGER_LVK_ICECUBE](#component-multimessenger_lvk_icecube) `input_contract_dependency`; [PTA_CONSTRAINTS](#component-pta_constraints) `input_contract_dependency`; [PROFUMO_DM](#external-profumo_dm) `candidate_source_context_not_evidence`; [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `operational_requirement`; [NEIGHBOR_COLLIDER_20261118](#review-neighbor_collider_20261118) `scope_boundary`; [NEIGHBOR_INTEGRATION_FOLLOWUP_20261118](#review-neighbor_integration_followup_20261118) `scope_boundary`.
 **Исходящие:** [analysis/NEUTRINO_GW_ARCHITECTURE_20261118/SOURCES.json](#source-analysis-neutrino_gw_architecture_20261118-sources-json) `source_catalog_not_execution_evidence`.
 
 <a id="component-km3net_neutrino_constraints"></a>
@@ -1044,6 +1044,15 @@ PRIMAT: авторская сеть первичного нуклеосинте�
 
 **Входящие:** [ADD_BBN_SYMMETRY_20261115](#review-add_bbn_symmetry_20261115) `scope_boundary`; [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `classification_only`; [CORPUS_RECONCILIATION_20261115](#review-corpus_reconciliation_20261115) `scope_boundary`.
 **Исходящие:** [BBN_RESPONSE_BRIDGE](#component-bbn_response_bridge) `input_contract_dependency`; [NUCLEAR_RATE_INPUTS](#component-nuclear_rate_inputs) `implementation_candidate_not_execution`; [L10](#link-l10) `candidate_source_context_not_evidence`; [CCC_TL_20261112](#review-ccc_tl_20261112) `candidate_source_context_not_evidence`; [analysis/CCC_BBN_DRIFT_20261113/REPORT.md](#source-analysis-ccc_bbn_drift_20261113-report-md) `candidate_source_context_not_evidence`; [analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_DONORS_R131_R134.md](#source-analysis-neighbor_external_data_use_20261119-bbn_donors_r131_r134-md) `external_metadata_not_execution_evidence`; [analysis/NEIGHBOR_EXTERNAL_DATA_USE_20261119/BBN_METHOD_TRANSFER.md](#source-analysis-neighbor_external_data_use_20261119-bbn_method_transfer-md) `external_metadata_not_execution_evidence`; [analysis/PRIMAT_INTEGRATION_20261113/REPORT.md](#source-analysis-primat_integration_20261113-report-md) `external_metadata_not_execution_evidence`; [analysis/PRIMAT_LINX_BBN_BRIDGE_20261117/PAIRED_RUN_20261120.md](#source-analysis-primat_linx_bbn_bridge_20261117-paired_run_20261120-md) `external_metadata_not_execution_evidence`; [infra/external/contracts/PRIMAT.json](#source-infra-external-contracts-primat-json) `external_metadata_not_execution_evidence`; [infra/external/sources/PRIMAT.json](#source-infra-external-sources-primat-json) `external_metadata_not_execution_evidence`.
+
+<a id="external-profumo_dm"></a>
+
+### external:PROFUMO_DM
+
+Primordial black hole dark matter: A quantitative parameter sensitivity comparison across formation mechanisms and particle candidates — [исходная карточка](../../infra/external/contracts/PROFUMO_DM.json).
+
+**Входящие:** нет.
+**Исходящие:** [BBN_RESPONSE_BRIDGE](#component-bbn_response_bridge) `candidate_source_context_not_evidence`; [JOINT_INFERENCE](#component-joint_inference) `candidate_source_context_not_evidence`; [R135](#result-r135) `candidate_source_context_not_evidence`; [analysis/PROFUMO_DM_M1_20261216/DONOR.md](#source-analysis-profumo_dm_m1_20261216-donor-md) `external_metadata_not_execution_evidence`; [analysis/PROFUMO_DM_M1_20261216/README.md](#source-analysis-profumo_dm_m1_20261216-readme-md) `external_metadata_not_execution_evidence`; [analysis/PROFUMO_DM_M1_20261216/SHA256SUMS.json](#source-analysis-profumo_dm_m1_20261216-sha256sums-json) `external_metadata_not_execution_evidence`; [analysis/PROFUMO_DM_M1_20261216/results/summary.json](#source-analysis-profumo_dm_m1_20261216-results-summary-json) `external_metadata_not_execution_evidence`; [analysis/PROFUMO_DM_M1_20261216/source.json](#source-analysis-profumo_dm_m1_20261216-source-json) `external_metadata_not_execution_evidence`.
 
 <a id="external-prymordial"></a>
 
@@ -3157,7 +3166,7 @@ ADD: воспроизведение C1/A, симметрия C2 и активн�
 
 Физический сектор X и многоконтурная различимость — [исходная карточка](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.md#r135).
 
-**Входящие:** [CLASS_TWIN](#external-class_twin) `candidate_source_context_not_evidence`; [R130](#result-r130) `parent`; [R131](#result-r131) `parent`; [R132](#result-r132) `parent`; [R133](#result-r133) `parent`; [R134](#result-r134) `parent`.
+**Входящие:** [CLASS_TWIN](#external-class_twin) `candidate_source_context_not_evidence`; [PROFUMO_DM](#external-profumo_dm) `candidate_source_context_not_evidence`; [R130](#result-r130) `parent`; [R131](#result-r131) `parent`; [R132](#result-r132) `parent`; [R133](#result-r133) `parent`; [R134](#result-r134) `parent`.
 **Исходящие:** [X_MICROPHYSICS](#component-x_microphysics) `methodological_parent_not_physical_evidence`; [C037](#construct-c037) `addresses`; [U006](#question-u006) `informs_not_closes`; [analysis/R135_PHYSICAL_SECTOR_X_20261120/CHECKS.json](#source-analysis-r135_physical_sector_x_20261120-checks-json) `managed_evidence_source`; [analysis/R135_PHYSICAL_SECTOR_X_20261120/NEIGHBOR_ORIGINAL.txt](#source-analysis-r135_physical_sector_x_20261120-neighbor_original-txt) `managed_evidence_source`; [analysis/R135_PHYSICAL_SECTOR_X_20261120/REPORT.md](#source-analysis-r135_physical_sector_x_20261120-report-md) `managed_evidence_source`; [analysis/R135_PHYSICAL_SECTOR_X_20261120/verify.py](#source-analysis-r135_physical_sector_x_20261120-verify-py) `managed_evidence_source`.
 
 <a id="review-add_bbn_symmetry_20261115"></a>
@@ -4520,6 +4529,51 @@ analysis/PRIMAT_INTEGRATION_20261113/REPORT.md — [исходная карто�
 analysis/PRIMAT_LINX_BBN_BRIDGE_20261117/PAIRED_RUN_20261120.md — [исходная карточка](../../analysis/PRIMAT_LINX_BBN_BRIDGE_20261117/PAIRED_RUN_20261120.md).
 
 **Входящие:** [LINX](#external-linx) `external_metadata_not_execution_evidence`; [PRIMAT](#external-primat) `external_metadata_not_execution_evidence`.
+**Исходящие:** нет.
+
+<a id="source-analysis-profumo_dm_m1_20261216-donor-md"></a>
+
+### source:analysis/PROFUMO_DM_M1_20261216/DONOR.md
+
+analysis/PROFUMO_DM_M1_20261216/DONOR.md — [исходная карточка](../../analysis/PROFUMO_DM_M1_20261216/DONOR.md).
+
+**Входящие:** [PROFUMO_DM](#external-profumo_dm) `external_metadata_not_execution_evidence`.
+**Исходящие:** нет.
+
+<a id="source-analysis-profumo_dm_m1_20261216-readme-md"></a>
+
+### source:analysis/PROFUMO_DM_M1_20261216/README.md
+
+analysis/PROFUMO_DM_M1_20261216/README.md — [исходная карточка](../../analysis/PROFUMO_DM_M1_20261216/README.md).
+
+**Входящие:** [PROFUMO_DM](#external-profumo_dm) `external_metadata_not_execution_evidence`.
+**Исходящие:** нет.
+
+<a id="source-analysis-profumo_dm_m1_20261216-sha256sums-json"></a>
+
+### source:analysis/PROFUMO_DM_M1_20261216/SHA256SUMS.json
+
+analysis/PROFUMO_DM_M1_20261216/SHA256SUMS.json — [исходная карточка](../../analysis/PROFUMO_DM_M1_20261216/SHA256SUMS.json).
+
+**Входящие:** [PROFUMO_DM](#external-profumo_dm) `external_metadata_not_execution_evidence`.
+**Исходящие:** нет.
+
+<a id="source-analysis-profumo_dm_m1_20261216-results-summary-json"></a>
+
+### source:analysis/PROFUMO_DM_M1_20261216/results/summary.json
+
+analysis/PROFUMO_DM_M1_20261216/results/summary.json — [исходная карточка](../../analysis/PROFUMO_DM_M1_20261216/results/summary.json).
+
+**Входящие:** [PROFUMO_DM](#external-profumo_dm) `external_metadata_not_execution_evidence`.
+**Исходящие:** нет.
+
+<a id="source-analysis-profumo_dm_m1_20261216-source-json"></a>
+
+### source:analysis/PROFUMO_DM_M1_20261216/source.json
+
+analysis/PROFUMO_DM_M1_20261216/source.json — [исходная карточка](../../analysis/PROFUMO_DM_M1_20261216/source.json).
+
+**Входящие:** [PROFUMO_DM](#external-profumo_dm) `external_metadata_not_execution_evidence`.
 **Исходящие:** нет.
 
 <a id="source-analysis-r130_bh1_bbn_connection_20261117-architecture-json"></a>

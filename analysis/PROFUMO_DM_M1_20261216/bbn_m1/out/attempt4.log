@@ -1,0 +1,17 @@
+{'tag': 'base', 'subdiv': 1, 'tolerance': 3e-10, 'solver': 'LSODA', 'Yp': np.float64(0.3588937488948415), 'D_H': np.float64(0.005120374345686704), 'baryon_error': np.float64(3.774758283725532e-15), 'steps': 10578}
+{'tag': 'base', 'subdiv': 1, 'tolerance': 3e-11, 'solver': 'LSODA', 'Yp': np.float64(0.35889374948312935), 'D_H': np.float64(0.005120374369539865), 'baryon_error': np.float64(7.771561172376096e-15), 'steps': 15073}
+site-packages/scipy/integrate/_ivp/lsoda.py:161: UserWarning: lsoda: Repeated error test failures (internal error).
+  solver._y, solver.t = integrator.run(
+Traceback (most recent call last):
+  File "./network.py", line 79, in <module>
+    if __name__=='__main__': go()
+                             ^^^^
+  File "./network.py", line 62, in go
+    calc('scaled',fromcsv(out/'native_scaled.csv'),1,3.e-11)
+  File "./network.py", line 57, in calc
+    r=dict(tag=key,subdiv=n,**nuclear(data,tol,method))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./network.py", line 31, in nuclear
+    if not result.success:raise RuntimeError(result.message)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unexpected istate in LSODA.

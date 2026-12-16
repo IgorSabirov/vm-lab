@@ -1,0 +1,9 @@
+{
+ "date_msk":"2026-12-16", "scope":"Derivative audit only. Journal Table III and equations already inspected. Not blind. No observational masks or absolute abundance re-fit. Distinguish Table II from III.",
+ "reference":"Phys Rev D 114 063025 (2026), 10.1103/nk1q-5k51",
+ "metrics":"BG=max absolute log partial, SR=L2. Dominant component for FOPT is beta/H in Eq 71. Fixed delta_c.",
+ "tolerances":"Half last printed decimal unit for ordinary table comparisons. Eq 72 approximate 265 also report relative difference without a rounding verdict. Central difference at 1e-4 vs analytic: relative 1e-6 plus 1e-8 absolute for smooth maps, print error even on failure. B2 trial not evidence of inconsistency.",
+ "checks":"Analytic and numerical log derivatives, h=1e-3 to 1e-6. Positive power law. Invariant constant. Compensation on power law. B3 direct arithmetic only. B6 fa only. FOPT do not infer physics outside stated range.",
+ "exploratory":"Apply eq. 32 with survival probability replaced by eq. 70, T=10^6 GeV, Teq=0.75 eV, delta=0.5. Solve on [3,8] with bracket width <1e-13. Compare to eq. 72. Check regular chart counterexample, and read M1 64 report as illustration only.",
+ "execution":"Python standard library, double precision, deterministic, no random numbers. First attempt from root of archive. No access to author scripts for article."
+}
