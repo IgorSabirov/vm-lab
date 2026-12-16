@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ξ · Что сохраняет видимая форма</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143035;background:#f3f5f1;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1140px;margin:auto;padding:25px clamp(13px,4vw,42px)}
+header{color:#f6f9f9;background:#153738;border-bottom:4px solid #e2af54}header p{max-width:770px;color:#d4e6e5;margin:0 0 6px}
+h1{font:500 clamp(28px,5vw,44px)/1.1 Georgia,serif;margin:9px 0 12px}h2{font-size:20px;line-height:1.25;margin:0 0 12px}small,.sub{font-size:14px;color:#486367}.index{color:#efc977;font-weight:bold;letter-spacing:.11em;font-size:12px}
+section{margin-bottom:22px;background:white;border:1px solid #d3e1dc;border-radius:13px;padding:clamp(13px,2.3vw,25px)}button,input,select{font:inherit;border:1px solid #adc5bc;color:inherit;background:#fff;border-radius:7px;padding:9px 13px;min-height:44px;max-width:100%}
+input{font:20px/1.2 monospace;letter-spacing:.07em;width:100%}button{cursor:pointer;background:#eef5f1}button:hover{background:#dae9e0}button.go{background:#116754;color:#fff;border-color:#116754;font-weight:650}.flex{display:flex;gap:10px;align-items:end;flex-wrap:wrap}form label{flex:1;min-width:158px;font-size:14px}form{margin:15px 0 5px}.presets button{font-size:14px;padding:6px 10px;min-height:36px}
+p{margin:9px 0 15px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.cards div{background:#ecf4f0;border-radius:9px;padding:12px;line-height:1.3}.cards b{font-size:25px;font-variant-numeric:tabular-nums;display:block;color:#125447}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+th{background:#edf2f0;color:#3f5b56;font-size:13px;font-weight:600}td,th{padding:9px 11px;border-bottom:1px solid #e2eae7;white-space:nowrap}
+tr:hover td{background:#f6faf8}.scroll{overflow:auto;max-height:460px}thead{position:sticky;top:0}
+code,.mono{font:15px/1.45 ui-monospace,monospace;white-space:nowrap}.hbar{display:inline-block;background:#298574;height:8px;border-radius:3px}.key{background:#fff3da;color:#794c00;padding:9px 12px;border-radius:6px;margin-top:10px}
+#err{color:#ad2815}#note{border-left:3px solid #cc9746;padding-left:13px;margin:16px 0}#tags{font-size:14px;display:flex;gap:10px 18px;flex-wrap:wrap}
+summary{cursor:pointer;color:#115b50;font-weight:620;margin:8px 0}.nav{justify-content:space-between;margin-top:14px}
+#strip{display:flex;gap:4px;overflow:auto;padding:5px 0}
+.node{width:40px;flex-shrink:0;display:grid;text-align:center;background:#f0f3f2;border-radius:6px;padding:4px 0;border-bottom:4px solid #bfcfca}
+.node.must{background:#dbf3e6;border-color:#126d56}.node.may{background:#fcf0d9;border-color:#cf8c30}.node strong{font:19px monospace}
+button:disabled{opacity:.45;cursor:default}#result[hidden]{display:none}select{font-size:15px}
+@media(max-width:660px){.cards{grid-template-columns:repeat(2,1fr)}form label{min-width:100%}.nav{justify-content:start}.cards b{font-size:22px}.node{width:35px}header>div{padding-top:18px}section{margin-bottom:13px}}
+</style></head>
+<body><header><div><div class="index">ξ &nbsp; / &nbsp; КОЛЬЦО &nbsp; · &nbsp; 01</div><h1>Что сохраняет видимая форма</h1>
+<p>Однократно стираем регистр. Для одной наблюдаемой формы перебираем все ориентации нулей и ведём каждую траекторию до повтора полного состояния.</p></div></header>
+<main><section><h2>Выбрать пример</h2><div class="flex presets" id="samples"></div>
+<form id="form" class="flex"><label>Слой G<input id="g" spellcheck="false" autocomplete="off" value="-0+0"></label><label>Слой E<input id="e" spellcheck="false" autocomplete="off" value="-0+0"></label><button class="go" type="submit">Перебрать</button></form>
+<div class="sub">От 3 до 16 узлов, до 16 нулей суммарно. Знаки «−», «0», «+». Нумерация узлов с нуля.</div><div id="err" role="alert"></div></section>
+<div id="result" aria-live="polite">
+<section><h2 id="headline"></h2><div id="strip"></div><div class="sub">Сверху вниз показаны номер узла, G и E. Зелёный означает обязательный адрес, охра — возможный, серый — недостижимый.</div>
+<div class="cards" id="cards"></div><div id="tags"></div><div id="note"></div>
+<h2>Распределение итогов</h2><div class="scroll"><table><thead><tr><th>Регистр B</th><th>Нужны на цикле M</th><th>Период</th><th>Заполнений</th><th>Доля класса</th></tr></thead><tbody id="hist"></tbody></table></div>
+<p id="limit" class="sub"></p><details><summary>Как читать расчёт</summary>
+<p>В каждом слое символ «0» допускает две пары, −+ и +−. При равных знаках выбор единственный. Число заполнений равно двум в степени общего числа нулей. Доли относятся к числу вариантов. Закон вероятностей не задан.</p>
+<p>На проверке отмечаются позиции, где пары слоёв противоположно ориентированы и состоят из разных знаков. Записи накапливаются. Выход E получает пару G с обменом компонент в записанных местах. На вход G поступают первая компонента E от левого соседа и вторая от правого.</p>
+<p>Маска B хранит все записи. В M входят записанные адреса, где на цикле хотя бы раз пришлось менять местами разные знаки. L содержит лишь адреса, где на цикле снова выполняется локальное условие записи. Время 0 означает проверку до первого переноса. Прочерк означает отсутствие записей.</p>
+<p>Если среди заполнений есть неподвижное поле, его минимальная маска считается целью. При нескольких неподвижных полях показано сравнение с каждым. Возврат поля требует периода 1 и совпадения обеих строк полных знаков. Данные об исходной истории из этого не следуют.</p></details>
+</section>
+<section><div class="flex nav" style="margin-top:0"><h2>Скрытые заполнения</h2><button id="save">Выгрузить CSV</button></div><p class="sub">Вертикальная черта отделяет соседние узлы. В истории слева от стрелки стоит время, справа указаны новые адреса. Звёздочка отмечает исходное неподвижное поле.</p>
+<div class="scroll"><table><thead><tr><th>№</th><th>Исходные G и E</th><th>Записи</th><th>B</th><th>M</th><th>L</th><th>Вход в цикл</th><th>Период</th><th>G и E в начале цикла</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="flex nav"><button id="prev">← Назад</button><span id="page"></span><button id="next">Далее →</button></div></section>
+</div>
+<small>Расчёт выполняется локально. Для более крупных классов в архиве есть программа query.py. Перебор экспоненциален по числу нулей.</small></main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const examples=[['4 · антиподы','-0+0'],['4 · соседи','--00'],['4 · все нули','0000'],['6 · лишние записи','0--0++'],['7 · одна маска','--+---+','--+-0++'],['8 · одна функция','-----+0+','--+---++'],['8 · одно будущее','-----+0+','--+--0++'],['12 · антиподы','0-----0+++++']];
+function solve(g,e){
+ const n=g.length,all=(1<<n)-1,base=[0,0,0,0],zeros=[];
+ for(let l=0;l<2;l++)for(let i=0;i<n;i++){
+   let c=[g,e][l][i],m=1<<i;
+   if(c==='+'){base[l*2]|=m;base[l*2+1]|=m}
+   if(c==='0')zeros.push([l*2,m])
+ }
+ const N=1<<zeros.length,results=[],masks=new Set(),needs=new Set(),periods=new Set(),groups=new Map(),targets=[];
+ let must=all,may=0;
+ for(let h=0;h<N;h++){
+   let ini=base.slice();
+   zeros.forEach(([k,m],i)=>ini[k+1-((h>>(zeros.length-1-i))&1)]|=m);
+   let [a,b,c,d]=ini,anchor=ini,B=0,M=0,L=0,t=0,mu=0,first=-1,history=[],stationary=false;
+   for(;;){
+      let r=(a^b)&~((a^d)|(b^c)),delta=r&~B;
+      if(delta){B|=r;if(first<0)first=t;history.push([t,delta]);mu=t+1;M=0;L=0}
+      else{M|=B&(a^b);L|=r}
+      let k=(a^b)&B,na=((c<<1)&all)|(c>>(n-1)),nb=(d>>1)|((d&1)<<(n-1));
+      if(t===0)stationary=(a===na&&b===nb&&c===(a^k)&&d===(b^k));
+      c=a^k;d=b^k;a=na;b=nb;t++;
+      if(delta)anchor=[a,b,c,d];
+      else if(a===anchor[0]&&b===anchor[1]&&c===anchor[2]&&d===anchor[3])break;
+   }
+   const P=t-mu,row={h,ini,B,M,L,P,first,mu,history,anchor,stationary};
+   results.push(row);if(stationary)targets.push(row);
+   masks.add(B);needs.add(M);periods.add(P);must&=B;may|=B;
+   let key=[B,M,P].join('/');if(!groups.has(key))groups.set(key,{B,M,P,count:0});groups.get(key).count++;
+ }
+ return {g,e,n,N,results,masks,needs,periods,must,may,groups:[...groups.values()].sort((a,b)=>b.count-a.count||a.B-b.B||a.P-b.P),targets}
+}
+const fmt=m=>m?'{'+Array.from({length:16},(_,i)=>i).filter(i=>m&(1<<i)).join(',')+'}':'∅';
+function signs(a,b,n,sep=''){let z=[];for(let i=0;i<n;i++)z.push(((a>>i)&1?'+':'-')+((b>>i)&1?'+':'-'));return z.join(sep)}
+let state,page=0,per=32;
+function showFields(q){return '<span class="mono">'+signs(q[0],q[1],state.n,'│')+'<br>'+signs(q[2],q[3],state.n,'│')+'</span>'}
+function flip(i){
+ page=i;let lo=i*per,hi=Math.min(state.N,lo+per);
+ $('rows').innerHTML=state.results.slice(lo,hi).map(r=>'<tr><td>'+(r.h+1)+(r.stationary?' *':'')+'</td><td>'+showFields(r.ini)+'</td><td>'+ (r.history.map(([t,z])=>t+' → '+fmt(z)).join('<br>')||'—')+'</td><td>'+fmt(r.B)+'</td><td>'+fmt(r.M)+'</td><td>'+fmt(r.L)+'</td><td>'+r.mu+'</td><td>'+r.P+'</td><td>'+showFields(r.anchor)+'</td></tr>').join('');
+ $('prev').disabled=!lo;$('next').disabled=hi===state.N;$('page').textContent=(lo+1)+'–'+hi+' из '+state.N;
+ $('rows').parentElement.parentElement.scrollTop=0
+}
+function draw(){
+ let {n,g,e,N,results,masks,needs,periods,must,may,groups,targets}=state;
+ $('result').hidden=false;
+ $('headline').textContent='n = '+n+' · '+(masks.size===1?'Регистр однозначен':'Регистр зависит от заполнения');
+ $('strip').innerHTML=Array.from(g,(c,i)=>'<div class="node '+((must>>i)&1?'must':(may>>i)&1?'may':'')+'"><small>'+i+'</small><strong>'+c+'</strong><strong>'+e[i]+'</strong></div>').join('');
+ $('cards').innerHTML=[[N,'заполнений'],[masks.size,'вариантов B'],[needs.size,'вариантов M'],[periods.size,'разных периодов']].map(([v,k])=>'<div><b>'+v+'</b>'+k+'</div>').join('');
+ $('tags').innerHTML='<span>Обязательные <b>'+fmt(must)+'</b></span><span>Возможные <b>'+fmt(may)+'</b></span><span>Неподвижных исходов <b>'+results.filter(r=>r.P===1).length+' / '+N+'</b></span>';
+ $('note').innerHTML=targets.length?targets.map(t=>{
+    let a=0,b=0,c=0;
+    for(let r of results){a+=((r.B&t.B)===t.B);b+=(r.B===t.B);c+=(r.P===1&&r.anchor.every((v,i)=>v===t.ini[i]))}
+    return '<div>Цель № '+(t.h+1)+', R = '+fmt(t.B)+'. Все её адреса вернулись в <b>'+a+'/'+N+'</b> случаях, ровно её маска — в <b>'+b+'/'+N+'</b>, само поле — в <b>'+c+'/'+N+'</b>.</div>'
+ }).join(''):'В этом классе нет неподвижного исходного поля. Сравниваем итоговые маски и функции между заполнениями.';
+ $('hist').innerHTML=groups.slice(0,150).map(r=>'<tr><td>'+fmt(r.B)+'</td><td>'+fmt(r.M)+'</td><td>'+r.P+'</td><td>'+r.count+'</td><td><span class="hbar" style="width:'+Math.max(1,100*r.count/N)+'px"></span> '+(100*r.count/N).toLocaleString('ru',{maximumFractionDigits:3})+' %</td></tr>').join('');
+ $('limit').textContent=groups.length>150?'Показано 150 самых частых сочетаний из '+groups.length+'. Все записи доступны в CSV.':'Каждая строка объединяет заполнения с одним набором B, M и одним периодом.';
+ flip(0)
+}
+function run(){
+ const clean=s=>s.replace(/\s/g,'').replace(/[–−—]/g,'-');
+ let g=clean($('g').value),e=clean($('e').value);
+ $('err').textContent='';
+ if(!/^[+0-]{3,16}$/.test(g)||!/^[+0-]{3,16}$/.test(e)||g.length!==e.length||((g+e).match(/0/g)||[]).length>16){
+    $('err').textContent='Нужны две строки одинаковой длины от 3 до 16, только знаки − 0 + и суммарно до 16 нулей.';$('result').hidden=true;return
+ }
+ state=solve(g,e);draw()
+}
+$('form').onsubmit=e=>{e.preventDefault();run()};
+$('next').onclick=()=>flip(page+1);$('prev').onclick=()=>flip(page-1);
+for(const [name,g,e] of examples){
+ let b=document.createElement('button');b.textContent=name;b.onclick=()=>{$('g').value=g;$('e').value=e||g;run()};$('samples').appendChild(b)
+}
+$('save').onclick=()=>{
+ let {g,e,n,results}=state;
+ let lines=['number,G,E,initial_G,initial_E,initially_stationary,history,first_time,last_time,eventual_B,essential,refired,mu,period,cycle_start_G,cycle_start_E'];
+ function two(q){return [signs(q[0],q[1],n),signs(q[2],q[3],n)]}
+ for(let r of results){lines.push([r.h+1,g,e,...two(r.ini),+r.stationary,r.history.map(([t,v])=>t+' -> '+fmt(v)).join(' / '),r.first,r.mu-1,fmt(r.B),fmt(r.M),fmt(r.L),r.mu,r.P,...two(r.anchor)].map(v=>'"'+v+'"').join(','))}
+ const u=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download='Xi_n'+n+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)
+};
+run()
+</script></body></html>
