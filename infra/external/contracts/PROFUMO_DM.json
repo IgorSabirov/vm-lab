@@ -1,0 +1,42 @@
+{
+  "schema": "vm-lab-external-contract-v1",
+  "id": "CONTROL_PROFUMO_DM",
+  "source_id": "PROFUMO_DM",
+  "state": "DRAFT",
+  "execution_enabled": false,
+  "analysis_mode": "exploratory",
+  "question": "Which signed sensitivities and fixed-abundance directions can be recovered from the published maps?",
+  "scope_limit": "Selected formula checks from Table III only. No absolute relic-density fit, observational mask, author program, physical BBN inference or joint mechanism.",
+  "outcomes_already_inspected": true,
+  "pre_execution_receipt_required": true,
+  "acm_badge_awarded": false,
+  "independence": {
+    "team_relation": "AI_ASSISTED_EXTERNAL_READER",
+    "artifact_relation": "INDEPENDENT_REDUCED_FORMULA_IMPLEMENTATION_WITH_IMPORTED_INPUTS",
+    "implementation_independence": "NO_FULL_REPLICATION_CLAIM"
+  },
+  "decision_points": [
+    {
+      "choice": "Reproduce full numerical pipeline",
+      "state": "NOT_READY",
+      "alternatives": [
+        "Published reduced maps",
+        "Versioned author code with inputs and allowed scope"
+      ],
+      "rationale": "The article lists Python code upon request. This package implements published formulas and retrospective controls only."
+    }
+  ],
+  "criteria": [],
+  "numerical_configurations": [],
+  "budget": {
+    "max_seconds": null,
+    "executor": null
+  },
+  "completed_bounded_checks": {
+    "plan": "analysis/PROFUMO_DM_M1_20261216/plan.json",
+    "code": "analysis/PROFUMO_DM_M1_20261216/verify.py",
+    "evidence": "analysis/PROFUMO_DM_M1_20261216/results/summary.json",
+    "scope": "Reduced formulas, five PBH pairs and diagnostic reaggregation of vm-lab records"
+  },
+  "next_action": "Keep the PBH collapse fraction fixed for the reduced map. Establish the temperature dependence and observational response before extrapolating."
+}

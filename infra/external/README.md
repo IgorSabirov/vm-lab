@@ -125,3 +125,7 @@ IsingCauset → NOW остаётся кандидатом, не утверждё
 ### Нейтринная/GW-архитектура (2026-11-18)
 
 В существующий SOURCE_INDEX добавлены pinned νDSMC, nudec_BSM v2, LINX, PRyMordial, CLASS_neutrinophilic и versioned publication FortEPiaNO. Мониторинг новых записей выключен, execution_enabled=false; Fort code pin и платформенная/лицензионная готовность νDSMC остаются открыты. [Генеалогия и контракты](../../analysis/NEUTRINO_GW_ARCHITECTURE_20261118/REPORT.md).
+
+## Чувствительность моделей тёмной материи
+
+[Стефано Профумо · PROFUMO_DM](../../analysis/PROFUMO_DM_M1_20261216/DONOR.md) — методологический донор по сравнению механизмов формирования тёмной материи. Для [PRD 114, 063025](https://doi.org/10.1103/nk1q-5k51) проверены отдельные формулы. [Применение в vm-lab](../../analysis/PROFUMO_DM_M1_20261216/README.md) охватывает компенсацию доли PBH, R135 → BBN и различимость состояний M1. [Контракт полного воспроизведения](contracts/PROFUMO_DM.json) остаётся DRAFT. Авторский код статьи доступен по запросу.
