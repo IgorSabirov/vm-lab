@@ -4,7 +4,7 @@
 
 [Результаты](../NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.md) · [66 предпосылок](../FOUNDATIONS_LITERATURE_20261103/PREMISES_CURRENT.md) · [Вопросы](../NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.md)
 
-Число записей: result=135, construct=42, link=10, question=12, premise=66, obligation=9, review=16, component=45, external=19, decision=3, source=153.
+Число записей: result=135, construct=42, link=10, question=12, premise=66, obligation=9, review=16, component=45, external=19, decision=3, source=169.
 
 ## Предпосылка → результаты
 
@@ -1852,7 +1852,7 @@ PRyMordial: дополнительный BBN-приёмник — [исходн�
 
 Какая способность продолжения различает роль входных корреляций? — [исходная карточка](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.md#u002).
 
-**Входящие:** [R108](#result-r108) `informs_not_closes`; [R127](#result-r127) `informs_not_closes`.
+**Входящие:** [R108](#result-r108) `informs_not_closes`; [R127](#result-r127) `informs_not_closes`; [R130](#result-r130) `informs_not_closes`; [R131](#result-r131) `informs_not_closes`.
 **Исходящие:** [L07](#link-l07) `related_open_link`; [L10](#link-l10) `related_open_link`.
 
 <a id="question-u003"></a>
@@ -1906,7 +1906,7 @@ PRyMordial: дополнительный BBN-приёмник — [исходн�
 
 Обеспечивает ли восстановление следующую передачу? — [исходная карточка](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/OPEN_QUESTIONS.md#u008).
 
-**Входящие:** [R064](#result-r064) `informs_not_closes`; [R121](#result-r121) `informs_not_closes`; [R122](#result-r122) `informs_not_closes`; [R127](#result-r127) `informs_not_closes`.
+**Входящие:** [R064](#result-r064) `informs_not_closes`; [R121](#result-r121) `informs_not_closes`; [R122](#result-r122) `informs_not_closes`; [R127](#result-r127) `informs_not_closes`; [R130](#result-r130) `informs_not_closes`.
 **Исходящие:** [L06](#link-l06) `related_open_link`; [L07](#link-l07) `related_open_link`.
 
 <a id="question-u009"></a>
@@ -3113,7 +3113,7 @@ ADD: четыре семантики транспорта, периодично�
 ADD: воспроизведение C1/A, симметрия C2 и активный цикл без роста — [исходная карточка](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.md#r130).
 
 **Входящие:** [R077](#result-r077) `parent`; [R078](#result-r078) `parent`; [R126](#result-r126) `parent`; [ADD_NEIGHBOR_20261117](#review-add_neighbor_20261117) `scope_boundary`; [ADD_SPECTRAL_SESSION_20261120](#review-add_spectral_session_20261120) `scope_boundary`; [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `operational_requirement`; [NEIGHBOR_CERN_20261118](#review-neighbor_cern_20261118) `scope_boundary`; [NEIGHBOR_COLLIDER_20261118](#review-neighbor_collider_20261118) `scope_boundary`; [NEIGHBOR_INTEGRATION_FOLLOWUP_20261118](#review-neighbor_integration_followup_20261118) `scope_boundary`; [NEUTRINO_GW_ARCHITECTURE_20261118](#review-neutrino_gw_architecture_20261118) `scope_boundary`; [NOW_PROJECT_INTEGRATION_20261119](#review-now_project_integration_20261119) `scope_boundary`.
-**Исходящие:** [COPILOT_REPRODUCTION](#component-copilot_reproduction) `methodological_parent_not_physical_evidence`; [R130_PHYSICAL_EMBEDDING](#component-r130_physical_embedding) `conceptual_parent_not_derivation`; [C035](#construct-c035) `addresses`; [C037](#construct-c037) `addresses`; [C042](#construct-c042) `addresses`; [L04](#link-l04) `boundary_open`; [L06](#link-l06) `boundary_open`; [L08](#link-l08) `boundary_open`; [L09](#link-l09) `boundary_open`; [L10](#link-l10) `boundary_open`; [U005](#question-u005) `informs_not_closes`; [U006](#question-u006) `informs_not_closes`; [U007](#question-u007) `informs_not_closes`; [U009](#question-u009) `informs_not_closes`; [U010](#question-u010) `informs_not_closes`; [R131](#result-r131) `parent`; [R132](#result-r132) `parent`; [R133](#result-r133) `parent`; [R134](#result-r134) `parent`; [R135](#result-r135) `parent`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/PLAN.json](#source-analysis-add_c1_author_repro_20261116-plan-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/PREFLIGHT.json](#source-analysis-add_c1_author_repro_20261116-preflight-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/REPORT_BLOCK1.md](#source-analysis-add_c1_author_repro_20261116-report_block1-md) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/RESULTS.json](#source-analysis-add_c1_author_repro_20261116-results-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/SOURCE_MANIFEST.sha256](#source-analysis-add_c1_author_repro_20261116-source_manifest-sha256) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/SPEC.json](#source-analysis-add_c1_author_repro_20261116-spec-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/WITNESSES.json](#source-analysis-add_c1_author_repro_20261116-witnesses-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/graph_engine.py](#source-analysis-add_c1_author_repro_20261116-graph_engine-py) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/ring_engine.py](#source-analysis-add_c1_author_repro_20261116-ring_engine-py) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/run_block1.py](#source-analysis-add_c1_author_repro_20261116-run_block1-py) `managed_evidence_source`; [analysis/ADD_C1_REPRODUCTION_STATUS_20261117/EVIDENCE.json](#source-analysis-add_c1_reproduction_status_20261117-evidence-json) `managed_evidence_source`; [analysis/ADD_C1_REPRODUCTION_STATUS_20261117/REPORT.md](#source-analysis-add_c1_reproduction_status_20261117-report-md) `managed_evidence_source`; [analysis/ADD_CONNES_PORT_TRANSPORT_20261120/CHECKS.json](#source-analysis-add_connes_port_transport_20261120-checks-json) `managed_evidence_source`; [analysis/ADD_CONNES_PORT_TRANSPORT_20261120/REPORT.md](#source-analysis-add_connes_port_transport_20261120-report-md) `managed_evidence_source`; [analysis/ADD_CONNES_PORT_TRANSPORT_20261120/check.py](#source-analysis-add_connes_port_transport_20261120-check-py) `managed_evidence_source`; [analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/CHECKS.json](#source-analysis-add_neighbor_synthesis_20261117-checks-json) `managed_evidence_source`; [analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md](#source-analysis-add_neighbor_synthesis_20261117-report-md) `managed_evidence_source`; [analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/SOURCES.json](#source-analysis-add_neighbor_synthesis_20261117-sources-json) `managed_evidence_source`; [analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/verify.py](#source-analysis-add_neighbor_synthesis_20261117-verify-py) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/ARCHITECTURE.json](#source-analysis-r130_bh1_bbn_connection_20261117-architecture-json) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/ARCHITECTURE_CHECKS.json](#source-analysis-r130_bh1_bbn_connection_20261117-architecture_checks-json) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/ARCHITECTURE_REVIEW.md](#source-analysis-r130_bh1_bbn_connection_20261117-architecture_review-md) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/CONNECTION_CONTRACT.json](#source-analysis-r130_bh1_bbn_connection_20261117-connection_contract-json) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/REPORT.md](#source-analysis-r130_bh1_bbn_connection_20261117-report-md) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/verify_architecture.py](#source-analysis-r130_bh1_bbn_connection_20261117-verify_architecture-py) `managed_evidence_source`.
+**Исходящие:** [COPILOT_REPRODUCTION](#component-copilot_reproduction) `methodological_parent_not_physical_evidence`; [R130_PHYSICAL_EMBEDDING](#component-r130_physical_embedding) `conceptual_parent_not_derivation`; [C035](#construct-c035) `addresses`; [C037](#construct-c037) `addresses`; [C042](#construct-c042) `addresses`; [L04](#link-l04) `boundary_open`; [L06](#link-l06) `boundary_open`; [L08](#link-l08) `boundary_open`; [L09](#link-l09) `boundary_open`; [L10](#link-l10) `boundary_open`; [U002](#question-u002) `informs_not_closes`; [U005](#question-u005) `informs_not_closes`; [U006](#question-u006) `informs_not_closes`; [U007](#question-u007) `informs_not_closes`; [U008](#question-u008) `informs_not_closes`; [U009](#question-u009) `informs_not_closes`; [U010](#question-u010) `informs_not_closes`; [R131](#result-r131) `parent`; [R132](#result-r132) `parent`; [R133](#result-r133) `parent`; [R134](#result-r134) `parent`; [R135](#result-r135) `parent`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/PLAN.json](#source-analysis-add_c1_author_repro_20261116-plan-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/PREFLIGHT.json](#source-analysis-add_c1_author_repro_20261116-preflight-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/REPORT_BLOCK1.md](#source-analysis-add_c1_author_repro_20261116-report_block1-md) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/RESULTS.json](#source-analysis-add_c1_author_repro_20261116-results-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/SOURCE_MANIFEST.sha256](#source-analysis-add_c1_author_repro_20261116-source_manifest-sha256) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/SPEC.json](#source-analysis-add_c1_author_repro_20261116-spec-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/WITNESSES.json](#source-analysis-add_c1_author_repro_20261116-witnesses-json) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/graph_engine.py](#source-analysis-add_c1_author_repro_20261116-graph_engine-py) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/ring_engine.py](#source-analysis-add_c1_author_repro_20261116-ring_engine-py) `managed_evidence_source`; [analysis/ADD_C1_AUTHOR_REPRO_20261116/run_block1.py](#source-analysis-add_c1_author_repro_20261116-run_block1-py) `managed_evidence_source`; [analysis/ADD_C1_REPRODUCTION_STATUS_20261117/EVIDENCE.json](#source-analysis-add_c1_reproduction_status_20261117-evidence-json) `managed_evidence_source`; [analysis/ADD_C1_REPRODUCTION_STATUS_20261117/REPORT.md](#source-analysis-add_c1_reproduction_status_20261117-report-md) `managed_evidence_source`; [analysis/ADD_CONNES_PORT_TRANSPORT_20261120/CHECKS.json](#source-analysis-add_connes_port_transport_20261120-checks-json) `managed_evidence_source`; [analysis/ADD_CONNES_PORT_TRANSPORT_20261120/REPORT.md](#source-analysis-add_connes_port_transport_20261120-report-md) `managed_evidence_source`; [analysis/ADD_CONNES_PORT_TRANSPORT_20261120/check.py](#source-analysis-add_connes_port_transport_20261120-check-py) `managed_evidence_source`; [analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/CHECKS.json](#source-analysis-add_neighbor_synthesis_20261117-checks-json) `managed_evidence_source`; [analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/REPORT.md](#source-analysis-add_neighbor_synthesis_20261117-report-md) `managed_evidence_source`; [analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/SOURCES.json](#source-analysis-add_neighbor_synthesis_20261117-sources-json) `managed_evidence_source`; [analysis/ADD_NEIGHBOR_SYNTHESIS_20261117/verify.py](#source-analysis-add_neighbor_synthesis_20261117-verify-py) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/LINEAGE.md](#source-analysis-kabbalah_add_m1_20261224-lineage-md) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/RELATED.md](#source-analysis-kabbalah_add_m1_20261224-related-md) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/corpus/summary.json](#source-analysis-kabbalah_add_m1_20261224-corpus-summary-json) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/claims.csv](#source-analysis-kabbalah_add_m1_20261224-package-claims-csv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/map.csv](#source-analysis-kabbalah_add_m1_20261224-package-map-csv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/independent.py](#source-analysis-kabbalah_add_m1_20261224-package-ringcheck-independent-py) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/check_fixed.tsv](#source-analysis-kabbalah_add_m1_20261224-package-ringcheck-results-check_fixed-tsv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/check_memory.tsv](#source-analysis-kabbalah_add_m1_20261224-package-ringcheck-results-check_memory-tsv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/summary.json](#source-analysis-kabbalah_add_m1_20261224-package-ringcheck-results-summary-json) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/bridge64.csv](#source-analysis-kabbalah_add_m1_20261224-package-runs-independent-bridge64-csv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/mask_trace.csv](#source-analysis-kabbalah_add_m1_20261224-package-runs-independent-mask_trace-csv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/probe.csv](#source-analysis-kabbalah_add_m1_20261224-package-runs-independent-probe-csv) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/ARCHITECTURE.json](#source-analysis-r130_bh1_bbn_connection_20261117-architecture-json) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/ARCHITECTURE_CHECKS.json](#source-analysis-r130_bh1_bbn_connection_20261117-architecture_checks-json) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/ARCHITECTURE_REVIEW.md](#source-analysis-r130_bh1_bbn_connection_20261117-architecture_review-md) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/CONNECTION_CONTRACT.json](#source-analysis-r130_bh1_bbn_connection_20261117-connection_contract-json) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/REPORT.md](#source-analysis-r130_bh1_bbn_connection_20261117-report-md) `managed_evidence_source`; [analysis/R130_BH1_BBN_CONNECTION_20261117/verify_architecture.py](#source-analysis-r130_bh1_bbn_connection_20261117-verify_architecture-py) `managed_evidence_source`.
 
 <a id="result-r131"></a>
 
@@ -3122,7 +3122,7 @@ ADD: воспроизведение C1/A, симметрия C2 и активн�
 Конн–ADD. Предел парных корреляций для прогноза длины кольца R130 — [исходная карточка](../../analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.md#r131).
 
 **Входящие:** [R130](#result-r130) `parent`; [ADD_SPECTRAL_SESSION_20261120](#review-add_spectral_session_20261120) `scope_boundary`; [BBN_DONORS_TRANSFER_20261120](#review-bbn_donors_transfer_20261120) `scope_boundary`.
-**Исходящие:** [R130_PHYSICAL_EMBEDDING](#component-r130_physical_embedding) `methodological_parent_not_physical_evidence`; [C037](#construct-c037) `addresses`; [U006](#question-u006) `informs_not_closes`; [U010](#question-u010) `informs_not_closes`; [R132](#result-r132) `parent`; [R133](#result-r133) `parent`; [R134](#result-r134) `parent`; [R135](#result-r135) `parent`; [analysis/ADD_LOCAL_EDGE_ENERGY_FOLLOWUP_20261120/CHECKS.json](#source-analysis-add_local_edge_energy_followup_20261120-checks-json) `managed_evidence_source`; [analysis/ADD_LOCAL_EDGE_ENERGY_FOLLOWUP_20261120/contact_balance/CHECKS.json](#source-analysis-add_local_edge_energy_followup_20261120-contact_balance-checks-json) `managed_evidence_source`; [analysis/ADD_LOCAL_EDGE_ENERGY_FOLLOWUP_20261120/contact_balance/REPORT.md](#source-analysis-add_local_edge_energy_followup_20261120-contact_balance-report-md) `managed_evidence_source`; [analysis/ADD_LOCAL_EDGE_ENERGY_FOLLOWUP_20261120/contact_balance/verify.py](#source-analysis-add_local_edge_energy_followup_20261120-contact_balance-verify-py) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/CHECKS.json](#source-analysis-r131_connes_add_20261119-checks-json) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/REPORT.md](#source-analysis-r131_connes_add_20261119-report-md) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/neighbor_review/CHECKS.json](#source-analysis-r131_connes_add_20261119-neighbor_review-checks-json) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/neighbor_review/README.md](#source-analysis-r131_connes_add_20261119-neighbor_review-readme-md) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/neighbor_review/TWO_STEP_REVIEW.txt](#source-analysis-r131_connes_add_20261119-neighbor_review-two_step_review-txt) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/neighbor_review/verify.py](#source-analysis-r131_connes_add_20261119-neighbor_review-verify-py) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/verify.py](#source-analysis-r131_connes_add_20261119-verify-py) `managed_evidence_source`; [analysis/R132_ADD_YM_CCM_20261119/neighbor_review/DUALITY_AND_PREDICTION.md](#source-analysis-r132_add_ym_ccm_20261119-neighbor_review-duality_and_prediction-md) `managed_evidence_source`; [analysis/R132_ADD_YM_CCM_20261119/neighbor_review/duality_prediction.json](#source-analysis-r132_add_ym_ccm_20261119-neighbor_review-duality_prediction-json) `managed_evidence_source`; [analysis/R132_ADD_YM_CCM_20261119/neighbor_review/duality_prediction.py](#source-analysis-r132_add_ym_ccm_20261119-neighbor_review-duality_prediction-py) `managed_evidence_source`.
+**Исходящие:** [R130_PHYSICAL_EMBEDDING](#component-r130_physical_embedding) `methodological_parent_not_physical_evidence`; [C037](#construct-c037) `addresses`; [U002](#question-u002) `informs_not_closes`; [U006](#question-u006) `informs_not_closes`; [U010](#question-u010) `informs_not_closes`; [R132](#result-r132) `parent`; [R133](#result-r133) `parent`; [R134](#result-r134) `parent`; [R135](#result-r135) `parent`; [analysis/ADD_LOCAL_EDGE_ENERGY_FOLLOWUP_20261120/CHECKS.json](#source-analysis-add_local_edge_energy_followup_20261120-checks-json) `managed_evidence_source`; [analysis/ADD_LOCAL_EDGE_ENERGY_FOLLOWUP_20261120/contact_balance/CHECKS.json](#source-analysis-add_local_edge_energy_followup_20261120-contact_balance-checks-json) `managed_evidence_source`; [analysis/ADD_LOCAL_EDGE_ENERGY_FOLLOWUP_20261120/contact_balance/REPORT.md](#source-analysis-add_local_edge_energy_followup_20261120-contact_balance-report-md) `managed_evidence_source`; [analysis/ADD_LOCAL_EDGE_ENERGY_FOLLOWUP_20261120/contact_balance/verify.py](#source-analysis-add_local_edge_energy_followup_20261120-contact_balance-verify-py) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/LINEAGE.md](#source-analysis-kabbalah_add_m1_20261224-lineage-md) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/claims.csv](#source-analysis-kabbalah_add_m1_20261224-package-claims-csv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/code/certificates.py](#source-analysis-kabbalah_add_m1_20261224-package-code-certificates-py) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/runs/certificates/witness_traces.csv](#source-analysis-kabbalah_add_m1_20261224-package-runs-certificates-witness_traces-csv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/runs/certificates/witnesses.csv](#source-analysis-kabbalah_add_m1_20261224-package-runs-certificates-witnesses-csv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/bridge64.csv](#source-analysis-kabbalah_add_m1_20261224-package-runs-independent-bridge64-csv) `managed_evidence_source`; [analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/phase_comparison.csv](#source-analysis-kabbalah_add_m1_20261224-package-runs-independent-phase_comparison-csv) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/CHECKS.json](#source-analysis-r131_connes_add_20261119-checks-json) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/REPORT.md](#source-analysis-r131_connes_add_20261119-report-md) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/neighbor_review/CHECKS.json](#source-analysis-r131_connes_add_20261119-neighbor_review-checks-json) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/neighbor_review/README.md](#source-analysis-r131_connes_add_20261119-neighbor_review-readme-md) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/neighbor_review/TWO_STEP_REVIEW.txt](#source-analysis-r131_connes_add_20261119-neighbor_review-two_step_review-txt) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/neighbor_review/verify.py](#source-analysis-r131_connes_add_20261119-neighbor_review-verify-py) `managed_evidence_source`; [analysis/R131_CONNES_ADD_20261119/verify.py](#source-analysis-r131_connes_add_20261119-verify-py) `managed_evidence_source`; [analysis/R132_ADD_YM_CCM_20261119/neighbor_review/DUALITY_AND_PREDICTION.md](#source-analysis-r132_add_ym_ccm_20261119-neighbor_review-duality_and_prediction-md) `managed_evidence_source`; [analysis/R132_ADD_YM_CCM_20261119/neighbor_review/duality_prediction.json](#source-analysis-r132_add_ym_ccm_20261119-neighbor_review-duality_prediction-json) `managed_evidence_source`; [analysis/R132_ADD_YM_CCM_20261119/neighbor_review/duality_prediction.py](#source-analysis-r132_add_ym_ccm_20261119-neighbor_review-duality_prediction-py) `managed_evidence_source`.
 
 <a id="result-r132"></a>
 
@@ -4187,6 +4187,150 @@ analysis/HP_BRANCH_BALANCE_REVIEW_20261115/VALIDATION.json — [исходная
 analysis/HP_BRANCH_BALANCE_REVIEW_20261115/verify_algebra.py — [исходная карточка](../../analysis/HP_BRANCH_BALANCE_REVIEW_20261115/verify_algebra.py).
 
 **Входящие:** [HP_BRANCH_BALANCE_20261115](#review-hp_branch_balance_20261115) `review_source_not_attestation`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-lineage-md"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/LINEAGE.md
+
+analysis/KABBALAH_ADD_M1_20261224/LINEAGE.md — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/LINEAGE.md).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`; [R131](#result-r131) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-related-md"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/RELATED.md
+
+analysis/KABBALAH_ADD_M1_20261224/RELATED.md — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/RELATED.md).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-corpus-summary-json"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/corpus/summary.json
+
+analysis/KABBALAH_ADD_M1_20261224/corpus/summary.json — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/corpus/summary.json).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-claims-csv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/claims.csv
+
+analysis/KABBALAH_ADD_M1_20261224/package/claims.csv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/claims.csv).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`; [R131](#result-r131) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-code-certificates-py"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/code/certificates.py
+
+analysis/KABBALAH_ADD_M1_20261224/package/code/certificates.py — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/code/certificates.py).
+
+**Входящие:** [R131](#result-r131) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-map-csv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/map.csv
+
+analysis/KABBALAH_ADD_M1_20261224/package/map.csv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/map.csv).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-ringcheck-independent-py"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/independent.py
+
+analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/independent.py — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/independent.py).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-ringcheck-results-check_fixed-tsv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/check_fixed.tsv
+
+analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/check_fixed.tsv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/check_fixed.tsv).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-ringcheck-results-check_memory-tsv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/check_memory.tsv
+
+analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/check_memory.tsv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/check_memory.tsv).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-ringcheck-results-summary-json"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/summary.json
+
+analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/summary.json — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/ringcheck/results/summary.json).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-runs-certificates-witness_traces-csv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/runs/certificates/witness_traces.csv
+
+analysis/KABBALAH_ADD_M1_20261224/package/runs/certificates/witness_traces.csv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/runs/certificates/witness_traces.csv).
+
+**Входящие:** [R131](#result-r131) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-runs-certificates-witnesses-csv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/runs/certificates/witnesses.csv
+
+analysis/KABBALAH_ADD_M1_20261224/package/runs/certificates/witnesses.csv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/runs/certificates/witnesses.csv).
+
+**Входящие:** [R131](#result-r131) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-runs-independent-bridge64-csv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/bridge64.csv
+
+analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/bridge64.csv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/bridge64.csv).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`; [R131](#result-r131) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-runs-independent-mask_trace-csv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/mask_trace.csv
+
+analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/mask_trace.csv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/mask_trace.csv).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-runs-independent-phase_comparison-csv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/phase_comparison.csv
+
+analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/phase_comparison.csv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/phase_comparison.csv).
+
+**Входящие:** [R131](#result-r131) `managed_evidence_source`.
+**Исходящие:** нет.
+
+<a id="source-analysis-kabbalah_add_m1_20261224-package-runs-independent-probe-csv"></a>
+
+### source:analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/probe.csv
+
+analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/probe.csv — [исходная карточка](../../analysis/KABBALAH_ADD_M1_20261224/package/runs/independent/probe.csv).
+
+**Входящие:** [R130](#result-r130) `managed_evidence_source`.
 **Исходящие:** нет.
 
 <a id="source-analysis-mirror_twin_higgs_20261207-readme-md"></a>
