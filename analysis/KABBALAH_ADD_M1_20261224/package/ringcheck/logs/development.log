@@ -1,0 +1,8 @@
+cycles rows 3460 fields 10 PASS
+fixed rows 4 fields 10 PASS
+memory rows 40 fields 5 PASS
+Traceback (most recent call last):
+  File "WORKDIR/ringcheck/independent.py", line 189, in <module>
+    row['split']=next(v['merged'] for v in expected if v['root']==row['root'] and v['sign']==1 and int(v['t'])==(-int(row['t'])-1)%12)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

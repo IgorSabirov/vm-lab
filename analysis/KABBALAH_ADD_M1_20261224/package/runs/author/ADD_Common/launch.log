@@ -1,0 +1,29 @@
+Run in TMPDIR/tmp.P8Zbei5eZd
+worldline phases 68547 histories 16910
+activity patterns Counter({'m,s': 8740, 's,m': 8077, 'm,s,m,s': 75, 's,m,s,m': 18})
+tags repeat Counter({(False, 1): 13352, (True, 1): 3231, (True, 2): 159, (False, 2): 98, (True, 3): 66, (True, 6): 4})
+finite+all active Counter({'3,3': 36, '4,4': 21, '2,2': 18, '5,5': 4})
+both signs, number of cycles 3460 tagged time phases 55742
+h even / nontrivial Counter({(0, 1, True): 2612, (0, 0, True): 769, (1, 0, True): 54, (1, 1, True): 25})
+T/lcm(P,h) Counter({1: 3455, 2: 5})
+starting mask phases (two active components, all participate) 1115
+distinct directed registrations tested incl both signs 6842 Counter({'separate histories differ': 5620, 'both infinite': 950, 'finite vs infinite': 260, 'different shift': 12})
+unordered phase pairs preserving separate histories Counter({'both infinite': 472, 'finite vs infinite': 130, 'different shift': 6})
+cycle pairs of different finite shift [('0061049', '0340904'), ('0068029', '0248218')]
+first witness ['0061049', '0421481', '0421481', '0021001', '0040048', 1, '0061049', '0340904', 6, 'same', 'same', '1/2', '8/15', 'different shift']
+independent coordinate histories compared 3460 shifts unique without tags 3455
+independent endpoints evaluated 48 first comparison (both directions, halfsteps) 24
+witness 0061049 0421481 [('0061049', 1, 12, 20, 0, 1), ('0421481', 1, 12, 30, 2, 0), ('0061049', -1, 12, 20, 0, 1), ('0421481', -1, 12, 30, 28, 0)]
+isolations, by sign and number of groups with tagged return at h [((-1, 0), 79), ((1, 0), 79)]
+indistinguishable mask paths, different shift for opposite signs 8
+single-component runs 1328 by multiple,mask,tag,full [((1, 0, 0, 0), 1328), ((2, 0, 0, 0), 1328)]
+strict branch witnesses 118 first ['00348', '80304', '00300', '00048', '4', 5, 2, 'R2', '(RL0+R0) (1+L2) R2 (L3+(R3+L4)) (R4+LL0)']
+sign 1 examples 1048576 templates 65 positions [0, 1, 2, -1]
+sign -1 examples 1048576 templates 55 positions [0, 1, 2, -1]
+profiles 0061049 1 minimal consecutive from start 5 recovered 0061049 first name return 12
+profiles 0061049 -1 minimal consecutive from start 5 recovered 0061049 first name return 12
+profiles 0421481 1 minimal consecutive from start 4 recovered 0421481 first name return 45
+profiles 0421481 -1 minimal consecutive from start 3 recovered 0421481 first name return 45
+1 Counter({'steps': 97478, 'finite': 52254, 'infinite': 45224})
+-1 Counter({'steps': 97478, 'finite': 52254, 'infinite': 45224})
+Reproduced, exact byte match.

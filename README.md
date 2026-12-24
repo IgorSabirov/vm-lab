@@ -4,6 +4,8 @@
 > [ход работы #70](https://github.com/IgorSabirov/vm-lab/issues/70).
 > Регистрация не является запуском или научной приёмкой; экспериментальные планы не изменены.
 
+[**R130 / R131 · Кольца Арриги и метрономы M1 · 24 декабря 2026**](analysis/KABBALAH_ADD_M1_20261224/README.md). [Карта и отчёт](analysis/KABBALAH_ADD_M1_20261224/package/Kabbalah_ADD_M1.pdf), [проверка различимости встречи и имени в 𝒞₁](analysis/KABBALAH_ADD_M1_20261224/C1/README.md), [код и полные данные](analysis/KABBALAH_ADD_M1_20261224/README.md#как-получить-полный-комплект), [связи с корпусом](analysis/KABBALAH_ADD_M1_20261224/LINEAGE.md).
+
 [**Полная инвентаризация обоих слоёв репозитория**](analysis/REPOSITORY_INDEX_20261204/README.md): весь Git tree, типизированные реестры, донорский discovery и границы охвата.\n\n# Текущая работа — начать здесь
 
 [**R135 · Итоговый разбор физического сектора X**](analysis/R135_PHYSICAL_SECTOR_X_20261120/REPORT.md). R131–R134, центровые наблюдаемые SU(3), проверка четвёртого порядка, Gate D и перенос энергии в BBN.
