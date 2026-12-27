@@ -1,0 +1,9 @@
+{
+  "setup": "PRIMAT small, omega_b=0.02242, tau_n=879.4 s, supplied thermal histories and weak rates. Compare published drivers, first using the published inputs, then freshly evolved LINX input.",
+  "cases": ["control_control","pulse_A","pulse_B","dust_A","dust_B","radiation_A","radiation_B"],
+  "seen": "Published table results.csv and control.native.json were read before this replay.",
+  "tolerance_abs": {"YPBBN": 1e-6, "DoH": 1e-10, "Neff": 1e-6},
+  "rationale": "Rerun tolerances are a few parts in 10^6 or better, well below the A/B separation in the pulse experiment. These are numerical checks, not a model uncertainty.",
+  "extension": "Change the reaction rate temperature grid, rate_grid_npts=1000 (default), 2000, 4000 on the archived control and pulse histories. Keep the expansion and weak rates fixed.",
+  "comparison": "B minus A, and each pulse minus control, at fixed common F=1. Radiation test includes X and should be insensitive to splitting apart from thermal and numerical error. No test of the origin of F."
+}
