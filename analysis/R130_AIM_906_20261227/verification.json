@@ -1,0 +1,24 @@
+{
+  "mode": "exploratory",
+  "outcomes_seen": true,
+  "existing_experiment": {
+    "command": "bash Aim_906/reproduce.sh",
+    "run": "completed before publication",
+    "elapsed_wall_seconds_from_replay_log": 314,
+    "pre_run_time_estimate": null,
+    "log": "Aim_906/logs/replay.log",
+    "additional_log": "Aim_906/logs/more.log",
+    "result": "PASS"
+  },
+  "publication_check": {
+    "command": "python3 -B verify.py",
+    "scope": "archive and manifest, pinned ToV blob, mechanism 19 and both time signs of 24, logical certificate of minimum 3 for fixed protocol",
+    "elapsed_seconds": 1.063,
+    "estimate_before_packaging_check": null,
+    "result": "PASS",
+    "environment": "Aim_906/environment/versions.txt",
+    "new_physical_runs": 0
+  },
+  "registry_check_plan_seconds": [10, 90],
+  "note": "No retrospective time forecasts. Registry results and measured timings are recorded in the PR. Initial sparse staging omitted references in decisions/ and their authorization documents. Base snapshot was completed before rebuilding."
+}
