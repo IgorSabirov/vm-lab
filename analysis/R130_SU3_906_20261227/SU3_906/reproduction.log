@@ -1,0 +1,52 @@
+Running Python 3.12.16, g++ (Debian 14.2.0-19) 14.2.0
+NumPy 2.3.5 SymPy 1.14.0
+{'w': 2, 'h': 2, 'm': 1, 'fibers': 256, 'no_overlap': 108, 'count': Counter({'0123': 256}), 'disjoint': Counter({'0123': 108}), 'best': {'0123': (12, 0, 0, 0, 0)}}
+1 0 1 Counter()
+Symmetry filter [576, 1, 1, 1]
+{'w': 2, 'h': 3, 'm': 1, 'fibers': 6144, 'no_overlap': 1458, 'count': Counter({'0123': 6144}), 'disjoint': Counter({'0123': 1458}), 'best': {'0123': (4, 5, 0, 14, 48)}}
+1 1 24 Counter()
+1 2 264 Counter()
+{'w': 2, 'h': 4, 'm': 1, 'fibers': 131072, 'no_overlap': 17496, 'count': Counter({'0123': 131072, '0321': 240, '0132': 240}), 'disjoint': Counter({'0123': 17496, '0321': 20, '0132': 20}), 'best': {'0123': (4, 4, 0, 14, 32), '0321': (28, 5, 0, 212, 2), '0132': (28, 5, 0, 2, 212)}}
+periodic=0 mode=1 sign=1
+periodic=0 mode=1 sign=-1
+periodic=0 mode=2 sign=1
+periodic=0 mode=2 sign=-1
+{'w': 2, 'h': 4, 'm': 2, 'fibers': 131072, 'no_overlap': 17496, 'count': Counter({'0123': 131072, '0132': 416, '0321': 416}), 'disjoint': Counter({'0123': 17496, '0132': 44, '0321': 44}), 'best': {'0123': (12, 4, 0, 48, 72), '0132': (240, 6, 2, 210, 9), '0321': (240, 6, 2, 9, 210)}}
+periodic=1 mode=1 sign=1
+1 3 1760 Counter({(4, '0132', '0321', 4, 4): 8})
+2 0 1 Counter()
+2 1 24 Counter()
+2 2 264 Counter()
+periodic=1 mode=1 sign=-1
+{'starts': 69904, 'each_direction': 1, 'results': {'1': {'split': 34370, 'merge': 2148, 'steps': 69904, 'max_length': 8, 'transitions': {'A': [[68740, 0, 0], [0, 68740, 0], [0, 0, 68740]], 'B': [[68740, 0, 0], [0, 68740, 0], [0, 0, 68740]]}}, '-1': {'split': 34370, 'merge': 2148, 'steps': 69904, 'max_length': 8, 'transitions': {'A': [[68740, 0, 0], [0, 68740, 0], [0, 0, 68740]], 'B': [[68740, 0, 0], [0, 68740, 0], [0, 0, 68740]]}}}}
+periodic=1 mode=2 sign=1
+periodic=1 mode=2 sign=-1
+2 3 1760 Counter({(4, '0321', '0132', 4, 4): 8})
+PASS 19 and 24
+local 1 ['0123'] ['0213']
+local 2 ['0123'] ['0213']
+PASS local symmetry
+m=1 dir=1 roundtrips=8388608
+m=1 dir=-1 roundtrips=8388608
+m=2 dir=1 roundtrips=8388608
+m=2 dir=-1 roundtrips=8388608
+{'starts': 12630, 'each_direction': 7, 'results': {'1': {'split': 158870, 'merge': 28354, 'steps': 88410, 'max_length': 34, 'transitions': {'A': [[199318, 0, 0], [0, 199318, 0], [0, 0, 65912]], 'B': [[199318, 0, 0], [0, 199318, 0], [0, 0, 65912]]}}, '-1': {'split': 140608, 'merge': 14960, 'steps': 88410, 'max_length': 32, 'transitions': {'A': [[199318, 0, 0], [0, 199318, 0], [0, 0, 65912]], 'B': [[199318, 0, 0], [0, 199318, 0], [0, 0, 65912]]}}}}
+PASS
+result.json is written next to run.py
+PASS R130
+PASS 2x4
+1 0 {1: 55673, 2: 9863} 0
+1 1 {1: 409, 2: 65127} 0
+2 0 {1: 60292, 2: 5132, 4: 4, 3: 108} 112
+2 1 {1: 2839, 2: 62641, 4: 56} 56
+0103*3010 0203*3020 420 17 193 0312 0213 0321 0132
+A 1 0103*3010 [None, 4, None, 3] ['1332', '2121', '3213'] [-3, 0, -3]
+A -1 0103*3010 [None, 3, None, 2] ['1233', '2121', '3312'] [3, 0, 3]
+B 1 0203*3020 [None, None, 3, 2] ['1212', '2133', '3321'] [0, -3, -3]
+B -1 0203*3020 [None, None, 4, 3] ['1212', '2331', '3123'] [0, 3, 3]
+short 1 1202*0000 [1, 2, None, None] None None
+short -1 1202*0000 [3, 1, None, None] None None
+short 1 2101*0000 [3, None, 1, None] None None
+short -1 2101*0000 [1, None, 2, None] None None
+PASS 3x3 and 32x32
+PASS algebra and all numerical files
