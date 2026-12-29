@@ -1,0 +1,665 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>906 · Третий цвет и третий носитель</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f3;color:#18263a;font:17px/1.58 system-ui,sans-serif}article{max-width:930px;padding:38px clamp(14px,5vw,52px) 76px;margin:auto;background:white;border-top:6px solid #135c73}h1,h2,h3{line-height:1.17;letter-spacing:-.028em;text-wrap:balance}h1{font-size:clamp(32px,5vw,54px);margin:.15em 0 .45em}h1+p{color:#185873;font-size:.9em}h2{margin:2em 0 .65em;border-top:1px solid #d6dfe4;padding-top:1em;font-size:1.6em}h3{margin:1.5em 0 .55em;font-size:1.21em}p,li{overflow-wrap:anywhere}code{font-size:.9em;background:#f0f4f6;border-radius:4px;padding:2px 4px}table{border-collapse:collapse;width:100%;font-size:.91em;line-height:1.35;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:.65em .7em;border-bottom:1px solid #dbe4eb}th{background:#edf3f7}tr:nth-child(even){background:#f8f9fb}.table{overflow:auto;margin:1em 0}math[display=block]{overflow-x:auto;display:block;max-width:100%;padding:.75em .2em;text-align:center}math{font-size:1.07em}
+.viewer{background:#112b42;color:#f8fcff;margin:1.7em 0;padding:clamp(14px,4vw,30px);border-radius:16px}.viewer p{font-size:.9em;line-height:1.45;color:#dae6f4}.viewer h3{margin-top:.5em;font-size:1.4em}.viewer small{font-size:.73em;letter-spacing:.12em;color:#a1dbe9}.strip{display:flex;gap:.4em;align-items:center;margin:.75em 0}button{color:#e9f7ff;background:#224761;border:1px solid #6e92a8;font:inherit;font-size:.9em;min-width:42px;min-height:40px;padding:.35em .78em;border-radius:7px;cursor:pointer}button[aria-pressed=true]{background:#c4f1ff;color:#142f44;border-color:#c4f1ff}button:disabled{opacity:.4;cursor:auto}#moment{margin-left:auto;font-variant-numeric:tabular-nums}input{min-width:0;flex:1;accent-color:#a5e5ff}#carriers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.card{padding:12px 0;border:1px solid #51748c;border-radius:10px;text-align:center;font-size:.87em;background:#18384d}.meet{border-color:#ffcd78;background:#324451}.dots{display:flex;align-items:center;gap:5px;justify-content:center;margin:10px auto}.dot{border-radius:50%;display:inline-grid;place-items:center;width:32px;height:32px;font-weight:750;color:#12283a}.d1{background:#bce9ff}.d2{background:#ffce81}.d3{background:#fff;outline:2px solid #fff;outline-offset:2px}.card em{font-style:normal;font-size:.83em;color:#e8eff8}.meet em{color:#ffdb98}.words{padding:.6em 0 1em;font:600 1em monospace;color:#e5f5ff;text-align:center}#summary{margin:1.25em 0 .8em;font-size:.92em;line-height:1.55}.viewer summary{cursor:pointer;font-size:.85em;color:#bfeaff}
+@media(max-width:520px){body{font-size:15.5px}article{padding-top:22px}.dot{width:25px;height:25px}.dots{gap:5px}.viewer button{padding:.35em .55em}.viewer .card{font-size:.82em}td,th{padding:.5em}table{min-width:360px}}
+@media print{article{padding:0}h2,h3{break-after:avoid}table,section{break-inside:avoid}.viewer{print-color-adjust:exact}.strip,details{display:none}}
+</style><article><h1 id="третий-цвет-и-третий-носитель">Третий цвет и третий
+носитель</h1>
+<p><strong>Гибрид 906 · Обе стороны времени · 27 декабря
+2026</strong></p>
+<p>Установлен изоморфизм двух структур с тремя элементами. Цвет,
+чувствительный к обоим направлениям изменения отношения, и носитель,
+участвующий в обоих видах встречи, занимают одну и ту же позицию. В
+каждой тройке есть два одиночных признака и одно их пересечение.
+Физически роли различны. В опыте <code>46</code> событие на одном
+носителе переводит другой носитель в цвет 3.</p>
+<section class="viewer">
+<small>ОПЫТ 46 &nbsp; / &nbsp; 38 ПЕРЕХОДОВ</small>
+<h3>Кто встречается и кто меняет цвет</h3>
+<p>Выберите направление от старта и номер шага. Носители сохраняют номера при всех перестройках. Числа в кружках показывают их текущие цвета.</p>
+<div class="strip"><button id="forward" aria-pressed="true">Вперёд</button><button id="backward" aria-pressed="false">Назад</button>
+<b id="moment"></b></div>
+<div class="strip"><button id="prev" aria-label="На шаг ближе к старту">−</button><input aria-label="Номер шага" id="tick" type="range" min="0" max="18" value="1"><button id="next" aria-label="На шаг дальше от старта">+</button></div>
+<div class="words" id="masks"></div><div id="carriers"></div>
+<div id="summary" aria-live="polite"></div>
+<details><summary>Как читать схему</summary><p>A и B — порты. Встреча относится к подшагу изменения цвета. Вперёд он выполняется после перестройки и переноса, назад — первым. Слова над носителями показывают маски вершин. Равенство означает совпадение цветов, а активная пара состоит из цветов 1 и 2.</p></details>
+</section><h2 id="какие-утверждения-проверяются">1. Какие утверждения
+проверяются</h2>
+<p>Под цветом понимается состояние непустой двухбитной группы
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">c=p+2x</annotation></semantics></math>.
+Носитель — сама переносимая группа, отслеживаемая по её порту во время
+деления, слияния и переноса. Имена вершин учитываются отдельно.
+Начальные метки носителей пассивны, в закон они не передаются.</p>
+<p>В маске
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>p</mi><mi>A</mi></msub><mo>+</mo><mn>2</mn><msub><mi>p</mi><mi>B</mi></msub><mo>+</mo><mn>4</mn><msub><mi>x</mi><mi>A</mi></msub><mo>+</mo><mn>8</mn><msub><mi>x</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">s=p_A+2p_B+4x_A+8x_B</annotation></semantics></math>
+на порту A стоят биты 1 и 4, на порту B биты 2 и 8. Цифры масок
+шестнадцатеричные. <code>3</code> означает две группы цвета 1.
+<code>F</code> означает две группы цвета 3. Пустота обозначается
+нулём.</p>
+<p>Использована исходная динамика <code>Hybrid_906.py</code>. Подшаг
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+осуществляет
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3\leftrightarrow(1,2)</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">C</mi><mo>↔</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm C\leftrightarrow(8,4)</annotation></semantics></math>
+при точном совпадении масок. Подшаг
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+соединяет на новой вершине группу A следующей вершины и B текущей.
+Внутренний подшаг
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+обновляет каждую группу по присутствию другой группы в той же
+вершине.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>L</mi><mi>Q</mi><mi>I</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>G</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mi>I</mi><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mi>e</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>p</mi><mo>⊕</mo><mi>e</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">G=LQI,\qquad G^{-1}=IQ^{-1}L^{-1},\qquad L_e(p,x)=(x,p\oplus ex).</annotation></semantics></math></p>
+<p>Здесь
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e=1</annotation></semantics></math>
+при встрече. Вперёд встреча определяется после
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">QI</annotation></semantics></math>,
+назад до
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">L^{-1}</annotation></semantics></math>.
+Закон
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+сохраняет занятость каждого порта. Локальные перестановки равны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S=(12)</annotation></semantics></math>
+в свободном ходе и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>123</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C=(123)</annotation></semantics></math>
+при встрече. На обратном шаге действуют
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">S^{-1},C^{-1}</annotation></semantics></math>.
+Шаг гибрида задан как предпосылка. Обратимость не гарантирует симметрию
+двух наблюдаемых историй.</p>
+<h2 id="что-найдено-без-назначения-соответствия">2. Что найдено без
+назначения соответствия</h2>
+<p>Сначала исследованы все
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>9</mn></msup><mo>=</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">2^9=512</annotation></semantics></math>
+булевых отношений на <strong>упорядоченных</strong> парах непустых
+цветов. Проверяли сохранение отношения, если обе группы находятся в
+одинаковых условиях, свободных или контактных. В качестве класса поиска
+выбран этот критерий. Конкретное отношение не задавалось.</p>
+<p>Из непостоянных отношений выжили два — равенство и его отрицание. Это
+следует и аналитически. Действия
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">S,C</annotation></semantics></math>
+порождают
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mn>3</mn></msub><annotation encoding="application/x-tex">S_3</annotation></semantics></math>,
+у диагонального действия которого на упорядоченных парах всего две
+орбиты. Обозначим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">E_{ij}=[c_i=c_j]</annotation></semantics></math>.
+Для отрицания получается тот же индикатор перемены
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>′</mi><mo>⊕</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">D=E_{ij}&#39;\oplus E_{ij}</annotation></semantics></math>.</p>
+<p>Затем для каждого направления проверены все
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>⋅</mo><mn>8</mn><mo>⋅</mo><mn>8</mn><mo>=</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">16\cdot8\cdot8=1024</annotation></semantics></math>
+разложения
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo>,</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D=F(e_i,e_j)g(c_i)k(c_j)</annotation></semantics></math>
+с произвольными булевыми таблицами. В каждом направлении ровно одно
+решение, включая автоматическое совпадение
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">g=k</annotation></semantics></math>.
+Проверку можно повторить по всем 72 различным переходам из
+<code>all.json</code>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>D</mi><mo>+</mo></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo>⊕</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>x</mi><mi>i</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mo>−</mo></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo>⊕</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>p</mi><mi>i</mi></msub><msub><mi>p</mi><mi>j</mi></msub><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{D_+=(e_i\oplus e_j)x_i x_j,\qquad
+D_-=(e_i\oplus e_j)p_i p_j.}
+</annotation></semantics></math></p>
+<p>Правые части вычисляются до локального обновления соответствующего
+знака. Например, если меняются условия только одной группы, в
+относительной системе отсчёта действует
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>C</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>23</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S^{-1}C=(23)</annotation></semantics></math>
+вперёд и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><msup><mi>C</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">SC^{-1}=(13)</annotation></semantics></math>
+назад. Равенство меняется ровно тогда, когда оба входа лежат в паре
+перемещаемых цветов. Это доказывает формулу при любом размере кольца.
+При двух носителях
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">e_i=e_j</annotation></semantics></math>
+всегда. Для изменения равенства нужна как минимум ещё одна группа.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Цвет</th>
+<th style="text-align: right;">Чувствительность назад</th>
+<th style="text-align: right;">Чувствительность вперёд</th>
+<th style="text-align: right;">Разность</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ноль цветового правила здесь соответствует двойной
+чувствительности.</strong> Это свойство входной функции, оно не
+означает, что конкретный контакт обязательно переключит отношение.</p>
+<h3 id="проверка-против-omt">Проверка против O–M–T</h3>
+<p>Перебраны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mn>9</mn></msup><annotation encoding="application/x-tex">3^9</annotation></semantics></math>
+знаковых таблиц
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+и шесть перестановок
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.
+Условие O запрещает противоположные знаки в одной строке или столбце. M
+требует симметрии. T требует
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>i</mi><mo>,</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><mi>−</mi><msub><mi>h</mi><mrow><mi>j</mi><mo>,</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">h_{i,\pi(j)}=-h_{j,\pi(i)}</annotation></semantics></math>.
+Получено шесть ненулевых решений. Сохранение числа единичных битов
+перестановкой оставляет два, связанные общим знаком. Диагональ разности
+двух найденных чувствительностей совпадает с одним из них,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>π</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h=\operatorname{diag}(1,-1,0),\qquad\pi=(12).</annotation></semantics></math></p>
+<p>Обмен осей меняет общий знак. Это согласование вычислено после
+поиска. Аксиомы O–M–T сами по себе не задают
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>,</mo><mi>Q</mi><mo>,</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">I,Q,L</annotation></semantics></math>.</p>
+<p>Для исходного отношения двух активных цветов
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>h</mi><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>,</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">R_{ij}=|h_{c_i,\pi(c_j)}|</annotation></semantics></math>
+единица означает пару 1 и 2 в любом порядке. Это отдельное отношение.
+Положим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">z_i=[c_i=3]</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><msub><mi>z</mi><mi>i</mi></msub><mi>′</mi><mo>−</mo><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta z_i=z_i&#39;-z_i</annotation></semantics></math>.
+Проверка всех локальных переходов даёт также</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>R</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>Δ</mi><msub><mi>z</mi><mi>j</mi></msub><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>Δ</mi><msub><mi>z</mi><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>=</mo><mn>1</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">вперёд</mtext><mo>,</mo><mspace width="1.0em"></mspace><mi>a</mi><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">назад</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta R_{ij}=-[c_i=a]\Delta z_j-[c_j=a]\Delta z_i,
+\qquad a=1\ \text{вперёд},\quad a=2\ \text{назад}.
+</annotation></semantics></math></p>
+<p>Например, вперёд 1 переходит в 2 в обоих контекстах. Поэтому
+изменение отношения к другой группе при исходном цвете 1 точно равно
+убыли индикатора 3 на этой другой группе. Если среди исходных цветов нет
+1, после шага нет 2. Назад рассуждение меняет 1 и 2 местами. В коде
+перебраны все 27 возможных векторов коэффициентов из
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1,0,1</annotation></semantics></math>
+в этой симметричной линейной форме. В каждом направлении годится один
+вектор.</p>
+<h2 id="теорема-о-трёх-ролях">3. Теорема о трёх ролях</h2>
+<p><strong>Лемма.</strong> Пусть каждому элементу тройки сопоставлена
+его принадлежность двум классам. Если реализованы ровно три непустые
+возможности
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>,</mo><mn>01</mn><mo>,</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">10,01,11</annotation></semantics></math>,
+то любые две такие структуры изоморфны. При неразличимых названиях
+классов есть ровно два изоморфизма. Оба сохраняют элемент
+пересечения.</p>
+<p><strong>Доказательство.</strong> С фиксированными названиями
+совпадение двух координат задаёт единственную биекцию. Допустимая
+перестановка двух столбцов даёт вторую и фиксирует строку
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math>.</p>
+<p>На цветах столбцы извлечены из двух функций чувствительности. На
+носителях столбцы — два различных множества участников состоявшихся
+встреч. Сравнивались все шесть биекций и оба порядка столбцов.
+Корреляция цветов с адресами в алгоритм сопоставления не входит.</p>
+<p><strong>Почему появляются оба типа встреч.</strong> Рассмотрим одну
+траекторию из трёх групп, которая позволяет по длинам опознать исходный
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+среди всех
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>!</mi><mn>3</mn><mi>!</mi><mn>9</mn><mi>!</mi></mrow><annotation encoding="application/x-tex">3!3!9!</annotation></semantics></math>
+биекций с сохранением занятости. Чтобы установить перестановку девяти
+совместных входов
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+нужно затронуть хотя бы восемь из них. Если пропущены два, обмен их
+выходов оставляет всю запись неизменной. На обратной ветви учитываются
+прообразы обращённых переходов. Это условие необходимо, достаточность не
+утверждается.</p>
+<p>Распределение групп по портам обязано быть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2+1</annotation></semantics></math>.
+Если оба партнёра неизменно одни и те же, то их цвета всегда
+преобразуются одной перестановкой. Равенство сохраняется. Доступны
+максимум три равные либо шесть неравных пар. Следовательно, встречаются
+обе пары, и их граф — путь с общим центром. Строки принадлежности двух
+крайних носителей и общего партнёра равны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>,</mo><mn>01</mn><mo>,</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">10,01,11</annotation></semantics></math>
+с точностью до перестановки.</p>
+<p>Более того, хотя бы одно равенство цветов между противоположными
+портами меняется. Иначе при двух одинаковых постоянных флагах равенства
+снова доступны только диагональ или её дополнение. При разных флагах на
+каждом контакте неравной пары равная пара должна остаться равной. По
+формуле
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mo>+</mo></msub><annotation encoding="application/x-tex">D_+</annotation></semantics></math>
+для этого её общий цвет обязан быть 1. Значит, доступны не более трёх
+равных и двух неравных входов. Для двустороннего окна рассуждение
+ведётся от его левого конца к правому. Таким образом, успешная одиночная
+идентификация требует и третьего партнёра, и хотя бы одного перехода
+общего носителя через цвет 3.</p>
+<p>Этот вывод относится к исходному гибриду в заданном классе
+альтернатив. Не всякое кольцо с тремя группами идентифицирует его
+закон.</p>
+<h3 id="разные-уровни-сравнения">Разные уровни сравнения</h3>
+<div class="table"><table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Сохраняемая структура</th>
+<th style="text-align: right;">Подходящих биекций из 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Только факт необходимости всех трёх элементов в двух заданных
+задачах</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td>Два столбца чувствительности и два множества участников встреч</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>Активная пара цветов и отношение «имеют общего партнёра»</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>Активная пара цветов и непосредственные встречи</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Фиксированное физическое соответствие одного цвета каждому носителю
+на всём окне <code>46</code></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Точные доли неразличённых конфликтов и оставшихся альтернатив после
+каждого удаления</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>У активной пары граф с одним ребром и изолированной вершиной. У
+непосредственных встреч два ребра. Отношение «имеют общего партнёра»
+оставляет одно ребро между концами. Это производная структура.
+Перестановка двух концов сохраняет множество встреч за окно, но не
+обязана сохранять их порядок во времени.</p>
+<h2 id="опыт-46-и-причинная-проверка">4. Опыт 46 и причинная
+проверка</h2>
+<p>Метки
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,1,2</annotation></semantics></math>
+присвоены в порядке начальных вершин, внутри вершины сначала A, затем B.
+Порты
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,A,B</annotation></semantics></math>.
+Цвета в начале
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2,1)</annotation></semantics></math>.
+Носитель 2 оказался общим партнёром. Множества участников встреч равны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,2\}</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,2\}</annotation></semantics></math>.
+Обе допустимые биекции в порядке меток равны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,3)</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1,3)</annotation></semantics></math>.</p>
+<p><strong>Переключение равенства.</strong> На шаге
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\to2</annotation></semantics></math>
+цвета изменяются с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,1,2)</annotation></semantics></math>
+на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2,3)</annotation></semantics></math>.
+Встречаются 1 и 2. Равенство цветов 0 и 2 меняется с нуля на единицу.
+Третий относительно этой пары носитель 1 меняет цвет с 1 на 2. В цвет 3
+входит носитель 2.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Ветвь из такта 1</th>
+<th>Слова до такта 4</th>
+<th style="text-align: right;">Длина в такте 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Штатный ход</td>
+<td><code>1D → 5E → 13 → 40C</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>Отключение XOR только на шаге 1→2</td>
+<td><code>1D → 56 → 19 → 4E</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>Удаление участника 1 в такте 1</td>
+<td><code>0D → 52 → 09 → 42</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>В первой контрольной ветви сохранены перестановка слоёв и вся
+геометрическая динамика. На этом шаге коррекция ненулевая лишь у общего
+партнёра. Вторая ветвь меняет состав системы.</p>
+<p><strong>Непосредственно активное отношение.</strong> На шаге
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>→</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">9\to10</annotation></semantics></math>
+цвета
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,2)</annotation></semantics></math>
+переходят в
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2,3)</annotation></semantics></math>.
+Встречаются 0 и 2. У пары 1 и 2 отношение активных цветов выключается.
+Без однотактовой коррекции у неё остаются цвета 2 и 1.</p>
+<p><strong>Обратное восстановление по движению цвета 3.</strong> На
+траектории отдельного носителя возможны переходы
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>→</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\to2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>→</mo><mn>1</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\to1,3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>→</mo><mn>1</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\to1,3</annotation></semantics></math>.
+Единственное посещение 3 уже задаёт фазу соседних участков без троек.
+Перед тройкой последний иной цвет равен 2, после тройки первый иной цвет
+равен 1, а между ними цвета 1 и 2 чередуются. На <code>46</code>
+индикаторы 3 на всех трёх отслеживаемых группах восстанавливают их
+цветовые слова на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,5]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>8</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-8,0]</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>5</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-5,5]</annotation></semantics></math>
+и на всех расширениях этих окон. Здесь известны метки траекторий и
+направление хода. В <code>indicator.py</code> рассматриваются пути
+каждого носителя отдельно без сведений о встречах, геометрии и начальных
+цветах.</p>
+<h2 id="общая-теорема-различимости-и-предел-аналогии">5. Общая теорема
+различимости и предел аналогии</h2>
+<p>Пусть наблюдение
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>O</mi><mi>S</mi></msub><annotation encoding="application/x-tex">O_S</annotation></semantics></math>
+зависит от доступного набора ресурсов
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒫</mi><annotation encoding="application/x-tex">\mathcal P</annotation></semantics></math>
+— пары объектов, которые нельзя смешивать. В задаче чтения одного бита
+дополнительно заданы обязательные равенства сообщений. Склеим объекты с
+равным наблюдением и все обязательные равенства, включая транзитивные
+следствия. Соединим классы, которые должны получить разные значения.</p>
+<p><strong>Критерий.</strong> Функция с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+возможными сообщениями существует в точности тогда, когда полученный
+граф не имеет петель и допускает правильную раскраску в
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+цветов. Каждая функция даёт раскраску, каждая раскраска — функцию на
+наблюдаемых классах. Для выделения одного заданного закона среди
+альтернатив достаточно и необходимо, чтобы ни одна требуемая пара
+«эталон — альтернатива» не попала в один класс. Это частный случай с
+графом-звездой до склейки.</p>
+<p>Если каждый неполный набор оставляет хотя бы одну петлю, а полный
+набор допускает нужную раскраску, минимален весь набор. Проверки ниже
+устанавливают эти условия для двух разных ресурсов. В опыте с носителями
+удаление меняет саму траекторию. Монотонность произвольных вмешательств
+не предполагалась.</p>
+<h3 id="память-r130-и-три-цвета">Память R130 и три цвета</h3>
+<p>В исходном R130 на 12 630 стартах
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>+</mo></msub><annotation encoding="application/x-tex">B_+</annotation></semantics></math>
+пересчитаны 334 конфликта с общими текущими
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>,</mo><msub><mi>C</mi><mn>5</mn></msub><mo>,</mo><msub><mi>C</mi><mn>10</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(K,C_5,C_{10})</annotation></semantics></math>
+и 8 581 ограничение равенства по предыдущему
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.
+Граф на 636 участвующих значениях предыдущего
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+двудолен, с 302 компонентами. Для сообщения минимальны два значения, то
+есть один бит. Допустимы
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>302</mn></msup><annotation encoding="application/x-tex">2^{302}</annotation></semantics></math>
+вариантов раскраски на вершинах с рёбрами. Среди 334 конфликтов у 14 пар
+оба заряда нулевые.</p>
+<p>Для отдельного теста берётся <strong>одна фиксированная палитра на
+обоих портах предыдущего среза</strong>. Невидимый цвет сливается с
+пустотой. Отдельная карта занятости не предоставляется. Учитывается
+общий поворот кольца. Таблица содержит прямые совпадения проекций среди
+334 пар. Каждое такое совпадение создаёт петлю ещё до дополнительных
+склеек.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Видимые цвета</th>
+<th style="text-align: right;">Пустой набор</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">1, 2</th>
+<th style="text-align: right;">1, 3</th>
+<th style="text-align: right;">2, 3</th>
+<th style="text-align: right;">Все</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Неразличимые пары</td>
+<td style="text-align: right;">324</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Полная палитра восстанавливает предыдущее
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>,
+а значит, и допустимую раскраску. В указанном классе <strong>минимум
+равен трём наблюдаемым цветам</strong>. Если известна занятость каждого
+порта, два цветовых индикатора уже дают третий по дополнению. Две пробы
+с разными палитрами также меняют постановку.</p>
+<p>В прежней схеме Власова №24 минимум три относился к последовательным
+отсчётам фиксированного датчика при заданном запуске. Универсальной
+обязательности измерять цвет 3 для любого декодера нет. Контроль №2,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>,
+тор
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">32\times32</annotation></semantics></math>,
+отсчёты 35–41 в месте
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>17</mn><mo>,</mo><mi>−</mi><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(17,-13)</annotation></semantics></math>
+различают все 334 пары по индикатору активного цвета. В самой точке во
+всех 28 отсчётах каждого направления цвет 3 отсутствует. Проверены оба
+сопряжённых направления Власова для одной прямой задачи R130. Выбор
+четырёх запусков, адреса и времени внешний. Этим опытом цвет 3 из поля
+не удалён.</p>
+<h3 id="геометрия-гибрида-и-три-носителя">Геометрия гибрида и три
+носителя</h3>
+<p>У эталона одинаковое свободное действие на портах и сохранение
+диагонали пар цветов при встрече. Можно произвольно переставлять шесть
+неравных совместных входов по их шести выходам. При двух группах равные
+цвета остаются равными, неравные остаются неравными. Во втором случае
+геометрических действий нет. Две группы одного порта также не
+перестраивают кольцо. Поэтому
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>!</mi><mo>=</mo><mn>720</mn></mrow><annotation encoding="application/x-tex">6!=720</annotation></semantics></math>
+законов, включая эталон, дают одни и те же длины при любом числе опытов
+максимум с двумя группами, при всех длинах и временах.</p>
+<p>Из <code>46</code> удаляли каждый из трёх носителей, оставляя
+вершины. На <code>06</code>, <code>42</code> и <code>44</code> выживают
+720 из 720 законов. На <code>46</code> радиусы 0, 1, 2, 3, 4, 5, 9
+оставляют соответственно 720, 480, 120, 54, 20, 2, 1. Во всём классе
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>!</mi><mn>3</mn><mi>!</mi><mn>9</mn><mi>!</mi><mo>=</mo><mn>13</mn><mspace width="0.167em"></mspace><mn>063</mn><mspace width="0.167em"></mspace><mn>680</mn></mrow><annotation encoding="application/x-tex">3!3!9!=13\,063\,680</annotation></semantics></math>
+проведён новый перебор по отдельному файлу длин. На радиусе 18 осталось
+четыре таблицы, на радиусе 19 одна — <code>048C15D92EA6FB73</code>.
+Счётчик включает эталон. Минимальное число носителей по самому крупному
+опыту равно трём.</p>
+<p><strong>Граница аналогии.</strong> 334 — число пар различных ответов
+при одной записи. 720 — размер семейства неразличимых законов. Переворот
+сообщения независимо в каждой компоненте графа и перестановки шести
+строк таблицы относятся к различным пространствам. Физическая
+эквивалентность законов не установлена. Существует эксперимент, в
+котором предсказания длин различаются. Корректен термин «неразличимость
+относительно наблюдения».</p>
+<h3 id="контроль-с-двумя-активными-цветами">Контроль с двумя активными
+цветами</h3>
+<p>В отдельной модели сохраняются те же
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">QI</annotation></semantics></math>,
+но допускаются только два непустых цвета и все
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>!</mi><mn>2</mn><mi>!</mi><mn>4</mn><mi>!</mi><mo>=</mo><mn>96</mn></mrow><annotation encoding="application/x-tex">2!2!4!=96</annotation></semantics></math>
+биекций. Для восьми из них доказан минимум три носителя даже при
+объединении произвольно многих опытов с двумя группами. Старты
+<code>13</code> и <code>1C</code> вместе до радиуса 4 разделяют все 96
+таблиц. Это контроль зависимости результата от алфавита. Исходное
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+переводит 2 в 3 при встрече, поэтому двухцветный алфавит не является его
+инвариантным подмножеством.</p>
+<p>И наоборот, из <code>3</code> всего с двумя группами получается
+<code>3 → 0C → 0F0</code>, то есть цвет 3 возникает на втором шаге. При
+трёх группах одного порта <code>111 ↔︎ 444</code> цвет 3 отсутствует
+вечно. Таким образом, число групп и присутствие цвета 3 логически
+разделимы.</p>
+<h2 id="полные-прогоны-и-проверка-переносимости">6. Полные прогоны и
+проверка переносимости</h2>
+<div class="table"><table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Начальный набор</th>
+<th style="text-align: right;">Стартов</th>
+<th style="text-align: right;">Тактов на знак</th>
+<th style="text-align: right;">Шагов обоих знаков</th>
+<th style="text-align: right;">Проверок пар носителей</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Все слова длины 1–4</td>
+<td style="text-align: right;">69 904</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">139 808</td>
+<td style="text-align: right;">2 135 250</td>
+</tr>
+<tr class="even">
+<td>Ровно три группы, длины 2–5</td>
+<td style="text-align: right;">5 400</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">205 200</td>
+<td style="text-align: right;">615 600</td>
+</tr>
+<tr class="odd">
+<td>Семейство
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>+</mo></msub><annotation encoding="application/x-tex">B_+</annotation></semantics></math>
+в гибриде</td>
+<td style="text-align: right;">12 630</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">176 820</td>
+<td style="text-align: right;">8 896 776</td>
+</tr>
+<tr class="even">
+<td>Суммарно с повторениями</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">521 828</td>
+<td style="text-align: right;">11 647 626</td>
+</tr>
+</tbody>
+</table></div>
+<p>Считались размеченные слова. Наборы пересекаются. На каждом шаге
+проверены возврат имён вершин, направленного порядка, масок и меток
+носителей при немедленном обращении. Все пары удовлетворяют обеим
+формулам. Из 5 400 троек 4 590 имели оба типа встреч за окно, 4 494
+показали хотя бы одно изменение равенства между группами противоположных
+портов, 2 434 затронули минимум восемь совместных входов. Последнее
+является только необходимым условием идентификации. Из 34 504 изменений
+равенства между противоположными портами в 11 636 случаях у третьего
+относительно пары носителя не было цвета 3 ни до, ни после
+изменения.</p>
+<p>Проверено также, переносится ли число 334 на гибрид. Для каждого
+направления на тех же стартах и возрастах 1–7 группируем по текущим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>,</mo><msub><mi>C</mi><mn>5</mn></msub><mo>,</mo><msub><mi>C</mi><mn>10</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(K,C_5,C_{10})</annotation></semantics></math>.
+В гибриде
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>5</mn></msub><mo>,</mo><msub><mi>C</mi><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">C_5,C_{10}</annotation></semantics></math>
+меняются и служат текущими счётчиками. Сравниваются разные пары «старт,
+возраст» внутри каждой группы.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Показатель гибрида</th>
+<th style="text-align: right;">Вперёд</th>
+<th style="text-align: right;">Назад</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Конфликтующих пар</td>
+<td style="text-align: right;">401</td>
+<td style="text-align: right;">652</td>
+</tr>
+<tr class="even">
+<td>Среди них с одинаковым предыдущим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>Возможен один бит от предыдущего
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: right;">Да</td>
+<td style="text-align: right;">Нет</td>
+</tr>
+</tbody>
+</table></div>
+<p>В обратном опыте старты <code>0650A912C</code> и
+<code>06512C0A9</code> уже при возрасте 1 совпадают по обеим нужным
+записям. Никакой размер сообщения, зависящего только от предыдущего
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>,
+эту пару не разделит. Здесь на обе ветви подано одно и то же исходное
+семейство. Вывод относится к этому выбору стартов и чтения.</p>
+<h2 id="воспроизведение">7. Воспроизведение</h2>
+<p>Запуск из распакованной папки командой <code>sh reproduce.sh</code>.
+Нужен Python 3.10 или новее со стандартной библиотекой, без отключения
+assert. Программа пересчитывает данные в отдельном временном каталоге и
+сравнивает результаты с комплектом. Все проверки точные. У случайных
+стартов и оценок вероятности роли в этом расчёте нет. Вход
+<code>46</code> взят из прежнего поиска, поэтому это свидетель
+существования.</p>
+<ul>
+<li><code>Hybrid_906.py</code> — исходный именованный движок.
+<code>trajectories.py</code> — пассивные метки, обратимость и совместные
+переходы.</li>
+<li><code>46.csv</code> — 38 переходов от нулевого такта по двум ветвям.
+Поле <code>pre_L_mask</code> на обратной ветви указывает вход
+соответствующего прямого подшага.</li>
+<li><code>discovery.py</code>, <code>compare.py</code> — поиск
+отношений, факторизаций и всех биекций. <code>indicator.py</code> —
+восстановление путей по одному индикатору.</li>
+<li><code>witness.py</code> и <code>counters.json</code> — контрольные
+вмешательства и 720 законов. <code>measure.py</code> и
+<code>recover.py</code> — раздельные измерение и восстановление.</li>
+<li><code>memory</code> — данные
+<code>Bridge_906/data/single_starts.csv</code>, повтор графа и контроля
+№2 из <code>Aim_906/gate_rho</code>, проекции палитр.</li>
+<li><code>control</code> — отдельный двухцветный эксперимент с
+доказательствами и сертификатами. <code>protocol.py</code> — новая
+проверка
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>+</mo></msub><annotation encoding="application/x-tex">B_+</annotation></semantics></math>
+в гибриде.</li>
+<li><code>all.json</code>, <code>three.json</code>, <code>B.json</code>
+и <code>witness.json</code> содержат строки
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>d</mi><mo>,</mo><msub><mi>e</mi><mi>i</mi></msub><mo>,</mo><msub><mi>e</mi><mi>j</mi></msub><mo>,</mo><msub><mi>c</mi><mi>i</mi></msub><mo>,</mo><msub><mi>c</mi><mi>j</mi></msub><mo>,</mo><mi>c</mi><msub><mi>′</mi><mi>i</mi></msub><mo>,</mo><mi>c</mi><msub><mi>′</mi><mi>j</mi></msub><mo>,</mo><mtext mathvariant="normal">число</mtext><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[d,e_i,e_j,c_i,c_j,c&#39;_i,c&#39;_j,\text{число}]</annotation></semantics></math>.</li>
+</ul>
+</article><script>const rows=[{"t": "0", "end": "1", "before": "46", "after": "1D", "N": "2", "N_end": "2", "colors": "221", "colors_end": "312", "contacts": "101", "edge_AB": "02", "pre_L_mask": "6", "flips": "01", "cross_flips": ""}, {"t": "1", "end": "2", "before": "1D", "after": "5E", "N": "2", "N_end": "2", "colors": "312", "colors_end": "323", "contacts": "011", "edge_AB": "12", "pre_L_mask": "9", "flips": "02", "cross_flips": "02"}, {"t": "2", "end": "3", "before": "5E", "after": "13", "N": "2", "N_end": "2", "colors": "323", "colors_end": "111", "contacts": "101", "edge_AB": "02", "pre_L_mask": "F", "flips": "01 12", "cross_flips": "12"}, {"t": "3", "end": "4", "before": "13", "after": "40C", "N": "2", "N_end": "3", "colors": "111", "colors_end": "222", "contacts": "011", "edge_AB": "12", "pre_L_mask": "3", "flips": "", "cross_flips": ""}, {"t": "4", "end": "5", "before": "40C", "after": "00F1", "N": "3", "N_end": "4", "colors": "222", "colors_end": "133", "contacts": "011", "edge_AB": "12", "pre_L_mask": "C", "flips": "01 02", "cross_flips": "02"}, {"t": "5", "end": "6", "before": "00F1", "after": "0560", "N": "4", "N_end": "4", "colors": "133", "colors_end": "231", "contacts": "101", "edge_AB": "02", "pre_L_mask": "B", "flips": "12", "cross_flips": "12"}, {"t": "6", "end": "7", "before": "0560", "after": "5180", "N": "4", "N_end": "4", "colors": "231", "colors_end": "132", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "7", "end": "8", "before": "5180", "after": "4025", "N": "4", "N_end": "4", "colors": "132", "colors_end": "231", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "8", "end": "9", "before": "4025", "after": "0091", "N": "4", "N_end": "4", "colors": "231", "colors_end": "112", "contacts": "011", "edge_AB": "12", "pre_L_mask": "7", "flips": "01", "cross_flips": ""}, {"t": "9", "end": "10", "before": "0091", "after": "04E0", "N": "4", "N_end": "4", "colors": "112", "colors_end": "223", "contacts": "101", "edge_AB": "02", "pre_L_mask": "9", "flips": "", "cross_flips": ""}, {"t": "10", "end": "11", "before": "04E0", "after": "11A0", "N": "4", "N_end": "4", "colors": "223", "colors_end": "113", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "11", "end": "12", "before": "11A0", "after": "40A4", "N": "4", "N_end": "4", "colors": "113", "colors_end": "223", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "12", "end": "13", "before": "40A4", "after": "0071", "N": "4", "N_end": "4", "colors": "223", "colors_end": "131", "contacts": "011", "edge_AB": "12", "pre_L_mask": "E", "flips": "01 02", "cross_flips": "02"}, {"t": "13", "end": "14", "before": "0071", "after": "05C0", "N": "4", "N_end": "4", "colors": "131", "colors_end": "232", "contacts": "101", "edge_AB": "02", "pre_L_mask": "3", "flips": "", "cross_flips": ""}, {"t": "14", "end": "15", "before": "05C0", "after": "50F00", "N": "4", "N_end": "5", "colors": "232", "colors_end": "333", "contacts": "101", "edge_AB": "02", "pre_L_mask": "C", "flips": "01 12", "cross_flips": "12"}, {"t": "15", "end": "16", "before": "50F00", "after": "05A05", "N": "5", "N_end": "5", "colors": "333", "colors_end": "333", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "16", "end": "17", "before": "05A05", "after": "50A50", "N": "5", "N_end": "5", "colors": "333", "colors_end": "333", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "17", "end": "18", "before": "50A50", "after": "00305", "N": "5", "N_end": "5", "colors": "333", "colors_end": "311", "contacts": "011", "edge_AB": "12", "pre_L_mask": "F", "flips": "01 02", "cross_flips": "02"}, {"t": "18", "end": "19", "before": "00305", "after": "040850", "N": "5", "N_end": "6", "colors": "311", "colors_end": "322", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "0", "end": "-1", "before": "46", "after": "B1", "N": "2", "N_end": "2", "colors": "221", "colors_end": "113", "contacts": "011", "edge_AB": "12", "pre_L_mask": "B", "flips": "", "cross_flips": ""}, {"t": "-1", "end": "-2", "before": "B1", "after": "584", "N": "2", "N_end": "3", "colors": "113", "colors_end": "322", "contacts": "101", "edge_AB": "02", "pre_L_mask": "D", "flips": "01 12", "cross_flips": "12"}, {"t": "-2", "end": "-3", "before": "584", "after": "701", "N": "3", "N_end": "3", "colors": "322", "colors_end": "311", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-3", "end": "-4", "before": "701", "after": "40E", "N": "3", "N_end": "3", "colors": "311", "colors_end": "223", "contacts": "101", "edge_AB": "02", "pre_L_mask": "E", "flips": "01 12", "cross_flips": "12"}, {"t": "-4", "end": "-5", "before": "40E", "after": "181", "N": "3", "N_end": "3", "colors": "223", "colors_end": "112", "contacts": "011", "edge_AB": "12", "pre_L_mask": "9", "flips": "", "cross_flips": ""}, {"t": "-5", "end": "-6", "before": "181", "after": "604", "N": "3", "N_end": "3", "colors": "112", "colors_end": "221", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-6", "end": "-7", "before": "604", "after": "10B", "N": "3", "N_end": "3", "colors": "221", "colors_end": "113", "contacts": "101", "edge_AB": "02", "pre_L_mask": "B", "flips": "", "cross_flips": ""}, {"t": "-7", "end": "-8", "before": "10B", "after": "485", "N": "3", "N_end": "3", "colors": "113", "colors_end": "232", "contacts": "011", "edge_AB": "12", "pre_L_mask": "D", "flips": "01 02", "cross_flips": "02"}, {"t": "-8", "end": "-9", "before": "485", "after": "1205", "N": "3", "N_end": "4", "colors": "232", "colors_end": "131", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-9", "end": "-10", "before": "1205", "after": "84005", "N": "4", "N_end": "5", "colors": "131", "colors_end": "232", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-10", "end": "-11", "before": "84005", "after": "01007", "N": "5", "N_end": "5", "colors": "232", "colors_end": "131", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-11", "end": "-12", "before": "01007", "after": "040A4", "N": "5", "N_end": "5", "colors": "131", "colors_end": "223", "contacts": "011", "edge_AB": "12", "pre_L_mask": "E", "flips": "01 02", "cross_flips": "02"}, {"t": "-12", "end": "-13", "before": "040A4", "after": "01A01", "N": "5", "N_end": "5", "colors": "223", "colors_end": "113", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-13", "end": "-14", "before": "01A01", "after": "0E004", "N": "5", "N_end": "5", "colors": "113", "colors_end": "223", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-14", "end": "-15", "before": "0E004", "after": "81001", "N": "5", "N_end": "5", "colors": "223", "colors_end": "112", "contacts": "101", "edge_AB": "02", "pre_L_mask": "9", "flips": "", "cross_flips": ""}, {"t": "-15", "end": "-16", "before": "81001", "after": "04006", "N": "5", "N_end": "5", "colors": "112", "colors_end": "221", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-16", "end": "-17", "before": "04006", "after": "010A1", "N": "5", "N_end": "5", "colors": "221", "colors_end": "113", "contacts": "011", "edge_AB": "12", "pre_L_mask": "B", "flips": "", "cross_flips": ""}, {"t": "-17", "end": "-18", "before": "010A1", "after": "04A04", "N": "5", "N_end": "5", "colors": "113", "colors_end": "223", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}, {"t": "-18", "end": "-19", "before": "04A04", "after": "0B001", "N": "5", "N_end": "5", "colors": "223", "colors_end": "113", "contacts": "000", "edge_AB": "", "pre_L_mask": "", "flips": "", "cross_flips": ""}];
+const el=id=>document.getElementById(id);
+let sign=1;
+function display(){
+ const t=Number(el('tick').value),r=rows[t+(sign<0?19:0)];
+ el('moment').textContent=r.t+' → '+r.end;
+ el('forward').setAttribute('aria-pressed',sign>0);
+ el('backward').setAttribute('aria-pressed',sign<0);
+ el('prev').disabled=(t===0);el('next').disabled=(t===18);
+ el('masks').textContent=r.before+' → '+r.after+'   ·   N '+r.N+' → '+r.N_end;
+ let cards='',changes=[];
+ for(let i=0;i<3;i++){
+  const a=r.colors[i],b=r.colors_end[i],meet=r.contacts[i]==='1';
+  cards+='<div class="card '+(meet?'meet':'')+'"><b>№ '+i+' · '+('AAB'[i])+'</b><div class="dots"><span class="dot d'+a+'">'+a+'</span> → <span class="dot d'+b+'">'+b+'</span></div><em>'+(meet?'встреча':'свободен')+'</em></div>';
+  for(let j=i+1;j<3;j++){
+   const pair=i+' и '+j;
+   const u=r.colors[j],v=r.colors_end[j];
+   if((a===u)!==(b===v))changes.push('У '+pair+' цвета '+(b===v?'совпали.':'разошлись.'));
+   const active=(c,d)=>c!==d && c!=='3' && d!=='3';
+   if(active(a,u)!==active(b,v))changes.push('У '+pair+(active(b,v)?' возникла':' распалась')+' активная пара.');
+  }
+ }
+ el('carriers').innerHTML=cards;
+ el('summary').textContent=(r.edge_AB?'Встречаются '+r.edge_AB[0]+' и '+r.edge_AB[1]+'. ':'Встреч нет. ')+(changes.join(' ')||'Равенство цветов и наличие активных пар не изменились.');
+}
+el('tick').oninput=display;
+el('forward').onclick=()=>{sign=1;display()};el('backward').onclick=()=>{sign=-1;display()};
+el('prev').onclick=()=>{el('tick').stepDown();display()};el('next').onclick=()=>{el('tick').stepUp();display()};display();
+</script></html>
