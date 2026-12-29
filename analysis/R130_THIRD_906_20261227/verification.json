@@ -1,0 +1,42 @@
+{
+  "mode": "exploratory",
+  "purpose": "publication verification of archived outputs, search witness and historical links",
+  "known_before_replay": true,
+  "prediction_s": [
+    20,
+    90
+  ],
+  "calibration_s": [
+    33.748,
+    37.435
+  ],
+  "estimated_peak_rss_mib": [
+    130,
+    900
+  ],
+  "remote_scientific_jobs": false,
+  "browser_layout_checked": false,
+  "os": "Linux",
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "link_test_correction": "The initial check compared the XOR of two three-digit words to the bit mask of their center. 0x213 XOR 0x293 = 0x080. Checking the center directly gives 1 XOR 9 = 8. Both complete words remain asserted. No change to archived results.",
+  "checks": [
+    {
+      "command": [
+        "sh",
+        "verify.sh"
+      ],
+      "elapsed_s": 41.354,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "third/interface.cjs"
+      ],
+      "elapsed_s": 0.245,
+      "exit_code": 0
+    }
+  ],
+  "maxrss_children_kib": 307472
+}
