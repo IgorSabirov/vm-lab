@@ -1,0 +1,42 @@
+{
+  "scope": "local publication replay, no remote scientific jobs",
+  "previous_results_seen": true,
+  "python": "3.12.16",
+  "system": "Linux",
+  "prediction_elapsed_s": [
+    10,
+    60
+  ],
+  "steps": [
+    {
+      "argv": [
+        "sh",
+        "vlasov/reproduce.sh"
+      ],
+      "elapsed_s": 16.252,
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-E",
+        "-B",
+        "control/Control_906.py",
+        "Vlasov_ADD.zip"
+      ],
+      "elapsed_s": 0.244,
+      "exit": 0
+    },
+    {
+      "argv": [
+        "node",
+        "vlasov/code/interface.cjs"
+      ],
+      "elapsed_s": 0.37,
+      "exit": 0
+    }
+  ],
+  "sum_elapsed_s": 16.866,
+  "maxrss_children_kib": 41672,
+  "html_rendered": false
+}

@@ -1,0 +1,37 @@
+{
+  "design": "Exploratory. Formulae, R130 code, example trajectories, preliminary checks and predictions already seen.",
+  "units": "Binary cell states, hex masks, discrete steps. Exact arithmetic. No random inputs.",
+  "charge": "site-independent real q, q(0)=0, all finite-support configurations or all finite cycles",
+  "tests": [
+    [
+      "V1",
+      "all 262144 pairs of binary 3 by 3 torus layers per rule; rank 3, nullity 0, verify reversal"
+    ],
+    [
+      "V2",
+      "single seed, first 16 sizes for C0E1, table 7 of arXiv:1407.6553"
+    ],
+    [
+      "V3",
+      "signals in rows 0,3. L=6..128. Expect first difference L-3. Compare direct 2D evolution and translation."
+    ],
+    [
+      "A1",
+      "all ordered triples for C1 and C2. Expect ranks 1,9. Compare cyclic masks with R130 and verify charges."
+    ],
+    [
+      "A2",
+      "906,096,50A. Compare with R130 for four steps. Compare charges and sizes."
+    ],
+    [
+      "A3",
+      "named 906, first four steps, compare initial named state up to rotation."
+    ]
+  ],
+  "limits": "Independent evaluation of port masks only. Named checks use R130. No audit of Past906, E1, cosmology or remote workflows.",
+  "extensions": [
+    "After checking Edge906 §2 and Past906 §2 distinguish X from QD. Hypotheses: QD16, QD9 nullities 2 and 1. Verify by triple ranks.",
+    "Compare full Vlasov state after each signed step with the shifted two-row encoding and decoded QD for all gap-constrained profiles on circles of sizes 3..12.",
+    "After initial agreement, test two successive signed steps in fixed spatial coordinates for the same family."
+  ]
+}
