@@ -1,0 +1,1070 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>906 · От отношения к коррекции</title><style>
+*{box-sizing:border-box}html{background:#fafaf8;color:#152f43}body{margin:0;font:17px/1.58 system-ui,Arial,sans-serif}
+main{max-width:870px;padding:0 30px 56px;margin:auto}header{padding:18px 0 25px;border-top:6px solid #123d61;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#305879;font-size:.78rem;font-weight:700;letter-spacing:.05em}
+h1,h2,h3{line-height:1.18;text-wrap:balance;color:#102f4c}h1,h2{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(2.05rem,6vw,3.45rem);letter-spacing:-.028em;margin:.25em 0 .5em}h1+p{font-size:1.11em}
+h2{margin-top:1.85em;font-size:clamp(1.56rem,4vw,2.14rem)}h3{margin-top:1.65em;font-size:1.16em}
+p,li{overflow-wrap:anywhere}strong{color:#103557}code{font-size:.94em;color:#204f78}math{font-size:1.07em}math[display=block]{display:block;text-align:center;margin:12px auto;max-width:100%;overflow:auto hidden;padding:8px 0;color:#073960}
+.scroll{max-width:100%;overflow:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.4;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #c9d7df;vertical-align:top;padding:10px 12px}th{background:#e7eff5;text-align:left}td{background:white}tr:nth-child(even) td{background:#f6f9fb}
+figure{margin:28px 0;padding:16px 18px;border:1px solid #c0d1db;background:#eef4f8;border-radius:10px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article{border-radius:8px;background:white;padding:13px}
+article h3{font-size:1rem;margin:0 0 12px}article small{font-size:.84rem}figcaption{margin-top:12px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:minmax(50px,1.25fr) repeat(3,1fr);gap:6px;text-align:center;align-items:center;width:100%}
+.grid small,.grid span,.grid b{display:block;min-width:0}.grid small{text-align:left}.grid b{border-radius:4px;padding:7px 0;color:white;font:700 1.14rem/1.18 monospace}.c1{background:#174872}.c2{background:#9f480f}.grid .c3{background:#e8edf0;color:#20394b;border:1px dashed #687e8e}
+article footer{padding:12px 0 0;font-size:.9rem;font-weight:650}
+@media(max-width:660px){main{padding:0 15px 42px}body{font-size:16px}header{font-size:.68rem}.panels{grid-template-columns:1fr}figure{padding:12px}td,th{padding:8px}table{font-size:.86rem}math{font-size:1.02em}}
+@media print{body{font-size:10pt}.scroll{overflow:visible}th,td{font-size:9pt;min-width:0;padding:5px}article,figure,tr{break-inside:avoid}h2,h3{break-after:avoid}.grid b{color:black;border:1px solid #8494a2}}
+
+#lab{border:1px solid #becdd8;padding:18px 20px 20px;border-radius:14px;background:#ecf3f7;margin-top:1.6em}
+#lab h3{margin:0 0 8px}#lab p{font-size:.91rem;margin:.4em 0 .75em}
+.sims{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.pickers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}label{font-size:.83rem;font-weight:600;display:block}
+select,button{border:1px solid #92aab9;background:white;border-radius:7px;color:#0e3454;font:inherit;padding:9px;width:100%}button{cursor:pointer}button:disabled{opacity:.45;cursor:auto}select{margin-top:4px;font-size:.92rem}
+svg{width:100%;min-width:0;max-width:430px;display:block;margin:auto;background:white;border-radius:8px}svg text{font-family:system-ui,sans-serif;text-anchor:middle}
+#result{font-size:.93rem;font-variant-numeric:tabular-nums}#decision{background:white;border-left:4px solid #235f81;padding:10px 12px;border-radius:4px}
+.steps{display:grid;grid-template-columns:45px 1fr 45px;gap:8px;align-items:center}input[type=range]{width:100%;accent-color:#1c5b81}
+#stamp{font-weight:650;font-size:1.02rem}nav{display:flex;flex-wrap:wrap;gap:4px 15px;font-size:.82rem;padding:12px 0;border-top:1px solid #c7d4dd;border-bottom:1px solid #c7d4dd}
+a{color:#144d77;text-underline-offset:3px}h2{scroll-margin:12px}header{padding-bottom:8px}h1{font-size:clamp(1.92rem,6vw,3.05rem)}
+main{max-width:925px}h3{line-height:1.29}math[display=block]{padding:12px 3px;max-width:100%;overflow-x:auto;overflow-y:hidden}
+@media(max-width:680px){.sims{grid-template-columns:1fr;gap:12px}#lab{padding:13px 12px}.pickers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}select{font-size:.84rem;min-width:0;padding:7px 4px}#lab p{font-size:.87rem}.pickers label:nth-child(4){grid-column:1/-1}.pickers label:nth-child(3){grid-column:1/-1}.steps button{min-height:42px}}
+@media print{#lab,nav{display:none}}
+.appendix{margin:15px auto;border-top:1px solid #9eafbe;padding:10px 0}summary{color:#163f5c;cursor:pointer;font-weight:650}pre{overflow:auto}td:first-child{font-weight:500}h4{margin-bottom:0}#decision{font-weight:600}button{font-size:.9rem}</style></head><body><main><header><span>906 &nbsp; / &nbsp; ОБРАТИМЫЕ СИСТЕМЫ</span><span>27.12.2026</span></header><nav><a href="#a1">Поправка</a><a href="#a2">Причина</a><a href="#a3">Повтор</a><a href="#a4">Масштаб</a><a href="#a5">Бит памяти</a><a href="#a6">Зазор</a><a href="#a7">Время</a><a href="#a8">Вывод</a></nav><h1 id="от-отношения-двух-цветов-к-собственной-цели">От отношения двух цветов к собственной цели</h1>
+<p><strong>Найдено действие, которое исправляет состояние одного из двух исходных мест по другому.</strong> На торе Власова возможный результат задаётся внутри поля и меняется вместе со вторым входом. В определённой фазе исправление можно повторять сколько угодно раз. При смещении момента ошибки оно теряет эту универсальность. У Арриги расстояние способно хранить последствия действий и ограничивать следующее слияние. В проверенных повторных опытах отклонение этого расстояния сохраняется.</p>
+<p><strong>Вердикт.</strong> Восстановление отношения допускает коррекцию. Оно само по себе не обязывает систему выбирать, поддерживать или заново устанавливать цель. Вопрос о существовании более сильного механизма в других конфигурациях открыт.</p>
+<h2 id="a1">1. Что именно исправляет клетка</h2>
+<p>Мы искали возврат влияния к одному из двух участников. Ни цвет результата, ни его зависимость от конкретного второго цвета, ни знак ответа, ни момент, ни место посредника в закон не добавлялись. Было задано проверяемое требование. При изменении первого участника ищем совпадение <strong>полного</strong> состояния его собственной клетки для каждого фиксированного второго участника. Одинаковое значение для всех четырёх опытов тоже допускалось. Выбор этого критерия, двух активных цветов и класса вмешательств принадлежит исследователю.</p>
+<p>В новом поиске пример №19 относится к тору <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">5\times5</annotation></semantics></math>, закон C0E1,2 II. Слева направо и сверху вниз координаты начинаются с нуля. Каждая строка в таблице ниже — строка всего начального поля. Входы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math> независимо равны 1 или 2.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Клетка <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R=(1,0)</annotation></semantics></math> содержит <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>. В <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q=(2,2)</annotation></semantics></math> находится <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. Будущий посредник <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M=(2,0)</annotation></semantics></math> пуст. Третьего цвета во всём начальном поле нет. Обычная траектория от начала до конца вычисляется только по закону Власова.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math></th>
+<th style="text-align: right;">Цвет <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mn>6</mn></msub><annotation encoding="application/x-tex">M_6</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>M</mi><mn>6</mn></msub><mo>=</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[M_6=3]</annotation></semantics></math></th>
+<th style="text-align: right;">Старый бит <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> перед операцией</th>
+<th style="text-align: right;">Инверсия <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>→</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">7\to8</annotation></semantics></math></th>
+<th style="text-align: right;">Цвет <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mn>8</mn></msub><annotation encoding="application/x-tex">R_8</annotation></semantics></math></th>
+<th style="text-align: right;">Если инверсия отключена</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>11</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>В строке 21 место <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> начинает с 2. К шестому шагу его текущий бит равен нулю. Посредник имеет цвет 1. На переходе с седьмого шага на восьмой в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> происходит инверсия. Теперь оно имеет тот же полный цвет, что и в опыте 11. Если подавить эту операцию, различие двух стартов останется в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.</p>
+<section id="lab" hidden><h3>Лаборатория · тор 5 × 5</h3>
+<p>Каждая цифра — полный цвет клетки. R и Q — два исходных места, M — посредник. Попробуйте поменять первый вход, затем отключить операцию. В обратном ходе оба слоя меняются местами во всём начальном поле. Названия замен соответствуют цифрам на экране.</p>
+<div class="pickers">
+<label>Входы до обмена слоёв<select id="pair"><option>11</option><option>12</option><option selected>21</option><option>22</option></select></label>
+<label>Ход<select id="sign"><option value="1">Прямой</option><option value="-1">Обратный</option></select></label>
+<label>Замена M на шаге 6<select id="clamp"><option value="-1">Без замены</option><option value="0">Цвет 0</option><option value="1">Цвет 1</option><option value="2">Цвет 2</option><option value="3">Цвет 3</option></select></label>
+<label>Операция в R с 7 на 8<select id="force"><option value="-1">По закону</option><option value="0">Отключить</option><option value="1">Включить</option></select></label>
+<label>Замена R после 8<select id="kick"><option value="-1">Без замены</option><option value="0">Цвет 0</option><option value="1">Цвет 1</option><option value="2">Цвет 2</option><option value="3">Цвет 3</option></select></label>
+<label style="align-self:end"><button id="reset">Убрать вмешательства</button></label>
+</div>
+<div class="sims"><svg id="field" role="img" aria-label="Тор из 25 клеток" viewBox="0 0 294 294"></svg><div aria-live="polite">
+<div id="stamp"></div><div class="steps"><button id="prev" aria-label="К началу">←</button><input id="t" type="range" min="0" max="16" value="8" step="1" aria-label="Пройдено шагов"><button id="next" aria-label="Дальше">→</button></div><p id="result"></p><p id="decision"></p></div></div></section>
+<p>Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> — предыдущая плёнка, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> — текущая. Цвет клетки <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">C=p+2x</annotation></semantics></math>, нейтраль <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>p</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mo>=</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">N=px=[C=3]</annotation></semantics></math>. Для режима <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=1,2</annotation></semantics></math> через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f_m(x)</annotation></semantics></math> обозначим локальный бит, равный единице, если нет диагональных единиц и число единиц среди четырёх осевых соседей принадлежит <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,\ldots,m\}</annotation></semantics></math>. Центральная клетка в этот подсчёт не входит.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>p</mi><mo>⊕</mo><msub><mi>f</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>V</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>⊕</mo><msub><mi>f</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">V(p,x)=(x,p\oplus f_m(x)),\qquad V^{-1}(p,x)=(x\oplus f_m(p),p).</annotation></semantics></math></p>
+<p>В наблюдаемой четвёрке нашлись следующие равенства.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>6</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>=</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mn>7</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>x</mi><mn>6</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>f</mi><mrow><mn>2</mn><mo>,</mo><mi>R</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>≠</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">N_6(M)=[u=v],\qquad p_7(R)=x_6(R)=[u=1],\qquad f_{2,R}(x_7)=[u\ne v].</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>8</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>⊕</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>≠</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>p</mi><mn>8</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">x_8(R)=[u=1]\oplus[u\ne v]=[v=1],\qquad p_8(R)=0.</annotation></semantics></math></p>
+<p><strong>Смысл поправки.</strong> В одном месте сохранилась информация о первом участнике. К нему же вернулось различие двух участников. Совместное действие даёт в этом месте значение, зависящее только от второго. При равенстве поправка нулевая, при различии она меняет бит. Это точное свойство четырёх траекторий. Описания «копирование значения» и «исправление отклонения» здесь дают одинаковую таблицу опытов. Из этой таблицы нельзя выбрать между ними.</p>
+<h2 id="a2">2. Что делает третий цвет и как возникает сам узел</h2>
+<p>На шестом шаге заменяем только <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>. Для каждого из четырёх входов перебираем все четыре состояния этой клетки. Затем выполняем два обычных шага. В обозначении <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>o</mi></mrow><annotation encoding="application/x-tex">do</annotation></semantics></math> речь идёт об однократной замене. Заменённая клетка дальше свободна.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: right;">Присвоенный <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></th>
+<th>Операции в R для 11, 12, 21, 22</th>
+<th>Полные выходы R в том же порядке</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>1111</td>
+<td>0023</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>1111</td>
+<td>0023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td>1111</td>
+<td>0022</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td>0000</td>
+<td>2200</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Без замены</td>
+<td>0110</td>
+<td>2020</td>
+</tr>
+</tbody>
+</table></div>
+<p>Во всех 16 случаях</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>2</mn><mo>,</mo><mi>R</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>7</mn></msub><mo>∣</mo><mi>d</mi><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>M</mi><mn>6</mn></msub><mo>=</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>c</mi><mo>=</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">f_{2,R}(x_7\mid do(M_6=c))=1-[c=3],</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mn>8</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msub><mi>R</mi><mn>8</mn></msub><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mi>c</mi><mo>=</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>M</mi><mn>6</mn></msub><mo>=</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">R_8^{(c)}=R_8\quad\Longleftrightarrow\quad [c=3]=[M_6=3].</annotation></semantics></math></p>
+<p>Если всюду принудительно отключить инверсию, выходы равны 2200. Если всюду включить, получается 0022. Оба действия возвращают зависимость от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>. Ни одно постоянное состояние посредника не сохраняет исходное согласование на всех четырёх входах.</p>
+<p>Здесь есть существенная граница. Для штатной инверсии состояния 0, 1 и 2 взаимозаменяемы. Для полного результата за пределами удачной ветви они различимы. В самих естественных значениях 3, 0, 1, 3 не встретился цвет 2, поэтому один из битов на этих четырёх случаях случайно заменяет индикатор 3. Только вмешательства разделяют оба бита. Они подтверждают зависимость от их совместного присутствия для конкретной операции. Единственность физического пути сигнала не доказана.</p>
+<h3 id="что-было-до-появления-входов">Что было до появления входов</h3>
+<p>Восстановил прошлое на полных циклах. У двух разных траекторий нашлись начальные поля, в которых одновременно пусты <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>,</mo><mi>Q</mi><mo>,</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">R,Q,M</annotation></semantics></math> и нигде нет 3. Ниже каждые пять цифр составляют строку тора.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Будущие входы</th>
+<th>Поле за 46 шагов до начала таблицы</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12</td>
+<td><code>00000 21011 12010 10000 01210</code></td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td><code>10021 00200 22020 12010 00010</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Прямой прогон из каждого такого поля за 46 шагов создаёт всю соответствующую исходную конфигурацию. Ещё через 6 шагов отношение представлено в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>, через 2 шага выполнена поправка в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>. Для 11 и 21 одновременно пустой тройки мест на их циклах нет. Обратный опыт с перестановкой слоёв даёт те же сроки. Проверку полей в обоих направлениях выполняет автономный скрипт Aim_Check_906.py.</p>
+<p>Обе найденные предыстории принадлежат ветви <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v=2</annotation></semantics></math>. Они были найдены ретроспективно. Это примеры образования участников из другого непустого состояния. Нулевое поле неподвижно.</p>
+<h2 id="a3">3. Повторная ошибка и точное препятствие</h2>
+<h3 id="повтор-в-той-же-фазе-возможен-сколько-угодно-раз">Повтор в той же фазе возможен сколько угодно раз</h3>
+<p>Периоды полных состояний для 11, 12, 21, 22 равны 704, 248, 114 и 554. Четыре цикла не пересекаются. На каждом из 1 620 состояний я заново проверил все четыре назначения активных входов в тех же местах, при том же сроке, с той же полной проверкой посредника.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Область</th>
+<th style="text-align: right;">Фаз</th>
+<th style="text-align: right;">Тот же полный выход 2020</th>
+<th style="text-align: right;">Совпадает также весь механизм</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Все четыре цикла</td>
+<td style="text-align: right;">1 620</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Оба входа уже активны</td>
+<td style="text-align: right;">478</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>Оба активны, на поле нет 3</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Строгое совпадение обнаружено один раз на каждом цикле, в исходной фазе. Для фиксированного <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> замена <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> с 1 на 2 или обратно в этот момент переводит всё поле точно в другую допустимую конфигурацию. Через восемь шагов результат прежний. Через соответствующий период снова доступен тот же тип старта. Индукция даёт сколь угодно длинную последовательность таких исправлений при любом выборе активного <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> в моменты возврата. Внешними остаются выбор момента испытания и сама подмена. Длительность цикла зависит от внесённого изменения.</p>
+<h3 id="повтор-сразу-после-выдачи-ответа">Повтор сразу после выдачи ответа</h3>
+<p>Теперь после шага 8 заменяем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> любым из четырёх цветов. Меняется только одно место. Сохраняем полные состояния всех 16 ветвей. Время <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> считаем от этой замены. Ищем общий срок, при котором для каждого <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u,v</annotation></semantics></math> результат не зависит от подставленного цвета.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Вход</th>
+<th style="text-align: right;">Прежний цвет</th>
+<th>Ответы через 8 шагов при заменах 0, 1, 2, 3</th>
+<th style="text-align: right;">Первый одновременный возврат четырёх ветвей к прежнему цвету</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>11</td>
+<td style="text-align: right;">2</td>
+<td>3030</td>
+<td style="text-align: right;">204</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td style="text-align: right;">0</td>
+<td>2003</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td style="text-align: right;">2</td>
+<td>2311</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td style="text-align: right;">0</td>
+<td>0310</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Теорема для этого опыта.</strong> Единого положительного срока восстановления прежнего полного ответа для всех входов и всех замен не существует. Достаточно трёх действительно изменённых ветвей.</p>
+<ol type="1">
+<li>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">uv=11</annotation></semantics></math> и подстановках 1 и 3 периоды равны 200 и 300. На всех 600 остатках по их общему периоду есть 43 совместных возврата к цвету 2. Все приходятся на чётные задержки.</li>
+<li>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">uv=21</annotation></semantics></math> и подстановке 1 период равен 422. Все 101 возврат к требуемому цвету 2 приходятся на нечётные задержки.</li>
+<li>Оба общих периода чётны. Условия на чётность сохраняются при всех дальнейших повторениях.</li>
+</ol>
+<p>Более сильная проверка снимает выбор желаемого значения вообще. Из всех <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>4</mn></msup><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">4^4=256</annotation></semantics></math> таблиц полных ответов, допускающих отдельный ответ для каждой пары <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math>, после второго воздействия совместима с некоторым общим сроком 51. <strong>Ни одна из 16 таблиц вида <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R=g(v)</annotation></semantics></math>, включая четыре константы, не совместима.</strong> Для таблиц, зависящих только от равенства или различия входов, нашлись 0330, 0220 и 2332. Первая из них появляется через 150 016 486 шагов. Проверены периодические остатки по общему периоду 1 258 909 630 761 182 400. Алгоритм и проверяемые слова приведены в приложении А.</p>
+<p>Данный запрет относится к полному цвету в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> при одном сроке. Уже первая операция после второго возмущения равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>=</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[u=v]</annotation></semantics></math> во всех 16 ветвях. Причину видно прямо из закона. На этом шаге инверсию определяют соседи, которые не менялись. Четыре подставленных значения под действием одной и той же инверсии лишь переставляются. Таким образом, отношение сохраняет влияние на действие при одновременном сохранении самой ошибки. Индикатор 3 в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> восстанавливает таблицу 1010 при общей задержке 702 672. Момент совпадения выделен внешней проверкой.</p>
+<p>Проверка допускает отдельные сроки для разных входов в первой таблице. Возможность иного внутреннего сигнала готовности, перенос результата в другое место и иные классы сбоев остаются открытыми.</p>
+<h3 id="если-достаточно-одного-бита">Если достаточно одного бита</h3>
+<p>Физический бит <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> в клетке <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> впервые воспроизводит <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[v=1]</annotation></semantics></math> на всех 16 ветвях через <strong>67 824</strong> шага от второго воздействия. Через 67 825 это делает <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>≠</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[u\ne v]</annotation></semantics></math> сроки равны 33 717 и 33 718. Сдвиг на один следует из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">p_{t+1}=x_t</annotation></semantics></math>. Полного цвета, зависящего только от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, при этом нет. Эти первые сроки проверены прямым проходом по циклическим словам. Из них не следует, что внутри поля есть устройство, которое ожидает именно этот момент.</p>
+<h2 id="a4">4. Какие модели и в каком объёме проверены</h2>
+<p>Выполнены полные локальные законы с обратными шагами на заданных семействах. Отдельно использованы вмешательства как контрольные опыты. Ни одно вмешательство не является частью штатного закона. Все совпадения точны, случайной выборки и обучения с оценкой долей вне выборки нет.</p>
+<h3 id="длинные-плёнки-и-прежние-64-механизма">Длинные плёнки и прежние 64 механизма</h3>
+<p>Для двух законов Власова на всех чётных <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>16</mn><mo>,</mo><mn>18</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">L=16,18,\ldots,128</annotation></semantics></math> повторены обе фазы столкновения <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=-1,0</annotation></semantics></math> двух пакетов 132. Один идёт по горизонтали от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>6</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-6,0)</annotation></semantics></math>, второй по вертикали от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>d</mi><mo>−</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(d,d-7)</annotation></semantics></math>. Основное окно от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>L</mi></mrow><annotation encoding="application/x-tex">-2L</annotation></semantics></math> до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>L</mi></mrow><annotation encoding="application/x-tex">2L</annotation></semantics></math>, начальный срез считается один раз. Получено 65 892 среза плюс по одному контрольному с каждого конца. Шаги включают столкновения. Эти плёнки воспроизводят базу серии. Новый пример найден отдельным поиском на малых торах.</p>
+<p>У прежних 64 представителей на торе <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">32\times32</annotation></semantics></math> повторены четыре естественные комбинации активных входов, полные вмешательства и обратные ходы. У 16 из 64 в момент действия получатели имеют одинаковый полный цвет во всех четырёх случаях. Везде это 0. При этом инверсия меняется от входа к входу и в точности гасит старый бит. Общее значение сохраняется от одного до шести последовательных кадров. У 12 из 16 любая постоянная замена состояния посредника рушит совпадение хотя бы на одном входе. У прежнего №1 исправления такого типа нет. Приёмник выводит 2002 и тем самым различает отношения. Уже это разделяет передачу отношения и согласование цвета.</p>
+<p>Для каждого такта до включения посредника заменялось состояние будущего получателя всеми четырьмя способами. На знак времени получается 269 сочетаний места и срока, то есть 1 076 испытаний с учётом входов. В 82 все четыре замены дали прежний полный ответ. В 35 из них менялись индикатор 3 и штатная инверсия, а каждая фиксация посредника разрушала согласование. Ни одного общего момента такого восстановления сразу для четырёх входов у одного представителя не получено. Поэтому следующий опыт искал возврат непосредственно к первому участнику.</p>
+<h3 id="новый-перебор">Новый перебор</h3>
+<p>Начальные фоны состоят из цветов 0, 1, 2 в указанном прямоугольнике и нулей вне его. Перебраны все упорядоченные положения <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>,</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">R,Q</annotation></semantics></math> внутри прямоугольника, все остальные разрешённые значения и обе версии закона. Во всём торе искалась отличная от входов клетка <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>, в которой индикатор 3 разделяет равенство и различие в любой полярности. Через 1–6 шагов проверялась собственная операция в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>, затем независимость полного ответа от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> при заданном <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.</p>
+<p>Проверка операции требует общей формулы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>⊕</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>c</mi><mo>=</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">b\oplus[c=3]</annotation></semantics></math> для двух возможных <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> при всех 16 вмешательствах. Строгая проверка дополнительно требует сохранения полного результата тогда и только тогда, когда сохранён статус 3 у посредника. Значения не подгонялись по отдельным входам.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Фон</th>
+<th>Стороны тора</th>
+<th>Срок <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math></th>
+<th style="text-align: right;">Контексты с учётом законов и размеров</th>
+<th style="text-align: right;">Прошли операцию</th>
+<th style="text-align: right;">Прошли строгую проверку</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math></td>
+<td>3–8</td>
+<td>1–8</td>
+<td style="text-align: right;">1 889 568</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4\times3</annotation></semantics></math></td>
+<td>4, 5, 8</td>
+<td>1–10</td>
+<td style="text-align: right;">46 766 808</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4\times4</annotation></semantics></math>, до 7 непустых мест вместе с входами</td>
+<td>4, 5, 8</td>
+<td>1–10</td>
+<td style="text-align: right;">120 074 400</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Контекст объединяет четыре запуска <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math>. Последние два столбца считают совпадения с учётом места и срока, включая симметрии. Это не количество независимых решений. В сумме 168 730 776 помеченных контекстов на знак, с перекрытием областей. В поиске на фонах 4 × 3 и 4 × 4 использованы веса классов пространственной симметрии положений входов. Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4\times3</annotation></semantics></math> проведён также полный обход без такого сокращения. Сводки совпали.</p>
+<p>Все 16 строгих совпадений приходятся на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>5</mn><mo>,</mo><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">L=5,m=2</annotation></semantics></math>. Два представителя №19 и №21 совпадают после отражения <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>↦</mo><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">y\mapsto-y</annotation></semantics></math> на торе. Это одна конструкция с точностью до пространственной симметрии. Номер из нового поиска не совпадает с нумерацией прежних 64. Для всех 23 представителей, прошедших тест операции, независимый расчёт повторяет траектории и вмешательства в обе стороны. Для переноса полного перебора использовано точное обращение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J(p,x)=(x,p)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mi>V</mi><mi>J</mi><mo>=</mo><msup><mi>V</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">JVJ=V^{-1}</annotation></semantics></math>. На неизменном фоне без обмена слоёв совпадения этих двух опытов в общем случае не требуется.</p>
+<h3 id="что-можно-исключить-на-всех-состояниях">Что можно исключить на всех состояниях</h3>
+<p>На торе <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math> для каждого закона и направления пройдены все <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>9</mn></msup><mo>=</mo><mn>262</mn><mspace width="0.167em"></mspace><mn>144</mn></mrow><annotation encoding="application/x-tex">4^9=262\,144</annotation></semantics></math> состояния. Первый закон имеет 124 428 циклов с наибольшим периодом 8. Второй имеет 109 140 циклов с максимумом 18. Благодаря симметрии сдвига достаточно возмущать одно фиксированное место. Среди <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>4</mn><mn>8</mn></msup><annotation encoding="application/x-tex">4^8</annotation></semantics></math> фонов по четырём состояниям этого места общий цвет хотя бы раз за 12 шагов получен на 0 фонах первого и 116 второго закона. Под строгую проверку посредничества по индикатору 3 за это окно не подошёл ни один.</p>
+<p>На любом конечном торе обратимость означает, что всякий старт периодичен. Если ошибка в некотором месте вывела поле из множества допустимых состояний, то точно это ошибочное поле со временем повторится. Навсегда войти в это множество после ошибки на той же замкнутой орбите невозможно. Отсюда не исключены периодическое исправление и временная работа подсистемы. Для кольца переменной длины этот аргумент о конечности пространства неприменим.</p>
+<h2 id="a5">5. Где находится прежний бит памяти</h2>
+<p>Применена та же сигнатура <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. На каждом месте для каналов, выделенных масками 3 и 12, записываются непустота, полное заполнение и начало пары 1,2 или 8,4 соответственно. Сохраняется общее взаимное расположение, удаляется один общий циклический сдвиг. Это иное разбиение битов, чем на порты 5 и 10.</p>
+<p>При совпадающих <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>t</mi></msub><mo>,</mo><msub><mi>C</mi><mn>5</mn></msub><mo>,</mo><msub><mi>C</mi><mn>10</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(K_t,C_5,C_{10})</annotation></semantics></math> два разных ответа <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mn>0</mn></msub><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Z_0,t)</annotation></semantics></math> должны получать различные сообщения. При одинаковых предыдущих <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> сообщение обязано совпадать. В прямой задаче на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>+</mo></msub><annotation encoding="application/x-tex">B_+</annotation></semantics></math> остались 334 пары и 8 581 равенство принятого семитактного протокола. После отождествления одинаковых предыдущих <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> граф конфликтов двудолен и имеет 302 компоненты, содержащие рёбра. На этих вершинах допустимы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>302</mn></msup><annotation encoding="application/x-tex">2^{302}</annotation></semantics></math> выборов полярности. Четыре сообщения из ранней задачи соответствуют двум битам при фиксированной длине, два сообщения — одному.</p>
+<p><strong>Новый результат для прежнего №24.</strong> Сохраняем без изменения старые четыре класса запуска single по <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mn>0</mn></msub><mo>,</mo><msub><mi>C</mi><mn>5</mn></msub><mo>,</mo><msub><mi>C</mi><mn>10</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(K_0,C_5,C_{10})</annotation></semantics></math>. Проверяем все 24 сопоставления входов, 59 начал семитактного окна, места посредника и получателя 64 представителей. Перебираются булевы функции истории нейтрали длины до 12 через условия совместимости на одинаковых суффиксах. Найден минимум в три отсчёта. С точностью до инверсии и на допустимых тройках единственный минимум принадлежит посреднику <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M=(2,1)</annotation></semantics></math> варианта C0E1 II с фоном <code>u010/00v0/0220/0022</code>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>¬</mo><msub><mi>N</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>∧</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>∨</mo><msub><mi>N</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mn>4</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>10</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">b(t)=\neg N_M(t-2)\land\big(N_M(t-1)\lor N_M(t)\big),\qquad t=4,\ldots,10.</annotation></semantics></math></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Старый класс</th>
+<th>Запуск <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math></th>
+<th>Индикатор 3 от 0 до 10</th>
+<th>Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>11</td>
+<td>00110011111</td>
+<td>0011000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>12</td>
+<td>00000100000</td>
+<td>0110000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td>22</td>
+<td>00011000000</td>
+<td>1000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td>21</td>
+<td>00001111000</td>
+<td>1100000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Совпали даже свободные позиции прежних слов. В обоих сопряжённых ходах Власова ошибок равенства 0, различено 334 из 334. При занулении <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> на третьем шаге различено 0. При принудительном отключении или включении прежней инверсии в приёмнике на переходе <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>→</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5\to6</annotation></semantics></math> сохраняются все 334 различия. Получателя того механизма для этого чтения можно обойти. Одиночное показание присутствия 3 не решает задачу ни в одной из 1 024 позиций в проверенных окнах. Для прежнего double с классами по одному <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>0</mn></msub><annotation encoding="application/x-tex">K_0</annotation></semantics></math> минимум в посреднике равен пяти отсчётам.</p>
+<p>Поле само генерирует ряд. Классы запусков были ранее подобраны снаружи. Трёхтактный функционал, адрес и начало чтения теперь найдены перебором. Внутреннего механизма выбора класса или исполнения самого функционала это не устанавливает. Конфигурация №24 и корректирующая конфигурация №19 из раздела 1 различны. Отождествление третьего пакета с битом во всех моделях было бы сильнее этих результатов.</p>
+<h3 id="что-меняется-при-обращении-самого-кольца">Что меняется при обращении самого кольца</h3>
+<p>Заново построены конфликты по восьми шагам каждой ветви. Для обратной задачи предыдущим считается более ранний кадр по ходу этого опыта. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>+</mo></msub><annotation encoding="application/x-tex">B_+</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>−</mo></msub><annotation encoding="application/x-tex">B_-</annotation></semantics></math> выделены по образованию отмеченного фрагмента в соответствующем направлении согласно базе серии. Для сравнения отдельно сохранены те же старты <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>+</mo></msub><annotation encoding="application/x-tex">B_+</annotation></semantics></math> и обращён только ход.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Ход и старты</th>
+<th style="text-align: right;">Стартов</th>
+<th style="text-align: right;">Неоднозначных групп</th>
+<th style="text-align: right;">Пар</th>
+<th style="text-align: right;">Максимум группы</th>
+<th>Минимум сообщений по предыдущему <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вперёд, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>+</mo></msub><annotation encoding="application/x-tex">B_+</annotation></semantics></math></td>
+<td style="text-align: right;">12 630</td>
+<td style="text-align: right;">334</td>
+<td style="text-align: right;">334</td>
+<td style="text-align: right;">2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Назад, те же <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>+</mo></msub><annotation encoding="application/x-tex">B_+</annotation></semantics></math></td>
+<td style="text-align: right;">12 630</td>
+<td style="text-align: right;">708</td>
+<td style="text-align: right;">720</td>
+<td style="text-align: right;">3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Назад, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mo>−</mo></msub><annotation encoding="application/x-tex">B_-</annotation></semantics></math></td>
+<td style="text-align: right;">11 772</td>
+<td style="text-align: right;">678</td>
+<td style="text-align: right;">690</td>
+<td style="text-align: right;">3</td>
+<td>Невозможно для полной цели <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Z</mi><mn>0</mn></msub><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Z_0,t)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>Во второй строке тройка даёт нижнюю границу, явная раскраска тремя цветами даёт верхнюю. В третьей строке у 14 пар совпали даже полные текущие маски с точностью до поворота, а также предыдущие <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. Никакое число сообщений, являющихся функцией только предыдущего <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, не разделит эти пары. При сведении цели к текущей маске эти 14 требований исчезают, оставшийся граф требует три цвета.</p>
+<p>Два точных равенства объясняют все 14 совпадений.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mn>𝟶</mn><mi>𝙰</mi><mn>𝟶</mn><mi>𝙲</mi><mn>𝟷𝟽𝟷𝟸</mn><mi>𝙲</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mn>𝟶</mn><mi>𝙲</mi><mn>𝟷𝟸𝟻𝟷𝟸</mn><mi>𝙲</mi><mi>𝙰</mi></mrow><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>F</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mn>𝟶𝟻𝟶</mn><mi>𝙲</mi><mn>𝟷𝟸</mn><mi>𝙱</mi><mn>𝟸</mn><mi>𝙲</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mn>𝟶𝟻</mn><mi>𝙲</mi><mn>𝟷𝟸</mn><mi>𝙰</mi><mn>𝟷𝟸</mn><mi>𝙲</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">F^{-1}(\mathtt{0A0C1712C})=\mathtt{0C12512CA},\quad F^{-1}(\mathtt{050C12B2C})=\mathtt{05C12A12C}.</annotation></semantics></math></p>
+<p>В каждой паре следующий старт уже лежит на той же траектории на шаг позже. Возраст между 1 и 7 в одном опыте совпадает по маске с возрастом между 2 и 8 в другом. Внешняя метка начала наблюдений не восстанавливается из такого одновременного снимка. Вывод относится к маскам и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, без индивидуальных имён вершин.</p>
+<h2 id="a6">6. Арриги. Когда накопленное расстояние меняет действие</h2>
+<p>Применён полный именной шаг <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>Q</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">F=QI</annotation></semantics></math>. Перестройка <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> обменивает чистую 3 с парой 1,2 и чистую шестнадцатеричную C с парой 8,4. Перенос <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> берёт в вершину <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> порт A из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math> и порт B из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Порты выделяются масками 5 и 10. Обратный шаг <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mi>I</mi><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">F^{-1}=IQ^{-1}</annotation></semantics></math>. На 19 798 стартах по восемь шагов в каждую сторону, всего 316 768 переходов. На каждом проверены обратное восстановление имён и рёбер, сохранение зарядов и совпадение со второй реализацией на циклических масках.</p>
+<p>У этого закона группы 5 и 10 сохраняются вместе с циклическим порядком непустых групп своего порта. С нуля такая нейтраль перестройкой не рождается. Между двумя следующими друг за другом нейтралями одного порта измеряем ориентированное расстояние <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>. Каждая перестройка внутри дуги даёт вклад от одной активной группы этого порта. Обозначим через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> деление <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>, слияние <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> и отсутствие действия 0.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>t</mi></msub><mo>−</mo><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></munderover><munder><mo>∑</mo><mrow><mi>g</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> внутри дуги</mtext></mrow></mrow></munder><msub><mi>e</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D_t-D_0=\sum_{j=0}^{t-1}\sum_{g\text{ внутри дуги}}e_j(g).</annotation></semantics></math></p>
+<p>Перенос всего порта сохраняет расстояния. Формула действует в обоих направлениях при счёте тактов по ходу опыта. Расстояние хранит алгебраическую сумму, порядок и взаимно погасившиеся действия утеряны. Геометрия является частью полного состояния.</p>
+<h3 id="точный-порог">Точный порог</h3>
+<p>Попыткой считаем наличие нужных упорядоченных активных групп на двух смежных вершинах перед <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. При обратном ходе сначала выполняется <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">Q^{-1}</annotation></semantics></math>. Для каждого участника считаем направленный зазор <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>A</mi></msub><annotation encoding="application/x-tex">g_A</annotation></semantics></math> или <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>B</mi></msub><annotation encoding="application/x-tex">g_B</annotation></semantics></math> до ближайшей <strong>любой занятой</strong> группы своего порта в сторону второго конца ребра. Возврат к себе по полному кругу допускается. Проверено 195 728 попыток.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Ход</th>
+<th style="text-align: right;">Попыток</th>
+<th style="text-align: right;">Слияний</th>
+<th style="text-align: right;">Отказов</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Прямой</td>
+<td style="text-align: right;">84 620</td>
+<td style="text-align: right;">43 434</td>
+<td style="text-align: right;">41 186</td>
+</tr>
+<tr class="even">
+<td>Обратный</td>
+<td style="text-align: right;">111 108</td>
+<td style="text-align: right;">35 594</td>
+<td style="text-align: right;">75 514</td>
+</tr>
+<tr class="odd">
+<td>Оба</td>
+<td style="text-align: right;">195 728</td>
+<td style="text-align: right;">79 028</td>
+<td style="text-align: right;">116 700</td>
+</tr>
+</tbody>
+</table></div>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">с</mi><mi mathvariant="normal">л</mi><mi mathvariant="normal">и</mi><mi mathvariant="normal">я</mi><mi mathvariant="normal">н</mi><mi mathvariant="normal">и</mi><mi mathvariant="normal">е</mi></mrow><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>A</mi></msub><mo>,</mo><msub><mi>g</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{слияние}\quad\Longleftrightarrow\quad \min(g_A,g_B)\ge 2.</annotation></semantics></math></p>
+<p>Это единственный точный порог в проверенном классе. Доказательство для любого кольца длины от двух следует из чистоты двух вершин. Если один зазор равен 1, дополнительный порт на противоположной вершине занят. Если оба не меньше двух, лишние порты свободны. В случае ближайшей нейтрали собственный зазор меняется на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>t</mi></msub><annotation encoding="application/x-tex">e_t</annotation></semantics></math> и становится непосредственным ограничителем. При более далёкой нейтрали до неё может стоять активная группа.</p>
+<p>У повёрнутых строк <code>12480C12F</code> и <code>16080C12F</code> проверяем первое ребро. Вся нейтральная карта одинакова. Длины дуг 9 и 9, расстояния до нейтралей 8 и 2. Пара зазоров составляет соответственно <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2)</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>. В первой строке слияние происходит, во второй заблокировано. Даже с типом пары, двумя длинами дуг и обоими расстояниями до нейтралей минимум ошибок любой функции этих данных равен 48 184 при объединении ходов. Так уточняется гипотеза, предложенная по примеру <code>1255</code>.</p>
+<h3 id="порог-и-поддержание-расстояния">Порог и поддержание расстояния</h3>
+<p>У каждой подходящей активной группы с ближайшей нейтралью сдвигали эту нейтраль на одно место в каждую сторону в свободный слот своего порта. Состав, длина и порядок непустых групп по портам сохранялись. Сравнивались исходная и две возмущённые ветви без заранее выбранной длины.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Проверка</th>
+<th style="text-align: right;">Вперёд</th>
+<th style="text-align: right;">Назад</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Зазоры, допускающие сдвиги</td>
+<td style="text-align: right;">8 900</td>
+<td style="text-align: right;">8 900</td>
+</tr>
+<tr class="even">
+<td>Сохранение исходного зазора в обычной ветви все восемь шагов</td>
+<td style="text-align: right;">802</td>
+<td style="text-align: right;">1 152</td>
+</tr>
+<tr class="odd">
+<td>Из них исправление хотя бы одного сдвига</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Все три ветви совпали по зазору</td>
+<td style="text-align: right;">2 840</td>
+<td style="text-align: right;">2 890</td>
+</tr>
+<tr class="odd">
+<td>Из них на восьмом шаге зазор 2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">26</td>
+</tr>
+</tbody>
+</table></div>
+<p>Во всех 5 730 случаях первое совпадение произошло на нижней границе 1. Для <code>0C12412F8</code> последовательность троек такова.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">(1,2,3)\to(1,1,2)\to(1,1,1)\to(2,2,2).</annotation></semantics></math></p>
+<p>После восьмого шага снова смещаем ту же нейтраль во все доступные стороны в обычной ветви. У 186 зазоров свободных соседних слотов уже нет. Остальные 5 544 допускают 5 578 повторных испытаний. <strong>Во всех 5 578 отклонение на единицу остаётся навсегда.</strong> Например, для указанного старта три зазора после второго воздействия сохраняют значения 1, 2 и 3.</p>
+<p>Для каждой из 11 156 ветвей сохранён проверяемый шаблон продолжения. К шагам 16 и 17 после повторного сдвига одинаковы циклический список непустых масок и положение отмеченных групп в нём. Один или два пустых промежутка выросли на единицу, остальные не изменились. В растущих промежутках уже по меньшей мере восемь пустых мест. Они лежат вне отслеживаемого зазора. Вставка дополнительных нулей в их середину оставляет локальные решения на краях неизменными. Нули переносятся в те же промежутки. Индукция продолжает пару шагов на все последующие сроки. В приложении В указаны файлы проверки имён и шаблонов. Результат относится к выбранным зазорам, сдвигам и фазе второго воздействия.</p>
+<h2 id="a7">7. Выделяется ли направление на одной траектории</h2>
+<p>У Власова <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(Jz)=N(z)</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mi>V</mi><mi>J</mi><mo>=</mo><msup><mi>V</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">JVJ=V^{-1}</annotation></semantics></math>. Поэтому <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>V</mi><mi>j</mi></msup><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>V</mi><mrow><mi>−</mi><mi>j</mi></mrow></msup><mi>J</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(V^jz)=N(V^{-j}Jz)</annotation></semantics></math> для всех целых <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Запись перекрытий любой длительности допускает такое же объяснение с обратным знаком и сопряжённым стартом. При неизвестных слоях универсальной абсолютной стрелы у этой записи нет.</p>
+<p>У Арриги также существуют точные обращения шага. Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> одновременно меняет веса <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>↔</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1\leftrightarrow8</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>↔</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2\leftrightarrow4</annotation></semantics></math>. Тогда <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>I</mi><mo>=</mo><mi>I</mi><mi>S</mi></mrow><annotation encoding="application/x-tex">SI=IS</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>Q</mi><mi>S</mi><mo>=</mo><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">SQS=Q^{-1}</annotation></semantics></math>. Из этого следуют</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>I</mi><mi>S</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>U</mi><mo>=</mo><mi>Q</mi><mi>S</mi><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><msup><mi>U</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>T</mi><mi>F</mi><mi>T</mi><mo>=</mo><mi>U</mi><mi>F</mi><mi>U</mi><mo>=</mo><msup><mi>F</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">T=IS,\quad U=QS,\quad T^2=U^2=1,\quad TFT=UFU=F^{-1}.</annotation></semantics></math></p>
+<p>Для всякого наблюдения <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math> с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>∘</mo><mi>U</mi><mo>=</mo><mi>O</mi></mrow><annotation encoding="application/x-tex">O\circ U=O</annotation></semantics></math> получаем ту же неразличимость направлений при замене старта. В частности <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> сохраняет длину. Неравенство условий достижения пары в конкретной фазе не опровергает эти тождества.</p>
+<p><strong>При сохранении привязки портов можно распознать порядок двух кадров относительно известного закона.</strong> Проверялось, какие из двух возможных порядков допускают хотя бы один переход с этими данными. Другая траектория и список допустимых стартов проверяющему для этого не требуются. В таблице приведены количества однозначных ответов.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Показания</th>
+<th style="text-align: right;">Вперёд</th>
+<th style="text-align: right;">Назад</th>
+<th style="text-align: right;">Из 316 768</th>
+<th style="text-align: right;">Траекторий хотя бы с одним ответом из 19 798</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Нейтральные маски с портами</td>
+<td style="text-align: right;">40 448</td>
+<td style="text-align: right;">32 764</td>
+<td style="text-align: right;">73 212</td>
+<td style="text-align: right;">9 538</td>
+</tr>
+<tr class="even">
+<td>То же с разрешённым общим обменом портов</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">420</td>
+<td style="text-align: right;">420</td>
+</tr>
+<tr class="odd">
+<td>Баланс длин по <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: right;">153 732</td>
+<td style="text-align: right;">144 012</td>
+<td style="text-align: right;">297 744</td>
+<td style="text-align: right;">19 794</td>
+</tr>
+<tr class="even">
+<td>Полная сигнатура <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">316 704</td>
+<td style="text-align: right;">19 794</td>
+</tr>
+<tr class="odd">
+<td>Полная маска</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">316 704</td>
+<td style="text-align: right;">19 794</td>
+</tr>
+</tbody>
+</table></div>
+<p>Оставшиеся 64 шага для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> приходятся на четыре неподвижные маски. Структурные имена несут дополнительное различие. Указанные частоты относятся к отобранной серии.</p>
+<p>Локальный вариант использует одну отслеживаемую нейтраль B в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Обозначим через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> присутствие нейтрали A, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P=a_i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H=a_{i-1}</annotation></semantics></math>. Из неподвижности носителя B при перестройке и сдвига противоположного порта имеем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>t</mi></msub><mo>=</mo><msub><mi>H</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">P_t=H_{t+1}</annotation></semantics></math>. Если <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>≠</mo><msub><mi>H</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">P_{t+1}\ne H_t</annotation></semantics></math>, перестановка двух кадров невозможна. При единственной нейтрали B это дало 17 684 однозначных ответа на 189 888 переходах. Например, на <code>00C12A794 → 000C12F3C</code> длина не меняется, показания меняются с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math> на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>. Сравнение было выполнено при анализе. Возникновение в самом кольце устройства сравнения двух кадров не установлено.</p>
+<h2 id="a8">8. Граница результата</h2>
+<p><strong>Какой именно переход состоялся.</strong> В законе Власова память уже есть в двух слоях. Заново возникла пространственная конфигурация, которая в определённой фазе превращает отношение двух входов в действие над одним из них. Этим действием поддерживается соответствие, значение которого определяет второй вход. Связь может сработать повторно после возврата фазы. У Арриги чистая сумма действий записывается в геометрии и при определённом соседстве управляет возможностью следующего события.</p>
+<p><strong>Чего из этого не вывести.</strong> Команда может по-прежнему выражать отношение в момент, когда ошибка в результате вообще не влияет на эту команду. Порог может свести несколько ветвей к одному расстоянию и навсегда утратить чувствительность к следующему смещению. Память, возможность считывания и коррекция в определённой фазе дают разные проверяемые свойства. Ни одно из трёх само по себе не задаёт собственной цели.</p>
+<p>Сильным следующим свидетельством было бы возникновение внутри поля события, которое после новых ошибок само запускает зависимую от них поправку и воспроизводит условия её дальнейшей работы. Оно могло бы выделять разные сроки для разных ветвей. Поэтому установленный запрет общего срока не является теоремой об отсутствии всякой целенаправленности. По проведённым опытам самостоятельный выбор и возобновление такого режима не доказаны.</p>
+<p>Все числа получены для определённых здесь вариантов двух моделей и семейства 906. Это математический эксперимент. Перенос результата на физическую Вселенную или человеческие намерения в нём не проверяется.</p>
+<h2>Технические приложения</h2><details class="appendix"><summary>A · Совместимость сроков</summary><p>Запуск из корня комплекта командой <code>python3 -B witness_sync/sync.py OUTPUTDIR</code> со стандартной библиотекой Python 3.10+. Это конфигурация из <code>horizon.cpp</code> серии Aim, номер относится к новому поиску. Тор 5×5, второй закон, затравка <code>0u00/0000/02v2/1202</code> в левом верхнем углу, всё остальное 0. Приёмник r=(1,0). Для входов uv в порядке 11,12,21,22 его полное состояние к шагу 8 равно 2020. В этот момент заменяем r на c=0,1,2,3. Для каждой из 16 ветвей отсчитываем задержку τ&gt;0 от замены. Обратный ход с обменом двух слоёв во всей затравке, замене и наблюдении даёт те же сроки, поскольку обращается ровно этим обменом. В прямых именах цветов 1 и 2 переставляются, 0 и 3 сохраняются.</p>
+<h3 id="ответ-для-полного-цвета">Ответ для полного цвета</h3>
+<p>Единого срока возврата к 2020 нет даже при исключении четырёх замен без фактического изменения. Достаточно трёх ветвей, каждая из которых действительно изменена.</p>
+<ul>
+<li>При uv=11 и c=1,3 периоды 200 и 300. На общем периоде 600 есть ровно 43 совместных возврата к цвету 2, все на чётных задержках.</li>
+<li>При uv=21 и c=1 период 422. Все 101 возврат к 2 лежат на нечётных задержках. Вместо этой ветви подойдёт c=3 с периодом 78 и 20 нечётными возвратами.</li>
+<li>Все пары из 16 ветвей совместимы. Среди троек несовместимы в точности две указанные. Единый срок для 15 ветвей возможен только при исключении (u,v,c)=(1,1,3), первый равен 19 398 411.</li>
+</ul>
+<p>Если фиксировать uv и проверять четыре замены, первые общие задержки равны 204, 24, 45, 14. Если фиксировать c в порядке 0,1,2,3 и проверять все входы, получаем 66, 11, 15, 163. В branches.csv есть полные круговые слова, в subsets.csv все числа и контрольные подсемейства. Пустой срок при нулевом числе решений означает невозможность на всём времени.</p>
+<h3 id="если-вообще-не-выбирать-желаемый-цвет">Если вообще не выбирать желаемый цвет</h3>
+<p>Перебраны все 256 таблиц четырёх полных ответов, одинаковых по c для каждого uv. Встречается 51, в первый раз через 398 389 тактов с таблицей 1030. Ни одна из 16 таблиц, зависящих от одного v, включая константы, не встречается. Для равенства и различия входов, которым соответствует по одному полному цвету, найдены ровно три неконстантные таблицы. В порядке первого появления это 0330 через 150 016 486, 0220 через 488 987 583 и 2332 через 594 186 888. Все результаты приведены в profiles.csv.</p>
+<p>На каждой конечной обратимой орбите неизбежно возвращается состояние <strong>после</strong> вмешательства. Это не вынуждает возврат состояния до вмешательства. Найденные совпадения периодически повторяются. Сам по себе выбранный снаружи момент совпадения не показывает, что система выделяет его или регулирует результат.</p>
+<h3 id="почему-проверка-исчерпывает-всё-время">Почему проверка исчерпывает всё время</h3>
+<p>Периоды полных полей вычислены до первого возврата с проверкой обратного шага. Для периодов <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math> совместный период всех ветвей равен <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>258</mn><mspace width="0.167em"></mspace><mn>909</mn><mspace width="0.167em"></mspace><mn>630</mn><mspace width="0.167em"></mspace><mn>761</mn><mspace width="0.167em"></mspace><mn>182</mn><mspace width="0.167em"></mspace><mn>400</mn></mrow><annotation encoding="application/x-tex">P=1\,258\,909\,630\,761\,182\,400</annotation></semantics></math>. Для каждой ветви берём <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><msub><mo>lcm</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_i=\gcd(p_i,\operatorname{lcm}_{j\ne i}p_j)</annotation></semantics></math>. Через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><msub><mo>lcm</mo><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><mn>7</mn><mspace width="0.167em"></mspace><mn>207</mn><mspace width="0.167em"></mspace><mn>200</mn></mrow><annotation encoding="application/x-tex">C=\operatorname{lcm}_i d_i=7\,207\,200</annotation></semantics></math> повторяются все условия совместимости. При фиксированном остатке r по C считаем число подходящих фаз каждой ветви, совпадающих с r по её <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math>. Произведение этих чисел равно числу сроков с данным r за полный период. Действительно, любые выбранные так фазы попарно согласованы по НОД, а обобщённая китайская теорема об остатках даёт единственный общий срок по P. Обратно, каждый подходящий срок порождает один набор таких фаз. Проверяя по возрастанию только прогрессии с ненулевым произведением, получаем точный первый положительный срок. Для подсемейств модули пересчитаны отдельно.</p>
+<h3 id="что-сохраняется-сразу-после-удара">Что сохраняется сразу после удара</h3>
+<p>На естественной траектории штатная инверсия в r на переходе 7→8 равна 0110, на переходе 8→9 равна 1001. Последняя равна [u=v] при <strong>любой</strong> из четырёх замен r на шаге 8. При этом сама инверсия зависит только от соседей. Для каждого uv получающаяся на шаге 9 пара битов r является перестановкой четырёх возможных подставленных цветов. Поэтому видим устойчивость команды, влияние ошибки в приёмнике на команду отсутствует.</p>
+<p>В causal.csv проверено и вмешательство в посредника M=(2,0) на шаге 6. При принудительном M=3 команды на переходе 8→9 для uv=21 и 22 по-прежнему разные, 0 и 1. Прежнюю зависимость команды 7→8 только от индикатора M=3 переносить на следующий такт нельзя.</p>
+<p>В short.csv закодированы наблюдения 4 (индикатор цвета 3) и 8 (штатная инверсия на входящем шаге). Для четырёх двоичных профилей вычислены все кратности и первые положительные сроки на 16 ветвях. Индикатор нейтрали в r одновременно воспроизводит 1010 через 702 672 такта, 0110 через 2 974 162, а 1001 не встречается совместно никогда. Огрублённый выход может совпасть раньше полного.</p>
+</details><details class="appendix"><summary>Б · Поиск чтения бита</summary><p>Запуск из корня комплекта командой <code>python3 -B gate_rho/run.py Triple_906 OUTPUTDIR</code> на Python 3.10 или новее. Достаточно стандартной библиотеки и сохранённого дерева Triple_906. В исходной таблице B+ время Арриги направлено вперёд. Беру её 12 630 стартов, 8 581 требование равенства для одинаковых предыдущих K и 334 требования различия при совпадении текущего K с обоими зарядами. Тестирую оба хода Власова, обратный старт сопряжён через обмен слоёв J. Это две проверки одной симметрии, не две независимые выборки. Обратное время Арриги потребовало бы построить другую таблицу конфликтов.</p>
+<h3 id="что-именно-зафиксировано">Что именно зафиксировано</h3>
+<p>Старый запуск single разбивает 11 270 значений (K₀,C₅,C₁₀) на четыре класса. У double четыре класса построены по 7 558 значениям K₀. У каждого класса требуется семь последовательных ответов. Повторная симуляция прежних полей размером 34 и 38 в обоих ходах дала все прежние слова (controls.csv). Если сжать требования по классу и возрасту, получается связный граф XOR на 21 и 22 из 28 позиций соответственно. Их значения фиксированы с точностью до общей инверсии. Остальные 7 и 6 позиций свободны (classes.csv и weights.csv). Поиск использует только вынужденные позиции. Сами классы были подобраны в прежней задаче, и это существенная внешняя информация.</p>
+<h3 id="три-отсчёта-нейтрали">Три отсчёта нейтрали</h3>
+<p>Для каждого из 64 представителей на торе 32×32 перебраны оба исходных места M и R, все 24 перестановки входов 11, 12, 21, 22 и начало h от 0 до 58. Выходы снимаются семь тактов подряд. Перебраны все возможности единого булева правила по последним k значениям N=[цвет 3] при 1 ≤ k ≤ min(12,h+1). Достаточно проверить отсутствие противоположных вынужденных ответов на одинаковых суффиксах. У каждого сочетания записана минимальная подходящая глубина (history_count.csv), первые решения даны в history_first.csv. Минимумы для single равны 3 в M и 5 в R, для double соответственно 5 и 6.</p>
+<p>Единственный минимум 3 с точностью до инверсии у №24, закон 1, затравка <code>u010/00v0/0220/0022</code>, M=(2,1), индексация с нуля. В прямом ходе из перебора вышло соответствие в таблице. В обратном меняются 1 и 2 во всей затравке. При t=4,…,10 найдено правило <code>b(t) = ¬N(t−2) ∧ (N(t−1) ∨ N(t))</code>. Слово 101 для N невозможно, поскольку два перекрытия на расстоянии двух тактов принуждают перекрытие посередине. На всех остальных семи тройках значение вынуждено.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Класс</th>
+<th>uv</th>
+<th>N с 0 по 10</th>
+<th>Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>11</td>
+<td>00110011111</td>
+<td>0011000</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>12</td>
+<td>00000100000</td>
+<td>0110000</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>22</td>
+<td>00011000000</td>
+<td>1000000</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>21</td>
+<td>00001111000</td>
+<td>1100000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Даже свободные позиции совпали с прежним single. Независимый проход исходным шагом vtorus со вмешательствами даёт одинаковые итоги в обе стороны (marker24.csv и marker24_tests.csv).</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Вмешательство</th>
+<th style="text-align: right;">Ошибок равенства</th>
+<th style="text-align: right;">Различено из 334</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Нет</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">334</td>
+</tr>
+<tr class="even">
+<td>M в момент 3 заменён на 0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>На 1 относительно хода</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td>На 2 относительно хода</td>
+<td style="text-align: right;">2117</td>
+<td style="text-align: right;">87</td>
+</tr>
+<tr class="odd">
+<td>На 3</td>
+<td style="text-align: right;">677</td>
+<td style="text-align: right;">247</td>
+</tr>
+<tr class="even">
+<td>Инверсия R на переходе 5→6 принудительно 0 либо 1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">334</td>
+</tr>
+</tbody>
+</table></div>
+<p>Зануление всей клетки M стирает и активные цвета. Оно устанавливает зависимость от состояния M. Само по себе оно не выделяет цвет 3 как единственную причину. Исходная операция в R для этого конкретного выхода не обязательна. Власов генерирует ряд, достаточный для бита. Трёхтактный анализатор, адрес, начало окна и перевод классов обнаружены внешним поиском. Возникновение такого анализатора в поле и отбор собственной цели этим не показаны.</p>
+<h3 id="контроли-разрешения">Контроли разрешения</h3>
+<p><strong>Один снимок.</strong> Проверены 1 024 места, те же начала, запуски и перестановки, семь разбиений четырёх цветов на два непустых класса с точностью до инверсии плюс штатная инверсия на исходящем шаге. Код 1…7 содержит биты принадлежности цветов 1,2,3, код 8 означает штатную инверсию. У M и R совпадений нет. В прочих местах 75 совпадений на 21 представителе, все в single и все для [1 или 2] либо [1,2 или 3]. Непосредственное присутствие 3 нигде не сработало. Места, слова и проверки вмешательствами даны в fixed_hits.csv, fixed_summary.csv, perturb.csv и responses.csv. Номер hit равен номеру строки данных с единицы. Это поиск многих вариантов на одной выборке, поздние совпадения не доказывают специальной функции клетки.</p>
+<p><strong>Переобучение запуска.</strong> Отдельно в M и R разрешён произвольный выбор из четырёх входов на старте для каждого ключа. Метод исключения переменных для конечных ограничений взят из прежнего Bridge_906. Среди 56 троек разных трёхбитовых префиксов ни одна не допускает решения даже при индивидуальном выборе по полному старту Z. Среди 70 четвёрок допустимы 22 (prefix.csv). Поэтому достаточно рассмотреть четыре различных префикса. Найдено 4 278 таких наборов (distinct_starts.csv), 155 различных четвёрок слов проходят фильтр, для 48 существует выбор на Z (loose_candidates.csv). Из исходных комбинаций 5 работают при выборе по K₀, ещё протокол с обоими зарядами допускает 27 комбинаций, включая более узкие решения (calibrated.csv). Для части вариантов №24 и №48 сохранены коды запуска и проверки вмешательств (choice.csv, calibrated_interventions.csv). Свободный выбор запуска изменяет задачу и нужен только для сравнения. В основном трёхтактном результате таблица классов сохранена.</p>
+</details><details class="appendix"><summary>В · Проверка слияний</summary><h3 id="что-ограничивает-слияние">Что ограничивает слияние</h3>
+<p>Рассмотрены 19 798 колец, по восемь шагов в каждую сторону, всего 316 768 переходов. Срез проверки — непосредственно перед перестройкой I. При прямом ходе это исходная фаза шага, при обратном ей предшествует обратный перенос. В файлах кольцо задаётся шестнадцатеричной строкой, отсчёт вершин и шагов с нуля. Ориентация обхода сохранена, начальная вершина может быть сдвинута.</p>
+<p>Попыткой называется упорядоченная пара подходящих активных групп на соседних вершинах. Для 12 слева на порту A есть 1, справа на порту B есть 2. Для 84 слева на порту B есть 8, справа на порту A есть 4. Оставшиеся порты пока могут быть заняты. Слово «попытка» описывает условие в данных, отдельное событие в модель не введено. Результат определён по появлению объединённого имени в реализации I независимо от расчёта зазоров.</p>
+<p>Для каждой активной группы направляем отсчёт в сторону второй вершины ребра. У 1 и 8 это направление обхода, у 2 и 4 — противоположное. Измеряем три длины в рёбрах по своему порту.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> — до первой занятой группы любого типа, включая возврат к самой себе через полный оборот.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> — до первой нейтральной группы (5 или A в шестнадцатеричной записи).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> — длина содержащей активную группу дуги между соседними нейтральными границами. При одной нейтральной границе это длина кольца. При отсутствии нейтралей в CSV значения <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">n,D</annotation></semantics></math> равны 0 как метка отсутствия.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Ход</th>
+<th style="text-align: right;">Возможных слияний</th>
+<th style="text-align: right;">Состоялись</th>
+<th style="text-align: right;">Заблокированы</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вперёд</td>
+<td style="text-align: right;">84 620</td>
+<td style="text-align: right;">43 434</td>
+<td style="text-align: right;">41 186</td>
+</tr>
+<tr class="even">
+<td>Назад</td>
+<td style="text-align: right;">111 108</td>
+<td style="text-align: right;">35 594</td>
+<td style="text-align: right;">75 514</td>
+</tr>
+<tr class="odd">
+<td>Всего</td>
+<td style="text-align: right;">195 728</td>
+<td style="text-align: right;">79 028</td>
+<td style="text-align: right;">116 700</td>
+</tr>
+</tbody>
+</table></div>
+<p>Перебраны все целые пороги на каждом из двух зазоров и на их минимуме при обеих полярностях, включая константы. Из всех кандидатов без ошибок прошёл ровно один, одинаковый для обоих ходов.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>g</mi><mi>A</mi></msub><mo>,</mo><msub><mi>g</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{merge}=[\min(g_A,g_B)\ge2].</annotation></semantics></math></p>
+<p>Это точное локальное тождество для любых колец длины не менее двух. Ближайший занятый порт на расстоянии 1 от одного из участников занимает лишний порт второго конца и разрушает чистую пару. При обоих расстояниях не меньше 2 оба лишних порта пусты. Условие рассматривается только после появления требуемых двух активных групп. В данных встретились все четыре сочетания двух флагов блокировки. Условие требует по одному двоичному сообщению от каждого края, если они рассматриваются отдельно. Это следует и из того, что при открытом другом крае ответ зависит от рассматриваемого.</p>
+<h4 id="какие-наблюдения-теряют-различие">Какие наблюдения теряют различие</h4>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Доступные величины</th>
+<th style="text-align: right;">Минимум ошибочных решений</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Только <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>A</mi></msub><annotation encoding="application/x-tex">g_A</annotation></semantics></math> или только <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>B</mi></msub><annotation encoding="application/x-tex">g_B</annotation></semantics></math></td>
+<td style="text-align: right;">33 320</td>
+</tr>
+<tr class="even">
+<td>Только <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>A</mi></msub><mo>,</mo><msub><mi>D</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">D_A,D_B</annotation></semantics></math></td>
+<td style="text-align: right;">70 796</td>
+</tr>
+<tr class="odd">
+<td>Только <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>A</mi></msub><mo>,</mo><msub><mi>n</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">n_A,n_B</annotation></semantics></math></td>
+<td style="text-align: right;">55 906</td>
+</tr>
+<tr class="even">
+<td>Тип пары и все <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>A</mi></msub><mo>,</mo><msub><mi>D</mi><mi>B</mi></msub><mo>,</mo><msub><mi>n</mi><mi>A</mi></msub><mo>,</mo><msub><mi>n</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">D_A,D_B,n_A,n_B</annotation></semantics></math></td>
+<td style="text-align: right;">48 184</td>
+</tr>
+<tr class="odd">
+<td>Минимум двух <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>В таблице объединены оба хода. Минимум берётся по всем функциям показаний на данных. В каждом классе одинаковых наблюдений суммируется число случаев менее частого исхода. Разрешая направление как дополнительный вход, для четвёртой строки получим 15 970 ошибок назад и 15 634 вперёд. Исключение случаев без одной из нейтралей не снимает неоднозначность.</p>
+<p>Более сильный пример дают прямые старты <code>0C12F1248</code> и <code>080C12F16</code>. Повернём каждый к началу проверяемого ребра (соответственно позиции 5 и 7). Получим <code>12480C12F</code> и <code>16080C12F</code>. Совпадают вся карта нейтральных групп, заряды, длина, момент, направление и назначение портов. В обоих случаях <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>A</mi></msub><mo>=</mo><msub><mi>D</mi><mi>B</mi></msub><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">D_A=D_B=9</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>A</mi></msub><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">n_A=8</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n_B=2</annotation></semantics></math>. Различается положение одной активной 4. В первом случае зазоры <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2,2</annotation></semantics></math>, слияние выполняется. Во втором зазоры <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,2</annotation></semantics></math>, слияние на проверяемом ребре запрещено.</p>
+<p>Нейтраль играет специальную роль, если является ближайшей занятой группой в нужную сторону. Тогда при отслеживании активной группы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> по циклическому порядку собственный зазор меняется по закону</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>g</mi><mi>t</mi></msub><mo>=</mo><msub><mi>e</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>e</mi><mi>t</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">g_{t+1}-g_t=e_t(x),\qquad e_t\in\{-1,0,+1\}.</annotation></semantics></math></p>
+<p>При делении вставка идёт в сторону отсчёта, при слиянии там же исчезает место. До ближайшей нейтрали нет другой группы того же порта, способной создать или убрать вершину на этом интервале. Перенос сдвигает весь порт одинаково. Так определяется точный частный случай ограничения по накопленной истории. В полном виде общая дуга содержит сумму действий нескольких групп, которые могут компенсироваться.</p>
+<h3 id="есть-ли-у-зазора-собственная-уставка">Есть ли у зазора собственная уставка</h3>
+<p>Само наличие границы не доказывает стремления к ней. Поэтому ни желательное расстояние, ни знак коррекции не задавались. Перебраны все активные группы на исходных срезах, у которых ближайшая занятая группа по своему порту в сторону воздействия нейтральна и возможны оба её единичных сдвига в свободный слот того же порта. При сдвиге сохранялись размер кольца, состав и циклический порядок непустых групп каждого порта. Противоположный порт не менялся. Уменьшение и увеличение расстояния — две отдельные копии состояния. Зазор измерялся относительно тех же групп, без фиксированного номера вершины.</p>
+<p>Условия выполнились для 8 900 наблюдаемых зазоров на 5 470 стартах в каждом направлении. Отбор сделан по исходному состоянию, без требования, чтобы позднее слияние вообще произошло.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>За первые восемь переходов</th>
+<th style="text-align: right;">Вперёд</th>
+<th style="text-align: right;">Назад</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Испытанных зазоров</td>
+<td style="text-align: right;">8 900</td>
+<td style="text-align: right;">8 900</td>
+</tr>
+<tr class="even">
+<td>Исходный зазор оставался постоянным в обычной ветви</td>
+<td style="text-align: right;">802</td>
+<td style="text-align: right;">1 152</td>
+</tr>
+<tr class="odd">
+<td>Среди них восстановление после хотя бы одного из двух сдвигов</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Все три ветви пришли к общей величине</td>
+<td style="text-align: right;">2 840</td>
+<td style="text-align: right;">2 890</td>
+</tr>
+<tr class="odd">
+<td>В конце общая величина 1</td>
+<td style="text-align: right;">2 832</td>
+<td style="text-align: right;">2 864</td>
+</tr>
+<tr class="even">
+<td>В конце общая величина 2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">26</td>
+</tr>
+</tbody>
+</table></div>
+<p>Во всех 5 730 совпавших тройках первое совпадение произошло при зазоре 1, до конца окна различие больше не возникало. Если исходная величина не менялась, то в каждой из двух возмущённых ветвей оставалось неизменным и внесённое отклонение. Пример <code>00C127D0A</code> в обе стороны даёт последовательности из одних единиц, двоек и троек.</p>
+<p>Положительный контроль чувствительности даёт старт <code>0C12412F8</code> вперёд. Тройка расстояний в последовательные моменты равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,3)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,2)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,1)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2,2)</annotation></semantics></math>. Здесь достигнуто даже возвращение к исходному невозмущённому расстоянию. Решающее значение имеет повторное воздействие.</p>
+<h4 id="второе-воздействие-и-строгая-проверка-на-бесконечной-полуоси">Второе воздействие и строгая проверка на бесконечной полуоси</h4>
+<p>После восьми шагов в обычной ветви каждой совпавшей тройки заново смещалась та же нейтральная граница во все доступные соседние слоты своего порта. При зазоре 1 остаётся максимум одно направление, при 2 возможны оба. Из 5 730 случаев 186 не допускали ни одного такого сдвига. Остальные 5 544 случая дали 5 578 испытаний — 2 738 вперёд и 2 840 назад.</p>
+<p><strong>Ни в одном из 5 578 испытаний повторное смещение не исправляется за всё последующее время.</strong> В обычной и повторно возмущённой копиях расстояния остаются постоянными и отличаются ровно на единицу. Например, в предыдущем опыте на восьмом шаге маска <code>0C141050000202A8</code> имеет зазор 2. Повторный сдвиг даёт <code>0C141500000202A8</code> или <code>0C141005000202A8</code>. Зазоры 1 и 3 остаются навсегда.</p>
+<p>Доказательство продолжаемости даёт таблица tail_proof.csv для всех 11 156 ветвей. Состояние записано от отслеживаемой активной группы, граница отмечена её индексом среди непустых вершин. Проверены все срезы до 17 включительно после повторного сдвига. Между срезами 16 и 17 последовательность непустых масок и две отмеченные позиции в этой последовательности совпадают. Один или два промежутка из нулей растут на единицу, остальные сохраняются. Каждый растущий промежуток уже содержит не менее восьми нулей. Растущих промежутков на наблюдаемом зазоре нет.</p>
+<p>Вставка ещё <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> нулей в середину каждого растущего промежутка оставляет неизменными все местные решения о делении и слиянии, а лишние нули сохраняются в том же промежутке после переноса. Вокруг вставки с обеих сторон достаточно нулей для полного локального шага. Поэтому изменение с 16 на 17 переносится с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">16+n</annotation></semantics></math> на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">17+n</annotation></semantics></math> для любого целого <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n\ge0</annotation></semantics></math>. Отслеживаемые группы при вставке не изменяются. Поля positions, zero_runs и increments задают маски и число нулей после каждой из них в виде <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><mi>n</mi><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">b_i+n r_i</annotation></semantics></math>. Программа check.py дополнительно проверяет шаблоны на именных переходах.</p>
+<p>Эта проверка исключает устойчивое поддержание именно данного зазора при повторном сдвиге на установленных ветвях. Согласование трёх копий при первом движении объясняется достижением нижней границы и дальнейшей потерей чувствительности. Другие наблюдаемые, моменты вмешательства и секторы остаются открытыми. Обратимость полной динамики совместима с совпадением некоторой части наблюдаемых и сохранением различий в остальных.</p>
+<h3 id="повтор">Повтор</h3>
+<p>Из каталога с этой папкой и предыдущим пакетом выполняются команды</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> gap_goal/run.py Triple_906 output</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> gap_goal/check.py Triple_906 output</span></code></pre></div>
+<p>Используются только base/code/core.py, base/code/r130_reference.py и base/inputs/data/unmarked.csv. В all_attempts.csv.gz для каждой попытки приведены предшествующая маска, ребро, свои зазоры и дуги обоих портов и исход. В kicks.csv и repeat.csv списки расстояний разделены точками, в первом столбце каждой последовательности указан момент до шага. В views.csv направление 0 объединяет оба знака.</p>
+</details><details class="appendix"><summary>Г · Ориентация снимков</summary><h3 id="два-разных-вопроса">Два разных вопроса</h3>
+<p>Пусть известны закон и два соседних наблюдения в порядке предъявления. Знак хода, стартовая маска, номер такта и вторая траектория читателю не даны. Сначала проверяем, может ли вообще существовать переход между предложенными наблюдениями в каждом из двух порядков. Если возможен ровно один порядок, знак определяется относительно известной записи закона. Если возможны оба, никакая функция этих двух показаний не всегда выдаёт верный знак. Результаты о числе распознаваний получены для заданной выборки, без её использования в качестве списка допустимых начальных состояний.</p>
+<p>Отдельный вопрос касается абсолютного знака после отождествления состояний, связанных обращающей инволюцией. Закон сам допускает как минимум две точные инволюции, соответствующие разным фазам взаимодействия.</p>
+<h3 id="полная-обратимость-и-смена-фазы">Полная обратимость и смена фазы</h3>
+<p>Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>Q</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">F=QI</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> одновременно применяет правила <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>↔</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">3\leftrightarrow 12</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝙲</mi><mo>↔</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">\mathtt C\leftrightarrow 84</annotation></semantics></math> для чистых вершин и рёбер. Порядок кольца ориентирован. Повороты несущественны для масок. Перенос <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> даёт в позиции <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> порт A позиции <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math> и порт B позиции <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Обозначим через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> одновременную замену весов <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>↔</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1\leftrightarrow8</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>↔</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2\leftrightarrow4</annotation></semantics></math>. Первая перестройка переходит во вторую с тем же порядком потомков, а передаваемые порты меняются местами. Поэтому <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>I</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">RI=IR</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">I^2=R^2=1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>Q</mi><mi>R</mi><mo>=</mo><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">RQR=Q^{-1}</annotation></semantics></math>. Равенства верны и для имён и рёбер с точностью до выбора начала обхода. Следовательно,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>I</mi><mi>R</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo>=</mo><mi>Q</mi><mi>R</mi><mo>=</mo><mi>F</mi><mi>T</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><msup><mi>U</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mi>F</mi><mi>T</mi><mo>=</mo><mi>U</mi><mi>F</mi><mi>U</mi><mo>=</mo><msup><mi>F</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">T=IR,\qquad U=QR=FT,\qquad T^2=U^2=1,\qquad TFT=UFU=F^{-1}.</annotation></semantics></math></p>
+<p>Таким образом, асимметрия условий отдельных столкновений не является нарушением обратимости. Обе инволюции проверены на всех исходных именованных состояниях и на масках всех переходов. Инвариантность порядка взаимодействий важна. Один <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> в общем случае не обращает полный шаг.</p>
+<p>Для любого <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math> с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>∘</mo><mi>U</mi><mo>=</mo><mi>O</mi></mrow><annotation encoding="application/x-tex">O\circ U=O</annotation></semantics></math> имеем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>F</mi><mi>k</mi></msup><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>F</mi><mrow><mi>−</mi><mi>k</mi></mrow></msup><mi>U</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(F^kz)=O(F^{-k}Uz)</annotation></semantics></math> при всех целых <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. В частности, длина кольца инвариантна при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>. По одной только последовательности длин, даже бесконечной, нет универсального абсолютного знака на полном пространстве. Тот же вывод верен для нейтральной записи с отождествлением по <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">QR</annotation></semantics></math>, включающим обмен портов и относительный сдвиг на единицу. При сохранении общей геометрической привязки один обмен портов не равносилен этому сдвигу. При удалении пустот из нейтральной записи и забывании названий портов подходит другая инволюция <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, так как <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> не изменяет порядок непустых нейтральных позиций.</p>
+<p>Для сравнения у Власова <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J(p,x)=(x,p)</annotation></semantics></math> и его обычная маска <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>p</mi><mo>∩</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">N=p\cap x</annotation></semantics></math> уже удовлетворяет <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∘</mo><mi>J</mi><mo>=</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">N\circ J=N</annotation></semantics></math> при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mi>V</mi><mi>J</mi><mo>=</mo><msup><mi>V</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">JVJ=V^{-1}</annotation></semantics></math>. У R130 точная нейтральная маска с сохранением пустот и общей регистрацией портов вообще не обязана быть инвариантна ни при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, ни при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>. Поэтому сравнение возможно только после указания разрешения наблюдения. Неподвижные состояния, например однородные кольца из нулей, не дают безусловного знака даже при полных масках.</p>
+<h3 id="строго-локальная-проверка">Строго локальная проверка</h3>
+<p>Обозначим <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mn>5</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">a_i=[A_i=5]</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>i</mi></msub><mo>=</mo><mn>10</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">b_i=[B_i=10]</annotation></semantics></math>. Для одной отслеживаемой группы B типа 10 в вершине <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> положим <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P=a_i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H=a_{i-1}</annotation></semantics></math>. Перед переносом вершина, несущая эту группу, не делится и не сливается. Перенос уводит её прежнего соседа по противоположному порту ровно на одно место влево. Поэтому</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>t</mi></msub><mo>=</mo><msub><mi>H</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">P_t=H_{t+1}.</annotation></semantics></math></p>
+<p>Если для двух предъявленных кадров равенство проходит в единственном направлении, группа со своей окрестностью радиуса 1 выделяет порядок шага. Нужно иметь два показания одной и той же группы, а также различать порты и пространственную ориентацию. Хранение предыдущего показания и вычисление сравнения в отдельной клетке не доказано.</p>
+<p>При единственной нейтрали B привязка однозначна. В более общем случае складываем равенства по B и получаем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>b</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P=\sum_i b_i a_i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>b</mi><mi>i</mi></msub><msub><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">H=\sum_i b_i a_{i-1}</annotation></semantics></math>. Эта версия уже коллективная. Столбец coincidence считает число знаков, выявленных этой проверкой, включая частные результаты на подсемействах. Равенство обеих проверок само по себе недостаточно для неразличимости.</p>
+<h3 id="точный-критерий-по-двум-нейтральным-маскам">Точный критерий по двум нейтральным маскам</h3>
+<p>Для проверки <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X\to Y</annotation></semantics></math> известны только нейтральные метки на каждом порту, пустоты и ориентация кольца. Возвращаем метки <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> обратным переносом <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">Q^{-1}</annotation></semantics></math>. Между полученной маской и маской <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> могла произойти только стадия <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. Она не касается нейтральных вершин и сохраняет их порядок. В каждом промежутке между ними пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> обозначают количества полностью пустых <strong>в нейтральной проекции</strong> вершин до и после перестройки. Тогда переход возможен в точности при одном общем циклическом сопоставлении одноимённых непустых нейтральных меток с условием</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(u,v)\le2\min(u,v)</annotation></semantics></math></p>
+<p>для всех промежутков. При отсутствии меток в обоих снимках применяем то же условие к полным длинам. Если метки отсутствуют только с одной стороны, переход невозможен.</p>
+<p>Необходимость следует из того, что одна вершина производит максимум две, а слияние затрагивает две. Достаточность конструктивна. При росте можно выбрать <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">v-u</annotation></semantics></math> чистых 3, при сокращении <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>−</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u-v</annotation></semantics></math> непересекающихся блоков 12, остальные позиции оставить нулевыми, на границах сохранить только полные нейтральные порты. Эти вставки не дают лишних операций. Случай без меток замыкается той же конструкцией. Это критерий для полных законов без априорных ограничений на числа одиночных групп. Дополнительные известные заряды отдельных весов могут увеличить различимость.</p>
+<h3 id="точный-критерий-по-k">Точный критерий по K</h3>
+<p>Из подписи каждого канала читаются число занятых битов в позиции и флаг начала соответствующей пары. С учётом пустоты другого канала места разрешённых операций точны. Получаем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>i</mi></msub><annotation encoding="application/x-tex">d_i</annotation></semantics></math> — поканальные суммы непосредственно после <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. Длина полного результата шага уже известна, её проверка даёт столбец balance. Баланс чувствителен к роли наблюдаемой фазы.</p>
+<p>Для каждого циклического сопоставления с поканальными суммами <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>′</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d&#39;_i</annotation></semantics></math> второго снимка перебираем значения <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mn>0</mn></msub><annotation encoding="application/x-tex">a_0</annotation></semantics></math> в каждом канале, максимум четыре варианта вместе. Суммы до и после <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> имеют вид <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_i=a_i+b_i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>′</mi><mi>i</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d&#39;_i=a_{i+1}+b_i</annotation></semantics></math>. Отсюда <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><msub><mi>d</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">b_i=d_i-a_i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>d</mi><msub><mi>′</mi><mi>i</mi></msub><mo>−</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_{i+1}=d&#39;_i-b_i</annotation></semantics></math>. Проверяем двоичность, замыкание и обе полные подписи с флагами с помощью <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>. Такой перебор не пропускает ни одного возможного перехода.</p>
+<p>Для полной маски достаточно прямого применения <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>. Если <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y=F(X)</annotation></semantics></math>, то обратный порядок возможен для того же прямого закона только при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">F^2(X)=X</annotation></semantics></math> с точностью до поворота. При забывании имён портов разрешаем дополнительно одну общую перестановку <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> на обоих снимках. В K она обменивает две подписанные строки, в нейтральной записи она обменивает A и B. Независимые переименования по кадрам не рассматриваются.</p>
+<h3 id="два-прямых-свидетеля">Два прямых свидетеля</h3>
+<p>Для масок <code>00C12A794 → 000C12F3C</code> длина равна девяти на обоих тактах. На единственной нейтральной B метке пары <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(P,H)</annotation></semantics></math> равны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>, затем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>. Равенство <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0=0</annotation></semantics></math> проходит, противоположное <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1=0</annotation></semantics></math> ложно. По двум окрестностям одной и той же нейтрали уже можно ориентировать переход при различимых портах.</p>
+<p>Для масок <code>00C12A12D4 → 000C12B7C</code> метка B на первом такте отделена от следующей A двумя промежуточными позициями, на втором эти метки стоят вплотную. В прямой проверке зазоры между нейтральными границами после возврата переноса меняются как <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>↦</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(2,6)\mapsto(1,6)</annotation></semantics></math>. При обратной проверке один из зазоров должен вырасти с 0 до 3. При общем обмене портов для ложного направления остаётся невозможное требование роста с 0 до 1. Поэтому даже без названий портов направление иногда устанавливается по одной паре снимков.</p>
+<h3 id="контроли-и-чтение-таблиц">Контроли и чтение таблиц</h3>
+<p>На всех начальных длинах 1–3 прямой перебор дал 38 уникальных проекций N и 512 проекций K. Все 1 444 упорядоченные пары N и 262 144 пары K этих длин сверены с прямым перебором масок. Совпадение полное. Также проверены положительные переходы за границу длины 3. Основная выборка наследует время и начальные состояния из именованного прогона Triple_906. Все классификаторы используют маски с точностью до поворота. Кратности и ориентированные расстояния сохраняются при этих поворотах.</p>
+<p>В переходах со знаком минус тестировались те же два порядка, что в прямом направлении. Знак из базы использовался только для определения, к какой части траектории относится запись, и для подсчёта успешных опровержений неверного варианта. У каждого состояния на самом деле проверено действие полного закона, дающее положительный сертификат правильного варианта.</p>
+<p>В transitions.csv столбец sign означает ветвь относительно исходного центра. В группе all учтены все шаги данной ветви. В группе one_B есть одна нейтральная B, в one_each по одной нейтрали каждого порта. Метки N_unmarked, K_unmarked и mask_unmarked допускают общий обмен <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>. Для них тоже сохраняются ориентация обхода и общая регистрация порта с вершиной. В first.csv даны номера первых шагов отдельной ветви, на которых возможен сертификат. В symmetric.csv учтены все 16 соседних пар одного списка от −8 до +8. Для длинных списков проверяется достаточное условие «есть хотя бы один однозначный шаг», совместимость всех неразличимых пар с одной и той же скрытой траекторией здесь не предполагается. В by_start.csv.gz для каждого метода бит с индексом <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j-1</annotation></semantics></math> указывает наличие сертификата на шаге <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> соответствующей ветви. В examples.csv записаны отдельные результаты с положительным и отрицательным ответом, если такие встретились.</p>
+<h3 id="маска-полные-имена-и-краткий-независимый-контроль">Маска, полные имена и краткий независимый контроль</h3>
+<p>На детерминированной обратимой орбите равенство <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>F</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(X)=F^{-1}(X)</annotation></semantics></math> эквивалентно периоду, делящему 2. Это свойство всей орбиты, поскольку шаг обратим. При забывании имён исчезают различия. В наборе 19 798 начальных колец есть четыре особые маски, каждая неподвижна с точностью до поворота.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Начальная маска</th>
+<th>Маска после шага</th>
+<th>Полные именные результаты вперёд и назад</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0C12C512A</code></td>
+<td><code>0C12C512A</code></td>
+<td>Различаются</td>
+</tr>
+<tr class="even">
+<td><code>0C12AC512</code></td>
+<td><code>0C12AC512</code></td>
+<td>Различаются</td>
+</tr>
+<tr class="odd">
+<td><code>0512AC12C</code></td>
+<td><code>0512AC12C</code></td>
+<td>Различаются</td>
+</tr>
+<tr class="even">
+<td><code>012AC512C</code></td>
+<td><code>012AC512C</code></td>
+<td>Различаются</td>
+</tr>
+</tbody>
+</table></div>
+<p>При точной регистрации структурных имён и рёбер правильный порядок полной пары находится во всех 316 768 случаях. Значение этого контроля ограничено тем, что история разбиения и соединения вершин участвует в имени. Из вычислимости внешним алгоритмом не следует, что у локального события в законе есть доступ к полным именам.</p>
+<p>Дополнительный независимый от выбора стартов контроль проведён для всех ориентационно различных колец до длины 4 с отождествлением поворотов. Здесь не задан сектор зарядов. Указаны числа входов, у которых противоположный порядок одного перехода исключён.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">L</th>
+<th style="text-align: right;">Колец</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Баланс длин по K</th>
+<th style="text-align: right;">K</th>
+<th style="text-align: right;">Полные маски</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1 376</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">687</td>
+<td style="text-align: right;">1 065</td>
+<td style="text-align: right;">1 247</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16 456</td>
+<td style="text-align: right;">6 257</td>
+<td style="text-align: right;">9 955</td>
+<td style="text-align: right;">14 488</td>
+<td style="text-align: right;">15 508</td>
+</tr>
+</tbody>
+</table></div>
+<p>У входа <code>006</code> маски следуют как <code>006 → 042 → 024</code>. Два порядка первых двух снимков по K совместимы с законом, а для полных масок порядок единственен. Степень различимости по K зависит от семейства.</p>
+<h3 id="результаты-большой-серии">Результаты большой серии</h3>
+<p>Здесь каждому из 19 798 колец соответствуют две ветви по восемь шагов. В первом и втором числовых столбцах по 158 384 перехода. Последний столбец считает целые траектории с хотя бы одной однозначно ориентируемой парой из 16, объединяя две стороны.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Данные</th>
+<th style="text-align: right;">Вперёд</th>
+<th style="text-align: right;">Назад</th>
+<th style="text-align: right;">Всего из 316 768</th>
+<th style="text-align: right;">Траекторий из 19 798</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Локальное равенство в сумме по B</td>
+<td style="text-align: right;">13 032</td>
+<td style="text-align: right;">9 688</td>
+<td style="text-align: right;">22 720</td>
+<td style="text-align: right;">9 402</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td style="text-align: right;">40 448</td>
+<td style="text-align: right;">32 764</td>
+<td style="text-align: right;">73 212</td>
+<td style="text-align: right;">9 538</td>
+</tr>
+<tr class="odd">
+<td>N с обменом</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">420</td>
+<td style="text-align: right;">420</td>
+</tr>
+<tr class="even">
+<td>Баланс длин по K</td>
+<td style="text-align: right;">153 732</td>
+<td style="text-align: right;">144 012</td>
+<td style="text-align: right;">297 744</td>
+<td style="text-align: right;">19 794</td>
+</tr>
+<tr class="odd">
+<td>K</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">316 704</td>
+<td style="text-align: right;">19 794</td>
+</tr>
+<tr class="even">
+<td>K с обменом</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">316 704</td>
+<td style="text-align: right;">19 794</td>
+</tr>
+<tr class="odd">
+<td>Маски</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">316 704</td>
+<td style="text-align: right;">19 794</td>
+</tr>
+<tr class="even">
+<td>Маски с обменом</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">158 352</td>
+<td style="text-align: right;">316 704</td>
+<td style="text-align: right;">19 794</td>
+</tr>
+</tbody>
+</table></div>
+<p>При единственной метке B локальная проверка двух окрестностей даёт 17 684 однозначных ответов на 189 888 шагах. При одной метке каждого порта получено 13 604 из 113 792.</p>
+<p>Таким образом, в рассматриваемом классе стрелку часто можно извлечь из одной последовательности локально различимых событий. Из этого не следует, что закон выбрал абсолютное направление, а независимая подсистема сравнения показаний в полной динамике не установлена.</p>
+</details></main><script>'use strict';
+function simulate(pair,sign,clamp=-1,kick=-1,force=-1) {
+ const J=c=>[0,2,1,3][c], rev=arr=>sign<0?arr.map(J):arr.slice();
+ let arr=rev(Array.from('0u0000000002v201202000000'.replace('u',pair[0]).replace('v',pair[1]),Number));
+ const movie=[],ops=[];
+ for(let t=0;t<=16;++t){
+  if(t===6&&clamp>=0)arr[2]=clamp;
+  movie.push(arr.slice());
+  if(t===8&&kick>=0)arr[1]=kick;
+  const a=rev(arr),b=[];
+  for (let i=0;i<25;i++){
+   const get=(x,y)=>a[((Math.floor(i/5)+y+5)%5)*5+(i%5+x+5)%5]>>1;
+   let s=get(-1,0)+get(0,-1)+get(1,0)+get(0,1);
+   let f=Number(s>0&&s<=2&&!get(1,1)&&!get(1,-1)&&!get(-1,1)&&!get(-1,-1));
+   if(i===1){if(t===7&&force>=0)f=force;ops.push(f);}
+   b.push((a[i]>>1)+2*((a[i]&1)^f));
+  }
+  arr=rev(b);
+ }
+ return {movie,ops};
+}
+if(typeof module!='undefined')module.exports=simulate;
+if(typeof document!='undefined'){
+ const el=id=>document.getElementById(id), num=id=>Number(el(id).value);
+ function update(){
+  const t=num("t"),s=num("sign"),pair=el('pair').value, c=num("clamp"),k=num("kick");
+  const run=simulate(pair,s,c,k,num("force")),a=run.movie[t],original=simulate(pair,s);
+  const show=a.slice();
+  if(t===8&&k>=0)show[1]=k;
+  let cells='';
+  for(let i=0;i<25;i++){
+   const label=({1:"R",2:"M",12:"Q"})[i]||"";
+   const fill=["#f1f4f6","#245a88","#904619","#332545"][show[i]],txt=show[i]===0?"#526677":"white";
+   cells+='<g transform="translate('+(6+i%5*57)+' '+(6+Math.floor(i/5)*57)+')"><rect x="1" y="1" width="52" height="52" rx="7" fill="'+fill+'" stroke="'+(label?'#0d263e':'none')+'" stroke-width="2"/><text x="27" y="34" font-size="21" font-weight="600" fill="'+txt+'">'+show[i]+'</text><text x="11" y="15" font-size="11" font-weight="700" fill="'+txt+'">'+label+'</text></g>';
+  }
+  el('field').innerHTML=cells;
+  el('stamp').textContent='Шаг '+(s*t)+(t===8&&k>=0?' · после замены R':'');
+  el('result').textContent='В начале R = '+run.movie[0][1]+', Q = '+run.movie[0][12]+'. На шаге 6 M = '+run.movie[6][2]+'. Операция 7 → 8 в R равна '+run.ops[7]+'.';
+  el('decision').textContent='R на шаге 8 до повторного сбоя = '+run.movie[8][1]+' (без вмешательств '+original.movie[8][1]+'). На шаге 16 R = '+run.movie[16][1]+'.';
+  el('prev').disabled=t===0;el('next').disabled=t===16;
+ }
+ for(const n of ['pair','sign','clamp','kick','force','t'])el(n).oninput=update;
+ for(const [id,d] of [['prev',-1],['next',1]])el(id).onclick=()=>{el("t").value=num("t")+d;update()};
+ el('reset').onclick=()=>{for(const i of ['kick','force','clamp'])el(i).value=-1;el('t').value=8;update()};
+ update();el("lab").hidden=false;
+}
+</script></body></html>
