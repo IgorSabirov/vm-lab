@@ -1,0 +1,83 @@
+N=3 sectors 16
+N=4 sectors 81
+N=5 sectors 256
+N=6 sectors 625
+N=7 sectors 81
+N=8 sectors 81
+3 4 1 27
+3 5 1 108
+3 5 0 260
+3 6 1 198
+3 7 1 216
+3 8 1 153
+4 4 1 64
+4 5 1 384
+4 5 0 1064
+4 6 1 1120
+4 7 1 2080
+4 8 1 2728
+5 4 1 125
+5 5 1 1000
+5 5 0 3000
+5 6 1 4000
+5 7 1 10500
+5 8 1 20100
+6 4 1 216
+6 5 1 2160
+6 5 0 6820
+6 6 1 10980
+6 7 1 37260
+6 8 1 93915
+7 4 1 343
+7 5 1 4116
+7 6 1 25382
+7 7 1 105644
+8 4 1 512
+8 5 1 7168
+8 6 1 51968
+8 7 1 256256
+8 8 1 956736
+checked both signs groups 33 cycles 230
+Sole recoverable (4, 5, 1) 048C15D92EA6FB73 11 9
+Sole recoverable (5, 5, 1) 048C15D92EA6FB73 26 17
+Sole recoverable (6, 7, 1) 048C15D92EA6FB73 16 24
+Sole recoverable (6, 8, 1) 048C15D92EA6FB73 13 11
+verified positive (4, 5, 1) 192
+verified positive (5, 5, 1) 500
+verified positive (6, 7, 1) 18630
+verified positive (6, 8, 1) 47190
+checked both signs sectors 1140 cycles 1892
+Sole recoverable (6, '1212') 018D549C2FA7BE36 16 10
+Sole recoverable (6, '2121') 042E15FBA68C73D9 16 10
+Sole recoverable (8, '2222') 048C15D92EA6FB73 11 13
+Sole recoverable (8, '2223') 042E15FBA68C73D9 12 12
+Sole recoverable (8, '2232') 018D549C2FA7BE36 12 12
+Sole recoverable (8, '2313') 042E15FBA68C73D9 12 10
+Sole recoverable (8, '3231') 018D549C2FA7BE36 12 10
+5 ('1112', '1211') 500 048C15D92EA6FB73 [26, 17]
+5 ('1211', '2111') 250 048C15D92EA6FB73 [8, 17]
+7 ('1122', '2211') 3234 048C15D92EA6FB73 [12, 13]
+all checks passed
+8 1222 048C15D92EA6FB73 21952 [21, 32]
+8 2122 048C15D92EA6FB73 21952 [21, 32]
+proved tail 012F45EB8DA7C963
+proved tail 012F54BEA78D369C
+2233 survivor 048C15D92EA6FB73
+1222 21 32
+2122 21 32
+2222 11 13
+2233 9 8
+Counter({'cycle against G': 41, 'other works': 36, 'unique': 4})
+verified positive 154448 [9, 8]
+N=7 sectors 16
+N=8 sectors 16
+N=8 sectors 112
+Counter({'alternative': 112, 'G_excluded': 34, 'only_G': 1}) Counter({'018D549C2FA7BE36': 136, '042E15FBA68C73D9': 136, '018D45C92FA7EB63': 114, '042E15FB8CA6D973': 114, '048C15D92EA6FB73': 113, '012F45EBA78D63C9': 80, '012F54BE8DA79C36': 80, '012F54BEA78D369C': 71, '012F45EB8DA7C963': 37})
+unique 2204 018D549C2FA7BE36 20 14
+independent positive window passed 6872
+unique 2222 048C15D92EA6FB73 11 13
+independent positive window passed 38824
+unique 2240 042E15FBA68C73D9 20 14
+independent positive window passed 6872
+strictly positive 35 {'2222': '048C15D92EA6FB73'}
+all 147 {'2204': '018D549C2FA7BE36', '2222': '048C15D92EA6FB73', '2240': '042E15FBA68C73D9'}

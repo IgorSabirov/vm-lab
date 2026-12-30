@@ -1,0 +1,20 @@
+OMP_NUM_THREADS=3 bash reproduce.sh 
+Tue Dec 29 12:31:59 UTC 2026
+Output /tmp/tmp.b7CD60bkad
+Geo_906 exact histogram rows 50122
+Original named engine: one-step Y,next and exact undo Counter({('G', 1): 2048, ('G', -1): 2048, ('C1', 1): 640, ('C1', -1): 640})
+Symbolic and fully stepped dense comparison: 56 tagged boundary states, 8679 contacts, 14 branches with 20 nonzero dyadic lengths
+Finite windows ('base', 1) Counter({'all_windows': 126846200, 'full_windows': 5033212, 'attained': 32584, 'starts': 22201})
+Finite windows ('base', -1) Counter({'all_windows': 129700072, 'full_windows': 5000023, 'attained': 31713, 'starts': 22201})
+Finite windows ('tiny', 1) Counter({'all_windows': 14263768, 'full_windows': 1674733, 'starts': 69904, 'attained': 25197})
+Finite windows ('tiny', -1) Counter({'all_windows': 15061446, 'full_windows': 1630489, 'starts': 69904, 'attained': 22505})
+Finite windows ('witness', 1) Counter({'all_windows': 174234, 'starts': 8, 'full_windows': 8, 'attained': 8})
+Finite windows ('witness', -1) Counter({'all_windows': 182034, 'starts': 8, 'full_windows': 8, 'attained': 8})
+Checks passed
+OK
+
+real	0m45.467s
+user	1m37.393s
+sys	0m1.204s
+exit=0
+Tue Dec 29 12:32:44 UTC 2026
