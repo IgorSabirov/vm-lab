@@ -4,7 +4,7 @@
 
 [HTML с поиском](https://github.com/IgorSabirov/vm-lab/raw/refs/heads/vm-lab-board/VM_Lab.html?download=1) · [Скачать ZIP](https://github.com/IgorSabirov/vm-lab/archive/refs/heads/vm-lab-board.zip) · [Данные](board.json) · [Обновления](https://github.com/IgorSabirov/vm-lab/actions/workflows/board.yml) · [Как устроена доска](https://github.com/IgorSabirov/vm-lab/blob/main/infra/BOARD.md)
 
-Снимок данных от 2026-12-30 16:30:34 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
+Снимок данных от 2026-12-30 16:32:32 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
 
 [Открытые PR](#pulls) · [Задачи](#tasks) · [Сверка](#review) · [Архив](#archive)
 
