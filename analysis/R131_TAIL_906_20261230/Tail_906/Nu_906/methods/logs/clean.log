@@ -1,0 +1,98 @@
+verify: 373 files; SHA256SUMS.json SHA-256 1791a94df31ad92bdc82166e07e7b7cec8602cded61d3d25ae1e2bce7095593f
+T_gamma, MeV endpoints 40.00007385292095 0.014135153316088375
+Neff from final temperatures 3.0439772985579197
+linear max absolute error [ppm] 4.418548681326905 max |GL10-GL20| [ppm] 6.298250809777528e-11
+PCHIP max absolute error [ppm] 0.00678091346123148 max |GL10-GL20| [ppm] 6.152872222137118e-11
+CubicSpline max absolute error [ppm] 0.0004928922640013632 max |GL10-GL20| [ppm] 4.8743074267739735e-11
+rows 21 log contrasts 75 inconsistent rounding 0 Neff checks 6 / 6
+PDG 2026 Eq.24.2 FP fractional shift / fractional uncertainty 0.31379093608442715
+PDG 2026 Eq.24.2 FPV fractional shift / fractional uncertainty 0.33468827586206895
+max final |Neff - archive| 1.3117196218104255e-10 max hot/cold keV error 2.2990036541159498e-09
+Quote checks: 36 differences: [('same_pair_stress', 'QD->H_equal')]
+archived anchors checked: 252 max errors at finest |dt|, |eta| 5.031585033066222e-07 6.479261574664931e-13
+QD coarse
+H coarse
+zero coarse
+H_equal coarse
+MH coarse
+computed QD
+computed H
+computed M
+VQMH_neff coarse
+computed zero
+computed MH
+computed H_equal
+computed VQMH
+QD dense
+computed VQMH_dose
+H dense
+computed VQMH_neff
+computed VQM_neff
+H_equal dense
+zero dense
+MH dense
+zero gl80
+QD gl80
+H gl80
+H_equal gl80
+VQMH_neff dense
+MH gl80
+VQMH_neff gl80
+net QD
+net M
+net zero
+net H
+QD gl320
+H gl320
+zero gl320
+H_equal gl320
+MH gl320
+QD linear
+net MH
+net H_equal
+net VQMH
+zero linear
+VQMH_neff gl320
+H linear
+MH linear
+H_equal linear
+net VQMH_dose
+VQMH_neff linear
+net VQM_neff
+net VQMH_neff
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "extra.py", line 13, in kernel
+    out.append(dict(name=m,mode=label,**vec(D),**vec(S,pre='sum_'),**vec(F,pre='fraction_'),**vec(I,pre='mixed_'),**vec(S+I/2,pre='sym_sum_'),**vec(F+I/2,pre='sym_fraction_')))
+                                                 ^^^^^^^^^^^^^^^^^
+TypeError: vec() got an unexpected keyword argument 'pre'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "extra.py", line 64, in <module>
+    with ProcessPoolExecutor(int(os.getenv('JOBS','4')))as pool:rows=list(pool.map(kernel,list(sc)))
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 401, in __get_result
+    raise self._exception
+TypeError: vec() got an unexpected keyword argument 'pre'
