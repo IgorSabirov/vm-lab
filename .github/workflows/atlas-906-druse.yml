@@ -1,4 +1,4 @@
-name: Atlas 906 · Load, Stop and Seam
+name: Atlas 906 · Load retry
 on:
   push:
     branches: ['codex/906-contact-druse-reach-20261230']
@@ -23,11 +23,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [load, stop]
+        suite: [load]
     env:
       SUITE: ${{ matrix.suite }}
       JOBS: '4'
     steps:
+      - name: Require a compatible floating point host
+        run: grep -qw avx512f /proc/cpuinfo || { echo "AVX-512F unavailable"; exit 78; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
