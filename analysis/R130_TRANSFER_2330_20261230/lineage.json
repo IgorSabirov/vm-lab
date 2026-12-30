@@ -7,85 +7,120 @@
       "Hybrid_906",
       "PairClock_906",
       "law",
-      "pair_source/sources.json"
+      "pair_source/sources.json",
+      "law"
     ],
     [
       "PairClock_906",
       "Transfer_2330",
       "14 reference branches and all 22201 initial classes",
-      "Transfer_2330/inputs/PairClock_906.zip"
+      "Transfer_2330/inputs/PairClock_906.zip",
+      "reference_input"
     ],
     [
       "FlowAudit_906",
       "PairClock_906",
       "identical preserved files used for replay including geo_hist",
-      "ancestry_blobs.json"
+      "ancestry_blobs.json",
+      "replay_copy"
     ],
     [
       "Metronomes_906",
       "PairClock_906",
       "preserved input c1_check and original outputs",
-      "ancestry_blobs.json"
+      "ancestry_blobs.json",
+      "replay_copy"
     ],
     [
       "Synthesis_906",
       "Audit_906",
       "direct handoff per Audit README, parent archive hash cc433093908e50a380eaee0ee1a61240fa60708e4c74527e65f506ec9c2a1365",
-      "ORIGINS.md"
+      "ORIGINS.md",
+      "documented_handoff"
     ],
     [
       "Audit_906",
       "Transfer_2330",
       "5 direct input files",
-      "Transfer_2330/sources.json"
+      "Transfer_2330/sources.json",
+      "direct_input"
     ],
     [
       "Join_906 and Gauges_906",
       "Audit_906",
       "content matches",
-      "ancestry_blobs.json"
+      "ancestry_blobs.json",
+      "identical_content"
     ],
     [
       "Opinion_906 and Beats_906",
       "Transfer_2330",
       "shared implementations only",
-      "ancestry_blobs.json"
+      "ancestry_blobs.json",
+      "shared_code"
     ],
     [
       "Elastic_906",
       "extras",
       "meter markers",
-      "Transfer_2330/extras/markers.csv"
+      "Transfer_2330/extras/markers.csv",
+      "control_input"
     ],
     [
       "Memory_906",
       "extras",
       "radial signs from 8 trees",
-      "memory_restore/signs.json"
+      "memory_restore/signs.json",
+      "control_input"
     ],
     [
       "Transfer_2330",
       "odd_gap",
       "prespecified finite test followed by symbolic proof",
-      "Transfer_2330/code/family.py"
+      "Transfer_2330/code/family.py",
+      "derived_result"
     ],
     [
       "Transfer_2330",
       "even_gap",
       "exploratory extension with two symbolic checks",
-      "Transfer_2330/code/parity.py"
+      "Transfer_2330/code/parity.py",
+      "derived_result"
     ],
     [
       "Transfer_2330",
       "two_threes",
       "reverse forecast refuted then classified",
-      "Transfer_2330/two_threes/FAMILY.md"
+      "Transfer_2330/two_threes/FAMILY.md",
+      "derived_result"
     ],
     [
       "Transfer_2330",
       "post_discovery",
       "frozen follow-up predictions",
-      "Transfer_2330/forecasts.json"
+      "Transfer_2330/forecasts.json",
+      "subsequent_test"
+    ],
+    [
+      "ClockAudit_906",
+      "Transfer_2330",
+      "2033 and periodic 0103 reported in section 03. Compared in runs/comparison.csv",
+      "Transfer_2330/sources.json",
+      "reported_reference"
+    ],
+    [
+      "PairClock_906",
+      "FlowAudit_906",
+      "Archived members match by hash",
+      "ancestry_blobs.json",
+      "preserved_copy"
+    ],
+    [
+      "PairClock_906",
+      "Metronomes_906",
+      "Original archive identifier, report and selected results",
+      "ORIGINS.md",
+      "preserved_copy"
     ]
   ],
   "results": {
@@ -110,5 +145,13 @@
       "1/4"
     ]
   },
-  "open": "No classification of all oriented rings. No change to accepted scientific registry statuses."
+  "open": "No classification of all oriented rings. No change to accepted scientific registry statuses.",
+  "edge_schema": [
+    "from",
+    "to",
+    "description",
+    "evidence",
+    "relationship"
+  ],
+  "edge_note": "Replay copies point from the modern repository location to the package being reconstructed. They do not establish historical priority. Identical content and shared code are not evidence of a direct historical handoff."
 }
