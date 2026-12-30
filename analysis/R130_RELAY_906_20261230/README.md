@@ -43,3 +43,7 @@ bash replay.sh
 | [Identity_906](Identity_906/README.md) | [Что третий канал восстанавливает сверх двух](Identity_906/REPORT.md) | [Identity_906.zip](archive/Identity_906.zip) |
 | [Roles_906](Roles_906/README.md) | [Как перестройка даёт паре имя](Roles_906/REPORT.md) | [Roles_906.zip](archive/Roles_906.zip) |
 | [Relay_906](Relay_906/README.md) | [Передаётся ли третий метроном вместе с ролью](Relay_906/REPORT.md) | [Relay_906.zip](archive/Relay_906.zip) |
+
+## После передачи роли
+
+В [Recovery, Opinion и Twin](../R130_RECOVERY_TWIN_906_20261230/README.md) исследован ответ на однократное воздействие при совпадении показаний часов. [Генеалогия](../R130_RECOVERY_TWIN_906_20261230/LINEAGE.md) прослеживает перенос исходников из Metronomes и Relay, разделяет активное различение и восстановление, показывает роль роста геометрии.

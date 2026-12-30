@@ -1,10 +1,5 @@
 name: R130 recovery, opinion and twin
 on:
-  push:
-    branches: ['codex/r130-recovery-opinion-twin-906-20261230']
-    paths:
-      - 'analysis/R130_RECOVERY_TWIN_906_20261230/**'
-      - '.github/workflows/r130-recovery-twin-906.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,39 +46,12 @@ jobs:
           pandoc --version
           /usr/bin/time -v bash build.sh "$STUDY" "$RUNNER_TEMP/built"
           sha256sum "$RUNNER_TEMP/built/"*.zip >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f "archive/${STUDY}_906.zip" ]]; then
+            cmp "archive/${STUDY}_906.zip" "$RUNNER_TEMP/built/${STUDY}_906.zip"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: r130-906-${{ matrix.package }}
           path: ${{ runner.temp }}/built/*.zip
           if-no-files-found: error
           compression-level: 0
-  publish:
-    needs: reproduce
-    if: github.event_name == 'push' && github.repository == 'IgorSabirov/vm-lab' && github.ref == 'refs/heads/codex/r130-recovery-opinion-twin-906-20261230'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          sparse-checkout: ${{ env.PACKAGE_DIR }}
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: r130-906-*
-          merge-multiple: true
-          path: ${{ runner.temp }}/artifacts
-      - name: Add only matching outputs to the research branch
-        shell: bash
-        run: |
-          cd "$PACKAGE_DIR"
-          mkdir -p archive
-          for study in Recovery Opinion Twin; do
-            cp "$RUNNER_TEMP/artifacts/${study}_906.zip" archive/
-          done
-          python3 -B verify.py --restore
-          git add -f -- archive/{Recovery,Opinion,Twin}_906.zip {Recovery,Opinion,Twin}_906
-          if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "R130: verified data and archives from Actions $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT at $GITHUB_SHA"
-            git push origin "HEAD:$GITHUB_REF"
-          fi
