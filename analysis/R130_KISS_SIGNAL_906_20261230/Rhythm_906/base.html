@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ритм и повтор правила · 906</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:#f8f7f3;color:#192635;font:17px/1.62 system-ui,Arial,sans-serif}
+header{border-bottom:1px solid #c5ccd1}main,.top,footer{width:min(850px,92%);margin:auto}.top,footer{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:18px 0;font: bold 12px/1.5 ui-monospace,monospace;letter-spacing:.06em}
+nav{display:flex;flex-wrap:wrap;gap:9px 17px;padding:24px 0 3px;font-size:14px}a{color:#164b9e;text-decoration-thickness:1px;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;text-wrap:balance;color:#132e53}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.035em;line-height:1.04;margin:33px 0 20px}h2{font-size:clamp(26px,4vw,36px);line-height:1.18;border-top:1px solid #aebbc4;margin:42px 0 18px;padding-top:22px}h2 span{font: bold 15px/1.5 ui-monospace,monospace;vertical-align:middle;color:#8d4006;margin-right:14px}
+p{margin:14px 0}.lead{font:21px/1.48 Georgia,serif}.eq{font:600 17px/1.6 ui-monospace,monospace;background:#e8edf2;border-left:3px solid #22559c;padding:10px 14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.table{max-width:100%;overflow:auto;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:9px 11px;min-width:72px;vertical-align:top;border-bottom:1px solid #c9d0d6;font-variant-numeric:tabular-nums}th{background:#163356;color:white;font-weight:550}tr:nth-child(even){background:#fff}table td:first-child{font-weight:600}
+.widget{background:white;border:1px solid #b2bfcd;border-radius:14px;padding:22px 24px;margin:20px 0;box-shadow:0 3px 0 #1628400b}.cap{font-size:13px;font-weight:700;color:#184f98;text-transform:uppercase;letter-spacing:.06em}.config,.tiles,.numbers{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0}.config>label{font-weight:600;min-width:80px;text-align:center;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:10px 16px;border:1px solid #9eacb9;border-radius:8px;background:#fafbfc;color:#1b335a;font:600 15px/1.35 system-ui;min-height:44px}button[aria-pressed=true]{background:#194d93;color:white;border-color:#194d93}button:focus-visible{outline:3px solid #dc811a;outline-offset:2px}button:disabled{opacity:.45}input[type=range]{width:100%;accent-color:#174488;min-height:28px;margin:0}#index{flex:1;min-width:100px}.micro,small{font-size:14px;line-height:1.5;color:#4a5c6f}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.cells div{border-top:1px solid #b7c5d3;padding-top:7px}.cells b,.numbers b{display:block;font:600 21px/1.5 ui-monospace,monospace}.numbers{justify-content:space-between;margin:18px 0}#branch{font-weight:650;color:#153d71}.divider{border-bottom:1px solid #c8d1db;margin:12px 0}.tiles{gap:4px;min-height:35px}.tiles span,#rword b{display:inline-grid;place-items:center;border-radius:5px;min-width:32px;height:36px;background:#e5edf5;font:600 19px/1 monospace;color:#103967}.tiles .focus,#rword b:nth-of-type(2){background:#ffdda5;color:#6a3103;outline:1px solid #aa5908}.tiles .vac{background:#fff;color:#516276;border:1px dashed #8492a4}#rword{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;align-items:center;gap:5px;margin:15px 0}#rword span{border:1px dashed #899aaf;text-align:center;background:#f5f8fa;border-radius:5px;font:15px/32px ui-monospace,monospace}footer{margin-top:40px;border-top:1px solid #bfccd9}
+@media(max-width:620px){body{font-size:16px}.top{font-size:10px}.lead{font-size:19px}.widget{padding:15px}.cells{grid-template-columns:1fr 1fr}.cells b,.numbers b{font-size:17px}button{font-size:14px;padding:8px 10px}.eq{font-size:15px}.numbers small{font-size:12px}td,th{font-size:14px;padding:8px}h1{margin-top:25px}.trip{gap:7px}.trip label{min-width:54px}.table{background:linear-gradient(90deg,#fff,#e6edf3)}}
+@media print{body{background:#fff;color:#111;font-size:11pt}main{width:100%}.widget,nav{display:none}h2,h1{break-after:avoid}table{font-size:9pt}th{color:#000;background:#eef}tr,.eq{break-inside:avoid}.table{overflow:visible}}
+code{font:600 .94em ui-monospace,monospace;overflow-wrap:anywhere}.config select{font:600 17px/1.4 monospace;padding:8px;border-radius:6px;border:1px solid #718398;background:#fff;color:#153557}
+#choose {display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:490px;margin:auto}
+#choose button{display:grid;padding:3px;place-items:center;min-width:0;background:#e7eef7;border:1px solid #acc0d1;font:600 16px/1.17 ui-monospace,monospace}
+#choose .g1,#choose .g2{color:#753409;background:#ffecd2;border:1px dashed #a1540a}#choose .g2{border:2px solid #a1540a}
+#choose button[aria-pressed=true]{background:#193c70;color:#fff;border:2px solid #163663;box-shadow:0 0 0 2px #fff,0 0 0 4px #193c70}
+#choose button small{font:600 11px/1.1 system-ui;color:inherit}#detail{font:16px/1.5 system-ui}.panel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.panel div{padding:12px;border:1px solid #cfdae6;border-radius:6px}.panel b{display:block;font:600 20px/1.5 ui-monospace,monospace;color:#143154}
+@media(max-width:550px){.widget{padding:13px}.panel div{padding:7px}.panel b{font-size:16px}#choose{gap:4px}.panel{gap:6px}.eq{font-size:14px}}
+</style></head><body>
+<header><div class="top"><span>R130 &nbsp; / &nbsp; RHYTHM 906</span><span>30 ДЕКАБРЯ 2026</span></div></header>
+<main>
+<nav><a href="#members">49 входов</a><a href="#signal">Предвестник</a><a href="#sector">Инвариант</a><a href="#length">Только длина</a><a href="#period">Периоды</a><a href="#limits">Границы</a></nav>
+<h1>Почему осталось 35 из 49</h1>
+<p class="lead">Второе воспроизведение правила можно предсказать по длине кольца на −3. Ещё раньше, на −1, о предстоящем срыве предупреждает сочетание цветов трёх соседних вершин. Номера носителей ему не нужны.</p>
+<p>В Model_906 все исходные состояния двигались по одному и тому же обратимому G. Внешнего удара в этом опыте не было. Проверялось, совпадает ли действие 23 обратных шагов на центральных цветах с одним прямым правилом встречи C, и можно ли повторить это совпадение.</p>
+<div class="eq">C меняет 1 → 2 → 3 → 1
+Первый интервал    v(−23) = C v(0)
+Второй интервал    v(−46) = C v(−23)</div>
+<p>Цвета помечены только для контрольного сравнения. Для тех же стартов в прямом ходе сравниваем два интервала с C⁻¹, поскольку 23 даёт остаток 2 при делении на 3. Отдельный тест с прямой перестановкой C на +23 в Model_906 имел другой смысл.</p>
+<h2 id="members"><span>01</span>Два независимых измерения</h2>
+<p>При нормальном ритме длины от нуля назад идут как 8, 6, 8, 8, 6, 8, … Вперёд они идут как 8, 8, 6, 8, 8, 6, … У двух блоков величины ℓ(−3) и ℓ(+4) совпадают. Для получения этих двух чисел не нужны цвета в моменты 23 и 46.</p>
+<div class="table"><table><thead><tr><th>ℓ(−3) = ℓ(+4)</th><th>Стартов</th><th>Первый шаг к −23</th><th>Повтор к −46</th></tr></thead><tbody>
+<tr><td>8</td><td>35</td><td>35 из 35</td><td>35 из 35</td></tr>
+<tr><td>9</td><td>12</td><td>12 из 12</td><td>0 из 12</td></tr>
+<tr><td>10</td><td>2</td><td>2 из 2</td><td>0 из 2</td></tr></tbody></table></div>
+<p>Из 49 размеченных стартов 28 различны до поворота блоков. После такого отождествления распределение 21 и 7. Совпадение двух классификаций содержательно, поскольку они определены через разные данные. На этих же входах устанавливалась исходная закономерность, поэтому здесь нет независимой статистической выборки.</p>
+<div class="widget"><div class="cap">Выбор двух центров</div>
+<p class="micro">Сверху в ячейке стоят два центра. Нижняя цифра показывает число дополнительных делений. Синяя заливка с белым текстом обозначает выбранный вход.</p>
+<div id="choose"></div><div class="config"><button id="minus" aria-pressed="true">Назад</button><button id="plus" aria-pressed="false">Вперёд</button></div>
+<div id="detail" aria-live="polite"></div></div>
+<p>Отказ на −46 не указывает момент первого нарушения. Если сравнивать каждый промежуточный такт после −23 с C в степени t от начального вектора, первая ошибка у четырёх входов возникает на −24, ещё у четырёх на −25, ещё у четырёх на −26 и у двух на −27. У отдельных траекторий равенство затем временно восстанавливается. Например, у центров 69 на −44 и −45 оно выполняется, на −46 снова нарушено.</p>
+<h2 id="signal"><span>02</span>Что видно раньше длины</h2>
+<p>Нулём обозначен пустой порт, остальными цифрами — цвета. Признак H считает фрагменты с зеркальными крайними парами. Внутри фрагмента должно быть ровно два различных ненулевых цвета. Все a, b и r ненулевые.</p>
+<div class="eq">Три вершины    (a,b) (r,r) (b,a)
+Четыре         (a,b) (0,r) (r,0) (b,a)</div>
+<p>Кольцо сканируется целиком, включая шов. Номер места, имена носителей, знак времени и номер такта на вход не поступают. Достаточно равенств цветов. Так что даже их общее переименование не меняет показание. Для двух блоков на −1 работает первый фрагмент, на +1 второй.</p>
+<div class="eq">H(−1) = ℓ(−3) − 4d
+H(+1) = ℓ(+4) − 4d</div>
+<p>Здесь d — число блоков. На каждом из срезов ±1 длина и весь рисунок занятости одинаковы у всех 49 входов. Два следующих шага назад или три вперёд превращают цветовое различие в лишние вершины. Среди распознавателей, которые подают сигнал при появлении хотя бы одного разрешённого рисунка с произвольно переименованными цветами, ширины 3 и 4 минимальны. Доказательство приведено в local/README.md.</p>
+<p>У произвольного d этот сигнал предсказывает деление при ближайшем относительном сдвиге. Более далёкий конфликт может пока оставаться невидимым. Для d от 2 до 4 наблюдатель проверял все срезы до первого выхода или целый оборот, не получая часы на вход. Первое предупреждение всегда предшествовало выходу на два такта назад или три вперёд. У устойчивых состояний сигнал отсутствовал.</p>
+<h2 id="sector"><span>03</span>Инвариант без внешней нумерации</h2>
+<p>Начальная строка составлена из блоков <code>09z6</code>. Центр z задаёт пару (aᵢ,bᵢ) из девяти занятых пар, кроме (1,1) и (2,2). В шестнадцатеричной записи остаются <code>679BDEF</code>. В исходных двух блоках центры выбираются независимо, отсюда 7² = 49. Для общего d введём признак R.</p>
+<div class="eq">R = 1  ⇔  {aᵢ} ∩ {bᵢ} ∩ {1,2} = ∅</div>
+<p>Пока нет дополнительного деления, за три шага потоки сдвигаются друг относительно друга на один блок. Через d таких сдвигов перебраны все сочетания A с B. Общий цвет 1 или 2 обязательно вызовет деление, цвет 3 его не вызывает. Поэтому R точно характеризует вечное сохранение этого блочного ритма. Достаточно знать, встречается ли каждый из двух цветов в каждом потоке.</p>
+<p>Даже если начальная фаза забыта, сектор можно распознать по одной полной кольцевой записи. Ниже представлены три формы блока с точностью до циклического сдвига. Буквы u и v обозначают переменные ненулевые цвета.</p>
+<div class="table"><table><thead><tr><th>Фаза</th><th>Последовательные вершины</th><th>Цвета для проверки R</th></tr></thead><tbody>
+<tr><td>0</td><td><code>(0,0) (1,2) (u,v) (2,1)</code></td><td>u, v</td></tr>
+<tr><td>1</td><td><code>(2,0) (u,3) (3,v) (0,2)</code></td><td>C⁻¹u, C⁻¹v</td></tr>
+<tr><td>2</td><td><code>(1,1) (3,v) (u,3)</code></td><td>C⁻²u, C⁻²v</td></tr></tbody></table></div>
+<p>Если кольцо не допускает ни одной такой разбивки с R = 1, индикатор I равен нулю. В противном случае он равен единице. Правило G циклически переставляет три формы и на стыке переносит A. Множества цветов остаются теми же после снятия фазы. Обратный закон проходит те же строки в обратном порядке. Значит, I(Gx) = I(x) = I(G⁻¹x), включая дополнение сектора.</p>
+<p>Это вычислимая по состоянию принадлежность инвариантному множеству. За пределами множества траектория может временно воспроизводить C. Для обнаружения самого сектора нужна глобальная проверка кольца. Наличие внутри G физического устройства, вычисляющего I и управляющего последующим движением по результату, этим не доказывается.</p>
+<h2 id="length"><span>04</span>Если скрыть все цвета</h2>
+<p>Оставим на старте только схему <code>0???0???</code>. На каждой из шести занятых вершин произвольны оба цвета. Для 3¹² = 531 441 входа посчитано число стартов, у которых длина точно совпадает с расписанием на данном отрезке. Во время отбора проверялась только длина.</p>
+<div class="table"><table><thead><tr><th>Радиус r</th><th>От 0 до +r</th><th>От 0 до −r</th><th>От −r до +r</th></tr></thead><tbody>
+<tr><td>0</td><td>531 441</td><td>531 441</td><td>531 441</td></tr>
+<tr><td>1</td><td>117 649</td><td>2 401</td><td>289</td></tr>
+<tr><td>2</td><td>289</td><td>169</td><td><b>49</b></td></tr>
+<tr><td>3</td><td>81</td><td>49</td><td><b>35</b></td></tr>
+<tr><td>4</td><td>53</td><td>49</td><td>35</td></tr>
+<tr><td>5</td><td>35</td><td>49</td><td>35</td></tr>
+<tr><td>6</td><td>35</td><td>35</td><td>35</td></tr></tbody></table></div>
+<p><b>Почему прежние 49 восстановились.</b> На нулевом срезе все непустые вершины двойные. Слияний нет, поэтому длина 4d на +1 исключает деление любой из них. Для достижения 3d на +2 необходимы все d слияний одиночных B и A через швы, без одновременного деления. Это фиксирует левый A и правый B каждого исходного блока в цвете 1. Назад для длины 3d на −1 должны слиться все одиночные A и B после обратного переноса. Это фиксирует правый A и левый B в цвете 2. Края восстановлены как 9 и 6. Центрам остаются ровно семь вариантов, и они все дают нужную длину на −2.</p>
+<p><b>Общий результат.</b> Для d ≥ 2 блоков с указанной начальной занятостью наименьший симметричный радиус, достаточный для проверки вечного соблюдения расписания по длине, равен</p>
+<div class="eq">rₘᵢₙ(d) = ⌊3d / 2⌋.</div>
+<p>После восстановления краёв остаётся проверить относительные сдвиги. На радиусе r вперёд проверяются первые ⌊(r−1)/3⌋ сдвигов, назад — последние ⌊r/3⌋. До первого конфликта каждый сдвиг даёт предписанный ритм. Первый конфликт меняет длину на +3j+1 или −3j. Покрытие всех d−1 ненулевых сдвигов впервые достигается при указанном r. Для меньшего радиуса есть пара неразличимых историй длины. Возьмём все центры F и сравним с заменой одного на 7 и другого, через ⌊d/2⌋ блоков, на B. Единственный конфликт до этого радиуса ещё не проявляется. Это доказывает минимальность.</p>
+<p>Двусторонний радиус — мера информации в записи. Для наблюдения в одном направлении на двух блоках отдельно достаточно пяти шагов вперёд или шести назад. Эти два числа получены полным перебором. Известны начальная фаза, тип занятости и закон.</p>
+<h2 id="period"><span>05</span>В какие циклы попадают 14</h2>
+<p>Проверка проведена непосредственно на тех же 49 кольцах в обоих направлениях. Период по маскам вычислен с точностью до поворота. Период с метками требует также возвращения каждого носителя. В третьей колонке периодов проверяется исходная система имён вершин.</p>
+<div class="table"><table><thead><tr><th>Входов</th><th>Маски</th><th>С метками портов</th><th>С именами вершин</th></tr></thead><tbody>
+<tr><td>7</td><td>3</td><td>6</td><td>6</td></tr>
+<tr><td>20</td><td>3</td><td>6</td><td>12</td></tr>
+<tr><td>8</td><td>6</td><td>6</td><td>12</td></tr>
+<tr><td>14</td><td colspan="3">Нет возврата даже по маскам к любому из 49 шаблонов при 1 ≤ |t| ≤ 100 000.</td></tr></tbody></table></div>
+<p>Для десяти из четырнадцати дополнительно доказана неограниченность длины. Центры 69, 6D, 9E, 7B, DE и их повороты покрыты точными сертификатами. Для 6D, 9E и DE уже с опорного момента 27 на обратном луче длина перед операцией перестройки в последовательных опорных срезах равна 12 + 2k. Интервал до следующего среза равен 14 + 2k. Это параметрическое тождество при всех целых k ≥ 0. Для остальных свидетельств параметры приведены в periods/certificates.csv.</p>
+<p>Неограниченность на одном луче влечёт неограниченность на другом для анонимных масок. Иначе на ограниченном луче возможны лишь конечное число конфигураций, и по обратимости вся орбита была бы периодической. Это также исключает попадание извне в существующий конечный цикл. Для четырёх входов <code>6B, B6, 79, 97</code> поведение за проверенным горизонтом остаётся открытым.</p>
+<h2 id="limits"><span>06</span>Два способа обмануть проверку цветов</h2>
+<p><b>Другой период.</b> Из всех 531 441 входов точные последовательные совпадения на −23 и −46 есть у 157, на +23 и +46 у 220. Оба направления проходят 37. Дополнительные два слова <code>09BD0E76</code> и <code>0E7609BD</code> являются поворотами одной орбиты с периодом 8 по маскам и меткам портов. Уже на −1 её длина 7 вместо 6. При этом 23 ≡ −1 по модулю 8, так что большие интервалы выбирают близкие фазы короткого цикла. На −69 получено 1111 вместо 1331. Здесь видна разница между двумя удачными совпадениями и вечным сохранением режима.</p>
+<p><b>Поздний конфликт.</b> В исходном алфавите из семи центров проведён исчерпывающий перебор d от 2 до 8 включительно. Из 6 725 593 размеченных входов на каждом луче оба интервала правильно воспроизвели ровно 192 401 устойчивый вход. Повороты учтены с полным весом. На 32 блоках с разнесёнными на 16 позиций центрами 7 и B среди F обе проверки ±23 и ±46 проходят. Первое нарушение длины наступает лишь на −48 и +49. Никакое фиксированное число тактов не решает эту задачу по одной начальной истории длин для всех размеров.</p>
+<h2><span>07</span>Что уже можно предсказать</h2>
+<p class="lead">Найден инвариант сектора, доступный по одной полной конфигурации. Найден и локальный предвестник деления. Для 49 стартов он заранее различает оба исхода повторной проверки.</p>
+<p>На трёх блоках у 6D7 на −1 есть сигнал, но в −46 фаза совпадает. У 6BD сигнала на −1 нет, а в −46 фаза нарушена. Для общего числа блоков локальный признак отвечает за ближайший конфликт. Определение принадлежности всему устойчивому сектору требует учёта остальных сдвигов.</p>
+<p>В Endogenous_906 физические встречи и доступность цвета рассматривались отдельно от чтения имён. Здесь также важно различать наблюдаемый рисунок и работающий в системе предсказатель. Динамика действительно создаёт рисунок и деление. Внутреннее чтение прогноза о втором интервале и управление исходом по этому прогнозу пока не установлены.</p>
+<p class="micro">В Rhythm_906.zip находятся код, первичные таблицы, доказательства, команды повторения и контрольные суммы. Все расчёты относятся к дискретному гибриду Арриги — Власова. Циклические маски кодируют порты по правилу m = pₐ + 2pᵦ + 4xₐ + 8xᵦ, цвет каждого порта равен p + 2x.</p>
+</main><footer><span>RHYTHM 906</span><span>R130 &nbsp; / &nbsp; G и G⁻¹</span></footer>
+<script>
+const records=__DATA__, el=id=>document.getElementById(id);
+let key='7B',s=-1;
+const plate=el('choose'),buttons={};
+for (const [w,q] of Object.entries(records).sort((a,b)=>a[0]<b[0]?-1:1)){
+ const btn=document.createElement('button');
+ btn.className='g'+q['1'][1];
+ btn.innerHTML=w+'<small>+'+q['1'][1]+'</small>';
+ btn.setAttribute('aria-label','Центры '+w+', дополнительных делений '+q['1'][1]);
+ btn.onclick=()=>{key=w;draw()};
+ buttons[w]=btn;plate.appendChild(btn);
+}
+function draw(){
+ for(const name in buttons)buttons[name].setAttribute('aria-pressed',String(name===key));
+ el('minus').setAttribute('aria-pressed',String(s<0));el('plus').setAttribute('aria-pressed',String(s>0));
+ const [lengths,delta,orig,mid,end,one,two,alert,pm,pp,miss]=records[key][s];
+ const at=s<0?'−':'+';
+ el('detail').innerHTML='<b>09'+key[0]+'609'+key[1]+'6</b> &nbsp;·&nbsp; '+(delta?'выход из ритма':'устойчивый ритм')+
+ '<div class="panel"><div><small>Сигнал на '+at+'1</small><b>H = '+alert+'</b></div><div><small>Длины от нуля</small><b>'+lengths+'</b></div><div><small>Цвета к '+at+'23</small><b>'+orig+' → '+mid+'</b>'+(one?'Совпали':'Расхождение')+'</div><div><small>Цвета к '+at+'46</small><b>'+mid+' → '+end+'</b>'+(two?'Совпали':'Расхождение')+'</div></div>'+
+ '<p class="micro">Порядок A₁ A₄ B₁ B₄. '+(pm?'Период по маскам '+pm+', с метками портов '+pp+'.':'До 100 000 тактов возврата нет.')+(miss?' Первое расхождение с исходной фазой после '+at+'23 на такте '+(s>0?'+':'')+miss+'.':'')+'</p>';
+}
+el('minus').onclick=()=>{s=-1;draw()};el('plus').onclick=()=>{s=1;draw()};draw();
+</script></body></html>

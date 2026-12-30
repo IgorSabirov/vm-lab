@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предвестник срыва · 906</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:#f8f7f3;color:#192635;font:17px/1.62 system-ui,Arial,sans-serif}
+header{border-bottom:1px solid #c5ccd1}main,.top,footer{width:min(850px,92%);margin:auto}.top,footer{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:18px 0;font: bold 12px/1.5 ui-monospace,monospace;letter-spacing:.06em}
+nav{display:flex;flex-wrap:wrap;gap:9px 17px;padding:24px 0 3px;font-size:14px}a{color:#164b9e;text-decoration-thickness:1px;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;text-wrap:balance;color:#132e53}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.035em;line-height:1.04;margin:33px 0 20px}h2{font-size:clamp(26px,4vw,36px);line-height:1.18;border-top:1px solid #aebbc4;margin:42px 0 18px;padding-top:22px}h2 span{font: bold 15px/1.5 ui-monospace,monospace;vertical-align:middle;color:#8d4006;margin-right:14px}
+p{margin:14px 0}.lead{font:21px/1.48 Georgia,serif}.eq{font:600 17px/1.6 ui-monospace,monospace;background:#e8edf2;border-left:3px solid #22559c;padding:10px 14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.table{max-width:100%;overflow:auto;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:9px 11px;min-width:72px;vertical-align:top;border-bottom:1px solid #c9d0d6;font-variant-numeric:tabular-nums}th{background:#163356;color:white;font-weight:550}tr:nth-child(even){background:#fff}table td:first-child{font-weight:600}
+.widget{background:white;border:1px solid #b2bfcd;border-radius:14px;padding:22px 24px;margin:20px 0;box-shadow:0 3px 0 #1628400b}.cap{font-size:13px;font-weight:700;color:#184f98;text-transform:uppercase;letter-spacing:.06em}.config,.tiles,.numbers{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0}.config>label{font-weight:600;min-width:80px;text-align:center;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:10px 16px;border:1px solid #9eacb9;border-radius:8px;background:#fafbfc;color:#1b335a;font:600 15px/1.35 system-ui;min-height:44px}button[aria-pressed=true]{background:#194d93;color:white;border-color:#194d93}button:focus-visible{outline:3px solid #dc811a;outline-offset:2px}button:disabled{opacity:.45}input[type=range]{width:100%;accent-color:#174488;min-height:28px;margin:0}#index{flex:1;min-width:100px}.micro,small{font-size:14px;line-height:1.5;color:#4a5c6f}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.cells div{border-top:1px solid #b7c5d3;padding-top:7px}.cells b,.numbers b{display:block;font:600 21px/1.5 ui-monospace,monospace}.numbers{justify-content:space-between;margin:18px 0}#branch{font-weight:650;color:#153d71}.divider{border-bottom:1px solid #c8d1db;margin:12px 0}.tiles{gap:4px;min-height:35px}.tiles span,#rword b{display:inline-grid;place-items:center;border-radius:5px;min-width:32px;height:36px;background:#e5edf5;font:600 19px/1 monospace;color:#103967}.tiles .focus,#rword b:nth-of-type(2){background:#ffdda5;color:#6a3103;outline:1px solid #aa5908}.tiles .vac{background:#fff;color:#516276;border:1px dashed #8492a4}#rword{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;align-items:center;gap:5px;margin:15px 0}#rword span{border:1px dashed #899aaf;text-align:center;background:#f5f8fa;border-radius:5px;font:15px/32px ui-monospace,monospace}footer{margin-top:40px;border-top:1px solid #bfccd9}
+@media(max-width:620px){body{font-size:16px}.top{font-size:10px}.lead{font-size:19px}.widget{padding:15px}.cells{grid-template-columns:1fr 1fr}.cells b,.numbers b{font-size:17px}button{font-size:14px;padding:8px 10px}.eq{font-size:15px}.numbers small{font-size:12px}td,th{font-size:14px;padding:8px}h1{margin-top:25px}.trip{gap:7px}.trip label{min-width:54px}.table{background:linear-gradient(90deg,#fff,#e6edf3)}}
+@media print{body{background:#fff;color:#111;font-size:11pt}main{width:100%}.widget,nav{display:none}h2,h1{break-after:avoid}table{font-size:9pt}th{color:#000;background:#eef}tr,.eq{break-inside:avoid}.table{overflow:visible}}
+code{font:600 .94em ui-monospace,monospace;overflow-wrap:anywhere}.config select{font:500 15px system-ui,sans-serif;max-width:100%;padding:8px;border-radius:6px;border:1px solid #718398;background:#fff;color:#153557}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pair>div{background:#edf3fa;border-radius:8px;padding:12px;line-height:1.3}
+.pair b{display:block;font-size:clamp(18px,5vw,27px);font-variant-numeric:tabular-nums;color:#193d6d}.pair>div:nth-of-type(2),.pair>div:nth-of-type(3){background:#fff1dc}.pair>div:nth-of-type(2) b,.pair>div:nth-of-type(3) b{color:#74390c}.bars{margin:17px 0}.hist{display:grid;grid-template-columns:48px 1fr 60px;gap:8px;align-items:center;min-height:30px}.bar{background:#e0e7f0;height:13px}.bar span{display:block;height:100%;background:#21548d}.hist strong{text-align:right;font:600 16px ui-monospace,monospace}.note{border-left:3px solid #a75b08;padding:8px 14px;background:#fff1dc}.config label{font-size:14px}.config{margin:9px 0}
+@media(max-width:520px){.widget{padding:13px}.pair>div{padding:9px;font-size:14px}.panel{gap:6px}.eq{font-size:14px}.config{gap:6px}.config select{width:100%}}
+</style></head><body>
+<header><div class="top"><span>R130 &nbsp; / &nbsp; SIGNAL 906</span><span>30 ДЕКАБРЯ 2026</span></div></header>
+<main><nav><a href="#counts">Ошибки</a><a href="#units">Радиус</a><a href="#time">Первый срыв</a><a href="#proof">Рост</a><a href="#cause">Причина</a></nav>
+<h1>Что предсказывает сигнал до срыва</h1>
+<p class="lead">Одно локальное наблюдение безошибочно предсказывает ближайшее дополнительное деление в подготовленном семействе. Чтобы установить устойчивость кольца, нужны сведения о других парах, которые встретятся позже.</p>
+<div class="eq">d — число блоков, по 4 вершины на старте
+r — число микротактов от нуля в каждую сторону
+C — замена цветов 1 → 2 → 3 → 1</div>
+<p>Все 6 725 593 размеченных входа при d от 2 до 8 просчитаны в каждом направлении до |t| = 46. Повторявшиеся повороты учтены с их точными кратностями. На один знак приходится 862 385 представителей. Проверка охватывает и траектории, которые уже на 23-м такте дали ошибку. В основном расчёте работает неизменный обратимый закон G = LQI. Операция I выполняет перестройки 3 ↔ 1|2 и C ↔ 8|4 в шестнадцатеричной записи. Затем Q сдвигает A на одну позицию влево относительно B, а L меняет цвета. Буква C в маске обозначает шестнадцатеричное число 12. Буква C в формуле для цветов обозначает перестановку.</p>
+<h2 id="counts"><span>01</span>Кого признали устойчивым</h2>
+<p>Центры блоков <code>09z6</code> выбираются из <code>679BDEF</code>. В паре цветов (aᵢ,bᵢ) исключены (1,1) и (2,2). Глобальный признак R равен единице, если у двух исходных множеств цветов нет общего элемента 1 либо 2.</p>
+<div class="eq">R = 1  ⇔  {aᵢ} ∩ {bᵢ} ∩ {1,2} = ∅</div>
+<p>Локальный H суммирует сигналы окон на −1 или +1. В каждом окне края зеркальны, все занятые порты имеют ровно два разных цвета, в середине равная пара или два одиночных порта одного цвета. Положительным прогнозом устойчивости для этого локального теста считаем H = 0. Это намеренно сильная трактовка тишины. Результат сравнивается с отдельно измеренной длиной за полный оборот 3d.</p>
+<div class="table"><table><thead><tr><th>Критерий</th><th>Прогноз устойчивости</th><th>Ритм сохранён</th><th>Ритм нарушен</th></tr></thead><tbody>
+<tr><td>R = 1</td><td>192 401</td><td>192 401</td><td>0</td></tr>
+<tr><td>H = 0</td><td>1 607 521</td><td>192 401</td><td>1 415 120</td></tr></tbody></table></div>
+<p>Для локального критерия ошибка среди всех положительных прогнозов равна 1 415 120 / 1 607 521 = <b>88,03%</b>. Доля ложноположительных среди фактически неустойчивых равна 1 415 120 / 6 533 192 = <b>21,66%</b>. Для глобального обе доли нулевые. Счёт одинаков для двух знаков. При определении положительного исхода как срыва названия ошибок меняются.</p>
+<div class="widget">
+<div class="cap">Сравнение прогнозов · все размеры и цели</div>
+<div class="config"><button id="minus" aria-pressed="true">Назад</button><button id="plus" aria-pressed="false">Вперёд</button>
+<select id="size" aria-label="Число блоков"><option value="all">Все размеры</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div class="config"><label for="sensor">Прогноз</label><select id="sensor"><option value="H0">Локальный H = 0</option><option value="R">Глобальный R = 1</option></select></div>
+<div class="config"><label for="goal">Цель</label><select id="goal"><option value="no_exit">Сохранён ритм длины</option><option value="quiet_next">Нет ближайшего деления сверх ритма</option><option value="phase23">Фаза на шаге 23</option><option value="phase46">Фаза на шаге 46 от нуля</option><option value="second23">Только второй интервал</option><option value="both">Верны оба интервала</option></select></div>
+<p id="scope" class="micro"></p>
+<div class="pair" aria-live="polite"><div>Верный успех, TP<b id="tp"></b></div><div>Ложный успех, FP<b id="fp"></b></div><div>Пропуск успеха, FN<b id="fn"></b></div><div>Верный отказ, TN<b id="tn"></b></div></div>
+<p id="rates"></p>
+<p class="micro">Верхняя строка — все случаи, где признак обещал выбранный положительный исход. В знаменатель FPR входят случаи из правой колонки. Неопределённая доля при нулевом знаменателе показана прочерком.</p></div>
+<p><b>Что обобщилось.</b> Для любого d до первого нарушения за три такта A сдвигается на один блок относительно B. За d сдвигов перебраны все пары. Общий цвет 1 либо 2 неизбежно приводит к дополнительному делению, при отсутствии общего цвета ритм сохраняется навсегда. Это доказывает критерий R для блочного семейства. В то же время H точно считает дополнительные деления лишь при ближайшем сдвиге. На двух блоках ненулевой относительный сдвиг всего один, что объясняет прежние нулевые ошибки обоих способов.</p>
+<p><b>Контроль через цвета.</b> Пусть v содержит цвета всех центральных носителей с пассивными метками. Для знака s проверяем v(23s) = C<sup>23s</sup>v(0) и v(46s) = C<sup>23s</sup>v(23s). У обеих проверок вместе те же 192 401 успех на каждом луче. Сравнение только конечной фазы с C в степени 46s даёт дополнительно 7 341 совпадение у вышедших назад и 19 вперёд. Это разные цели. Для d = 32 известен поздний выход при двух верных интервалах.</p>
+<h2 id="units"><span>02</span>Единицы и точный подсчёт</h2>
+<p>На старте <code>09x609y6</code> находятся два блока и восемь вершин. Четыре центральных цвета — число помеченных портов. При d = 2 радиус 2 выделяет допустимый каркас, радиус 3 выделяет устойчивый сектор. При d = 4 минимальный радиус для устойчивости равен 6 микротактам. Смена единицы не требуется.</p>
+<div class="table"><table><thead><tr><th>r</th><th>Условие по длине на [−r,r]</th><th>Общий счёт, d ≥ 2</th><th>d = 2</th></tr></thead><tbody>
+<tr><td>0</td><td>Одна пустая и три двойные вершины в каждом блоке на старте</td><td>9<sup>3d</sup></td><td>531 441</td></tr>
+<tr><td>1</td><td>Нет лишнего деления вперёд, все швы сливаются назад</td><td>17<sup>d</sup></td><td>289</td></tr>
+<tr><td>2</td><td>Восстановлены края 9 и 6</td><td>7<sup>d</sup></td><td>49</td></tr>
+<tr><td>3</td><td>Нет конфликта при первом обратном сдвиге</td><td>tr(M<sup>d</sup>)</td><td>35</td></tr></tbody></table></div>
+<p>В Rhythm_906 перебраны все 531 441 раскраска при заданной занятости. Заранее известно, какой график длины считать устойчивым. Теперь эти оценки получены и подсчётом. Пусть блок имеет вид 0,(p,q),(a,b),(u,v). На −1 слияния требуют u = q = 2. Отсутствие делений на +1 даёт p,v ∈ {1,3} и семь пар a,b. При обратном шаге дополнительно запрещены p = b = 3 и a = v = 3. Сумма (2 − [a = 3])(2 − [b = 3]) по семи парам равна 17. На +2 слияния требуют p = v = 1. Оставшиеся семь центров совместимы с −2.</p>
+<p>При r = 3 появляются ограничения соседей. Матрица M считает допустимые продолжения по предыдущему и новому цветам A с суммированием по новому B, который не должен конфликтовать ни с одним из них. Обход кольца замыкается следом матрицы. Обратный порядок обхода не меняет ответа.</p>
+<div class="eq">M = [[2,1,2], [1,2,2], [2,2,3]]
+tr(Mᵈ) = 1 + (3+2√2)ᵈ + (3−2√2)ᵈ</div>
+<p>При r ≥ 2 в двух направлениях до первого выхода проверены ⌊(r−1)/3⌋ прямых и ⌊r/3⌋ обратных ненулевых сдвигов. Покрытие всех d−1 достигается впервые при r = ⌊3d/2⌋. Одна пара 7 и B среди F на расстоянии ⌊d/2⌋ блоков достигает этой границы. Радиус всегда измеряется микротактами.</p>
+<h2 id="time"><span>03</span>Что происходит после −23</h2>
+<p>В таблице только входы, которые уже вышли из ритма длины и всё же имели верную фазу на −23. Для каждого продолжения указан первый такт после −23, в который хотя бы один центральный цвет расходится с C в степени t от начального. Все значения взвешены по числу размеченных входов.</p>
+<div class="table"><table><thead><tr><th>d</th><th>Входов</th><th>−24</th><th>−25</th><th>−26</th><th>−27</th></tr></thead><tbody>
+<tr><td>2</td><td>14</td><td>4</td><td>4</td><td>4</td><td>2</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>34</td><td>12</td><td>8</td><td>12</td><td>2</td></tr>
+<tr><td>5</td><td>5</td><td>0</td><td>5</td><td>0</td><td>0</td></tr>
+<tr><td>6</td><td>62</td><td>28</td><td>4</td><td>28</td><td>2</td></tr>
+<tr><td>7</td><td>455</td><td>441</td><td>14</td><td>0</td><td>0</td></tr>
+<tr><td>8</td><td>3 210</td><td>1 084</td><td>16</td><td>1 092</td><td>1 018</td></tr>
+<tr><td>Все</td><td>3 780</td><td>1 569</td><td>51</td><td>1 136</td><td>1 024</td></tr></tbody></table></div>
+<p>На прямом луче из 4 164 таких входов 2 124 расходятся на +24 и 2 040 на +25. Распределение на d = 5 в обратном ходе соответствует пяти поворотам одного слова <code>7FFFB</code>.</p>
+<p><b>Как переносить именно десять примеров.</b> Равномерное повторение слова три раза даёт шесть блоков. Локальный закон коммутирует с повторением, так что у всех десяти траекторий сохранились сроки. Четыре ошиблись на −25, четыре на −26, две на −27. На пяти блоках такого покрытия нет. Проверены два выбора. Обрезка третьей копии до пяти блоков разрушает совпадение на −23 во всех десяти случаях. Добавление трёх F сохраняет его у одного из десяти, B7FFF, с первой ошибкой на −25. Перенос утверждения о росте на обрезанные слова не предполагается.</p>
+<p><b>Механизм первой ошибки.</b> Пока фаза верна, встреча всегда даёт требуемый цвет. В одиночном полёте используется перестановка 213. С обратной встречей 312 она согласна лишь на входе 2, с прямой 231 лишь на входе 1. Первый свободный шаг центрального порта с другим цветом и есть первая ошибка. Это проверено повторно на 1 031 представителе всех 7 944 выходящих входов с верным первым интервалом.</p>
+<p><b>Проверка за границей перебора.</b> Для d от 9 до 40 отдельно рассмотрены 96 656 классов по поворотам с не более чем двумя изменёнными центрами на однородном фоне. У 373 классов длина уже нарушена к −23 и фаза на −23 верна. Все 373 дали первое расхождение в окне −24…−27. Это дополнительная проверка ограниченного семейства. Доказательства окна для всех ранних выходов пока нет.</p>
+<p class="note">Если убрать требование раннего выхода, фиксированная граница опровергается. У центров 7, B и d−2 букв F конфликт в обратном ходе впервые наступает на −3(d−1). Цвет 1 на обоих портах делится в две одиночные позиции. На следующем шаге они получают 2 вместо 3. При d = 10 верны все фазы до −27 включительно, первая ошибка на −28. Срок здесь растёт линейно с d.</p>
+<h2 id="proof"><span>04</span>Почему рост доказан</h2>
+<p>Десять размеченных входов покрыты шестью сертификатами для пяти пар и их поворотов. Для DE сертификаты получены на обоих лучах. В каждом случае проверяется переход от опорного состояния с параметром k к следующему с параметром k+1 для всех целых k ≥ 0.</p>
+<div class="eq">ℓₖ = ℓ₀ + gk
+Tₖ = T₀ + ak + b k(k−1)/2
+Tₖ₊₁ − Tₖ = a + bk</div>
+<p>В таблице T — положительное расстояние по времени от нуля, знак задаёт направление. Длина перед перестройкой совпадает с длиной физического среза, поскольку перенос и перемена цветов длину сохраняют.</p>
+<div class="table"><table><thead><tr><th>Центры</th><th>Луч</th><th>T₀</th><th>ℓ₀</th><th>g</th><th>a</th><th>b</th></tr></thead><tbody>
+<tr><td>6D, 9E, DE</td><td>−</td><td>27</td><td>12</td><td>2</td><td>14</td><td>2</td></tr>
+<tr><td>7B</td><td>+</td><td>928 371</td><td>3 572</td><td>56</td><td>28 812</td><td>448</td></tr>
+<tr><td>DE</td><td>+</td><td>1 962 114</td><td>5 308</td><td>144</td><td>107 744</td><td>2 880</td></tr>
+<tr><td>69</td><td>+</td><td>633 112</td><td>2 144</td><td>576</td><td>385 088</td><td>92 160</td></tr></tbody></table></div>
+<p><b>Проверяемый пример.</b> Начало <code>096609D6</code>. В обратной ориентации перед перестройкой, с началом координат на B₀, один параметр k полностью задаёт опорное состояние.</p>
+<div class="eq">ℓ = 12 + 2k
+A = (1, 6, 5, 4, 3, 2)
+B = (0, 11+2k, 10+2k, 9+2k, 8+2k, 1)
+Цвета A, затем B = 111212232111</div>
+<p>В повторяющемся списке из 14 событийных блоков происходит шесть делений и четыре слияния. Получается прирост 2. Только один свободный пролёт имеет переменную длительность 1+2k. Его чётность сохраняется, а с ней и итоговые цвета. В конце возвращается та же форма со сдвигом k → k+1. Поэтому</p>
+<div class="eq">ℓ(G<sup>−(27+13k+k²)</sup>x) = 12 + 2k.</div>
+<p>Подробная таблица 14 блоков приведена в growth/README.md и growth/ladder.csv. Вторая реализация отслеживала упорядоченные занятые позиции и зазоры. В каждой строке проверялись постоянство порядка, условий контакта, допустимость пролётов и чётность. Зазоры и длительности имеют целые коэффициенты, их ограничения проверены на всей полуоси k ≥ 0. Выполнено 179 391 сравнение с исходным движком и проверено 14 655 строк параметрических переходов, включая 3 429 свободных пролётов. Предел длины не выводился из конечной выборки значений.</p>
+<p>На сертифицированном луче ℓ²/(2|t|) стремится к g²/b. На другом луче бесконечное число возвратов под фиксированный потолок длины означало бы повтор одного из конечного числа циклических слов. По обратимости тогда вся орбита периодична, что противоречит росту. Значит, длина стремится к бесконечности в обе стороны, хотя отдельные шаги допускают сжатие. Для <code>6B, B6, 79, 97</code> прежняя проверка до 100 000 тактов остаётся конечной. Для них такого доказательства нет.</p>
+<h2 id="cause"><span>05</span>Делает ли сигнал что-то сам</h2>
+<p>При фиксированных полном состоянии и законе G продолжение единственно. Причинную зависимость можно проверить, изменив часть состояния перед переходом и сохранив сам закон. Зададим событие S как деление определённой пары носителей в определённый момент. Отдельно от него считаем безымянный рисунок H в данном окне. Произвольные замены выходят за исходное семейство 49 подготовок.</p>
+<p>На −1 запишем окно из трёх двойных вершин. Каждая скобка содержит цвета портов A и B. В коде окна каждая шестнадцатеричная цифра m равна p<sub>A</sub> + 2p<sub>B</sub> + 4x<sub>A</sub> + 8x<sub>B</sub>, а цвет равен p + 2x. Проверяется, делятся ли на −3 левый A и правый B друг с другом.</p>
+<div class="eq">(a,u)  (r,p)  (v,b)
+H = [a=b][u=v][r=p][|{a,u,r}|=2]
+S₋ = [a=b][a∈{1,3}]</div>
+<p>Выход S₋ зависит только от крайних цветов a и b. В штатных окнах u = v = 3, r = p = 1. Там H и S₋ равны. Отдельное считывание двух средних цветов для этого бита избыточно. Два точных сравнения при одинаковом G показывают, что можно разделить результат и сигнал.</p>
+<div class="table"><table><thead><tr><th>Окно до → после</th><th>Изменено битов</th><th>H</th><th>S₋</th></tr></thead><tbody>
+<tr><td>B37 → 337</td><td>1</td><td>1 → 0</td><td>1 → 1</td></tr>
+<tr><td>F3F → 639</td><td>4</td><td>1 → 1</td><td>1 → 0</td></tr></tbody></table></div>
+<p>На +1 окно имеет вид (u,b), (0,r), (p,0), (a,v). Для деления на +4 необходимы r = p = 2 и a = b. Кроме того, либо a = 3, либо a = 2 при u ≠ 2 и v ≠ 2. Здесь существенны все шесть цветов. Алгебра переходов приведена в local/README.md.</p>
+<p>Перебраны все 729 заполнений каждого окна и 142 688 замен в кольцах, включая перешедшие через шов. На обратном луче из 729 вариантов есть 150 делений при H = 0 и 6 отсутствий деления при H = 1. На прямом соответственно 9 и 14. Считается S конкретной пары. Изменив другие цвета, можно также вызвать перестройки в соседних местах.</p>
+<p><b>Контроль с пропуском деления.</b> В контрольной копии на −3 однократно пропущено дополнительное деление или оба деления у входов с двумя конфликтами. На −6 все 14 вернулись к исходным маскам и меткам портов до поворота. Дальше повторяется исходная траектория с задержкой шесть. На −23 совпадение вместо 14 из 14 произошло в 0 из 14. На −29 оно восстановилось у всех 14. В контроле изменена одна операция, и его результаты хранятся отдельно. Это проверяет роль фактического деления в выборе времени возврата.</p>
+<p class="lead">Установлен путь от конкретных цветов через локальную перестройку к моменту повторного совпадения. H распознаёт условия этой перестройки в подготовленном секторе. Доказательств, что G хранит отдельный прогноз срыва на −46 и действует по нему, пока нет.</p>
+<p class="micro">Пакет Signal_906.zip содержит расчёты, полные таблицы по орбитам, обе независимые проверки роста и контрольные суммы. Входные параметры эксперимента известны по Rhythm_906. Сведения о будущем не передавались в G. Все утверждения об устойчивости относятся к указанному ритму дискретного кольца.</p>
+</main><footer><span>SIGNAL 906</span><span>R130 &nbsp; / &nbsp; G и G⁻¹</span></footer>
+<script>
+const rows=__DATA__,el=id=>document.getElementById(id);
+let s=-1;
+const fmt=x=>Number(x).toLocaleString('ru-RU');
+const pct=(a,b)=>b? (100*a/b).toLocaleString('ru-RU',{maximumFractionDigits:4})+'%':'—';
+function show(){
+ const u=rows[[s,el('size').value,el('sensor').value,el('goal').value].join('/')];
+ el('minus').setAttribute('aria-pressed',String(s<0));el('plus').setAttribute('aria-pressed',String(s>0));
+ const [a,b,c,d]=u;
+ el('scope').textContent='Объём проверки '+fmt(a+b+c+d)+'. Положительный прогноз у '+fmt(a+b)+'.';
+ ['tp','fp','fn','tn'].forEach((id,j)=>el(id).textContent=fmt(u[j]));
+ el('rates').textContent='Ошибки среди положительных прогнозов — '+pct(b,a+b)+'. Доля ложноположительных, FPR — '+pct(b,b+d)+'.';
+}
+el('minus').onclick=()=>{s=-1;show()};el('plus').onclick=()=>{s=1;show()};
+for(const k of ['size','sensor','goal'])el(k).onchange=show;
+show();
+</script></body></html>

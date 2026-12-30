@@ -1,0 +1,338 @@
+[
+  {
+    "utc": "2026-12-30T05:35:07.071378+00:00",
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "longer.cpp",
+      "-o",
+      "./longer_temporary"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 1.38,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:08.451803+00:00",
+    "command": [
+      "./longer_temporary"
+    ],
+    "output": "data/longer.csv",
+    "input": null,
+    "returncode": 0,
+    "seconds": 4.294,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:07.072679+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "blocks/check.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 4.842,
+    "stderr": "",
+    "stdout": "1 1 7 7 0 1 0 0\n1 -1 7 7 0 1 0 0\n2 1 49 35 14 3 12 0\n2 -1 49 35 14 3 12 0\n3 1 343 151 192 5 84 0\n3 -1 343 151 192 5 84 0\n4 1 2401 611 1790 9 360 0\n4 -1 2401 611 1790 9 360 0\n5 1 16807 2407 14400 11 1240 0\n5 -1 16807 2407 14400 11 1240 0\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:07.074313+00:00",
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "blocks/search.cpp",
+      "-o",
+      "./search_temporary"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.769,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:07.843835+00:00",
+    "command": [
+      "./search_temporary"
+    ],
+    "output": "blocks/reentry.csv",
+    "input": null,
+    "returncode": 0,
+    "seconds": 3.179,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:07.074786+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "laws/lcheck.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 1.057,
+    "stderr": "",
+    "stdout": "one {'observations': [[4, 4, 3, 4, 4, 3, 4, 4], [4, 3, 4, 4, 3, 4, 4, 3]], 'survivors': ['213.213.231.231', '213.231.231.231', '231.213.231.231', '231.231.231.231']}\ntwo {'observations': [[8, 8, 6, 8, 10, 8, 8, 11], [8, 6, 8, 10, 9, 9, 8, 10]], 'survivors': ['213.213.231.231']}\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:08.131773+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "laws/blind.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 2.321,
+    "stderr": "",
+    "stdout": "one [1296, 1296, 400, 149, 32, 32, 32, 32]\ntwo [1296, 1296, 400, 96, 3, 1, 1, 1]\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:07.083745+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "growth/growth.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 2.16,
+    "stderr": "",
+    "stdout": "1 [0, 1464, 5812, 13046] 421 57796 [{'offset': 0, 'step': 2, 'agrees': True, 'elapsed': [4348, 222], 'event_steps': 629}, {'offset': 1, 'step': 2, 'agrees': False, 'first_miss': [28, 2], 'event_steps': 4}]\n1 [13063680, 181440, 2880, 72, 6, 6, 1] [0, 4, 8, 12, 1, 5, 13, 9, 2, 14, 10, 6, 15, 11, 7, 3]\n-1 [0, 746, 2872, 6378] 300 27824 [{'offset': 0, 'step': 2, 'agrees': True, 'elapsed': [2126, 138], 'event_steps': 451}, {'offset': 1, 'step': 2, 'agrees': False, 'first_miss': [20, 2], 'event_steps': 4}]\n-1 [13063680, 25920, 480, 24, 6, 2, 2, 2, 2, 1] [0, 4, 8, 12, 1, 5, 13, 9, 2, 14, 10, 6, 15, 11, 7, 3]\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:09.244013+00:00",
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "snapshot.cpp",
+      "-o",
+      "./snapshot_temporary"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 1.788,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:11.031788+00:00",
+    "command": [
+      "./snapshot_temporary"
+    ],
+    "output": "data/snapshots.csv",
+    "input": null,
+    "returncode": 0,
+    "seconds": 2.244,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:13.276472+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "memory.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.37,
+    "stderr": "",
+    "stdout": "Matched by all 12 colours, separate geometry, differing outcomes 25 top [{'sign': 1, 't': 18, 'a': '7B', 'b': 'FF', 'inputs': 'A4 B1', 'outputs': 'A4 A5 B0 B1', 'overlap': 2, 'nin': 2, 'full_feedback': 1, 'same_rotation': 0, 'same_occupancy': 0}, {'sign': -1, 't': -22, 'a': '7B', 'b': 'DE', 'inputs': 'A4 B1', 'outputs': 'A3 A4 B1 B2', 'overlap': 2, 'nin': 2, 'full_feedback': 1, 'same_rotation': 0, 'same_occupancy': 0}]\n[{'centres': '7B', 'time': 18, 'word': '0905A0609F6', 'n': 11, 'colour': '132132231231', 'input_pair': '33', 'output_pair': '33', 'images': '213', 'next_word': '4250A184B78', 'coords': '7 8 9 0 2 5 0 3 5 7 8 9'}, {'centres': 'FF', 'time': 18, 'word': '09F609F6', 'n': 8, 'colour': '132132231231', 'input_pair': '33', 'output_pair': '11', 'images': '231', 'next_word': '4B784B78', 'coords': '0 1 2 4 5 6 0 1 2 4 5 6'}, {'centres': '7B', 'time': -22, 'word': '521A3D00E3', 'n': 10, 'colour': '321311113123', 'input_pair': '11', 'output_pair': '22', 'images': '213', 'next_word': '5D0EA7408B', 'coords': '6 9 0 1 3 5 0 2 4 5 6 9'}, {'centres': 'DE', 'time': -22, 'word': '700000B3DE3', 'n': 11, 'colour': '321311113123', 'input_pair': '11', 'output_pair': '33', 'images': '312', 'next_word': 'F400008F784B', 'coords': '9 10 0 1 7 8 0 1 7 8 9 10'}] [{'centres': '7B', 't': 18, 'next': 19, 'reentry': 21, 'real': 10, 'control': 12}, {'centres': 'FF', 't': 18, 'next': 19, 'reentry': 22, 'real': 8, 'control': 9}, {'centres': '7B', 't': -22, 'next': -23, 'reentry': -26, 'real': 9, 'control': 11}, {'centres': 'DE', 't': -22, 'next': -23, 'reentry': -27, 'real': 12, 'control': 12}]\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:13.646092+00:00",
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "background.cpp",
+      "-o",
+      "./background_temporary"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 1.03,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:14.675916+00:00",
+    "command": [
+      "./background_temporary"
+    ],
+    "output": "data/background.csv",
+    "input": "data/readout.csv",
+    "returncode": 0,
+    "seconds": 0.084,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:14.760470+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "echo.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 2.024,
+    "stderr": "",
+    "stdout": "All common maps [(1, '231'), (2, '312'), (3, '123'), (4, '231'), (5, '312'), (-1, '312'), (-2, '231'), (-3, '123'), (-23, '231')]\nFree needed, rows, ambiguous continuations 16 196 14\nFirst 9/9 on pair after matching 26\nFirst 9/9 on pair after matching -23\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:16.784495+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "routes.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.378,
+    "stderr": "",
+    "stdout": "-23 frozen Counter({'231': 160, '132': 16, '213': 12, '321': 8}) all four 37 actual reruns (legal, agrees) Counter({(True, True): 476, (False, False): 112})\n26 frozen Counter({'312': 164, '132': 16, '123': 8, '231': 8}) all four 35 actual reruns (legal, agrees) Counter({(True, True): 424, (False, True): 64, (True, False): 52, (False, False): 48})\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:10.452956+00:00",
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "extend/verify.cpp",
+      "-o",
+      "./verify_temporary"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.671,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:11.123987+00:00",
+    "command": [
+      "./verify_temporary"
+    ],
+    "output": "extend/extend.csv",
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.341,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:11.023052+00:00",
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "rulecontrol/control.cpp",
+      "-o",
+      "./control_temporary"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 1.115,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:12.137929+00:00",
+    "command": [
+      "./control_temporary"
+    ],
+    "output": "rulecontrol/control.csv",
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.646,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:12.784430+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "rulecontrol/check.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.281,
+    "stderr": "",
+    "stdout": "OK, 1296 laws, 2 directions, 9 laws independently checked\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:13.065522+00:00",
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "rulecontrol/window.cpp",
+      "-o",
+      "./window_temporary"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 1.016,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:14.081232+00:00",
+    "command": [
+      "./window_temporary"
+    ],
+    "output": "rulecontrol/window.csv",
+    "input": null,
+    "returncode": 0,
+    "seconds": 2.493,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:35:17.166449+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "validate.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.693,
+    "stderr": "",
+    "stdout": "Nontrivial laws x signed times with full agreement [(-23, 1), (-12, 2), (-8, 2), (-7, 9), (-5, 13), (-4, 9), (-3, 7), (-2, 91), (-1, 560), (1, 1260), (2, 23), (3, 72), (4, 18), (5, 20), (6, 4), (7, 8), (8, 1), (9, 2)]\nIndependent output checks passed.\n"
+  },
+  {
+    "utc": "2026-12-30T05:35:17.859019+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "render.py"
+    ],
+    "output": null,
+    "input": null,
+    "returncode": 0,
+    "seconds": 0.072,
+    "stderr": "",
+    "stdout": ""
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "utc": "2026-12-30T05:45:05.231885+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "transfer/run.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 53.028,
+    "stderr": "",
+    "stdout": "All 39200 directed traces. Cross-checked 798\nExtended 6725593 starts for each direction\n"
+  },
+  {
+    "utc": "2026-12-30T05:45:05.235753+00:00",
+    "command": [
+      "g++",
+      "-O3",
+      "-std=c++17",
+      "unprepared.cpp",
+      "-o",
+      "relax_tmp"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 4.363,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:45:09.598627+00:00",
+    "command": [
+      "./relax_tmp"
+    ],
+    "file": "data/relax.csv",
+    "returncode": 0,
+    "seconds": 21.4,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:45:05.239791+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "periods/test.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 55.794,
+    "stderr": "",
+    "stdout": "Counter({(1, (3, 6, 12)): 20, (-1, (3, 6, 12)): 20, (1, (0, 0, 0)): 14, (-1, (0, 0, 0)): 14, (1, (6, 6, 12)): 8, (-1, (6, 6, 12)): 8, (1, (3, 6, 6)): 7, (-1, (3, 6, 6)): 7})\n['096609D6', -1, 27, 27, 12, 14, 2, 14, 2, '2']\n['099609E6', -1, 27, 27, 12, 14, 2, 14, 2, '2']\n['09D609E6', -1, 27, 27, 12, 14, 2, 14, 2, '2']\n['097609B6', 1, 50000, 928371, 3572, 660, 56, 28812, 448, '7']\n['09D609E6', 1, 50000, 1962114, 5308, 1361, 144, 107744, 2880, '36/5']\n['09660996', 1, 50000, 633112, 2144, 12592, 576, 385088, 92160, '18/5']\n"
+  },
+  {
+    "utc": "2026-12-30T05:45:05.241013+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "sector.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 40.254,
+    "stderr": "",
+    "stdout": "[{'d': 1, 'words': 7, 'in_sector': 7, 'frames': 658, 'rotated_frames': 2415}, {'d': 2, 'words': 49, 'in_sector': 35, 'frames': 4606, 'rotated_frames': 41662}, {'d': 3, 'words': 343, 'in_sector': 151, 'frames': 32242, 'rotated_frames': 0}, {'d': 4, 'words': 2401, 'in_sector': 611, 'frames': 225694, 'rotated_frames': 0}]\nCounter({(1, 0, 1, 1): 35, (-1, 0, 1, 1): 35, (1, 1, 0, 0): 12, (-1, 1, 1, 0): 12, (1, 2, 0, 0): 2, (-1, 2, 1, 0): 2})\nfirst misses Counter({'': 35, -25: 4, -24: 4, -26: 4, -27: 2})\ndelayed d=32 [{'d': 32, 'k': 16, 'sign': 1, 'exit': 49, 'first': 1, 'both': 1, 'word': '7FFFFFFFFFFFFFFFBFFFFFFFFFFFFFFF'}, {'d': 32, 'k': 16, 'sign': -1, 'exit': -48, 'first': 1, 'both': 1, 'word': '7FFFFFFFFFFFFFFFBFFFFFFFFFFFFFFF'}]\n"
+  },
+  {
+    "utc": "2026-12-30T05:45:05.247747+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "local/detector.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 14.909,
+    "stderr": "",
+    "stdout": "[{'d': 2, 'sign': 1, 'inputs': 49, 'quiet_agree': 35, 'quiet_fail': 0, 'signal_agree': 0, 'signal_fail': 14}, {'d': 2, 'sign': -1, 'inputs': 49, 'quiet_agree': 35, 'quiet_fail': 0, 'signal_agree': 0, 'signal_fail': 14}, {'d': 3, 'sign': 1, 'inputs': 343, 'quiet_agree': 154, 'quiet_fail': 45, 'signal_agree': 0, 'signal_fail': 144}, {'d': 3, 'sign': -1, 'inputs': 343, 'quiet_agree': 172, 'quiet_fail': 27, 'signal_agree': 21, 'signal_fail': 123}, {'d': 4, 'sign': 1, 'inputs': 2401, 'quiet_agree': 611, 'quiet_fail': 544, 'signal_agree': 0, 'signal_fail': 1246}, {'d': 4, 'sign': -1, 'inputs': 2401, 'quiet_agree': 703, 'quiet_fail': 452, 'signal_agree': 0, 'signal_fail': 1246}]\n"
+  },
+  {
+    "utc": "2026-12-30T05:45:05.251768+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "lengths.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 5.218,
+    "stderr": "",
+    "stdout": "[{'d': 2, 'stable': 35, 'exit': 14, 'last_visible_at_radius': 3}, {'d': 3, 'stable': 151, 'exit': 192, 'last_visible_at_radius': 4}, {'d': 4, 'stable': 611, 'exit': 1790, 'last_visible_at_radius': 6}]\n"
+  },
+  {
+    "utc": "2026-12-30T05:46:01.039774+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "verify.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 0.833,
+    "stderr": "",
+    "stdout": "[{'r': 0, 'plus': 531441, 'minus': 531441, 'both': 531441}, {'r': 1, 'plus': 117649, 'minus': 2401, 'both': 289}, {'r': 2, 'plus': 289, 'minus': 169, 'both': 49}, {'r': 3, 'plus': 81, 'minus': 49, 'both': 35}, {'r': 4, 'plus': 53, 'minus': 49, 'both': 35}, {'r': 5, 'plus': 35, 'minus': 49, 'both': 35}, {'r': 6, 'plus': 35, 'minus': 35, 'both': 35}]\ntwo hits at both signs 220 157 37 ['09BD0E76', '0E7609BD']\nCounter({(1, 0, '1', '1'): 35, (-1, 0, '1', '1'): 35, (1, 1, '0', '0'): 12, (-1, 1, '1', '0'): 12, (1, 2, '0', '0'): 2, (-1, 2, '1', '0'): 2})\n"
+  }
+]

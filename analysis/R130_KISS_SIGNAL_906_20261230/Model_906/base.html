@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как геометрия возвращает правило встречи · 906</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:#f8f7f3;color:#192635;font:17px/1.62 system-ui,Arial,sans-serif}
+header{border-bottom:1px solid #c5ccd1}main,.top,footer{width:min(850px,92%);margin:auto}.top,footer{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:18px 0;font: bold 12px/1.5 ui-monospace,monospace;letter-spacing:.06em}
+nav{display:flex;flex-wrap:wrap;gap:9px 17px;padding:24px 0 3px;font-size:14px}a{color:#164b9e;text-decoration-thickness:1px;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;text-wrap:balance;color:#132e53}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.035em;line-height:1.04;margin:33px 0 20px}h2{font-size:clamp(26px,4vw,36px);line-height:1.18;border-top:1px solid #aebbc4;margin:42px 0 18px;padding-top:22px}h2 span{font: bold 15px/1.5 ui-monospace,monospace;vertical-align:middle;color:#8d4006;margin-right:14px}
+p{margin:14px 0}.lead{font:21px/1.48 Georgia,serif}.eq{font:600 17px/1.6 ui-monospace,monospace;background:#e8edf2;border-left:3px solid #22559c;padding:10px 14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.table{max-width:100%;overflow:auto;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:9px 11px;min-width:72px;vertical-align:top;border-bottom:1px solid #c9d0d6;font-variant-numeric:tabular-nums}th{background:#163356;color:white;font-weight:550}tr:nth-child(even){background:#fff}table td:first-child{font-weight:600}
+.widget{background:white;border:1px solid #b2bfcd;border-radius:14px;padding:22px 24px;margin:20px 0;box-shadow:0 3px 0 #1628400b}.cap{font-size:13px;font-weight:700;color:#184f98;text-transform:uppercase;letter-spacing:.06em}.config,.tiles,.numbers{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0}.config>label{font-weight:600;min-width:80px;text-align:center;font-variant-numeric:tabular-nums}button{cursor:pointer;padding:10px 16px;border:1px solid #9eacb9;border-radius:8px;background:#fafbfc;color:#1b335a;font:600 15px/1.35 system-ui;min-height:44px}button[aria-pressed=true]{background:#194d93;color:white;border-color:#194d93}button:focus-visible{outline:3px solid #dc811a;outline-offset:2px}button:disabled{opacity:.45}input[type=range]{width:100%;accent-color:#174488;min-height:28px;margin:0}#index{flex:1;min-width:100px}.micro,small{font-size:14px;line-height:1.5;color:#4a5c6f}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.cells div{border-top:1px solid #b7c5d3;padding-top:7px}.cells b,.numbers b{display:block;font:600 21px/1.5 ui-monospace,monospace}.numbers{justify-content:space-between;margin:18px 0}#branch{font-weight:650;color:#153d71}.divider{border-bottom:1px solid #c8d1db;margin:12px 0}.tiles{gap:4px;min-height:35px}.tiles span,#rword b{display:inline-grid;place-items:center;border-radius:5px;min-width:32px;height:36px;background:#e5edf5;font:600 19px/1 monospace;color:#103967}.tiles .focus,#rword b:nth-of-type(2){background:#ffdda5;color:#6a3103;outline:1px solid #aa5908}.tiles .vac{background:#fff;color:#516276;border:1px dashed #8492a4}#rword{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr;align-items:center;gap:5px;margin:15px 0}#rword span{border:1px dashed #899aaf;text-align:center;background:#f5f8fa;border-radius:5px;font:15px/32px ui-monospace,monospace}footer{margin-top:40px;border-top:1px solid #bfccd9}
+@media(max-width:620px){body{font-size:16px}.top{font-size:10px}.lead{font-size:19px}.widget{padding:15px}.cells{grid-template-columns:1fr 1fr}.cells b,.numbers b{font-size:17px}button{font-size:14px;padding:8px 10px}.eq{font-size:15px}.numbers small{font-size:12px}td,th{font-size:14px;padding:8px}h1{margin-top:25px}.trip{gap:7px}.trip label{min-width:54px}.table{background:linear-gradient(90deg,#fff,#e6edf3)}}
+@media print{body{background:#fff;color:#111;font-size:11pt}main{width:100%}.widget,nav{display:none}h2,h1{break-after:avoid}table{font-size:9pt}th{color:#000;background:#eef}tr,.eq{break-inside:avoid}.table{overflow:visible}}
+code{overflow-wrap:anywhere;font:600 .94em ui-monospace,monospace}.trits{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:8px 0 4px}
+.trits span{display:grid;text-align:center;align-items:center;border-radius:4px;background:#ebf1fa;border:1px solid transparent;color:#192b48;font:600 18px/1.55 ui-monospace,monospace}
+.trits span.hot{border:1px solid #81501e;background:#fff0d2;color:#6c3300}.trits span.diff{box-shadow:inset 0 -3px #164fa1}
+.trits small{font:500 11px/1.6 system-ui;color:#354357}.caps{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#verdict{background:#f1f4f8;padding:10px 12px;margin-top:14px;border-radius:6px}#tick{min-width:78px}
+@media(max-width:400px){.trits{gap:2px}.trits small{font-size:10px}.widget{padding:11px}.config{gap:5px}button{padding:7px}}
+</style></head><body>
+<header><div class="top"><span>R130 &nbsp; / &nbsp; MODEL 906</span><span>30 ДЕКАБРЯ 2026</span></div></header>
+<main>
+<nav><a href="#echo">Правило</a><a href="#memory">Два кольца</a><a href="#check">Контроли</a><a href="#limit">Граница</a><a href="#outer">Наблюдатель</a></nav>
+<h1>Как геометрия возвращает правило встречи</h1>
+<p class="lead">В двухблочном кольце за 23 обратных шага четыре центральных носителя в точности воспроизводят один прямой шаг встречи. Для части входов решающее различие к этому моменту хранится только в расположении носителей.</p>
+<div class="eq">π G⁻²³ x = C⁽⁴⁾ π x     для всех 49 входов x
+C(1) = 2,   C(2) = 3,   C(3) = 1</div>
+<p>Здесь π читает четыре цвета в порядке A₁, A₄, B₁, B₄. C⁽⁴⁾ применяет одну перестановку к каждому из них. Это точное равенство на выбранных стартах. При повторе через ещё 23 шага оно нарушается на всех 14 стартах, вышедших из устойчивого ритма.</p>
+<h2 id="echo"><span>01</span>Как искали правило</h2>
+<p>Взято прежнее обратимое кольцо Арриги — Власова из Kiss_906. Вершина содержит порты A и B. Занятый порт несёт цвет 1, 2 или 3. Операция I делит и сливает маски <code>3 ↔ 1|2</code>, <code>C ↔ 8|4</code>, включая шов. Q сдвигает A на одно место влево относительно B. L меняет цвета одиночных портов по 213, совместно занятых по 231. Три цифры дают образы цветов 1, 2, 3 по порядку.</p>
+<div class="eq">G = L Q I      G⁻¹ = I Q⁻¹ L⁻¹</div>
+<p>Для обоих направлений начальное слово <code>09x609y6</code>, где x и y независимо принимают значения <code>679BDEF</code>. На старте шесть A и шесть B. Нумерация с нуля в порядке записи только отслеживает носители. На движение номера не влияют. Центры блоков выбраны по результатам Kiss_906. Геометрия Γ хранит циклическую расстановку портов без цветов, с различением A и B.</p>
+<p>На каждом такте от −700 до +700 для каждого исходного цвета собраны все его образы на четырёх метках и 49 входах. Одноэлементные множества дают общую функцию <i>f</i>. Поиск допускал любую функцию трёх цветов, в том числе необратимую. Нулевой такт исключён. В движение не добавлялись предсказатель, момент контакта или переключатель.</p>
+<div class="table"><table><thead><tr><th>Направление</th><th>Все такты с общей функцией</th><th>Функции по порядку</th></tr></thead><tbody>
+<tr><td>Вперёд</td><td>+1, +2, +3, +4, +5</td><td>231, 312, 123, 231, 312</td></tr>
+<tr><td>Назад</td><td>−1, −2, −3, <b>−23</b></td><td>312, 231, 123, <b>231</b></td></tr>
+</tbody></table></div>
+<p>Особенность −23 видна в истории контактов. Короткие совпадения с прямым C на +1, +4, −2 проходят при непрерывной встрече центральных носителей. На пути к −23 у них суммарно 428 свободных шагов. В 248 случаях цвет изменился иначе, чем при встрече с тем же входным цветом. Это затронуло все 56 центральных траекторий у 14 вышедших стартов.</p>
+<h2 id="memory"><span>02</span>Где хранится различие</h2>
+<p>В пределах 48 шагов сравнивались все пары входов на одинаковом такте. Требовались совпадение 12 цветов, разная геометрия и расхождение на следующем шаге на всех носителях, которые различались изначально. Исключены повороты одного старта. Поиск выделил A₄ и B₁. У них поменялись условия встречи.</p>
+<div class="widget">
+<div class="cap">Покадровое сравнение двух траекторий</div>
+<div class="config"><button id="back" aria-pressed="true">Обратный ход</button><button id="forward" aria-pressed="false">Прямой ход</button></div>
+<div class="config"><button id="init">Старт</button><button id="same">Совпали цвета</button><button id="read">Чтение</button><button id="law">Правило</button></div>
+<div class="config"><button id="prev" aria-label="Шаг к началу">−</button><input id="index" type="range" min="0" max="48" step="1" value="22" aria-label="Число шагов от начала"><button id="next" aria-label="Шаг от начала">+</button><b id="tick"></b></div>
+<div id="frame"></div><div id="verdict" aria-live="polite"></div>
+<p class="micro">Рамка выделяет A₄ и B₁. Синяя черта отмечает несовпадающие цвета. В строке Γ цифры 0, 1, 2, 3 обозначают пустое место, A, B и оба порта. Начало строки выбрано по наименьшему циклическому сдвигу.</p>
+</div>
+<div class="table"><table><thead><tr><th>Старт</th><th>Пара в нуле</th><th>Такт</th><th>Длина</th><th>Пара до → после</th></tr></thead><tbody>
+<tr><td>097609B6</td><td>11</td><td>−22</td><td>10</td><td>11 → 22</td></tr>
+<tr><td>09D609E6</td><td>22</td><td>−22</td><td>11</td><td>11 → 33</td></tr>
+<tr><td>097609B6</td><td>11</td><td>+18</td><td>11</td><td>33 → 33</td></tr>
+<tr><td>09F609F6</td><td>33</td><td>+18</td><td>8</td><td>33 → 11</td></tr>
+</tbody></table></div>
+<p>На −22 в первых двух кольцах совпадают все цвета <code>321311113123</code>. В первом A₄ и B₁ свободны, во втором каждый встречает противоположный порт. Обратный закон действует соответственно по 213 и 312. Поэтому из одинаковой пары 11 выходят 22 и 33. Эти два ответа в точности равны прямому C от <b>начальных</b> 11 и 22. Никакая функция одних текущих 12 цветов не могла бы дать оба ответа.</p>
+<p>На +18 аналогично совпадает вся строка <code>132132231231</code>. Через шаг возникает разница 33 против 11. Если варьировать все девять сочетаний двух исходных цветов при остальных десяти фиксированных, первое после совпадения полное воспроизведение обратной таблицы 312 на этой паре происходит на +26. Для всех четырёх центров на всём семействе в этот момент совпало 37 из 49.</p>
+<h2 id="check"><span>03</span>Причинная проверка</h2>
+<p>На последнем переходе −22 → −23 постоянная подстановка «встреча» дала бы 180 верных цветов из 196. В остальных 16 случаях на восьми входах геометрия оставила соответствующий порт свободным. Все 16 получили ровно тот цвет, который требовался для C. Так восстанавливается полная таблица на 49 входах. Каждая строка приведена в <code>data/minus23.csv</code>.</p>
+<p>В отдельных контрольных копиях один раз поменяли признак встречи у A₄ и B₁ при вычислении цвета и продолжили тем же G или G⁻¹. На +19 и −23 это поменяло результат обоих носителей. Затем различие вернулось в Γ на +21 и +22 у двух прямых стартов, на −26 и −27 у двух обратных. В последнем случае длины остались равными 12, различались расположения.</p>
+<p>Отдельно перебраны все 3¹² раскрасок при каждом из четырёх фиксированных расположений. На −22 свободный и встречный режимы пары сохранялись у всех 531 441 раскрасок каждого кольца. На +18 первое расположение всегда давало два свободных порта, второе давало две встречи у 431 649 раскрасок. При прямом ходе I предшествует изменению цвета и зависит от масок.</p>
+<h2 id="limit"><span>04</span>Проверки переноса</h2>
+<p><b>Смена закона.</b> Для контроля перебраны 6⁴ вариантов L с независимыми свободными и встречными перестановками для A и B. Из них у 36 встреча ничего не меняет. Для остальных 1 260 проверялось воспроизведение собственной прямой встречной перестановки каждого порта на всех четырёх метках всех 49 входов. Во всём диапазоне 1 ≤ |t| ≤ 700 нашлось 2 102 совпадения вида «закон, такт». Самое дальнее у исходного закона на −23. Следующие два по дальности у других законов на −12. Время −23 обнаружено в ходе поиска. Это исчерпывающая проверка данного класса, без статистической оценки универсальности.</p>
+<p><b>Замороженные пути.</b> Записали для каждой метки все 23 признака встречи. Вычислили действие той же последовательности на каждом из трёх возможных цветов при фиксированных встречах. Только 160 из 196 последовательностей дают C как полную функцию. У остальных 36 на реальном входе ответ совпадает с C, но при другом цвете встречам приходится перестраиваться. При замене одного начального цвета и полном пересчёте всех 476 случаев внутри семейства получен верный ответ. Сюда входят повторы и исходные цвета.</p>
+<p><b>Расширение входов.</b> Разрешим в двух центрах также маски 3 и C, которые сразу допускают деление. Среди дополнительных 32 стартов на −23 все четыре цвета совпали с C только у <code>09360936</code>. Всего 50 из 81. Таблица <code>data/extended81.csv</code> содержит и ошибки, и совпадения.</p>
+<p><b>Смена размера.</b> Ниже число стартов с полным совпадением на всех 2d центральных носителях среди вышедших из блочного ритма. Все устойчивые старты совпадают при обеих проверках.</p>
+<div class="table"><table><thead><tr><th>Блоков</th><th>Вышедших</th><th>−23, правило 231</th><th>+26, правило 312</th></tr></thead><tbody>
+<tr><td>2</td><td>14</td><td>14</td><td>2</td></tr><tr><td>3</td><td>192</td><td>0</td><td>3</td></tr><tr><td>4</td><td>1 790</td><td>34</td><td>2</td></tr><tr><td>5</td><td>14 400</td><td>5</td><td>20</td></tr>
+</tbody></table></div>
+<p><b>Повтор.</b> У входа <code>09660996</code> на −23 и входа <code>09D609E6</code> на нуле одна и та же центральная четвёрка 3223. Ещё через 23 обратных шага первое кольцо даёт 1221, второе 1331. Таких контрпримеров 14. У четырёх цветов нет автономного шага длительностью 23 на объединении этих срезов.</p>
+<p><b>Обращение времени.</b> Из одного начального семейства на +23 прямой C получается у 2 из 49, обратный C⁻¹ у 35 из 49. Если взять сами конечные состояния −23 и идти вперёд, все они вернутся в исходные. Асимметрия относится к подготовке входов. Обратимость G сохранена.</p>
+<h2 id="outer"><span>05</span>Что может вывести наблюдатель</h2>
+<p>В отдельном расчёте известны I, Q и начальная занятость. Скрыты все 12 цветов и правило L. Проверены ограничения на 1 296 × 3¹² возможных пар «закон, старт». По одной двусторонней истории длины у всех 14 вышедших входов закон однозначен к радиусу 4–6. У 35 устойчивых остаются 32 возможных закона даже на бесконечной истории. На входе <code>09660996</code> число вариантов при радиусах от 0 до 5 равно 1 296, 1 296, 400, 96, 3, 1. Затем предсказаны 86 полных масочных срезов до |t| = 48 с точностью до поворота.</p>
+<p>Для одного снимка Γ условия строже. С известным каркасом из 49 входов у <code>097609B6</code> на −22 с известными часами совместим один закон, без часов в окне [−32, 32] их 30. У <code>09D609E6</code> на −22 остаётся один в обоих тестах. Физическая доступность такого декодирования внутри кольца не установлена.</p>
+<p>На растущем <code>0DFE</code> внешний алгоритм по двум последовательным блокам с одинаковым списком приращений подобрал линейные длительности серий. Здесь ему доступны позиции и цвета. На следующих четырёх блоках в каждом направлении он предсказал без исправлений 57 796 кадров вперёд и 27 824 назад. Полнота кадра означает длину, относительные позиции и цвета шести носителей. Это отдельная проверка извлекаемости модели из истории.</p>
+<h2><span>06</span>Итог</h2>
+<p class="lead">Само кольцо записало различие в геометрии и вернуло его тем же носителям. На −23 этот возврат участвует в точном воспроизведении локального правила в крупном масштабе времени.</p>
+<p>Критерий «воспроизвести действие правила» выполнен на указанном семействе. Для более сильного вывода о внутреннем моделировании нужен выделяемый самой динамикой прогноз, который применяется к новым данным. Поиск общей функции и восстановление неизвестного закона пока выполняет внешний наблюдатель. Перебор объясняет последний шаг по траекториям. Аналитического вывода срока 23 для произвольного размера нет.</p>
+<p class="micro">Код, полные таблицы, контрольные запуски и проверка целостности собраны в Model_906.zip. Команда повторения в распакованном каталоге — <code>python3 -B run.py</code>. Все вычисления целочисленные или рациональные. В отчёте приведены результаты дискретной модели.</p>
+</main><footer><span>MODEL 906</span><span>R130 · G / G⁻¹</span></footer>
+<script>
+const data=__DATA__;
+const byId=id=>document.getElementById(id);
+let dir=-1;
+const dial=byId('index');
+function draw(){
+ const n=Number(dial.value), t=dir*n, rows=data[dir][n], a=rows[0][1], b=rows[1][1];
+ let count=0;
+ for(let j=0;j<12;j++)count+=Number(a[j]!==b[j]);
+ byId('back').setAttribute('aria-pressed',String(dir<0));
+ byId('forward').setAttribute('aria-pressed',String(dir>0));
+ byId('tick').textContent='t = '+(t>0?'+':'')+t;
+ byId('prev').disabled=n===0;
+ byId('next').disabled=n===48;
+ byId('frame').innerHTML=rows.map(([start,c,geo])=>{
+ const cards=Array.from(c,(v,i)=>'<span class="'+([4,7].includes(i)?'hot ':'')+(a[i]!==b[i]?'diff':'')+'"><small>'+(i<6?'A':'B')+(i%6)+'</small>'+v+'</span>').join('');
+ return '<div class="divider"></div><div class="caps"><code>'+start+'</code><small>Длина '+geo.length+'</small><b>A₄ B₁ = '+c[4]+c[7]+'</b></div><div class="trits">'+cards+'</div><small>Γ &nbsp;<code>'+geo+'</code></small>';
+ }).join('');
+ const msg=count===0?'Совпали все 12 цветов.':'Различий в цветах из 12 — '+count+'.';
+ let more=rows[0][2]===rows[1][2]?' Геометрия совпадает.':' Геометрия различается.';
+ if(t===-23)more+=' На четырёх центральных метках правило 231 совпало для 49 из 49 стартов.';
+ if(t===26)more+=' На паре A₄ и B₁ правило 312 совпало для девяти сочетаний при остальных десяти фиксированных цветах.';
+ byId('verdict').textContent=msg+more;
+}
+function jump(n){dial.value=String(Math.min(48,Math.max(0,n)));draw()}
+function match(){return dir<0?22:18}
+byId('back').onclick=()=>{dir=-1;jump(match())};
+byId('forward').onclick=()=>{dir=1;jump(match())};
+byId('init').onclick=()=>jump(0);
+byId('same').onclick=()=>jump(match());
+byId('read').onclick=()=>jump(match()+1);
+byId('law').onclick=()=>jump(dir<0?23:26);
+byId('prev').onclick=()=>jump(Number(dial.value)-1);
+byId('next').onclick=()=>jump(Number(dial.value)+1);
+dial.oninput=draw;draw();
+</script>
+</body></html>
