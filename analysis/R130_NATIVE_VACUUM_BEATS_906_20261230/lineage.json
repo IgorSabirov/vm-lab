@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-30",
+  "repository": "IgorSabirov/vm-lab",
+  "base": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+  "parent_pr": 316,
+  "parent_directory": "R130_KISS_SIGNAL_906_20261230",
+  "parent_archive_sha256": "6e28789d7c67579fc6f0980fed525fd8b735da7af993682fbacd859ba143d6d0",
+  "units": [
+    {
+      "study": "Native_906",
+      "parent": "Signal_906",
+      "parent_role": "G and reference counts",
+      "archive": "archive/Native_906.zip",
+      "sha256": "5b03cf05c59be0889199db3f69cacf02ff0a277add89add08107ffe9b46565c3",
+      "members": 35,
+      "computed_csv": 14,
+      "imports": {
+        "source/Hybrid_906.py": "Signal_906/source/Hybrid_906.py",
+        "source/dense.py": "Signal_906/source/dense.py",
+        "tests/prior_totals.csv": "Signal_906/scan/totals.csv",
+        "check_manifest.py": "Signal_906/check_manifest.py"
+      },
+      "report": "Native_906/REPORT.html",
+      "evidence": [
+        "results/census.csv",
+        "results/summary.csv",
+        "results/patch.csv"
+      ]
+    },
+    {
+      "study": "Vacuum_906",
+      "parent": "Native_906",
+      "parent_role": "G and question of empty dynamics",
+      "archive": "archive/Vacuum_906.zip",
+      "sha256": "f6da0bbce004cbc6e473dfdb2f18a1c25f8c7520cb7c73e568720d3c444e86fa",
+      "members": 22,
+      "computed_csv": 7,
+      "imports": {
+        "source/Hybrid_906.py": "Native_906/source/Hybrid_906.py",
+        "source/dense.py": "Native_906/source/dense.py",
+        "check_manifest.py": "Native_906/check_manifest.py"
+      },
+      "report": "Vacuum_906/REPORT.html",
+      "evidence": [
+        "data/runs.csv",
+        "data/frames.csv",
+        "vacuum_cross.csv"
+      ]
+    },
+    {
+      "study": "Beats_906",
+      "parent": "Vacuum_906",
+      "parent_role": "vacuum proof, G and vacuum inputs",
+      "archive": "archive/Beats_906.zip",
+      "sha256": "b62433b7eaefc5a32831de01a55b50a1fde335f48fc4b46aba14bf17dd9b8468",
+      "members": 49,
+      "computed_csv": 17,
+      "imports": {
+        "source/Hybrid_906.py": "Vacuum_906/source/Hybrid_906.py",
+        "source/dense.py": "Vacuum_906/source/dense.py",
+        "check_manifest.py": "Vacuum_906/check_manifest.py",
+        "prior/local.csv": "Vacuum_906/data/local.csv",
+        "prior/edges.csv": "Vacuum_906/data/edges.csv",
+        "prior/runs.csv": "Vacuum_906/data/runs.csv",
+        "prior/frames.csv": "Vacuum_906/data/frames.csv",
+        "prior/vacuum_cross.csv": "Vacuum_906/vacuum_cross.csv",
+        "prior/REPORT.md": "Vacuum_906/REPORT.md",
+        "rhythm_cross/input/runs.csv": "Vacuum_906/data/runs.csv",
+        "rhythm_cross/input/names.csv": "Vacuum_906/data/names.csv"
+      },
+      "report": "Beats_906/REPORT.html",
+      "evidence": [
+        "rhythm_cross/comparison.csv",
+        "data/sectors.csv",
+        "data/sharp.csv"
+      ]
+    }
+  ],
+  "scope": "Fixed reversible G on oriented finite rings. Computational and algebraic claims only.",
+  "verified_predecessors": [
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 306,
+      "ref": "d827e2c46114f987d34480256d709b508e0ac6cc",
+      "path": "analysis/R130_FLOWAUDIT_906_20261229/FlowAudit_906/review/split_release/laws/dense.py",
+      "blob": "340d274885794e95168a82207fbdebf5044daf89",
+      "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/d827e2c46114f987d34480256d709b508e0ac6cc/analysis/R130_FLOWAUDIT_906_20261229/FlowAudit_906/review/split_release/laws/dense.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 307,
+      "ref": "7ed962096c49da7e9210a9064f159ff08e9b10b9",
+      "path": "analysis/R130_RELAY_906_20261230/Metronomes_906/inputs/review/split_release/laws/dense.py",
+      "blob": "340d274885794e95168a82207fbdebf5044daf89",
+      "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/7ed962096c49da7e9210a9064f159ff08e9b10b9/analysis/R130_RELAY_906_20261230/Metronomes_906/inputs/review/split_release/laws/dense.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 303,
+      "ref": "da2695b6ba05b3de66f09a401e630120c5c0e129",
+      "path": "analysis/R130_HYBRID_906_20261227/Hybrid_906.py",
+      "blob": "ed9522a4550c7de0b6610c3881a7f88d914f5aba",
+      "sha256": "9c553f579857d8e337aedd0dc558772368340dc582262024275aa246aa0cda51",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/da2695b6ba05b3de66f09a401e630120c5c0e129/analysis/R130_HYBRID_906_20261227/Hybrid_906.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 314,
+      "ref": "e49cdba4a27d252d38288943e9659cbdc4f4ed7e",
+      "path": "analysis/R130_GEN_CORR_906_20261230/Gen_906/ring/source/dense.py",
+      "blob": "340d274885794e95168a82207fbdebf5044daf89",
+      "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/e49cdba4a27d252d38288943e9659cbdc4f4ed7e/analysis/R130_GEN_CORR_906_20261230/Gen_906/ring/source/dense.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 315,
+      "ref": "ff7bfa3c17f7a2b19f46dc17e7c4ac74241d9a15",
+      "path": "analysis/R130_RECOVERY_TWIN_906_20261230/Recovery_906/inputs/Hybrid_906.py",
+      "blob": "ed9522a4550c7de0b6610c3881a7f88d914f5aba",
+      "sha256": "9c553f579857d8e337aedd0dc558772368340dc582262024275aa246aa0cda51",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/ff7bfa3c17f7a2b19f46dc17e7c4ac74241d9a15/analysis/R130_RECOVERY_TWIN_906_20261230/Recovery_906/inputs/Hybrid_906.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 315,
+      "ref": "ff7bfa3c17f7a2b19f46dc17e7c4ac74241d9a15",
+      "path": "analysis/R130_RECOVERY_TWIN_906_20261230/Recovery_906/inputs/ring/source/dense.py",
+      "blob": "340d274885794e95168a82207fbdebf5044daf89",
+      "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/ff7bfa3c17f7a2b19f46dc17e7c4ac74241d9a15/analysis/R130_RECOVERY_TWIN_906_20261230/Recovery_906/inputs/ring/source/dense.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 316,
+      "ref": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+      "path": "analysis/R130_KISS_SIGNAL_906_20261230/Kiss_906/source/dense.py",
+      "blob": "340d274885794e95168a82207fbdebf5044daf89",
+      "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/b5c35b9389b19ff21a9ffcb1aadc2980fb36b283/analysis/R130_KISS_SIGNAL_906_20261230/Kiss_906/source/dense.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 316,
+      "ref": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+      "path": "analysis/R130_KISS_SIGNAL_906_20261230/Kiss_906/source/Hybrid_906.py",
+      "blob": "ed9522a4550c7de0b6610c3881a7f88d914f5aba",
+      "sha256": "9c553f579857d8e337aedd0dc558772368340dc582262024275aa246aa0cda51",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/b5c35b9389b19ff21a9ffcb1aadc2980fb36b283/analysis/R130_KISS_SIGNAL_906_20261230/Kiss_906/source/Hybrid_906.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 316,
+      "ref": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+      "path": "analysis/R130_KISS_SIGNAL_906_20261230/Model_906/source/dense.py",
+      "blob": "340d274885794e95168a82207fbdebf5044daf89",
+      "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/b5c35b9389b19ff21a9ffcb1aadc2980fb36b283/analysis/R130_KISS_SIGNAL_906_20261230/Model_906/source/dense.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 316,
+      "ref": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+      "path": "analysis/R130_KISS_SIGNAL_906_20261230/Model_906/source/Hybrid_906.py",
+      "blob": "ed9522a4550c7de0b6610c3881a7f88d914f5aba",
+      "sha256": "9c553f579857d8e337aedd0dc558772368340dc582262024275aa246aa0cda51",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/b5c35b9389b19ff21a9ffcb1aadc2980fb36b283/analysis/R130_KISS_SIGNAL_906_20261230/Model_906/source/Hybrid_906.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 316,
+      "ref": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+      "path": "analysis/R130_KISS_SIGNAL_906_20261230/Rhythm_906/source/dense.py",
+      "blob": "340d274885794e95168a82207fbdebf5044daf89",
+      "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/b5c35b9389b19ff21a9ffcb1aadc2980fb36b283/analysis/R130_KISS_SIGNAL_906_20261230/Rhythm_906/source/dense.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 316,
+      "ref": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+      "path": "analysis/R130_KISS_SIGNAL_906_20261230/Rhythm_906/source/Hybrid_906.py",
+      "blob": "ed9522a4550c7de0b6610c3881a7f88d914f5aba",
+      "sha256": "9c553f579857d8e337aedd0dc558772368340dc582262024275aa246aa0cda51",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/b5c35b9389b19ff21a9ffcb1aadc2980fb36b283/analysis/R130_KISS_SIGNAL_906_20261230/Rhythm_906/source/Hybrid_906.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 316,
+      "ref": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+      "path": "analysis/R130_KISS_SIGNAL_906_20261230/Signal_906/source/dense.py",
+      "blob": "340d274885794e95168a82207fbdebf5044daf89",
+      "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/b5c35b9389b19ff21a9ffcb1aadc2980fb36b283/analysis/R130_KISS_SIGNAL_906_20261230/Signal_906/source/dense.py"
+    },
+    {
+      "repo": "IgorSabirov/vm-lab",
+      "pr": 316,
+      "ref": "b5c35b9389b19ff21a9ffcb1aadc2980fb36b283",
+      "path": "analysis/R130_KISS_SIGNAL_906_20261230/Signal_906/source/Hybrid_906.py",
+      "blob": "ed9522a4550c7de0b6610c3881a7f88d914f5aba",
+      "sha256": "9c553f579857d8e337aedd0dc558772368340dc582262024275aa246aa0cda51",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/b5c35b9389b19ff21a9ffcb1aadc2980fb36b283/analysis/R130_KISS_SIGNAL_906_20261230/Signal_906/source/Hybrid_906.py"
+    }
+  ],
+  "scope_of_verification": "Exact Git blob matches at each specified commit. These matches alone do not establish the route by which code was transmitted.",
+  "claim_links": [
+    {
+      "parent": "Signal_906/scan/totals.csv",
+      "child": "Native_906/results/census.csv",
+      "relation": "recount",
+      "keys": [
+        "d",
+        "sign"
+      ],
+      "new": "First physical response distinguished from warning time"
+    },
+    {
+      "parent": "Native_906/results/hidden.csv",
+      "child": "Vacuum_906/data/frames.csv",
+      "relation": "hypothesis_only",
+      "new": "Remove occupied ports. No hidden encounters remain."
+    },
+    {
+      "parent": "Vacuum_906/data/names.csv",
+      "child": "Beats_906/rhythm_cross/comparison.csv",
+      "relation": "phase_crosscheck",
+      "new": "All pairs of phases compared on each circumference"
+    },
+    {
+      "parent": "Native_906/source/Hybrid_906.py",
+      "child": "Beats_906/data/sectors.csv",
+      "relation": "generalization",
+      "new": "From X_n to the entire one A plus one B sector up to rotation"
+    },
+    {
+      "parent": "Beats_906/predict.csv",
+      "child": "Beats_906/data/sharp.csv",
+      "relation": "post_hoc_refinement",
+      "new": "From window 2n to proved sharp n+1"
+    }
+  ]
+}

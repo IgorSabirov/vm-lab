@@ -1,0 +1,12 @@
+family,domain,prior_prediction,method,role
+M0,n>=1,PROVED,one global phase and no port birth,empty
+M1,n>=1,no I and colour 1 2 alternating; locked every two ticks,single A,control
+M2,n>=1,no I and colour 1 2 alternating; opposite drift,single B,control
+MC,n>=1,REWRITE,one A and one B same colour 2,control
+M3,n>=1,REWRITE,one A and one B same colour 1,control
+P12,n>=2,REWRITE,oriented AB with d=n-1,control
+P21,n>=2,REWRITE,oriented AB with d=1,control
+P12_P21,n=1,ILL_TYPED,two distinct sites required,scope
+all_AB_equal,n>=1,REWRITE by 2n including t=2n,relative distance and same colour,control
+all_AB_distinct,n>=1,no I; period 3n odd 2n even,different colours stay different,control
+two_components,n>=1 m>=1,no coupling; common list period 2*lcm(n m),product only,extension

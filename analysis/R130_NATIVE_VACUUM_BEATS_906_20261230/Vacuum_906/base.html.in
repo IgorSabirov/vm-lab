@@ -1,0 +1,88 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vacuum 906 · Два такта пустого кольца</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#172d42;font:17px/1.57 system-ui,sans-serif;margin:0}main,.inner{width:min(880px,91%);margin:auto}header{background:#142e47;color:#faf9f5;padding:36px 0}header p{color:#e1eefa}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.026em;line-height:1.12;margin:12px 0 18px}h1{font-size:clamp(2.18rem,6vw,3.85rem)}h2{font-size:clamp(1.7rem,4vw,2.1rem)}.k{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#805409;font-weight:700}header .k{color:#ffd391}p{margin:10px 0 14px;max-width:79ch}section{padding:28px 0;border-bottom:1px solid #c4cbd1}.result,.formula{padding:12px 17px;background:#fef2d7;border-left:4px solid #a36a15;margin:18px 0}.formula{background:#e3ecf3;border-color:#335f87;font:1.15rem/1.65 Georgia,serif}.small,footer{font-size:.91rem;color:#4d6376}code{background:#e6e8eb;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}footer{padding:20px 0 42px}.viewer{background:#fff;border:1px solid #bac8d4;border-radius:10px;padding:16px;margin:18px 0}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{border:1px solid #91a9bd;background:#fff;border-radius:6px;color:#193e63;padding:9px 12px;cursor:pointer;font:550 .94rem system-ui}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #aa6705}button:disabled{opacity:.4}input{flex:1;min-width:70px;accent-color:#245c8c}output{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}.picture{display:block;width:min(100%,370px);margin:2px auto}#phase{text-align:center;font-weight:650;margin:5px auto 12px}table{border-collapse:collapse;font-size:.96rem;width:100%;background:white;font-variant-numeric:tabular-nums}td,th{padding:9px 12px;text-align:right;border-bottom:1px solid #d0d7e0}th{background:#224661;color:white;font-weight:500}th:first-child,td:first-child{text-align:left}tr:nth-child(even){background:#edf3f8}.scroll{overflow:auto}.metric{white-space:nowrap}li{margin-top:6px}summary{cursor:pointer;font-weight:bold}details{padding:14px;background:#fff;border-radius:7px}sub{font-size:.78em}
+@media(max-width:560px){body{font-size:16px}header{padding:24px 0}section{padding:22px 0}.viewer{padding:11px}button,select{padding:8px 9px}td,th{font-size:.84rem;padding:8px 5px}.formula{font-size:1.03rem;padding:11px}ol,ul{padding-left:20px}output{font-size:.94rem}}
+@media print{header{background:white;color:#142e47}header p,header .k{color:#172d42}.controls{display:none}table,.viewer{break-inside:avoid}}
+</style></head><body>
+<header><div class=inner><div class=k>R130 &nbsp; · &nbsp; Vacuum 906 &nbsp; / &nbsp; 30.12.2026</div>
+<h1>Два такта пустого кольца</h1>
+<p>Может ли локальный сбой ритма родиться без затравки, сохраниться и начать перестраивать кольцо? Для действующего G ответ отрицательный в обоих направлениях времени. Это следует из двух независимых свойств закона.</p></div></header>
+<main>
+<section><div class=k>01 &nbsp; Наблюдаемое различие</div><h2>Все вершины меняют фазу вместе</h2>
+<p>Старт — ориентированное кольцо из n ≥ 1 вершин с пустыми портами A и B и обычными атомарными именами. Не выбирали особую вершину, не задавали форму дефекта, не добавляли шум или внешние сигналы. В каждом такте проверяли все позиции, включая стык последней и первой.</p>
+<p>На первом шаге соединяются правая половина каждого имени и левая половина следующего. На втором исходные половины снова вместе. Границы пар сдвигаются синхронно по всему кольцу. Обозначения L и R на рисунке означают левую и правую половины имени. Это записи происхождения вершин, оба физических порта везде пусты.</p>
+<div class=viewer id=view hidden>
+<div class=controls><label for=n>Вершин</label><select id=n><option>1</option><option>2</option><option selected>5</option><option>6</option></select><output id=tm></output></div>
+<svg class=picture id=svg viewBox="0 0 360 360" role=img aria-label="Спаривание половин имён по исходным данным"></svg>
+<div id=phase aria-live=polite></div>
+<div class=controls><button id=back aria-label="На такт назад">−1</button><input type=range id=t aria-label="Время" min=-10 max=10 value=1><button id=fwd aria-label="На такт вперёд">+1</button><button id=reset>К нулю</button></div>
+<p class=small>Синие дуги внутри кольца отмечают текущие пары. Внешние участки с буквами показывают исходные половины. Их номера нужны только для сверки. Вид не зависит от выбора первого элемента списка. Кадры прочитаны из журнала расчёта.</p></div>
+<div class=result><b>Три разных периода.</b> Без имён кольцо постоянно, его период равен 1. С именами и с точностью до поворота период равен 2. При фиксированном начале записи список имён возвращается через 2n тактов. Последнее число не означает движение локального объекта.</div>
+</section>
+<section><div class=k>02 &nbsp; Доказательство для всех n</div><h2>Почему не возникает граница двух фаз</h2>
+<p>Пусть ℓ и r извлекают половины имени, J соединяет их, а uᵢ обозначает имя вершины i. В пустом состоянии цветовой слой и оператор перестройки тождественны. Оба направления используют один и тот же перенос имён в соглашении программы.</p>
+<div class=formula>qᵢ = J(r(uᵢ), ℓ(uᵢ₊₁))<br>Q²(u)ᵢ = J(r(qᵢ), ℓ(qᵢ₊₁))<br>　　　 = J(ℓ(uᵢ₊₁), r(uᵢ₊₁)) = uᵢ₊₁.</div>
+<p>Индексы циклические. Равенство использует точные правила извлечения половин и обратной сборки имени. Сдвиг списка на один элемент — поворот кольца. Поэтому даже полное именованное состояние через два такта уже вернулось. Отложенного первого нарушения на более длинном горизонте быть не может.</p>
+<p><b>Нечётный размер.</b> На n вершинах имеется 2n упорядоченных половин. Число половин всегда чётно. У соседнего спаривания по кругу есть две общие фазы. Партнёр первой половины однозначно определяет остальные пары. Для n = 1 обе фазы отличаются порядком половин. Ход Q сохраняет их циклический порядок. Локального перехода между фазами с тем же полным спариванием нет.</p>
+<p><b>Любой внутренний признак.</b> Поворот на одну вершину вместе с соответствующим переименованием исходных атомов сохраняет всю историю. Любое правило, которое одинаково обрабатывает позиции и не использует произвольные номера, получит везде одинаковый результат. Это верно для окна любой длины во времени. Даже если учитывать всю предысторию, отдельное место при n &gt; 1 не выделяется. При n = 1 нет второго места для сравнения.</p>
+</section>
+<section><div class=k>03 &nbsp; Независимый запрет</div><h2>Могла бы запись происхождения управлять делением?</h2>
+<p>Пусть π стирает имена, оставляя все маски в циклическом порядке. Обозначим через g тот же закон на масках. Для каждого корректного именованного состояния X, в том числе с составными именами, выполняется</p>
+<div class=formula>π(G<sup>±1</sup>X) = g<sup>±1</sup>(πX), &nbsp; g<sup>±1</sup>(0ⁿ) = 0ⁿ.</div>
+<p>Оператор I делит вершину только при маске <code>3</code> или <code>C</code> и сливает только соседние <code>1|2</code> или <code>8|4</code>. Маски шестнадцатеричные. Перенос Q перемещает биты портов по соседству, а цветовой слой меняет лишь непустые цвета. Все три решения определены без имён. Эти же свойства верны при обратном ходе.</p>
+<p>Значит, даже информация, различимая по структуре имён, не может изменить время или место перестройки. Оба числа занятых портов сохраняются отдельно. Из нуля нельзя получить даже пару с взаимно компенсирующимися направлениями. Никакая непустая траектория также не может прийти в это пустое состояние.</p>
+<div class=result>Для рождения искомого носителя понадобились бы и пространственное различие, и влияние этого различия на I. В данном вакууме отсутствуют оба условия. Наличие общего ритма само по себе не даёт ни одного из них.</div>
+</section>
+<section><div class=k>04 &nbsp; Независимые проверки</div><h2>Оба направления времени</h2>
+<div class=scroll><table><thead><tr><th>Измерение</th><th>Вперёд</th><th>Назад</th></tr></thead><tbody>
+<tr><td>Размеры кольца</td><td>140</td><td>140</td></tr>
+<tr><td>Полные такты</td><td class=metric>16 584</td><td class=metric>16 584</td></tr>
+<tr><td>Позиции на всех тактах</td><td class=metric>1 586 776</td><td class=metric>1 586 776</td></tr>
+<tr><td>Смены имени в позиции списка</td><td class=metric>1 586 776</td><td class=metric>1 586 776</td></tr>
+<tr><td>Нарушения общей фазы</td><td>0</td><td>0</td></tr>
+<tr><td>Нарушения пространственной симметрии</td><td>0</td><td>0</td></tr>
+<tr><td>Занятые порты</td><td>0</td><td>0</td></tr>
+<tr><td>Деления и слияния по отдельности</td><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><td>Ошибки обратного шага</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>Для каждого n от 1 до 128 пройден весь период записи в 2n шагов на знак. Дополнительно пройдено по 6 шагов при n = 333, 334, 384, 906, 1023, 1024, 1025, 2330, 4095, 4096, 4097, 9061. Для больших размеров период 2n здесь следует из формулы. Измерение в шесть тактов его не исчерпывает.</p>
+<details><summary>Что и как сверялось</summary>
+<p>Применены исходные step и undo из Hybrid_906.py. На каждом такте проверены имена, их перестановочная симметрия, маски, каждый реально возможный тип перестройки, равенство перед I и после него, шаг в противоположную сторону и результат реализации dense.py без имён.</p>
+<p>Отдельный расчёт на циклической ленте из 2n половин не вызывает исходный код. Для n ≤ 128 он сверяет имена после переноса со спариванием половин и замкнутой формулой. Проверки двух периодов и числа шагов дали 768 совпадений из 768. Число шагов задано заранее. Эти подсчёты не являются выборкой независимых случайных событий.</p>
+<p>Отдельно проверены локальные таблицы на всех 16 масках и 256 упорядоченных парах. Это контроль реализации операций без запуска непустых траекторий. Обе возможности деления и обе возможности слияния распознаны. Вход каждого эволюционного прогона был полностью пустым.</p>
+</details>
+<p class=small>Вывод касается только исходного G на конечных замкнутых кольцах. Вопрос о других динамических законах этим расчётом не решается. Имена несут информацию о происхождении вершин. В G нет механизма, позволяющего этой информации изменить физические маски.</p>
+</section><footer>Vacuum_906 · Источник Native_906(1).zip · В архиве сохранены программы, все 33 168 кадров в таблице измерений, примеры полных имён, сверка и контрольные суммы.</footer>
+</main>
+<script>
+const records=@@DATA@@;
+const get=id=>document.getElementById(id),slider=get('t'),PI=Math.PI;
+function pt(r,a){return [180+r*Math.sin(a),180-r*Math.cos(a)]}
+function draw(){
+ const n=+get('n').value,t=+slider.value,frame=records[n][t],step=PI/n;
+ const txt=(x,y,msg,size,col='#182f49')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="600" fill="'+col+'">'+msg+'</text>';
+ const arc=(r,a,b,w,c)=>'<path d="M '+pt(r,a).join(' ')+' A '+r+' '+r+' 0 '+(b-a>PI?1:0)+' 1 '+pt(r,b).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+ const pos=x=>2*Number(x.slice(1))+(x[0]=='R'?1:0);
+ let svg='';
+ for(let i=0;i<2*n;i++){
+   const theta=i*step;
+   svg+=arc(147,theta-.47*step,theta+.47*step,39,i%2?'#f9dfb1':'#dce8f3');
+   svg+=txt(...pt(147,theta),(i%2?'R':'L')+Math.floor(i/2),15);
+ }
+ for(const pair of frame){
+   const a=pos(pair[0])*step;
+   svg+=arc(111,a,a+step,6,'#1a5b88');
+   for(let b of [a,a+step])svg+='<circle cx="'+pt(111,b)[0]+'" cy="'+pt(111,b)[1]+'" r="5.6" fill="#1a5b88"/>';
+ }
+ svg+=txt(180,167,'N = '+n,24)+txt(180,199,'A = B = 0',16);
+ get('svg').innerHTML=svg;
+ get('tm').textContent='Такт '+(t>0?'+':'')+t;
+ get('phase').textContent=frame[0][0][0]=='L'?'Исходные половины вместе':'Пары на соседних стыках';
+ get('back').disabled=t===-2*n;get('fwd').disabled=t===2*n;
+}
+function change(){const n=+get('n').value;slider.min=-2*n;slider.max=2*n;slider.value=1;draw()}
+get('view').hidden=false;get('n').onchange=change;slider.oninput=draw;
+get('back').onclick=()=>{slider.value=+slider.value-1;draw()};
+get('fwd').onclick=()=>{slider.value=+slider.value+1;draw()};
+get('reset').onclick=()=>{slider.value=0;draw()};change();
+</script></body></html>

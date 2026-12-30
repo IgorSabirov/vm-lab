@@ -1,0 +1,72 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "code_sha256": {
+    "laws.py": "4ffab36023c43f7b45d1130e3691455125d6080eac6409b389499c202e7c9107",
+    "named.py": "7ca3dd2a1a80862aa7f6f53bf7b1d0a7903c2b833ae108e2c9fa65672f6e67da",
+    "census.py": "9f505f24f15db099e2b7046ff97bd55c5ccbd1329788ebed7f0bec0cb5b856be",
+    "clocks.py": "39c6dadeab8928805f3757084b6ddf423fe2258ee9c707930cc0a1b4684fe202",
+    "rhythm_cross/check.py": "602bd5436d7c95d70ac422f397cdff715163a8d647e706c4570096cd8423d00c",
+    "verify.py": "aa78222c86400aa048969363f3e88c2bffc16b1ac9bfd92980d9b0c5a3b76485"
+  },
+  "runs": [
+    {
+      "command": "python3 -B named.py",
+      "start_utc": "2026-12-30T07:47:00.221377+00:00",
+      "seconds": 41.286,
+      "exit_code": 0,
+      "stdout": "named runs 1580 steps 198424\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B census.py",
+      "start_utc": "2026-12-30T07:47:00.221524+00:00",
+      "seconds": 12.393,
+      "exit_code": 0,
+      "stdout": "sectors 75072 labels 1532 windows Counter({('distinct', 1): 24966, ('distinct', 0): 24570, ('escape', 0): 12415, ('cycle', 0): 12352, ('single', 1): 768, ('cycle', 1): 1})\ndirectional steps 25659648\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B rhythm_cross/check.py",
+      "start_utc": "2026-12-30T07:47:12.614825+00:00",
+      "seconds": 9.579,
+      "exit_code": 0,
+      "stdout": "{'slice_pairs': 2829056, 'raw_equal': 16512, 'even_shift': 1414528, 'odd_shift': 1414528, 'nonuniform_list': 0, 'nonuniform_fixed': 0, 'reference_names': 56}\nrelative shifts 16512 sizes 128\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B clocks.py",
+      "start_utc": "2026-12-30T07:47:22.194236+00:00",
+      "seconds": 1.215,
+      "exit_code": 0,
+      "stdout": "time sampling 2829056 ordered stride pairs\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B verify.py",
+      "start_utc": "2026-12-30T07:47:41.507505+00:00",
+      "seconds": 9.692,
+      "exit_code": 0,
+      "stdout": "slices 2829056 ordered size pairs per sign 16384\nby parity Counter({('even', 'distinct'): 24960, ('odd', 'distinct'): 24570, ('even', 'escape'): 8192, ('odd', 'cycle'): 8064, ('even', 'cycle'): 4288, ('odd', 'escape'): 4221, ('even', 'single'): 384, ('odd', 'single'): 378, ('unit', 'single'): 6, ('unit', 'distinct'): 6, ('unit', 'escape'): 2, ('unit', 'cycle'): 1})\n",
+      "stderr": ""
+    }
+  ],
+  "byte_matches": {
+    "data/by_parity.csv": "6829766e6e108f42779941972be6c6e5527c05a4097a3642c0bd1aefd6dd2065",
+    "data/compare.csv": "d3888226715bf1211d4bb1427a303831b845117a8a00f74325124d64a2181be7",
+    "data/labels.csv": "4a91323b34ab3ffbbd098eadd961489561bbe02dd108c3396c84b056b611f08b",
+    "data/links.csv": "c98f99b6ff470694554daddbece59afab6c7d99dedadd365415599d58bad3c6e",
+    "data/named.csv": "edf8e9ef4716635eb79e7bd51e448395eda0618fdd03450aca5f3a246522f67b",
+    "data/pairing.csv": "800739f49049fd12d4619a70f3a6dbf051293f02167375aa1b7becd527e55452",
+    "data/product.csv": "efd6be91ac931cedabddeb797d61293c1777b62606ff56de50569ac2dc99b572",
+    "data/rates.csv": "a6f452197cdd6b96bf1a533e8e252a48e5555ce14013fca537f5c6142672d50c",
+    "data/returns.csv": "23cda2177451c7b44814719f8c072e4f2caf8be18c5228ec6ae3839fe78467c2",
+    "data/sectors.csv": "ead82750183d92157ed9ef3de0bd36e97632421cb985bbd736df3aac12cfc086",
+    "data/symmetry.csv": "c6ac5d2d854ddd48d2f25b3beed83dc62a6f12ac593d96b18951e0380f619aa9",
+    "data/traces.csv": "69c8d2e9cea01ca6b6491a26f45b2243011f4b6fed7c8bbc454dc56563884162",
+    "data/witness.csv": "663f917294fb648e143db8c07de33e062cb9cf3f93390960047395e0c555df9d",
+    "rhythm_cross/comparison.csv": "aa2e094e7f1674cf4a65145811e45ff555169ccdb061a5346097cc840e269cd4",
+    "rhythm_cross/groups.csv": "df177195c7d5aac5fd945861d0272be3655bca61ce179558860821f4bd072a4b",
+    "rhythm_cross/relative.csv": "2bea2752a6dc4279982cc0235459bdeba843e1ecdecb354304415fc813ea5205"
+  }
+}
