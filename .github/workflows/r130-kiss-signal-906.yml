@@ -1,10 +1,5 @@
 name: R130 Kiss to Signal 906
 on:
-  push:
-    branches: ['codex/r130-kiss-model-rhythm-signal-906-20261230']
-    paths:
-      - 'analysis/R130_KISS_SIGNAL_906_20261230/**'
-      - '.github/workflows/r130-kiss-signal-906.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,35 +45,3 @@ jobs:
           path: ${{ runner.temp }}/built/*.zip
           if-no-files-found: error
           compression-level: 0
-  publish:
-    needs: reproduce
-    if: github.event_name == 'push' && github.repository == 'IgorSabirov/vm-lab' && github.ref == 'refs/heads/codex/r130-kiss-model-rhythm-signal-906-20261230'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          sparse-checkout: ${{ env.PACKAGE_DIR }}
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: r130-kiss-signal-*
-          merge-multiple: true
-          path: ${{ runner.temp }}/artifacts
-      - name: Verify the four archives, all tables and the genealogy before adding files
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd "$PACKAGE_DIR"
-          python3 -B restore.py "$RUNNER_TEMP/artifacts"
-          sha256sum --quiet -c SHA256SUMS
-          python3 -B check_lineage.py --orbits
-          git add -f -- archive/{Kiss,Model,Rhythm,Signal}_906.zip {Kiss,Model,Rhythm,Signal}_906
-          git diff --cached --shortstat
-          if ! git diff --cached --quiet; then
-            test "$(git diff --cached --name-only | wc -l)" -eq 112
-            test -z "$(git diff --cached --diff-filter=CDMRTUXB --name-only)"
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "R130 · Rebuild 108 outputs and 4 original archives on GitHub Actions $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT from $GITHUB_SHA"
-            git push origin "HEAD:$GITHUB_REF"
-          fi
