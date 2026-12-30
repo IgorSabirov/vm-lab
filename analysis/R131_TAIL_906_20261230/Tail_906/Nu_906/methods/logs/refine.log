@@ -1,0 +1,50 @@
+zero coarse
+zero dense
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "refine.py", line 16, in compute
+    out=[row(name,3200,s,tag,T,d)for s in runs]
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scan.py", line 67, in row
+    k=args(T,d,m,stage,q)
+      ^^^^^^^^^^^^^^^^^^^
+  File "scan.py", line 49, in args
+    zero=d['zero'];a=d[m];b=dict(name=m,q=q)
+         ~^^^^^^^^
+KeyError: 'zero'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "refine.py", line 20, in <module>
+    with ProcessPoolExecutor(int(os.getenv('REFINE_JOBS','3')))as p:wr('refine',(x for r in p.map(compute,[(m,tag)for tag in settings for m in masks])for x in r))
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "core.py", line 16, in wr
+    rows=list(rows)
+         ^^^^^^^^^^
+  File "refine.py", line 20, in <genexpr>
+    with ProcessPoolExecutor(int(os.getenv('REFINE_JOBS','3')))as p:wr('refine',(x for r in p.map(compute,[(m,tag)for tag in settings for m in masks])for x in r))
+                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 401, in __get_result
+    raise self._exception
+KeyError: 'zero'

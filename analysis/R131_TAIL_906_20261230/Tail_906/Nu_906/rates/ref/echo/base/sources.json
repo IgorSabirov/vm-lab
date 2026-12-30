@@ -1,0 +1,32 @@
+{
+  "base144": "https://github.com/IgorSabirov/vm-lab/tree/d503ee0f1f89c99c8560803dc46277d544ef15ba/reproductions/BBN_COSMO_20261120/results/44719756079",
+  "clock265": "https://github.com/IgorSabirov/vm-lab/tree/8c080f8ae30d6193ee26d2c4aaba5d40132cc57e/analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base",
+  "qd266": "https://github.com/IgorSabirov/vm-lab/tree/2ea402694c23a040de0801bc74f0813b1710f2ec/analysis/ARRIGHI_QD_RADIATION_20261210",
+  "join267": "https://github.com/IgorSabirov/vm-lab/tree/b52aab1073e93f99189987c2c82ccada80f583b1/analysis/METRONOME_INVERSE_DEFECT_20261209/moving_base/bh1_desi_r131",
+  "repeat296": "https://github.com/IgorSabirov/vm-lab/tree/a3c9d0300e71a3408e6d4b1ab642b46bdd54d56a/analysis/R131_BBN_CLASS_158_20261227",
+  "primat": "https://github.com/CyrilPitrou/primat/blob/6f7e5680614fb119d65a6c9c65a292240b27c61e/primat/network_builder.py",
+  "pdg": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf",
+  "archive": {
+    "name": "BBN_CLASS_158.zip",
+    "sha256": "078b2fab01ff87e2c49a95531bb0cc56fc6a0a10a3aeb1e9621b4266d79e7ddd",
+    "path_in_archive": "BBN_CLASS_158/bbn/validation/plasma.npz -> data/thermal.npz; bbn/results/*weak.csv and bbn.csv -> data/"
+  },
+  "pr_root": "https://github.com/CyrilPitrou/primat/tree/6f7e5680614fb119d65a6c9c65a292240b27c61e/primat",
+  "pr_inputs": "data/nuclear/networks/small.txt, tables per PR_rates/table_check.csv, data/csv/detailed_balance.csv restricted to that list, network_data.py -> qed.py",
+  "leonard": "https://arxiv.org/pdf/nucl-ex/0601035",
+  "origin": {
+    "file": "Split_906.zip",
+    "sha256": "2cd1cb799fa25b5446009980ae8941d5fd1a6ebc5184841a8b57dfe04d0c9cfa",
+    "reused": "engine.py, profile.cpp, qed.py, data/* except dd_kernel.csv copied from out/dd_kernel.csv, PR_rates, build.sh, make_input.py, check_manifest.py"
+  },
+  "observations": {
+    "D12.csv": "PDG 2025, Table 24.1. Equivalent Voigt-profile measurements tabulated as 1e6 D/H.",
+    "D7.csv": "https://arxiv.org/pdf/1710.11129 Table 3, 7 log10(D/H) measurements",
+    "He.csv": "https://arxiv.org/pdf/2601.22238 Table 4, first 15 unflagged targets, columns O/H, y, errors. Eqs. 2-4.",
+    "LBT2026_D": "https://arxiv.org/pdf/2601.22239 Eq. 1",
+    "summary.json": "PDG 2025 Eqs. 24.2-4, text after 24.8, LBT IV Eq. 4 and V Eq. 1. Planck+BAO and all-CMB+BAO Eq. 24-27 of Froustey and Pitrou.",
+    "CMB": "https://scoap3-prod-backend.s3.cern.ch/media/files/90179/10.1103/PhysRevD.110.103551.pdf",
+    "leonard": "https://arxiv.org/pdf/nucl-ex/0601035 Tables III and V, Eq. 22 (p,n).",
+    "access": "2026-12-29"
+  }
+}
