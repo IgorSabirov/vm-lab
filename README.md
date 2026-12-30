@@ -1,19 +1,20 @@
 # vm-lab · Рабочая очередь
 
-**Открыто 170** · Задачи 73 · PR 97 · Черновики PR 50 · Всего с архивом 322
+**Открыто 171** · Задачи 73 · PR 98 · Черновики PR 50 · Всего с архивом 323
 
 [HTML с поиском](https://github.com/IgorSabirov/vm-lab/raw/refs/heads/vm-lab-board/VM_Lab.html?download=1) · [Скачать ZIP](https://github.com/IgorSabirov/vm-lab/archive/refs/heads/vm-lab-board.zip) · [Данные](board.json) · [Обновления](https://github.com/IgorSabirov/vm-lab/actions/workflows/board.yml) · [Как устроена доска](https://github.com/IgorSabirov/vm-lab/blob/main/infra/BOARD.md)
 
-Снимок данных от 2026-12-30 16:14:59 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
+Снимок данных от 2026-12-30 16:24:28 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
 
 [Открытые PR](#pulls) · [Задачи](#tasks) · [Сверка](#review) · [Архив](#archive)
 
 <a name="pulls"></a>
 
-## Открытые PR · 97
+## Открытые PR · 98
 
 Номер | Состояние | Тема | Дата (UTC)
 ---|---|---|---
+[#323](https://github.com/IgorSabirov/vm-lab/pull/323) | Открыто | M1 &#183; метрономы Икэгути&#44; доноры&#44; оцифровка и границы фазового порядка | 2026-12-30
 [#314](https://github.com/IgorSabirov/vm-lab/pull/314) | Открыто | R130 &#183; Gen&#95;906 и Corr&#95;906 &#8212; происхождение шеститочечной корреляции и знак времени в Q7 | 2026-12-30
 [#313](https://github.com/IgorSabirov/vm-lab/pull/313) | Открыто | R131 &#183; Slice&#95;906 &#8212; форма нейтринного спектра&#44; часы и выходы BBN | 2026-12-30
 [#296](https://github.com/IgorSabirov/vm-lab/pull/296) | Открыто | R131 &#183; BBN и CLASS при 158 кэВ и шесть подгонок с общей нормировкой A и B | 2026-12-27
