@@ -1,0 +1,64 @@
+{
+  "branch_refs": {
+    "Standard_906": {
+      "reference": "runs/response/all.csv",
+      "reference_sha256": "3bb2527a29da11837e3aada4a9919e891d159110f3e4d1f60c6d6f63e103c75d"
+    },
+    "Ref_906": {
+      "reference": "README.md",
+      "reference_sha256": "1e8e8cfc14d92c157e2b5cbb487455545a9b6e640a8c40ef22c20b72f2a2420f"
+    },
+    "Sky_906": {
+      "reference": "profile.cpp",
+      "reference_sha256": "8416d7bc1cc7973ad7d32a66fbf73c8883b15eb5e5c7ec443c092066e9ba0321"
+    },
+    "BBN_906": {
+      "reference": "source/arrighi_open_escape.py",
+      "reference_sha256": "79198718ae29c3693e47aaa6956723a983a326981b08ad0220e8e91796e4f22b"
+    },
+    "Qutrit_906": {
+      "reference": "qnative/law.py",
+      "reference_sha256": "66a2016833bec8b63c4ddd017ef356fbd47d31b3d6492f95a4ac19f230e015bf"
+    },
+    "Roles_906": {
+      "reference": "src/dense.py",
+      "reference_sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3"
+    },
+    "Thermo_906": {
+      "reference": "synthesis/cosmos.py",
+      "reference_sha256": "85e06e8753b51cacb4bb2c14a4c63e63b2d3fbfb49d2a0c753b0bb4f10258803"
+    },
+    "Metronomes_906": {
+      "reference": "REPORT.md",
+      "reference_sha256": "6e223c347b73c76c2ad2fa0d143e94928eaa3fa75cb5ea6b4b4be8d96b5233b7"
+    },
+    "Join_906": {
+      "reference": "REPORT.md",
+      "reference_sha256": "47e8da45841a20608baf6bb323cd084a6d7f8c43a2f8a13fa2cd9cdec403db47"
+    },
+    "Endogenous_906": {
+      "reference": "REPORT.md",
+      "reference_sha256": "33b09083ab39e16468f9c8a5296c855b0607151c64666642022970582b8c50d3"
+    },
+    "Separate_906": {
+      "reference": "REPORT.md",
+      "reference_sha256": "fa7ee77ddaccbdaa118ac54c00f4e6618fba90d4fa2d11cbc0065402e736f7f3"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "gpp": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "contract": "plan.md",
+  "assumptions": "README.md",
+  "companion": "sources.json",
+  "BH1": "Thermo_906/synthesis/cosmos.py, reservoir equations only. Both photon temperature and initial scale factor at the onset are solved from time.",
+  "references": [
+    "https://arxiv.org/abs/2306.07121v2",
+    "https://arxiv.org/abs/2501.10284",
+    "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-bbang-nucleosynthesis.pdf"
+  ]
+}
