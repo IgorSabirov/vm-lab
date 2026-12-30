@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raw.githubusercontent.com/IgorSabirov/vm-lab/vm-lab-board/board.json; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>vm-lab · Рабочая очередь</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f3f5f9;--muted:#47576d;--blue:#1848a0;--line:#d8e0eb}
+body{background:var(--paper);color:#182940;margin:0;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:26px 20px 56px}
+header,.sync,.info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+header b{color:var(--blue);letter-spacing:.09em}
+h1{margin:0;font-size:clamp(27px,4vw,40px);line-height:1.2;letter-spacing:-.045em}
+.sync{padding:19px 0 14px}
+#status,footer,.info,.body,.date{font-size:14px;color:var(--muted)}
+#status{margin-top:5px}
+#status[data-level="warn"]{color:#914208}
+button,input,select{background:white;font:inherit;color:inherit;min-height:44px;padding:9px 12px;border:1px solid #c4cfde;border-radius:9px;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--blue)}
+button:disabled{cursor:wait;color:var(--muted)}
+a,button#refresh{color:var(--blue)}
+:focus-visible{outline:3px solid #d77719;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.cards button{text-align:left;font-size:14px}
+.cards b{display:block;font-size:26px}
+button[aria-pressed=true]{background:#163d88;border-color:#163d88;color:white}
+#hint{border-left:3px solid #b35a12;background:#fff0db;padding:10px 14px;font-size:14px}
+.tools{background:var(--paper);padding:15px 0 10px;position:sticky;top:0;z-index:2}
+.filters{display:grid;grid-template-columns:1fr minmax(230px,36%) auto;gap:8px}
+.info{margin:8px 0 0;font-size:13px}
+details{background:white;border-bottom:1px solid var(--line);overflow-wrap:anywhere;scroll-margin-top:105px}
+summary{display:grid;grid-template-columns:64px 96px 1fr 52px;align-items:baseline;gap:9px;padding:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{background:#e6effc}
+.num{font:600 14px monospace;color:var(--blue)}
+.type{font-size:12px;font-weight:650;padding:3px 8px;justify-self:start;border-radius:5px;color:#18488e;background:#e2edff}
+.draft,.closed{background:#e9edf3;color:#495668}
+.merged{background:#eee7ff;color:#593c94}
+.title{font-size:15px;font-weight:550}
+.date{text-align:right;font-size:13px}
+.body{padding:4px 18px 18px}
+.note{white-space:pre-line;color:#192a41;max-width:82ch}
+footer{margin-top:24px}
+@media(max-width:680px){
+ main{padding:14px 12px 42px}
+ .sync{display:grid;grid-template-columns:1fr auto}
+ .sync>div{display:contents}
+ #status{grid-area:2/1/3/3;margin:0}
+ .cards{grid-template-columns:repeat(2,1fr);gap:6px}
+ .cards button{padding:7px 11px}
+ .cards b{font-size:23px}
+ #refresh{font-size:14px;padding:7px 9px}
+ .tools{position:static}
+ .filters{grid-template-columns:1fr auto;gap:6px}
+ input{grid-column:1/-1}
+ summary{grid-template-columns:58px 1fr 43px;gap:6px;padding:11px}
+ .title{grid-area:2/1/3/4}
+ .date{grid-area:1/3}
+ .body{padding:3px 12px 12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>VM-LAB &nbsp; / &nbsp; 906</b><span id="stamp"></span></header>
+<div class="sync">
+ <div><h1>Рабочая очередь</h1><div id="status" role="status"></div></div>
+ <button id="refresh">Обновить</button>
+</div>
+<noscript>Для поиска и просмотра встроенной копии включите JavaScript.</noscript>
+<div class="cards">
+ <button data-val="queue"><b></b>Все открытые</button>
+ <button data-val="task"><b></b>Задачи</button>
+ <button data-val="pr"><b></b>Открытые PR</button>
+ <button data-val="check"><b></b>Для сверки</button>
+</div>
+<p id="hint" hidden>Здесь собраны PR, которые создали и влили после 12 декабря 2026 г., 10:03:03 МСК. Список помогает проверить возможные пропуски. Содержимое частной доски не запрашивается.</p>
+<div class="tools">
+ <div class="filters">
+  <input id="query" type="search" placeholder="Номер, тема или метка" aria-label="Поиск">
+  <select id="mode" aria-label="Раздел"></select>
+  <button id="clear">Сброс</button>
+ </div>
+ <div class="info"><span id="count" aria-live="polite"></span><span>По убыванию номера</span></div>
+</div>
+<section id="list" aria-label="Задачи и запросы на слияние"></section>
+<footer>
+ <p>Нажмите на название для просмотра описания. Дата справа показывает время последнего обновления, закрытия или слияния по Москве. Поиск вида #317 выбирает точный номер в текущем разделе.</p>
+ <p>Данные из <a href="https://github.com/IgorSabirov/vm-lab/tree/vm-lab-board">публичной очереди vm-lab</a>. При открытии файл проверяет обновления. Без сети доступна встроенная копия или более свежая, если браузер сохранил её на этом устройстве.</p>
+ <p>Разделы новых записей отсчитываются от <a href="https://github.com/IgorSabirov/vm-lab/actions/runs/48944395046/job/150537536937">сверки 12 декабря 2026 года</a>. Статус PR не определяет научную приёмку.</p>
+</footer>
+</main>
+<script type="application/json" id="seed">__BOARD_JSON__</script>
+<script>
+'use strict';
+const source = 'https://raw.githubusercontent.com/IgorSabirov/vm-lab/vm-lab-board/board.json';
+const key = 'IgorSabirov/vm-lab/board/v1';
+const cutoff = Date.parse('2026-12-12T07:03:03Z');
+const labels = {
+  queue:'Все открытые', task:'Задачи', pr:'Открытые PR', draft:'Черновики',
+  new:'Новые с 12.12.26', recent:'Новые открытые', check:'Влитые для сверки',
+  merged:'Все влитые PR', closed:'Прочие закрытые', all:'Весь репозиторий'
+};
+const $ = id => document.getElementById(id);
+const mode = $('mode'), q = $('query'), cards = document.querySelectorAll('[data-val]');
+const clock = new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fmt = s => clock.format(new Date(s));
+const stamp = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(s) && Number.isFinite(Date.parse(s));
+function valid(d) {
+  const ids = new Set();
+  return d && d.version === 1 && d.repository === 'IgorSabirov/vm-lab' &&
+    stamp(d.generated) && Array.isArray(d.items) && d.items.length > 0 &&
+    d.items.every(x => {
+      if (!x || !Number.isSafeInteger(x.n) || x.n < 1 || ids.has(x.n)) return false;
+      ids.add(x.n);
+      return ['issue','pr'].includes(x.kind) && ['open','draft','closed','merged'].includes(x.state) &&
+        (x.kind === 'pr' || ['open','closed'].includes(x.state)) &&
+        typeof x.t === 'string' && x.t.trim() && typeof x.note === 'string' &&
+        Array.isArray(x.labels) && x.labels.every(v => typeof v === 'string') &&
+        stamp(x.created) && stamp(x.updated) &&
+        (x.closed === null || stamp(x.closed)) && (x.merged === null || stamp(x.merged));
+    });
+}
+function element(tag, cls, value) {
+  const el = document.createElement(tag);
+  el.className = cls;
+  el.textContent = value;
+  return el;
+}
+function entry(x) {
+  const pr = x.kind === 'pr', active = ['open','draft'].includes(x.state);
+  const groups = ['all',active ? (pr ? 'pr' : 'task') : x.state];
+  if (active) groups.push('queue');
+  if (x.state === 'draft') groups.push('draft');
+  if (Date.parse(x.created) > cutoff) {
+    groups.push('new');
+    if (active) groups.push('recent');
+    if (x.state === 'merged') groups.push('check');
+  }
+  const name = {open:pr?'PR':'Задача',draft:'Черновик',closed:'Закрыто',merged:'Влит'}[x.state];
+  const date = fmt(x.merged || x.closed || x.updated);
+  const row = document.createElement('details'), summary = document.createElement('summary');
+  row.dataset.set = groups.join(' ');
+  summary.append(element('span','num','#'+x.n),element('span','type '+x.state,name),
+    element('span','title',x.t),element('span','date',date.slice(0,5)));
+  const body = document.createElement('div');
+  body.className = 'body';
+  const event = x.merged ? 'Влито' : x.closed ? 'Закрыто' : 'Обновлено';
+  body.append(element('p','','Создано '+fmt(x.created)+' · '+event+' '+date+' МСК'));
+  if (x.labels.length) body.append(element('p','',x.labels.join(' · ')));
+  if (x.note) body.append(element('p','note',x.note));
+  const link = element('a','','Открыть #'+x.n+' на GitHub ↗');
+  link.href = 'https://github.com/IgorSabirov/vm-lab/'+(pr?'pull/':'issues/')+x.n;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  body.append(link);
+  row.append(summary,body);
+  return {row,groups,text:row.textContent.toLowerCase(),num:'#'+x.n};
+}
+let board, entries = [];
+function filter() {
+  const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let n = 0;
+  for (const {row,groups,text,num} of entries) {
+    row.hidden = !(groups.includes(mode.value) && words.every(w => /^#\d+$/.test(w) ? num===w : text.includes(w)));
+    if (!row.hidden) n++;
+  }
+  for (const b of cards) b.setAttribute('aria-pressed',String(b.dataset.val === mode.value));
+  $('hint').hidden = mode.value !== 'check';
+  $('count').textContent = n ? 'Найдено '+n : 'Совпадений нет';
+}
+function show(data) {
+  const category = mode.value || 'queue';
+  const rows = data.items.slice().sort((a,b)=>b.n-a.n).map(entry);
+  const opened = new Set(entries.filter(e=>e.row.open).map(e=>e.num));
+  const counts = {};
+  for (const {row,groups,num} of rows) {
+    if (opened.has(num)) row.open = true;
+    for (const k of groups) counts[k] = (counts[k] || 0)+1;
+  }
+  mode.replaceChildren(...Object.entries(labels).map(([k,v])=>new Option(v+' · '+(counts[k]||0),k)));
+  mode.value = category;
+  for (const b of cards) b.querySelector('b').textContent = counts[b.dataset.val] || 0;
+  $('list').replaceChildren(...rows.map(e=>e.row));
+  $('stamp').textContent = 'Снимок '+fmt(data.generated)+' МСК';
+  board = data;
+  entries = rows;
+  filter();
+}
+function statusLine(msg, warn=false) {
+  $('status').textContent = msg;
+  $('status').dataset.level = warn ? 'warn' : 'info';
+}
+async function refresh() {
+  if ($('refresh').disabled) return;
+  $('refresh').disabled = true;
+  const ctl = new AbortController();
+  const timer = setTimeout(()=>ctl.abort(),9000);
+  statusLine('Проверяю обновления…');
+  try {
+    const response = await fetch(source,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:ctl.signal});
+    if (!response.ok) throw new Error('HTTP');
+    const data = await response.json();
+    if (!valid(data)) throw new Error('Format');
+    const delta = Date.parse(data.generated) - Date.parse(board.generated);
+    if (delta < 0) {
+      statusLine('На сервере более ранний снимок. Оставлена локальная копия.',true);
+      return;
+    }
+    if (delta > 0) show(data);
+    try { localStorage.setItem(key,JSON.stringify(board)); }
+    catch { statusLine('Проверено. Браузер не сохраняет обновления между открытиями.',true); return; }
+    statusLine(delta > 0 ? 'Загружен новый снимок' : 'Снимок совпадает с опубликованным по времени');
+  } catch {
+    statusLine('Обновление недоступно. Открыта локальная копия.',true);
+  } finally {
+    clearTimeout(timer);
+    $('refresh').disabled = false;
+  }
+}
+function selectGroup(k) { mode.value=k; q.value=''; filter(); }
+mode.onchange=q.oninput=filter;
+for (const b of cards) b.onclick=()=>selectGroup(b.dataset.val);
+$('clear').onclick=()=>selectGroup('queue');
+$('refresh').onclick=refresh;
+let seed=JSON.parse($('seed').textContent);
+try {
+  const saved=JSON.parse(localStorage.getItem(key));
+  if (valid(saved) && Date.parse(saved.generated)>Date.parse(seed.generated)) seed=saved;
+} catch {}
+show(seed);
+refresh();
+</script>
+</body>
+</html>

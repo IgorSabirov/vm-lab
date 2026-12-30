@@ -1,0 +1,46 @@
+name: Public working queue
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/board.yml'
+      - 'tools/project_board.py'
+      - 'tools/board.html'
+  issues:
+    types: [opened, edited, closed, reopened, deleted, transferred, labeled, unlabeled]
+  workflow_run:
+    workflows: [Project events]
+    types: [completed]
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vm-lab-public-queue
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'IgorSabirov/vm-lab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: read
+      pull-requests: read
+    steps:
+      # The event is only a wake-up signal. Never check out or consume PR artifacts.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/project_board.py
+            /tools/board.html
+            /tests/test_project_board.py
+      - name: Check rendering, completeness and branch guards
+        run: python3 -B -m unittest discover -s tests -p test_project_board.py
+      - name: Publish the verified view on vm-lab-board
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B tools/project_board.py --publish
