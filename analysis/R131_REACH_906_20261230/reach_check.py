@@ -84,10 +84,15 @@ def main():
     src = json.loads(ORIGINAL.read_text())['files']
     mode = sys.argv[1]
     if mode == 'inputs':
-        assert inventory(REF) == set(src)-OMITTED
-        for name in sorted(set(src)-OMITTED):
+        present = inventory(REF)
+        if present == set(src) | {'SHA256SUMS.json'}:
+            assert digest(REF/'SHA256SUMS.json') == digest(ORIGINAL)
+            present.remove('SHA256SUMS.json')
+        else:
+            assert present == set(src)-OMITTED, 'expected full or compact Reach reference'
+        for name in sorted(present):
             assert digest(REF/name) == src[name]['sha256'], name
-        print('Checked compact sources and reference files:', len(src)-len(OMITTED))
+        print('Checked sources and reference files:', len(present))
         return
     root = Path(sys.argv[2])
     if mode == 'discrete':

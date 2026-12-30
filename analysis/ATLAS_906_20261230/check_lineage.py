@@ -35,14 +35,19 @@ def relative(name):
     return p
 
 
-def validate(full):
+def validate(full, compact):
     inventory = read(HERE / "inventory.json")["objects"]
     lineage = read(HERE / "lineage.json")
     claims = read(HERE / "claims.json")
+    report = read(HERE / "verification/actions.json")
+    check(digest(HERE / "inventory.json") == report["source_inventory_sha256"], "inventory digest")
     sources = lineage["sources"]
     sizes = dict(Lead=166, Trace=109, Origin=181, Passage=96,
                  Load=405, Stop=167, Seam=25, Reach=67)
     check(sizes.keys() == inventory.keys(), "study set")
+    check(sizes == report["source_counts"], "original file counts")
+    check(sorted(k for r in report["replays"] for k in r["studies"]) == sorted(sizes), "job coverage")
+    check(sum(row[1] for obj in inventory.values() for row in obj["members"]) == report["unpacked_bytes"], "bytes")
     records, roots, storage = {}, {}, Counter()
     for item in lineage["base_files"]:
         path = ROOT / relative(item["path"])
@@ -86,6 +91,10 @@ def validate(full):
                 check(sources["Tail"]["sha256"] == h, rel)
             if mode != "action":
                 check(path.stat().st_size == size and digest(path) == h, path)
+            if not compact:
+                published = root / relative(rel)
+                check(published.is_file() and not published.is_symlink(), published)
+                check(published.stat().st_size == size and digest(published) == h, published)
             if full:
                 complete = full / root.name / relative(rel)
                 check(complete.stat().st_size == size and digest(complete) == h, complete)
@@ -134,6 +143,8 @@ def validate(full):
         check(c["report"] in records[c["object"]] and c["claim"] and c["limit"] and c["loc"], c["id"])
     print(f"{len(roots)} studies, {len(claims)} claims, {len(edges)} transfers")
     print("SHA-256 inventory", dict(storage))
+    if not compact:
+        print("In-place reference files verified:", sum(sizes.values()))
     if full:
         print("Complete unpacked files byte-identical:", sum(sizes.values()))
 
@@ -141,4 +152,6 @@ def validate(full):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", type=Path, help="Directory containing all eight unpacked original packages")
-    validate(parser.parse_args().full)
+    parser.add_argument("--compact", action="store_true", help="Check only the initial staging set and original manifests")
+    args = parser.parse_args()
+    validate(args.full, args.compact)

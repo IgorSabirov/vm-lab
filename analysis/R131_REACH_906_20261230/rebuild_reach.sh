@@ -2,7 +2,17 @@
 # Run from any working directory in a checkout of vm-lab.
 set -euo pipefail
 cd "$(dirname "$0")"
+unset PYTHONOPTIMIZE
+if [[ $# -gt 1 || ( $# == 1 && $1 != --discrete ) ]]; then
+    echo "Usage: bash rebuild_reach.sh [--discrete]" >&2; exit 2
+fi
+if [[ $# == 0 && ( -e out/Reach_906 || -e out/verification.json ) ]]; then
+    echo 'Previous output exists in out/' >&2; exit 2
+fi
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+if [[ -z ${REACH_TAIL:-} && -f Reach_906/Tail_906.zip ]]; then
+    REACH_TAIL="$PWD/Reach_906/Tail_906.zip"
+fi
 : "${REACH_TAIL:=$(git rev-parse --show-toplevel)/analysis/R131_TAIL_906_20261230/archive/Tail_906.zip}"
 test -f "$REACH_TAIL" || { echo "Missing #312 archive: $REACH_TAIL" >&2; exit 2; }
 printf '%s  %s\n' '536c1d41f6f57e3116914f0e7f88f404c25ac6bbdf9a677cf8baee34a7e663d7' "$REACH_TAIL" | sha256sum --check -
@@ -18,7 +28,10 @@ mkdir -p "$new/results"
 cp "$REACH_TAIL" "$new/Tail_906.zip"
 # Copy source files only, never the reference results or rendered report.
 for f in Reach_906/*; do
-    [[ -f "$f" && "$f" != Reach_906/Reach_906.html ]] || continue
+    [[ -f "$f" ]] || continue
+    case "$f" in
+        Reach_906/Reach_906.html|Reach_906/SHA256SUMS.json|Reach_906/Tail_906.zip) continue ;;
+    esac
     cp "$f" "$new/"
 done
 cd "$new"
@@ -27,7 +40,6 @@ python3 -B orbits.py "$base" results
 python3 -B pairs.py "$base" results/orbits.csv results/extra
 python3 -B "$here/reach_check.py" discrete "$new"
 if [[ ${1:-} == --discrete ]]; then exit 0; fi
-if [[ $# != 0 ]]; then echo "Usage: bash rebuild_reach.sh [--discrete]" >&2; exit 2; fi
 python3 -B "$R131/prepare.py" "$PROFILE"
 python3 -B - <<'PY'
 from pathlib import Path

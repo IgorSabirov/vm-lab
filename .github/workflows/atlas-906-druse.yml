@@ -1,10 +1,5 @@
-name: Atlas 906 · Load retry
+name: Atlas 906 · Load, Stop and Seam
 on:
-  push:
-    branches: ['codex/906-contact-druse-reach-20261230']
-    paths:
-      - 'analysis/DRUSE_LOAD_SEAM_906_20261230/**'
-      - '.github/workflows/atlas-906-druse.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,13 +18,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [load]
+        suite: [load, stop]
     env:
       SUITE: ${{ matrix.suite }}
       JOBS: '4'
     steps:
-      - name: Require a compatible floating point host
-        run: grep -qw avx512f /proc/cpuinfo || { echo "AVX-512F unavailable"; exit 78; }
+      - name: Check the floating point host
+        run: grep -qw avx512f /proc/cpuinfo || { echo "AVX-512F unavailable. Re-run this job."; exit 78; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -59,6 +54,22 @@ jobs:
         run: |
           set -euo pipefail
           cd "$ROOT"
+          export DRUSE_CYCLES="$GITHUB_WORKSPACE/analysis/DRUSE_906_20261230/Druse_Cycles_906"
+          python - <<'PY'
+          from pathlib import Path
+          import json, shutil
+          tmp = Path("compact")
+          tmp.mkdir()
+          for path in ("archives.json", "Seam.sha256", "rebuild.py", "rebuild.sh"):
+              shutil.copyfile(path, tmp / path)
+          for record in json.loads(Path("archives.json").read_text()).values():
+              for rel in record["tracked"]:
+                  src = Path(record["package"]) / rel
+                  dst = tmp / src
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dst)
+          PY
+          cd compact
           bash rebuild.sh check
           time bash rebuild.sh "$SUITE"
           if [[ "$SUITE" == stop ]]; then
@@ -77,7 +88,7 @@ jobs:
         with:
           name: druse-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            ${{ env.ROOT }}/built
+            ${{ env.ROOT }}/compact/built
           retention-days: 30
           compression-level: 0
           if-no-files-found: error

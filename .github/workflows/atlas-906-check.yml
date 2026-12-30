@@ -7,6 +7,14 @@ on:
       - 'analysis/R131_REACH_906_20261230/**'
       - 'analysis/R130_CONTACT_906_20261230/**'
       - '.github/workflows/atlas-906-*.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/ATLAS_906_20261230/**'
+      - 'analysis/DRUSE_LOAD_SEAM_906_20261230/**'
+      - 'analysis/R131_REACH_906_20261230/**'
+      - 'analysis/R130_CONTACT_906_20261230/**'
+      - '.github/workflows/atlas-906-*.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,15 +1,24 @@
 #!/usr/bin/env bash
-# Run from a clean checkout. Each job writes to exactly one package.
+# Compute in isolation and leave the archived package untouched.
 set -euo pipefail
 cd "$(dirname "$0")"
-root=$PWD
+here=$PWD
 name=${1:?choose Lead_906, Trace_906, Origin_906 or Passage_906}
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export UCX_TLS=self PYTHONDONTWRITEBYTECODE=1 JOBS="${JOBS:-3}"
 unset PYTHONOPTIMIZE
 if [[ -n ${VIRTUAL_ENV:-} ]]; then export LD_LIBRARY_PATH="$VIRTUAL_ENV/lib:${LD_LIBRARY_PATH:-}"; fi
-python3 -B validate.py "$name"
-cd "$name"
+case "$name" in
+  Lead_906|Trace_906|Origin_906|Passage_906) ;;
+  *) echo "Unknown experiment: $name" >&2; exit 2 ;;
+esac
+for path in "out/$name" "verification/$name.json" "out/verification/$name.json"; do
+  if [[ -e $path ]]; then echo "Previous output exists: $path" >&2; exit 2; fi
+done
+root=$(mktemp -d "$here/.replay.XXXXXXXX")
+trap 'rm -rf "$root"' EXIT
+python3 -B stage_contact.py "$name" "$root"
+cd "$root/$name"
 case "$name" in
   Lead_906)
     python3 -B freeze.py
@@ -68,4 +77,9 @@ case "$name" in
     python3 -B summarize.py
     ;;
 esac
+cd "$here"
 python3 -B "$root/validate.py" "$name" --complete
+mkdir -p out/verification verification
+mv "$root/$name" "out/$name"
+mv "$root/verification/$name.json" "out/verification/$name.json"
+cp "out/verification/$name.json" "verification/$name.json"
