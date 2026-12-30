@@ -1,0 +1,36 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "extra.py", line 13, in kernel
+    out.append(dict(name=m,mode=label,**vec(D),**vec(S,pre='sum_'),**vec(F,pre='fraction_'),**vec(I,pre='mixed_'),**vec(S+I/2,pre='sym_sum_'),**vec(F+I/2,pre='sym_fraction_')))
+                                                 ^^^^^^^^^^^^^^^^^
+TypeError: vec() got an unexpected keyword argument 'pre'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "extra.py", line 64, in <module>
+    with ProcessPoolExecutor(int(os.getenv('JOBS','4')))as pool:rows=list(pool.map(kernel,list(sc)))
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "_base.py", line 401, in __get_result
+    raise self._exception
+TypeError: vec() got an unexpected keyword argument 'pre'
