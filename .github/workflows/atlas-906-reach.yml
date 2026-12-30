@@ -1,0 +1,55 @@
+name: Atlas 906 · Reach BBN
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ROOT: analysis/R131_REACH_906_20261230
+  PYTHONDONTWRITEBYTECODE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  UCX_TLS: self
+  HWLOC_COMPONENTS: '-linux,stop'
+  HWLOC_SYNTHETIC: 'core:1 pu:1'
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            analysis/R131_REACH_906_20261230
+            analysis/R131_TAIL_906_20261230/archive
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Prepare exact numerical dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+          python --version
+          node --version
+          g++ --version
+          cd "$ROOT"
+          python -B reach_check.py inputs
+      - name: Recompute BBN histories, dose maps, controls and report
+        run: |
+          set -euo pipefail
+          cd "$ROOT"
+          time bash rebuild_reach.sh
+          test -s out/verification.json
+          {
+            echo "Source $GITHUB_SHA · $SECONDS seconds"
+            python -m pip freeze
+          } > out/environment.txt
+          echo "Reach_906 verified from $GITHUB_SHA in $SECONDS s" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Reach-906-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.ROOT }}/out
+          retention-days: 30
+          compression-level: 6
+          if-no-files-found: error

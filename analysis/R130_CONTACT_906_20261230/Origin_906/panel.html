@@ -1,0 +1,41 @@
+<figure id="panel">
+<style>
+#panel{margin:25px 0 32px}#panel .cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-top:6px}#panel button{padding:6px 0;border:1px solid #c5d1dc;background:#e9eff5;color:#162f52;font-size:13px}
+#panel button.diff{background:#ffead8;border-color:#c68457;color:#77330d}#panel button.sel{outline:2px solid #111a29;outline-offset:1px;font-weight:800}#panel p{margin:8px 0}#panel .read{background:#f2f5f8;border-radius:10px;padding:16px 12px}#panel .sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:15px}
+#panel .sides>div{min-width:0}#panel code{font-weight:bold;font-size:1.09em}#panel .rd{color:#903611}#panel .xx{color:#12489c}#panel .mainval{font-size:17px;font-weight:680;line-height:1.32;margin:0 0 14px}#panel .tt{font-variant-numeric:tabular-nums}#panel .key{font-size:13px;color:#465c73;margin-top:6px}#panel .cells button span{display:block;font-size:16px}
+@media(max-width:545px){#panel .cells{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}#panel .sides{font-size:14px}#panel .read{padding:12px 9px}}
+</style>
+<div class="tag">КОНТРОЛЬ · ПРЕЖНИЙ ЗАКОН W И R</div>
+<figcaption>Две истории на одном кристалле</figcaption>
+<label for="pair">Подготовки, знак и номер порта</label>
+<select id="pair"></select>
+<div class="key">Такты от начала. Знак = означает совпадение кольца с именами, ≠ означает различие.</div>
+<div class="cells" id="line"></div>
+<label for="time" id="age"></label>
+<input type="range" min="1" max="16" value="3" id="time">
+<div class="read" aria-live="polite"><div class="mainval" id="state"></div><div class="sides tt" id="sides"></div><div id="hidden" class="tt"></div></div>
+<p class="sub">В каждой строке W единица означает сработавшее отражение. Для R это обмен цветов. В поле «тест» приведена величина, чей отрицательный знак вызывает обмен. Прочерк означает отсутствие разрешённой встречи. Разности координат и скоростей вычислены по всем компонентам на конце такта.</p>
+</figure>
+<script>
+(()=>{
+const P=__TABLE__,el=id=>document.getElementById(id), sel=el('pair'), t=el('time'), line=el('line');
+function num(x){return x===''?'—':Number(x).toLocaleString('ru-RU',{maximumFractionDigits:5})}
+for(let d of P){let x=d[0];sel.add(new Option((x.sign==='1'?'+':'−')+'  '+x.w+' / '+x.u+' · A'+x.port+' · '+x.seed,sel.options.length))}
+function draw(){
+ let d=P[sel.selectedIndex], i=Number(t.value)-1, r=d[i],a=r.sign==='1'?'+':'−',eq=+r.named_equal;
+ el('age').textContent='Такт '+a+r.k+' из 16';
+ for(let j=0;j<16;j++){line.children[j].classList.toggle('sel',j===i);line.children[j].setAttribute('aria-pressed',String(j===i))}
+ el('state').textContent=a+r.k+' · '+(eq?'Кольца совпадают':r.L1===r.L2?'Кольца различны, длины равны':'Длины различны')+' · '+r.L1+' / '+r.L2;
+ el('sides').innerHTML=[1,2].map(k=>'<div><div class="'+(k===1?'xx':'rd')+'">Старт '+(k===1?r.w:r.u)+'</div><code>'+r['ring'+k]+'</code><p>W = '+r['W'+k]+' &nbsp; R = '+r['R'+k]+'<br>Тест '+num(r['test'+k])+'</p></div>').join('');
+ el('hidden').textContent='max |Δx| = '+num(r.dx)+'  ·  max |Δv| = '+num(r.dv);
+}
+function reset(){
+ let d=P[sel.selectedIndex];line.replaceChildren();
+ d.forEach((r,i)=>{let b=document.createElement('button'),q=+r.named_equal;
+ b.innerHTML=r.k+'<span>'+(q?'=':'≠')+'</span>';b.className=q?'':'diff';b.setAttribute('aria-label','Такт '+r.k+(q?', совпадение':', различие'));
+ b.onclick=()=>{t.value=i+1; draw()};line.append(b)});
+ t.value=(+d[0].first_R||(+d[0].meet+1))-1;draw()
+}
+t.oninput=draw;sel.onchange=reset;reset()
+})();
+</script>

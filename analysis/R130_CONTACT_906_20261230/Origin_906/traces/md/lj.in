@@ -1,0 +1,17 @@
+units lj
+atom_style atomic
+atom_modify map array sort 0 0.0
+boundary p p p
+region cube block 0 {L} 0 {L} 0 {L} units box
+create_box 1 cube
+mass 1 1.0
+pair_style lj/smooth/linear 2.3
+pair_coeff 1 1 1.0 1.0 2.3
+neighbor 0.35 bin
+neigh_modify every 1 delay 0 check yes
+timestep {dt}
+thermo 100000
+thermo_style custom step ke pe etotal temp
+thermo_modify norm no
+compute centro all centro/atom fcc
+fix integrator all nve

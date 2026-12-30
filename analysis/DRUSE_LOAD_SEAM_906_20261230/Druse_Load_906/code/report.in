@@ -1,0 +1,133 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Друза 906 · Куда уходит импульс</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#142c43;font-family:system-ui,-apple-system,Arial,sans-serif;font-size:16px;line-height:1.53;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:990px;padding:24px}h1,h2,h3,p{margin:0 0 14px}h1,h2{line-height:1.1;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(33px,5.3vw,56px);max-width:850px}h2{font-size:clamp(24px,3.8vw,35px)}h3{font-size:19px;margin-top:20px}
+header,section{padding:25px 0;border-bottom:1px solid #c4d4df}header{padding-top:7px}.tag{font-size:12px;font-weight:720;letter-spacing:.12em;color:#006097;text-transform:uppercase;margin-bottom:14px}.lead{font-size:clamp(18px,2.4vw,21px);max-width:79ch}.note,footer{font-size:14px;color:#465e73;line-height:1.53}
+.fact{padding:14px 18px;background:#e2edf7;border-left:3px solid #0865a6;margin:16px 0}.frame{background:#10283d;color:white;border-radius:13px;overflow:hidden;margin:17px 0}.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0}
+button{border:1px solid #9fb3c3;border-radius:7px;color:#15324e;background:white;cursor:pointer;padding:9px 14px;font:inherit}button[aria-pressed=true]{background:#183b5d;color:white}button:focus-visible,summary:focus-visible{outline:3px solid #c75b12}
+.views{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#385064}.v{min-width:0;background:#0c2236;padding:10px 0 8px}.v b,.v span{padding:0 11px;font-size:14px;display:block}.v span{font-size:13px;color:#b8d8ec}.v canvas{display:block;width:100%;aspect-ratio:1.15;touch-action:none;cursor:grab}#clock{display:flex;align-items:center;gap:12px;padding:13px 16px}input{flex-grow:1;min-width:70px;accent-color:#ffb355}output{min-width:73px;font-weight:700}#plot{background:white;border-radius:10px;overflow:hidden}svg{display:block;width:100%}small{font-size:13px}
+.t{border-radius:10px;border-bottom:1px solid #c4d4df;overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}th,td{text-align:right;padding:9px 12px;border-bottom:1px solid #d3e1ea}tbody tr:nth-child(odd){background:white}tr:last-child td{border:0}th{color:#435f77;font-size:14px;background:#e4edf4}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}p{max-width:84ch}
+summary{cursor:pointer;font-weight:bold;color:#005f96}details{margin:15px 0}footer{padding:20px 0 45px}.equation{background:white;padding:14px;font-family:Georgia,serif;font-size:19px;text-align:center;border-radius:8px;overflow:auto}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:650;margin:9px 0}.c0{color:#17334c}.c1{color:#026bb6}.c2{color:#ae4b06}
+@media(max-width:680px){main{padding:14px}body{font-size:15px}section{padding:21px 0}th,td{padding:8px 7px;font-size:13px}th{font-size:12px}.views{grid-template-columns:1fr 1fr}.v:first-child{grid-column:1/-1}.v canvas{aspect-ratio:1.16}.v:first-child canvas{aspect-ratio:1.92}.v b,.v span{padding:0 8px;font-size:12px}.legend{gap:9px;font-size:12px}button{font-size:14px;padding:7px 10px}.bar{gap:6px}}
+@media print{body{background:white;font-size:11pt}main{padding:0}.bar{display:none}table,figure,.frame{break-inside:avoid}section{padding:13px 0}}
+</style></head><body><main>
+<header><div class="tag">Серия 906 · Молекулярная динамика · 30 декабря 2026</div>
+<h1>Как друза останавливает разлёт двух половин</h1>
+<p class="lead">Из случайного облака без затравки выросла сборка 06 с двумя различимыми поверхностными ориентациями. При <b>0,75 ε на атом</b> она сохранила все 1 669 атомов. При 0,90 из того же состояния образовались два осколка, 840 и 829 атомов.</p>
+<p>При 0,90 нашёлся устойчивый пример среди друз, выросших на осколках. В 3m011 все 1 662 атома остались вместе. В обоих опытах после начального толчка действовали только парные силы. Программа не изменяла взаимодействие по ходу удара.</p>
+</header>
+<section><div class="tag">01 · Пять траекторий</div>
+<h2>Как расходятся траектории</h2>
+<p>Метки двух половин закреплены за атомами перед ударом. Цвет обозначает, с какой стороны от центра масс находился атом в начале. Перемещайте ползунок времени и поворачивайте каждый образец пальцем.</p>
+<div class="bar"><button id="pure" aria-pressed="true">Две нагрузки на 06</button><button id="equal" aria-pressed="false">Одна нагрузка на три тела</button></div>
+<div class="frame"><div class="views">
+<div class="v"><b>3m011 · Друза</b><canvas id="a0"></canvas><span id="s0"></span></div>
+<div class="v"><b>01 · Из облака</b><canvas id="a1"></canvas><span id="s1"></span></div>
+<div class="v"><b>04 · Из облака</b><canvas id="a2"></canvas><span id="s2"></span></div>
+</div><div id="clock"><output id="label"></output><input type="range" aria-label="Время" min="0" step="1" max="160" value="40"></div></div>
+<div class="bar" id="jump"><button data-t="0">Удар</button><button data-t="20">4,8</button><button data-t="40">9,6</button><button data-t="80">19,2</button><button data-t="160">38,4</button><button id="reset">Сброс вида</button></div>
+<p class="note">Показаны реальные положения на 161 срезе через 0,24. Координаты для экрана округлены до 0,001σ. Масштаб подбирается для каждого кадра. Числа под изображениями показывают размеры двух крупнейших компонент.</p>
+<div class="bar" id="metric"><button data-y="P_norm" aria-pressed="true">Импульс</button><button data-y="gap" aria-pressed="false">Расстояние</button><button data-y="S" aria-pressed="false">Соседи</button></div>
+<div id="plot"></div><div class="legend"><span class="c0">3m011 · сплошная</span><span class="c1">01 · штрихи</span><span class="c2">04 · точки</span></div>
+<p id="desc" class="note"></p>
+@@DETAIL@@
+<p class="note">Энергия во всех строках без уточнения равна 0,90 ε на атом. Ориентации сосчитаны в начале и конце. Остаток импульса — среднее |P/P₀| за t = 28,8…38,4. Контакты — доля исходных соседних пар на расстоянии до 1,35σ, вновь обнаруженных в конце.</p>
+<p>У 01 и 04 одинаковое число атомов и близкие начальные температуры. У 01 сохранилось меньше прежних соседних пар, чем у расколовшегося 04. Сохранение целого допускает значительную внутреннюю перестройку.</p>
+</section>
+<section><div class="tag">02 · Механизм</div>
+<h2>Как импульс дошёл до дальних атомов</h2>
+<p>Для каждого атома фиксируется его сторона в момент удара. Из скоростей двух групп берётся разность вдоль оси нагрузки. Её произведение на приведённую массу даёт относительный импульс P. Положительный знак означает разлёт, отрицательный — сближение.</p>
+<p class="equation">P(t) − P(0) = ∫ F<sub>−→+</sub>(τ) dτ</p>
+<p>Слева стоит изменение, рассчитанное по скоростям. Справа — интеграл проекции сил от атомов противоположной группы. Для каждого из пяти опытов выполнено 2 401 измерение от t = 0 до t = 9,6. Максимальная невязка баланса импульса меньше 6 × 10⁻¹² в единицах LJ.</p>
+@@FLUX@@
+<p>Новыми считаются пары с разных исходных сторон, расстояние между которыми до толчка превышало радиус действия силы 2,30σ. У 06 при 0,75 их суммарный вклад в изменение импульса составил −200,61 из −1 051,57. При 0,90 он составил −87,65 из −687,88. Считались знаковые суммы вкладов, включая и торможение, и ускорение. Это разложение наблюдаемого движения. При исключении новых контактов сама траектория изменилась бы.</p>
+<p class="fact">В сборке 06 при 0,75 половины начали сближаться между t = 5,396 и 5,400. За время до 9,6 ни один из 835 дальних атомов не соприкасался с противоположной половиной в радиусе действия силы. Изменение их группового импульса полностью передано через атомы своей стороны. Передача в глубину есть и при расколе. Важна величина оставшегося разлёта.</p>
+<p class="fact">В 3m011 из 831 дальнего атома только 10 непосредственно взаимодействовали с атомами противоположной половины. На 1 405 новых пар пришлось −244,46 из −1 085,59 единицы суммарного изменения импульса. Вклад ближних соседей своей стороны составил <b>99,95%</b> от суммы модулей изменений продольного импульса двух дальних групп. Относительный импульс сменил знак между t = 9,264 и 9,268.</p>
+<p class="note">Дальние атомы составляют половину тела с наибольшим исходным расстоянием от плоскости раздела. Вклады сил суммируются со знаком внутри каждой группы до взятия модулей. 99,95% характеризует две группы дальних атомов. Энергия учтена отдельно. После перемешивания метки сторон сохраняются. Между уже отделившимися осколками сил нет.</p>
+<h3>Баланс энергии на атом за время 38,4</h3>
+@@ENERGY@@
+<p class="note">ΔKᵣ — изменение энергии относительного продольного движения половин. ΔK∥ — прочие продольные движения, ΔK⊥ — поперечные. ΔU — изменение потенциальной энергии. Малые несовпадения суммы с нулём связаны с интегрированием и округлением. Перестройки не требуют введения ручного переключателя в уравнения движения.</p>
+</section>
+<section><div class="tag">03 · Все испытания</div>
+<h2>Когда сохраняется целостность</h2>
+<p>Тело считалось целым, если на каждом срезе в крупнейшей компоненте оставалось не менее 99% атомов, а отдельного осколка из 40 атомов или более не возникало. Для прохождения механического теста дополнительно требовалось, чтобы P/P₀ к моменту 9,6 хотя бы один раз опустился до 0,10 или ниже, а среднее |P/P₀| за последнюю четверть наблюдения не превышало 0,10.</p>
+@@GROUPS@@
+<p>@@OBS@@</p>
+<p class="note">В столбце «Друза» посчитаны тела с двумя или более различимыми поверхностными ориентациями и до, и после удара, прошедшие также механический тест. При определении ориентаций применяется прежний строгий классификатор локальной ГЦК-упаковки. Разупорядоченная поверхность и температура могут снизить счёт. В 06 до удара распознаны два небольших ГЦК-ядра на 22 и 18 атомов с разориентацией 55,33°. В начальном состоянии всего 57 из 1 669 центров распознаны как ГЦК. У 3m011 таких центров 492 из 1 662. Число ориентаций после раскола учитывает оба осколка вместе. Все перечисленные опыты с общими предками или одинаковыми стартовыми координатами зависимы.</p>
+<h3>Повторный удар без затравки</h3>
+<p>@@REPEAT@@</p>
+@@AGAIN@@
+<p class="note">Этот дополнительный тест поставлен после просмотра первой серии. Между ударами к каждому сохранившемуся агрегату на 66 единиц времени возвращён исходный режим отвода тепла. Новые атомы не добавлялись. В момент второго удара теплоотвод уже выключен. Вывод о самопроизвольном выборе момента охлаждения отсюда не следует.</p>
+<details><summary>Контроль амплитуды, скоростей и шага интегрирования</summary>
+@@CONTROL@@
+<p>Смена знака скоростей перед ударом даёт второе приготовление. При одинаковой добавленной энергии сопоставляются разные микросостояния. При A = 1,42 амплитуда скорости фиксирована для 01, 04 и 3m011. Доза при нём немного различается. Уменьшение шага проверялось на уже собранных телах.</p>
+</details>
+</section>
+<section><div class="tag">04 · Обе стороны времени</div>
+<h2>Обратный ход от конечных состояний</h2>
+<p>По пяти выбранным траекториям обращено свободное движение после удара, снят импульс, присоединены боковые частицы, затем обращён этап роста. Для 01, 04 и 06 начальное состояние — облако без затравки. Для 3m011 — осколок из 829 атомов и 843 атома ванны.</p>
+@@BACK@@
+<p>@@BACKWORD@@</p>
+<p class="note">В колонке −v указано первое обратное время, когда среднеквадратичная ошибка положения на атом превысила 0,1σ. Последняя колонка — размер крупнейшей компоненты при простой смене знака скоростей через 38,4. Полный декодер использует данные о внешней нагрузке, побочных частицах, теплоотводе и численных поправках. Самостоятельное восстановление всей предыстории не показано.</p>
+</section>
+<section><div class="tag">05 · Постановка</div><h2>Что задано до удара</h2>
+<p>В основном испытании участвовали 24 случайных облака по 1 672 одинаковых атома. Начальные точки случайно распределялись внутри шара с минимальным расстоянием 1,04σ. Затравка и ориентации не задавались. В каждой сборке 60 единиц времени поддерживалась температура 0,222 и ещё 6 — 0,055. Для восьми начальных облаков выдержка повторена с заданной температурой 0,32. После сборки выделяется крупнейшая компонента по 1,48σ. В серии G4 взяты все 16 ранее выращенных тел родословной V3−.</p>
+<p>Модель LAMMPS, приведённые единицы, масса 1, свободная поверхность. Парная сила Леннарда — Джонса с непрерывным выходом на ноль при 2,30σ. Нагрузка направлена вдоль единичного вектора e, пропорционального (1.0, 0.2, 0.1). Проекция координаты относительно центра масс обозначена u.</p>
+<p class="equation">Δv = A e tanh(u / 0,65) − ⟨A e tanh(u / 0,65)⟩</p>
+<p>На пяти архивных телах проверены восемь доз. Для основной серии выбран переходный режим 0,90 ε на атом. Амплитуда A получена из изменения кинетической энергии с учётом исходных скоростей. После однократного импульса действуют только прежние парные силы. Ось, пороги, температуру и направление движения по отклику тела программа не меняет.</p>
+<p>Общий шаг 0,004. Продолжительность наблюдения 38,4. Мелкие обломки и перестройки между срезами могут быть пропущены. Наблюдение ограничено этой нагрузкой и моделью. Адаптивное управление, универсальная прочность и сохранение каждой исходной границы не установлены.</p>
+</section>
+<footer>Друза 906 · Самостоятельный отчёт без сетевых зависимостей. В архиве приложены код, исходные состояния, измерения сил и обратные пакеты.</footer>
+</main>
+<script>
+const allData=@@DATA@@;let D=allData.slice(0,3);
+const el=id=>document.getElementById(id),fmt=(n,d=2)=>Number(n).toFixed(d).replace('.',','),cols=['#17334c','#026bb6','#ae4b06'];
+let rot=[[0,.08],[0,.08],[0,.08]],key='P_norm',step=40;
+function unpack(s){const str=atob(s),a=new Uint8Array(str.length);for(let i=0;i<a.length;i++)a[i]=str.charCodeAt(i);return new Int16Array(a.buffer)}
+allData.forEach(d=>{d.xyz=unpack(d.xyz);d.side=atob(d.side)});
+function draw(q){
+ let z=D[q],c=el('a'+q),w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2);c.width=w*r;c.height=h*r;
+ let ctx=c.getContext('2d');ctx.scale(r,r);
+ let u=rot[q][0],v=rot[q][1],cu=Math.cos(u),su=Math.sin(u),cv=Math.cos(v),sv=Math.sin(v);
+ let pts=[],mx=0,my=0,mz=0;
+ for(let j=0;j<z.n;j++){
+  let o=(step*z.n+j)*3;let a=z.xyz[o]/1000,b=z.xyz[o+1]/1000,t=z.xyz[o+2]/1000;
+  let x=a*cu+t*su,s=t*cu-a*su,y=b*cv-s*sv,d=b*sv+s*cv;
+  mx=Math.max(mx,Math.abs(x));my=Math.max(my,Math.abs(y));mz=Math.max(mz,Math.abs(d));pts.push([x,y,d,z.side.charCodeAt(j)]);
+ }
+ let f=Math.min((w-12)/(2*mx+1.1),(h-12)/(2*my+1.1));pts.sort((a,b)=>a[2]-b[2]);
+ for(let [x,y,d,g]of pts){
+  ctx.fillStyle=g?'#ffb655':'#74c5ff';ctx.globalAlpha=.64+.34*d/mz;ctx.beginPath();ctx.arc(w/2+f*x,h/2-f*y,Math.max(.85,.488*f),0,7);ctx.fill();
+ }
+ el('s'+q).textContent='Атомов  '+z.big[step]+(z.second[step]?' + '+z.second[step]:' из '+z.n);
+}
+function graph(){
+ const w=el('plot').clientWidth,h=w<550?222:270,r=w-26,l=40;
+ let y0={P_norm:-.2,gap:0,S:0}[key],y1={P_norm:1,gap:50,S:1}[key],dy={P_norm:.2,gap:10,S:.2}[key];
+ let x=i=>l+(r-l)*i/160,y=v=>h-36-(h-60)*(v-y0)/(y1-y0);
+ let txt=(a,b,s,dir='middle')=>'<text x="'+a+'" y="'+b+'" fill="#3a586d" font-size="12" text-anchor="'+dir+'">'+s+'</text>';
+ let g='<svg role="img" aria-label="Три измеренные траектории" viewBox="0 0 '+w+' '+h+'">';
+ for(let t=y0;t<=y1+.001;t+=dy){
+  g+='<path d="M'+l+' '+y(t)+' H '+r+'" stroke="'+(Math.abs(t)<.001?'#688297':'#d5e1e8')+'"/>'+txt(l-6,y(t)+4,fmt(t,key=='gap'?0:1).replace('-0,0','0,0'),'end');
+ }
+ for(let i=0;i<=160;i+=40)g+=txt(x(i),h-12,fmt(i*.24,1));
+ g+='<path d="M'+x(step)+' 12 V '+(h-33)+'" stroke="#95a8b7" stroke-width="2"/>';
+ D.forEach((q,j)=>{g+='<polyline points="'+q[key].map((v,i)=>[x(i),y(v)].join(',')).join(' ')+'" fill="none" stroke="'+cols[j]+'" stroke-width="2.6" stroke-dasharray="'+['','8 4','2 4'][j]+'"/><circle r="4" cx="'+x(step)+'" cy="'+y(q[key][step])+'" fill="'+cols[j]+'"/>'});
+ el('plot').innerHTML=g+'</svg>';
+ let s={P_norm:'P/P₀. Знак показывает движение половин относительно друг друга.',gap:'Расстояние между центрами двух исходных групп в проекции на ось удара, σ.',S:'Доля исходных пар, снова находящихся в радиусе 1,35σ.'};
+ el('desc').textContent=s[key]+' При t = '+fmt(step*.24)+' значения в порядке легенды равны '+D.map(q=>fmt(q[key][step],3)).join(' · ')+'.';
+}
+function update(){step=+document.querySelector('input').value;el('label').textContent='t = '+fmt(step*.24);D.forEach((a,i)=>draw(i));graph()}
+D.forEach((a,i)=>{let c=el('a'+i),last=null;c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};c.onpointermove=e=>{if(last){rot[i][0]+=(e.clientX-last[0])*.014;rot[i][1]+=(e.clientY-last[1])*.014;last=[e.clientX,e.clientY];draw(i)}};c.onpointercancel=c.onpointerup=c.onlostpointercapture=()=>last=null});
+document.querySelector('input').oninput=update;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelector('input').value=b.dataset.t;update()});
+document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{key=b.dataset.y;document.querySelectorAll('[data-y]').forEach(q=>q.setAttribute('aria-pressed',q==b));graph()});
+el('reset').onclick=()=>{rot=rot.map(r=>[0,.08]);update()};function selectGroup(p){
+ D=p?[allData[3],allData[4],allData[0]]:allData.slice(0,3);
+ const names=p?['06 · 0,75','06 · 0,90','3m011 · 0,90']:['3m011 · 0,90','01 · 0,90','04 · 0,90'];
+ document.querySelectorAll('.v b').forEach((a,i)=>a.textContent=names[i]);
+ document.querySelectorAll('.legend span').forEach((a,i)=>a.textContent=names[i]+' · '+['сплошная','штрихи','точки'][i]);
+ el('pure').setAttribute('aria-pressed',p);el('equal').setAttribute('aria-pressed',!p);rot=rot.map(r=>[0,.08]);update()
+}
+el('pure').onclick=()=>selectGroup(true);el('equal').onclick=()=>selectGroup(false);window.onresize=update;selectGroup(true);
+</script></body></html>

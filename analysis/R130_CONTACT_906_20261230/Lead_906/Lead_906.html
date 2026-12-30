@@ -1,0 +1,730 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Слово и длина · 906</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:16px}body{margin:0;background:#f4f3ef;font:17px/1.55 system-ui,sans-serif;color:#13263e;--blue:#174bb6;--orange:#993800}main,header{width:min(100% - 40px,920px);margin:auto}header{padding:28px 0 20px;display:flex;justify-content:space-between;align-items:center;font:700 12px/1.6 monospace;letter-spacing:1.5px;color:#244f9d;border-bottom:2px solid #153865}
+h1,h2,h3{line-height:1.16;text-wrap:balance;letter-spacing:-.03em}h1{font:600 clamp(36px,6vw,61px)/1.08 Georgia,serif;letter-spacing:-.04em;max-width:850px;margin:36px 0 23px}h1+p{font-size:1.13em}p{max-width:82ch}h2{margin:52px 0 18px;padding-top:24px;border-top:1.4px solid #56708f;font-size:clamp(26px,4vw,35px)}h3{margin:34px 0 14px;font-size:23px}main{padding-bottom:60px}strong{color:#0e335f}nav{display:flex;gap:6px 15px;flex-wrap:wrap;font-size:14px;font-weight:600;padding-top:13px}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}nav a{text-decoration:none}
+.tablewrap{overflow-x:auto;margin:22px 0;border-radius:9px;background:white;border:1px solid #d6dce4}table{width:100%;border-collapse:collapse;line-height:1.43;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:12px 14px;text-align:left;border-bottom:1px solid #d9e0e7;vertical-align:top;min-width:90px}th{background:#193752;color:white;font-weight:600}tbody tr:last-child td{border:0}tr.even{background:#f6f8fc}.mathbox{display:block;overflow-x:auto;padding:16px 1px;margin:12px 0;font-size:1.1em;background:#ffffffa0;border-radius:10px}math{font-family:math,serif}math[display=block]{width:max-content;margin:auto;padding:0 18px}
+figure{margin:22px 0;background:#fff;border-radius:14px;padding:22px 25px;border:1px solid #d5dce6;box-shadow:0 6px 20px #14376407;break-inside:avoid}figcaption{font-weight:720;font-size:19px;line-height:1.28;margin-bottom:15px}small,.sub{font-size:14px;line-height:1.45;color:#425770}.tag{font:700 12px/1.5 monospace;letter-spacing:1.5px;color:var(--blue);margin-bottom:8px}label{font-size:15px;font-weight:600}select{width:100%;font:inherit;font-size:16px;color:#13263e;background:#f2f6fc;border:1px solid #97afcf;padding:10px 8px;border-radius:6px;margin:6px 0 12px}input{width:100%;margin:10px 0;accent-color:var(--blue)}.num{font-weight:700;font-variant-numeric:tabular-nums;color:#103e91}.labels,.metrics{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.metrics{padding-top:12px;border-top:1px solid #cbd3e1;margin:12px 0}.metrics span{font-size:14px}.metrics b{display:block;font-size:22px;letter-spacing:-.03em}.bar{display:grid;grid-template-columns:53px 1fr 105px;gap:12px;align-items:center;font:600 14px/1.5 system-ui;margin:12px 0;font-variant-numeric:tabular-nums}.bar>div{background:#eef0f4;border-radius:5px;height:19px}.bar i{display:block;height:100%;border-radius:5px;background:var(--blue)}.bar b{text-align:right}.bar:first-child i{background:repeating-linear-gradient(135deg,#9d4108,#9d4108 5px,#cc6522 5px,#cc6522 8px)}svg{width:100%;display:block;margin-top:15px}svg text{font-family:system-ui,sans-serif;font-size:15px;fill:#38516b}output{color:#174bab}a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cc6522}
+@media(max-width:600px){main,header{width:calc(100% - 32px)}body{font-size:16px}header{font-size:11px;padding:18px 0 14px}h1{margin-top:23px}h2{margin-top:32px}figure{padding:16px 13px}th,td{padding:10px 9px;min-width:74px}table{font-size:13px}.bar{gap:7px;grid-template-columns:43px 1fr 85px;font-size:13px}.metrics b{font-size:18px}.mathbox{font-size:1em}.sub{font-size:13px}}
+@media print{body{background:white;font-size:11pt}header,nav{display:none}h2,h3{break-after:avoid}table{font-size:9pt}tr,.mathbox{break-inside:avoid}th{color:black}input{display:none}.tablewrap,.mathbox{overflow:visible}}
+math[display=inline]{max-width:100%;overflow-x:auto;vertical-align:middle}h2,h3,p,li{overflow-wrap:anywhere}li{margin:.65em 0}
+nav{line-height:1.7}details{background:white;border:1px solid #c9d5e4;border-radius:9px;margin:10px 0;padding:12px 18px}summary{cursor:pointer;font-weight:700;color:#17458f}details h2{font-size:28px;margin-top:12px;border:0}details h3{margin-top:28px}details h4{font-size:18px;margin-bottom:6px}
+#ringPlot{margin-top:6px}button{cursor:pointer;border:1px solid #bfcde1;color:#17458f;background:#f3f7fc;padding:8px 13px;font-size:14px;border-radius:6px;font-weight:600}
+.labels{align-items:center}.metrics{display:grid;grid-template-columns:1fr 1fr;line-height:1.3}.metrics b{font-size:20px}.metrics span{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:8px}.grid div{border-radius:8px;padding:6px;background:#f5f7fa}.grid svg{margin:0 auto;max-width:175px}.grid b{font-size:15px}.grid small{display:block}.swatch{display:inline-block;width:20px;height:7px;margin-right:4px;border-top:3px solid #164998}.dashed{border-top:3px dashed #a64409}.tools{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}details{padding:12px}.metrics b{font-size:17px}th,td{min-width:48px;padding:10px 8px}math[display=block]{padding:0 6px}.mathbox{font-size:.98em}button{padding:6px 10px}}
+@media print{details{display:block}figure{box-shadow:none}.tools,select{display:none}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;overflow:auto;font-size:.86em}code{overflow-wrap:anywhere}details>*{max-width:100%}details{min-width:0}p>math[display=inline],li>math[display=inline]{max-width:100%;overflow-x:auto}.tools{justify-content:space-between}
+@media(max-width:460px){button{font-size:13px;padding:7px 6px}.tools{gap:4px}svg text{font-size:18px}.metrics{column-gap:6px}}
+details{border-bottom:1px solid #ccd6e5;padding:14px 0}summary{cursor:pointer;color:#103b79;font-weight:bold;font-size:19px}
+.opts{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}.graph{width:100%;max-width:790px}.call{border-left:4px solid #134bad;padding-left:13px}.rom{color:#873000}
+@media(max-width:525px){.opts{display:block}select{font-size:15px}svg text{font-size:19px} .graph{margin-top:2px} .metrics{display:grid;grid-template-columns:1fr 1fr}}
+ .histrow{display:grid; grid-template-columns:2.3em 1fr 1fr;gap:10px;align-items:center;font:600 15px/1.3 system-ui;margin-top:8px;font-variant-numeric:tabular-nums}
+.histrow>div{display:flex;align-items:center;gap:5px}.histrow i{height:16px;border-radius:2px;display:block;min-width:1px;background:#244fa2}.histrow .neg i{background:repeating-linear-gradient(135deg,#a94310,#a94310 4px,#d27b41 4px,#d27b41 7px)}
+.histrow b{font-size:13px;font-weight:600}.hhead{border-top:1px solid #c7d3df;padding-top:10px;margin-top:12px;color:#224885}.histrow span{text-align:center}.histrow div:last-child{color:#8a3608}.histrow .scale{display:block;width:calc(100% - 4em);background:#edf1f7}
+@media(max-width:540px){.histrow{font-size:13px;grid-template-columns:1.6em 1fr 1fr;gap:6px}.histrow b{font-size:11px}.histrow .scale{width:calc(100% - 4em)}}
+</style></head><body><header><span>R130 &nbsp; / &nbsp; ПРОГНОЗ</span><span>30.12.2026</span></header><main>
+<nav><a href="#s1">Пример</a><a href="#s2">Проверка</a><a href="#s3">Задержка</a><a href="#s4">Атомы</a><a href="#s5">Точность</a><a href="#ann">Код и доказательства</a></nav><h1 id="-когда-слово-предсказывает-длину">Когда слово предсказывает длину</h1>
+<p><strong>На новом старте 014528A можно поймать такт, на котором прогноз становится однозначным.</strong> В обратном ходе на −5 у двух ветвей одно слово и две допустимые длины. На −6 слова уже разные при всё ещё одинаковой длине 9. Для одной ветви на −9 гарантирована длина 9, для другой 8. Решения о следующих обменах для этого вывода не нужны.</p>
+<h2 id="s1">1. Проверка до и после записи</h2>
+<p>До запуска молекулярной динамики зафиксированы горизонт <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">h=3</annotation></semantics></math>, 20 новых подготовок и словарь из 7 365 достижимых сочетаний слова со знаком хода. Для каждого слова перебраны три возможных выбора скрытого порта A и восемь троек будущих ответов. Если все 24 продолжения дают одну длину, она записывается в таблицу. Иначе таблица сохраняет множество допустимых длин. Воздержания входят в знаменатель.</p>
+<p>Выделенный до расчёта случай — 014528A, seed 90602, A₀, атомы 168 и 171. В обеих ветвях одинаковы моментальные правила контакта. В both последующие скорости сохраняют последствия отражений. В контроле sham после текущего теста обмена отражение отбрасывается. Нумерация атомов и портов с нуля.</p>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Срез</th>
+<th>Слово both</th>
+<th>Слово sham</th>
+<th>Прогноз на три шага дальше</th>
+<th>Получено</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+1</td>
+<td>82A4150</td>
+<td>82A4150</td>
+<td>7 у обеих</td>
+<td>+4, обе 7</td>
+</tr>
+<tr class="even">
+<td>−1</td>
+<td>D2A0041</td>
+<td>D2A0041</td>
+<td>8, 9 или 10</td>
+<td>−4, обе 10</td>
+</tr>
+<tr class="odd">
+<td>−5</td>
+<td>206030500</td>
+<td>206030500</td>
+<td>8 или 9</td>
+<td>−8, 9 и 8</td>
+</tr>
+<tr class="even">
+<td>−6</td>
+<td>80A1A5050</td>
+<td>8025A5050</td>
+<td>строго 9 и 8</td>
+<td>−9, 9 и 8</td>
+</tr>
+</tbody>
+</table></div>
+<p>В прямом ходе у выделенной пары за 16 тактов не разошлось даже слово. В обратном ходе история восстанавливается до конкретного события. На −4 в both сохраняется отражение. На −6 радиальная скорость пары перед проверкой равна +0,361760 у both и −0,938278 у sham в единицах LJ. В обратной ориентации обмен при сближении происходит только у sham. К −8 расходится длина. <strong>Задержка равна двум тактам. Горизонт прогноза равен трём.</strong></p>
+<p>В этом же старте на −1 при порте A₂ и прежнем seed видна причина воздержания. У всех четырёх установок в both слово D2A0041. На −4 при выборе 168/171 получается 8, при 91/102 и 106/107 получается 10, при 0/1 получается 9. Одного видимого слова и знака для этих трёх исходов действительно недостаточно. Это дополнительная иллюстрация из полной таблицы.</p>
+<h2 id="s2">2. Проверка прогноза на новых стартах</h2>
+<p>Новые кольца имеют семь вершин, одна пустая. Остальные шесть несут по одному порту. Перебраны все 20 способов расставить три A и три B при фиксированном порядке трёх цветов в каждой группе. Взяты три возможных места обмена, две новые подготовки скоростей, четыре атомные пары и два знака. На каждый из 960 запусков приходится две траектории по 16 шагов и 13 допустимых срезов каждой траектории.</p>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Ход</th>
+<th style="text-align: right;">Проверено</th>
+<th style="text-align: right;">Однозначно</th>
+<th style="text-align: right;">Доля</th>
+<th style="text-align: right;">Из них длина изменилась</th>
+<th style="text-align: right;">Ошибок</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вперёд</td>
+<td style="text-align: right;">12 480</td>
+<td style="text-align: right;">10 000</td>
+<td style="text-align: right;">80,13%</td>
+<td style="text-align: right;">6 137</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Назад</td>
+<td style="text-align: right;">12 480</td>
+<td style="text-align: right;">4 891</td>
+<td style="text-align: right;">39,19%</td>
+<td style="text-align: right;">3 105</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Вместе</td>
+<td style="text-align: right;">24 960</td>
+<td style="text-align: right;">14 891</td>
+<td style="text-align: right;">59,66%</td>
+<td style="text-align: right;">9 242</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>На одном фиксированном срезе <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math> выдано 1 152 прогноза из 1 920. При подсчёте без повторений по ключу «знак, слово» однозначны 2 107 из 3 333 ключей. Среди 1 226 неоднозначных ключей у 336 в самих прогонах найдено несколько будущих длин. Для остальных 890 недостаточность слова физическими продолжениями этого опыта не доказана.</p>
+<p>Нулевая ошибка для выданных ответов следует из включения фактического хода в проверенное множество. Она служит контролем реализации. Содержательный результат опыта — как часто однозначность достигается и какие неоднозначные продолжения реализуются. Поскольку окна пересекаются и повторяют одни и те же слова, 24 960 нельзя считать количеством независимых наблюдений. Подготовки тоже специфичны. Среди всех 7 365 допустимых ключей по 7 358 можно восстановить исходную расстановку в этом ограниченном семействе.</p>
+<h3 id="-можно-ли-предсказать-расхождение-двух-ещё-равных-длин">Можно ли предсказать расхождение двух ещё равных длин?</h3>
+<p>Из 960 пар в 489 не разошлось слово, в 63 длины разошлись одновременно со словом, в 82 на первом различии слова осталось меньше трёх шагов наблюдения. Для оставшихся 326 пар до раскрытия будущих длин сравниваются два множества прогнозов на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k+3</annotation></semantics></math>. Если множества не пересекаются, длины обязаны различаться. При совпадении двух одноэлементных множеств длины обязаны совпасть.</p>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Ход</th>
+<th style="text-align: right;">Допущено</th>
+<th style="text-align: right;">Предсказано различие</th>
+<th style="text-align: right;">Предсказано равенство</th>
+<th style="text-align: right;">Воздержание</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вперёд</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr class="even">
+<td>Назад</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr class="odd">
+<td>Вместе</td>
+<td style="text-align: right;">326</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">88</td>
+</tr>
+</tbody>
+</table></div>
+<p>Все 238 определённых ответов совпали с проверкой. Из 172 фактических различий на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k+3</annotation></semantics></math> предсказано 123. В 15 случаях длины успели разойтись раньше и снова сравняться к сроку. Прогноз на конкретный такт и прогноз первого изменения требуют разных вопросов.</p>
+<h2 id="s3">3. Задержка внутри пары</h2>
+<p>Для каждой пары при движении от подготовки положим</p>
+<p><span class="mathbox" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>W</mi></msub><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo>:</mo><msub><mi>W</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mi>W</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>k</mi><mo>ℓ</mo></msub><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo>:</mo><msub><mo>ℓ</mo><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mo>ℓ</mo><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mo>=</mo><msub><mi>k</mi><mo>ℓ</mo></msub><mo>−</mo><msub><mi>k</mi><mi>W</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ k_W=\min\{k:W_b(k)\ne W_s(k)\},\qquad
+ k_\ell=\min\{k:\ell_b(k)\ne\ell_s(k)\},\qquad
+ \Delta=k_\ell-k_W.
+</annotation></semantics></math></span></p>
+<p>Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> обозначают both и sham. Кольцо читается от B₀ без имён. В обратном ходе <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> также возрастает от 1 до 16. Если к концу окна различается только слово, получена нижняя граница <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>≥</mo><mn>17</mn><mo>−</mo><msub><mi>k</mi><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\Delta\ge17-k_W</annotation></semantics></math>. Если не различается слово, начало отсчёта не найдено.</p>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Набор</th>
+<th style="text-align: right;">Завершённых пар</th>
+<th style="text-align: right;">Без различия слова</th>
+<th style="text-align: right;">Только слово к 16</th>
+<th style="text-align: right;">Одновременно</th>
+<th style="text-align: right;">Слово раньше</th>
+<th style="text-align: right;">Медиана завершённых</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Архив, +</td>
+<td style="text-align: right;">4 179</td>
+<td style="text-align: right;">3 664</td>
+<td style="text-align: right;">905</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4 179</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>Архив, −</td>
+<td style="text-align: right;">6 244</td>
+<td style="text-align: right;">2 139</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">2 239</td>
+<td style="text-align: right;">4 005</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>Новые, +</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Новые, −</td>
+<td style="text-align: right;">189</td>
+<td style="text-align: right;">255</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>В архивной группе 17 496 сравнений двух рисунков 7BC и 46980 при шаге MD 1/2048. В группе длинных A и B отдельно есть 18 измеренных задержек из 96 пар, у всех 18 слово опережает длину. Медиана 3. Одна из первоначальных трёх задержек на исходных восьми сравнениях была нулевой. Две другие равны 3.</p>
+<figure id="panel">
+<div class="tag">R130 &nbsp; / &nbsp; ЗАДЕРЖКА ВНУТРИ ПАРЫ</div>
+<figcaption>Сколько тактов проходит от первого различия слов до различия длин</figcaption>
+<label>Подготовка кольца<select id="cohort"></select></label>
+<label>Единица по горизонтали<select id="unit"><option value="pct">Доля завершённых пар, %</option><option value="n">Количество пар</option></select></label>
+<div id="info" class="metrics"></div>
+<div class="histrow hhead"><span>Δ</span><div>Вперёд (+)</div><div>Назад (−)</div></div>
+<div id="graph" aria-live="polite"></div>
+<p class="sub" id="note"></p><div class="sub">Доли рассчитаны для каждого направления отдельно. Шкала полос общая. Δ = 0 означает одновременное расхождение. Интервал после последней измеренной задержки до 15 включительно содержит только нулевые частоты. Сетка MD 1/2048.</div>
+</figure>
+<script>
+const sets={"group0":["Архив · 7BC и 46980",{"d":[0,0,1459,1295,743,352,178,87,44,16,2,3,0,0,0,0],"obs":4179,"med":3.0,"cens":905,"no":3664},{"d":[2239,1445,1136,694,319,171,85,70,37,25,8,0,11,4,0,0],"obs":6244,"med":1.0,"cens":365,"no":2139}],"group1":["Архив · все раскраски 7BC",{"d":[0,0,825,834,387,156,60,39,24,0,0,3,0,0,0,0],"obs":2328,"med":3.0,"cens":456,"no":1590},{"d":[1245,765,579,345,147,81,45,36,21,15,3,0,6,3,0,0],"obs":3291,"med":1.0,"cens":144,"no":939}],"group2":["Архив · все раскраски 46980",{"d":[0,0,634,461,356,196,118,48,20,16,2,0,0,0,0,0],"obs":1851,"med":3.0,"cens":449,"no":2074},{"d":[994,680,557,349,172,90,40,34,16,10,5,0,5,1,0,0],"obs":2953,"med":1.0,"cens":221,"no":1200}],"group3":["Архив · длинные A и B",{"d":[0,0,3,6,4,0,0,0,0,0,0,0,0,0,0,0],"obs":13,"med":3.0,"cens":1,"no":34},{"d":[0,2,0,1,1,1,0,0,0,0,0,0,0,0,0,0],"obs":5,"med":3.0,"cens":1,"no":42}],"group4":["Новые кольца · четыре пары",{"d":[0,0,58,33,24,44,12,5,8,2,0,0,1,0,0,0],"obs":187,"med":4.0,"cens":59,"no":234},{"d":[63,30,60,17,2,8,8,1,0,0,0,0,0,0,0,0],"obs":189,"med":2.0,"cens":36,"no":255}],"group5":["Новые кольца · 168/171",{"d":[0,0,23,10,3,13,5,1,2,1,0,0,0,0,0,0],"obs":58,"med":3.0,"cens":18,"no":44},{"d":[17,11,20,8,1,2,4,1,0,0,0,0,0,0,0,0],"obs":64,"med":2.0,"cens":11,"no":45}],"group6":["Новые кольца · 91/102",{"d":[0,0,14,8,13,11,0,1,0,0,0,0,1,0,0,0],"obs":48,"med":4.0,"cens":17,"no":55},{"d":[13,3,14,4,1,4,0,0,0,0,0,0,0,0,0,0],"obs":39,"med":2.0,"cens":9,"no":72}],"group7":["Новые кольца · 106/107",{"d":[0,0,11,10,5,9,3,2,6,0,0,0,0,0,0,0],"obs":46,"med":4.0,"cens":13,"no":61},{"d":[13,6,17,3,0,2,3,0,0,0,0,0,0,0,0,0],"obs":44,"med":2.0,"cens":8,"no":68}],"group8":["Новые кольца · 0/1",{"d":[0,0,10,5,3,11,4,1,0,1,0,0,0,0,0,0],"obs":35,"med":4.0,"cens":11,"no":74},{"d":[20,10,9,2,0,0,1,0,0,0,0,0,0,0,0,0],"obs":42,"med":1.0,"cens":8,"no":70}]}, get=x=>document.getElementById(x);
+for(const [id,r] of Object.entries(sets))get('cohort').add(new Option(r[0],id));
+const fmt=(x,d=0)=>Number(x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+function draw(){
+const [name,plus,minus]=sets[get('cohort').value], pct=get('unit').value==='pct', adj=(r,x)=>pct?100*x/r.obs:x;
+const vs=[plus,minus];let hi=Math.max(1,...vs.flatMap(r=>r.d.map(v=>adj(r,v))));
+const item=(r,v)=>'<div class="'+(r===minus?'neg':'pos')+'"><span class="scale"><i style="width:'+100*adj(r,v)/hi+'%;opacity:'+(v?1:0)+'"></i></span><b>'+(pct?(v>0&&adj(r,v)<0.05?'&lt;0,05%':fmt(adj(r,v),1)+'%'):fmt(v))+'</b></div>';
+get('info').innerHTML=vs.map((r,j)=>'<span>'+(j?'Назад':'Вперёд')+' · медиана<b>'+fmt(r.med,r.med%1?1:0)+'</b>из '+fmt(r.obs)+' задержек</span>').join('');
+let last=Math.max(...vs.map(r=>r.d.reduce((k,x,i)=>x?i:k,0)));
+get('graph').innerHTML=Array.from({length:last+1},(u,i)=>'<div class="histrow"><span>'+i+'</span>'+vs.map(r=>item(r,r.d[i])).join('')+'</div>').join('');
+get('note').textContent='К концу окна разошлись только слова у '+fmt(plus.cens)+' пар вперёд и '+fmt(minus.cens)+' назад. Слово осталось одинаковым у '+fmt(plus.no)+' и '+fmt(minus.no)+' пар соответственно. Все эти случаи вынесены за пределы графика.';
+}
+get('unit').addEventListener('change',draw);get('cohort').addEventListener('change',draw);draw();
+</script>
+
+<p><strong>Устойчивость к обрыву окна.</strong> Подставим для случаев «только слово» сначала минимальную допустимую задержку, затем бесконечность. У старой группы медианы по всем парам с замеченным различием слова в обоих предельных расчётах равны 3 вперёд, 1 назад и 2 вместе. Для новых подготовок получены только интервалы 3…5, 1…2 и 2…3 соответственно. Сдвиг медианы завершённых пар сам по себе не доказывает изменение задержки на неограниченном окне.</p>
+<h3 id="-откуда-берётся-разница-направлений">Откуда берётся разница направлений</h3>
+<p>Только операция I меняет длину. Обмен R двух разных цветов не меняет ни одного решения ближайшего I. Двойная вершина с разными цветами не делится и не участвует в слиянии одиночных вершин. Поэтому на прямом ходе, где R завершает такт, текущее слово <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> уже фиксирует</p>
+<p><span class="mathbox" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mrow><mi>+</mi><mn>1</mn></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>G</mi><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mo>ℓ</mo><mrow><mi>+</mi><mn>2</mn></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>G</mi><mn>2</mn></msup><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Δ</mi><mo>+</mo></msub><mo>≥</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \ell_{+1}=|Gz|,\qquad \ell_{+2}=|G^2z|,\qquad \Delta_+\ge 2.
+</annotation></semantics></math></span></p>
+<p><strong>Третий такт вперёд — первый, на котором будущий обмен вообще способен изменить прогноз длины.</strong> Наличие нескольких возможных длин при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">h=3</annotation></semantics></math> показывает достижимость этой границы для прогноза. На обратном ходе R предшествует обратному переносу, цвета успевают разойтись до I в том же такте, и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mo>−</mo></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta_-=0</annotation></semantics></math> допустима. В прежних опытах этот случай встретился 2 239 раз. Из них в 1 701 изменилось только число делений, в 466 только число слияний, в 72 оба изменения усилили друг друга. Это асимметрия порядка операций. Физическая стрела времени из неё не следует.</p>
+<h2 id="s4">4. Замена атомной пары</h2>
+<p>Сохранены решётка из 256 атомов, горячий дефект, законы W и R, начальные координаты и скорости каждого сопоставления. После исходной пары выбраны первые две лексикографически непересекающиеся пары ближайших соседей идеальной решётки в ядре и первая пара вне ядра. Нумерация с нуля, номера фиксированы за атомами. Критерий эффекта — хотя бы одно различие длин both и sham за 16 тактов.</p>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Атомы</th>
+<th>Место при подготовке</th>
+<th style="text-align: right;">Прежние два слова, из 24</th>
+<th style="text-align: right;">Новые +, из 120</th>
+<th style="text-align: right;">Новые −, из 120</th>
+<th style="text-align: right;">Всего новых, из 240</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>168/171</td>
+<td>Дефект</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">122 (50,8%)</td>
+</tr>
+<tr class="even">
+<td>91/102</td>
+<td>Ядро</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">87 (36,3%)</td>
+</tr>
+<tr class="odd">
+<td>106/107</td>
+<td>Ядро</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">90 (37,5%)</td>
+</tr>
+<tr class="even">
+<td>0/1</td>
+<td>Вне ядра</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">77 (32,1%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>На новых стартах эффект есть в 376 из 960 сравнений. На одних и тех же 240 комбинациях слова, порта, знака и начальных скоростей во всех четырёх парах эффект есть у 14 комбинаций. Ещё у 46 он есть у трёх, у 65 — у двух, у 52 — у одной. У 63 нет ни одного срабатывания. В 55 случаях, где исходная пара эффекта не давала, сработала хотя бы одна замена.</p>
+<p>Таким образом, влияние сохранённых отражений воспроизводится при переносе контакта. Для конкретного старта выбор атомов существенен. Замена на 0/1 непосредственно переносит туда место W и R. Это не опыт на дальнюю передачу дефекта от центра. Для отделения специфики дефекта от эффекта самого правила обмена нужна дополнительная проверка с бездефектным кристаллом при сопоставимой подготовке. Выпуск открытого QD здесь не вычислялся заново.</p>
+<h2 id="s5">5. Что проверено</h2>
+<p>Обе сетки MD с шагами 1/1024 и 1/2048 дали одни и те же 33 792 строки дискретных траекторий, 1 056 парных итогов и 24 960 строк прогноза. Для двух особенно малых значений радиальной скорости дополнительный шаг 1/4096 сохранил знак. В 16 проверках возврата выделенного старта по 16 обратных тактов восстановлены все именованные состояния. Максимальные ошибки координат с учётом периодичности и скоростей меньше <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>6</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3{,}6\cdot10^{-14}</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>09</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1{,}09\cdot10^{-12}</annotation></semantics></math> в единицах LJ.</p>
+<p>До MD сохранены план и контрольные суммы, затем словарь прогнозов. Это локальная фиксация процедуры, без независимой службы регистрации времени. Отдельная реализация шага на двух каналах проверила все 7 365 записей. Для старой выборки повтор из битов решений об обмене проверил 35 184 пары с учётом обеих сеток. Исходные траектории MD прежней выборки взяты из Memory_906. Новые рассчитаны в LAMMPS.</p>
+<h2 id="ann">Доказательства и воспроизведение</h2><details><summary>План, зафиксированный до запуска</summary><h2 id="design-план-до-запуска-новых-траекторий">План до запуска новых траекторий</h2>
+<p>Проверяем R130. Дата 30.12.2026. Основной контроль both против sham из Memory_906. Для нового эксперимента никакие ответы LAMMPS, будущие обмены, исходы по длине и времена первых различий до фиксации этого плана не получены.</p>
+<ol type="1">
+<li>Единственный горизонт прогноза h=3 полных такта, для обоих направлений. Первичный новый набор содержит ровно 20 колец длины 7. Позиция 0 пустая. Из оставшихся шести выбираются любые три позиции A, остальные B. В порядке слева направо вписываются маски A из (1,4,5), B из (2,8,A) в шестнадцатеричной записи. Первая строка 014528A. Это отличная от прошлых геометрия, с одним вакуумом и без двойных вершин. Корпус прогноза берёт только новые seed 90602 и 90603. Специально выделенный пример для показа при любом результате — 014528A, seed 90602, порт A0, пара 168/171, оба знака.</li>
+<li>До интегрирования построить словарь для всех достижимых срезов на первых 13 тактах, разрешив любой ответ R в коде кольца. Вход прогноза — только текущее слово с началом B0 и знак хода. Как в прежнем коде перебираются 3 допустимых A и 8 последовательностей ответов. При единственной длине выдать её, иначе воздержаться. Первичная метрика — доля однозначных среди срезов k=1…13 (цель k+3, до 16 включительно), ошибки среди выданных и случаи изменения относительно текущей длины. Считать обе ветви, все порты и пары, без отбора. Отдельно доля по уникальным (знак,слово), и на единственном фиксированном срезе k=1. Вторичная проверка парная — до расхождения длин на первом отличии слова при k≤13 классифицировать равенство длин через три такта. Непересечение множеств означает разные длины, совпадение двух одноэлементных множеств — равные. Остальное воздержание. Учитывать случаи, когда к этому сроку разность успевает исчезнуть.</li>
+<li>Четыре непересекающиеся пары атомов (нумерация с нуля) — прежняя 168/171, затем 91/102, 106/107 и 0/1. Правило выбора до динамики — две первые лексикографически непересекающиеся пары ближайших соседей в ядре без исходной пары и первая такая пара целиком вне ядра. Фиксированные ID, без переназначения после движения. Меняется ровно пара, W/R, решётка, дефект, температуры, локализация, потенциал и скорость обмена сохраняются. Прежние 7BC и 46980 с seed 90600,90601 отдельно для контроля и переноса на другую пару. Новые 20 слов с seed 90602,90603. Для каждого все 3 порта, два знака, 16 тактов. Итого по 264 сопоставления на пару, в том числе по 240 новых. Сравнение внутри одних и тех же начальных условий. Первичный результат — изменение длины хотя бы один раз к такту 16. На всех стартах сравнить сетки 1/1024 и 1/2048 LJ, основной отчёт по 1/2048, разногласия проверить при 1/4096. Проверить возврат на выделенном примере для каждой пары и ориентации. Шаг G равен 1/8 LJ. Внешних импульсов R131 нет.</li>
+<li>Парная задержка в тактах движения от начала Δ=k первой разницы длины − k первой разницы слова. Слово сравнивать циклически от B0. Совпадение тактов даёт 0. При различии слова без различия длины к 16 фиксируется нижняя граница Δ≥17−k_слова. При совпадении слов всюду задержка не определена. Сводить отдельно по знаку, без вычитания медиан. Старые данные из Memory_906 и новые не объединяются. Доли для фиксированной сетки стартов, без предположения независимости перекрывающихся окон.</li>
+</ol>
+</details><details><summary>Почему первые два такта защищены от будущих обменов</summary><h2 id="local-первый-такт-когда-обмен-может-изменить-длину">Первый такт, когда обмен может изменить длину</h2>
+<p>Сравниваются две ветви с одинаковым начальным именованным кольцом и одним выбранным A. При первом различии видимого слова в конце такта k <strong>вперёд длины совпадают на k и k+1</strong>. Первое различие длины возможно на k+2. Назад оно возможно уже на k. Обе границы достигаются в старых данных. Здесь такты считаются по модулю от начала опыта.</p>
+<h3 id="local-доказательство">Доказательство</h3>
+<p>Пусть S и M считают деления и слияния на входе в I. На масках в шестнадцатеричной записи</p>
+<p><span class="mathbox" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>u</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mi mathvariant="normal">C</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>,</mo><msub><mi>z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ d(u)=[u\in\{3,\mathrm C\}],\quad
+ m(u,v)=[(u,v)\in\{(1,2),(8,4)\}],\qquad
+ F(z)=\sum_i(d(z_i)-m(z_i,z_{i+1}))=S(z)-M(z).
+</annotation></semantics></math></span></p>
+<p>Только I меняет длину, на F. Обмен R двух разных цветов меняет одну двойную вершину. Оба варианта этой вершины не делятся, не сливаются и не меняют имён. Значит, R сохраняет все операции ближайшего I и коммутирует с I. Равные цвета или отсутствие B дают тождественное действие.</p>
+<p>Первый различающийся <strong>фактический</strong> обмен обязательно виден в слове. До него кольца одинаковы с именами. Обмен меняет количество масок двух типов, поворот этого не скрывает. На обратном ходе последующее G⁻¹ также не склеивает разные циклические слова. Операции I, Q, L обратимы и без имён на циклических словах. В частности, замены 3 ↔︎ 12 и C ↔︎ 84 в I попарно обратны, а их границы не создают новых слияний со стороны. Отсчёт от B₀ сохраняет различимость.</p>
+<p><strong>Вперёд.</strong> Порядок I, Q, L, R оставляет длину в такте k прежней относительно контроля. В такте k+1 действует доказанная инвариантность ближайшего I. Более того, для любого видимого слова z, любого выбранного A и любых будущих ответов</p>
+<p><span class="mathbox" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>G</mi><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mo>ℓ</mo><mn>2</mn></msub><mo>=</mo><msub><mo>ℓ</mo><mn>1</mn></msub><mo>+</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>G</mi><mn>2</mn></msup><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ \ell_1=|z|+F(z)=|Gz|,\qquad
+ \ell_2=\ell_1+F(Gz)=|G^2z|.
+</annotation></semantics></math></span></p>
+<p>Поэтому для двух слов на k точный критерий Δ=2 есть неравенство их F(Gz). Три такта — первый горизонт, на котором будущий обмен может повлиять на прогноз по одному слову.</p>
+<p><strong>Назад.</strong> Порядок R, L⁻¹, Q⁻¹, I разводит цвета ещё до I в этом же такте. Если z — общее слово до различающегося обмена, то Δ=0 в точности при</p>
+<p><span class="mathbox" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>R</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ F(Q^{-1}L^{-1}Rz)\ne F(Q^{-1}L^{-1}z).
+</annotation></semantics></math></span></p>
+<p>Если значения равны, для каждого уже полученного состояния y возможные приращения на следующем такте лежат в множестве из двух значений F(Q⁻¹L⁻¹Rʳy), r ∈ {0,1}, при фиксированной метке A. Непересечение множеств гарантирует Δ=1. Общий одноэлементный ответ исключает Δ=1. При неизвестной метке берут объединение по допустимым A. Свобода перебора ответов даёт внешнюю оценку, без утверждения о достижимости каждой последовательности в MD.</p>
+<h3 id="local-локальный-критерий">Локальный критерий</h3>
+<p>На первом чувствительном входе в I меняются только две соседние маски u,v. Вперёд это позиции A слева и B справа после переноса, назад B слева и A справа. Дополнительное R непосредственно перед I можно отбросить при подсчёте. Внутреннее слияние невозможно. Если обе вершины одиночные, у них разные цвета после одной и той же перестановки. Иначе слиянию мешает двойная вершина. Для колец с тремя и более вершинами, как в опыте, достаточно сравнить</p>
+<p><span class="mathbox" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+ J(l,u,v,r)=d(u)+d(v)-m(l,u)-m(v,r)
+</annotation></semantics></math></span></p>
+<p>при одинаковых внешних соседях l,r. Все остальные вклады сокращаются. Сторона с неизменным вторым портом способна только делиться, сторона без него только сливаться. Разность вкладов каждой стороны по модулю не превосходит единицы, всей длины в этот первый момент — двух. Например, локальная замена 3D ↔︎ 67 на прямом ходе или BC ↔︎ 9D на обратном даёт разницу в одно деление независимо от внешних соседей.</p>
+<h3 id="local-сверка-на-прежнем-опыте">Сверка на прежнем опыте</h3>
+<p>check.py проверяет 24 576 формальных окрестностей на знак, по шести упорядоченным парам разных цветов, двум соседним цветам с пустотой и двум внешним маскам. Это проверка алгебры, без распределения вероятностей. В counts.csv использованы только готовые первые различающиеся срезы 7BC и 46980 из старой выборки. Для обратного хода после I счётчики S и M меняются местами, так что их восстанавливаем непосредственно по двум видимым словам. Для прямого хода считаем F(Gz) по локальным маскам на срезах k≤14.</p>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Ход, шаг MD 1/2048</th>
+<th style="text-align: right;">Проверяемых пар</th>
+<th style="text-align: right;">Те же числа S, M</th>
+<th style="text-align: right;">Компенсация</th>
+<th style="text-align: right;">Меняется только S</th>
+<th style="text-align: right;">Только M</th>
+<th style="text-align: right;">Оба усиливают разность</th>
+<th style="text-align: right;">Длина разошлась в первый допустимый такт</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вперёд, Δ=2</td>
+<td style="text-align: right;">4 843</td>
+<td style="text-align: right;">3 342</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">1 052</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">1 459</td>
+</tr>
+<tr class="even">
+<td>Назад, Δ=0</td>
+<td style="text-align: right;">6 609</td>
+<td style="text-align: right;">4 356</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1 701</td>
+<td style="text-align: right;">466</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">2 239</td>
+</tr>
+</tbody>
+</table></div>
+<p>При шаге 1/1024 прямых пар с равными числами на одну меньше. Каждое решение и знак разности сверены с прежними данными. Равные суммарные числа допускают разный состав участвующих пар. При компенсации S и M изменяются на одну и ту же величину. Эти результаты относятся к порядку операций протокола. Они не задают физическую стрелу времени.</p>
+<p>Повтор из Lead_906 при наличии готовых пар в lag/data — <code>python3 -B proof/check.py</code>. Новые траектории не нужны.</p>
+</details><details><summary>Архивные задержки по каждой паре</summary><h2 id="prior-от-первого-различия-слова-до-первого-различия-длины">От первого различия слова до первого различия длины</h2>
+<p><strong>Для шести портов парная медиана равна 3 тактам вперёд, 1 назад и 2 при объединении направлений.</strong> Обе сетки MD дают одни и те же значения. Эти три медианы сохраняются при любом продолжении цензурированных задержек для пар с уже замеченным различием слова.</p>
+<h3 id="prior-что-измерено">Что измерено</h3>
+<p>В одной паре обе ветви начинают с одинаковых слова, выделенного порта A, знака и скоростей. В both отражения меняют последующую MD. В sham сохранён локальный эффект отражения на обмен, но следующий контакт использует свободную MD. Для каждого направления k идёт от 1 до 16 по ходу расчёта. Сначала внутри пары вычисляем</p>
+<p><span class="mathbox" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>W</mi></msub><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo>:</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mo>ℓ</mo></msub><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo>:</mo><msub><mo>ℓ</mo><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mo>ℓ</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>Δ</mi><mo>=</mo><msub><mi>k</mi><mo>ℓ</mo></msub><mo>−</mo><msub><mi>k</mi><mi>W</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+k_W=\min\{k:W_{\mathrm{both}}(k)\ne W_{\mathrm{sham}}(k)\},\quad
+k_\ell=\min\{k:\ell_{\mathrm{both}}(k)\ne \ell_{\mathrm{sham}}(k)\},\quad
+\Delta=k_\ell-k_W.
+</annotation></semantics></math></span></p>
+<p>У слова W исходная точка B₀, сравниваются только маски узлов. Δ измеряется в тактах. Она включает ноль и описывает первое различие, без требования его сохранения.</p>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Набор при шаге 1/1024</th>
+<th style="text-align: right;">Пар</th>
+<th style="text-align: right;">Нет различия слова</th>
+<th style="text-align: right;">Цензура длины</th>
+<th style="text-align: right;">Измерено Δ</th>
+<th style="text-align: right;">Δ=0</th>
+<th style="text-align: right;">Δ&gt;0</th>
+<th style="text-align: right;">Медиана измеренных</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7BC +</td>
+<td style="text-align: right;">4 374</td>
+<td style="text-align: right;">1 590</td>
+<td style="text-align: right;">456</td>
+<td style="text-align: right;">2 328</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2 328</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>7BC −</td>
+<td style="text-align: right;">4 374</td>
+<td style="text-align: right;">939</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">3 291</td>
+<td style="text-align: right;">1 245</td>
+<td style="text-align: right;">2 046</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>46980 +</td>
+<td style="text-align: right;">4 374</td>
+<td style="text-align: right;">2 075</td>
+<td style="text-align: right;">448</td>
+<td style="text-align: right;">1 851</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 851</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>46980 −</td>
+<td style="text-align: right;">4 374</td>
+<td style="text-align: right;">1 200</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">2 953</td>
+<td style="text-align: right;">994</td>
+<td style="text-align: right;">1 959</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>Все раскраски шести портов</td>
+<td style="text-align: right;">17 496</td>
+<td style="text-align: right;">5 804</td>
+<td style="text-align: right;">1 269</td>
+<td style="text-align: right;">10 423</td>
+<td style="text-align: right;">2 239</td>
+<td style="text-align: right;">8 184</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>Длинное A</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>Длинное B</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3,5</td>
+</tr>
+<tr class="even">
+<td>Исходные 24</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2,5</td>
+</tr>
+<tr class="odd">
+<td>Исходные 8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для 7BC и 46980 взяты все 729 раскрасок шести портов тремя цветами, каждый из трёх A, две инициализации и оба направления. Исходные 24 входят в 17 496 и оставляют только исходную раскраску каждого рисунка. Восьмёрка дополнительно фиксирует A₀. Её наблюдаемые задержки равны 0, 3, 3. Длинные слова A и B проверены отдельно по 12 портам. Выборы портов и направлений на одном входе зависимы.</p>
+<h4 id="prior-частоты-наблюдаемых-задержек-для-шести-портов-на-обеих-сетках">Частоты наблюдаемых задержек для шести портов на обеих сетках</h4>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Δ</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">11</th>
+<th style="text-align: right;">12</th>
+<th style="text-align: right;">13</th>
+<th style="text-align: right;">14</th>
+<th style="text-align: right;">15</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1459</td>
+<td style="text-align: right;">1295</td>
+<td style="text-align: right;">743</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>−</td>
+<td style="text-align: right;">2239</td>
+<td style="text-align: right;">1445</td>
+<td style="text-align: right;">1136</td>
+<td style="text-align: right;">694</td>
+<td style="text-align: right;">319</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Всего</td>
+<td style="text-align: right;">2239</td>
+<td style="text-align: right;">1445</td>
+<td style="text-align: right;">2595</td>
+<td style="text-align: right;">1989</td>
+<td style="text-align: right;">1062</td>
+<td style="text-align: right;">523</td>
+<td style="text-align: right;">263</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Почему вперёд минимум два.</strong> Первое различие обмена возникает после стадии I. Перед следующим I изменённый узел по-прежнему содержит два порта разных цветов. Сам узел не может расщепиться, поскольку для этого нужны одинаковые цвета с масками 3 или C. В слиянии участвуют лишь однопортовые узлы. Поэтому длины совпадают и в следующем такте. Назад обмен стоит перед L⁻¹, Q⁻¹ и I. Перенос может развести два цвета до проверки геометрии уже в этом такте. Асимметрия зависит от порядка операций и сама по себе не устанавливает физическую стрелу времени.</p>
+<h3 id="prior-цензура-и-устойчивость">Цензура и устойчивость</h3>
+<p>Если k_W найден, а длина до 16 не различилась, то Δ &gt; 16 − k_W. Если не найден даже k_W, отсчёт задержки не начат. Эти пары вынесены отдельно. Для границ медианы на всех парах с известным k_W каждую цензуру заменяем сначала минимальным допустимым целым, затем положительной бесконечностью. Для прямого хода дополнительно учитываем Δ ≥ 2. Монотонность порядковых статистик даёт границы без гипотезы независимой цензуры. Отдельно для 46980 вперёд допустим интервал медианы [3, 4].</p>
+<p>При переходе к 1/2048 только одна пара меняет класс. Для 46980, старт 43920, A₀, 90600, вперёд появляется k_W=12 без различия длины. Всего 5 803 пары без старта задержки и 1 270 цензур. Все 10 423 измеренные задержки и 18 измеренных на длинных словах совпали попарно.</p>
+<h3 id="prior-аудит-и-повтор">Аудит и повтор</h3>
+<p>Использованы только строки sham из архивных cases. Входные файлы перечислены с SHA-256. В независимом повторе закон G реализован через таблицу L, перенос Q и замену непересекающихся блоков I. Метки только две. A выбирает место обмена, B₀ задаёт начало чтения. Обе исключаются из сравнения. Управление взято из r_bits и control_r_bits, младший бит соответствует такту 1. Для всех 35 184 пар на двух сетках заново найдены первые различия видимых слов и длин. Они совпали с архивом. Первое отличие видимых слов везде совпало с первым различием обменов. Дополнительно проверены 1 536 локальных конфигураций вокруг обмена и оба порядка обращения G на 4 368 словах длины 1…3. Решения о самих обменах и MD заново не рассчитывались.</p>
+<p>Автономный повтор на Python 3.10+ из этой папки — <code>bash reproduce.sh</code>. При наличии исходного дерева команда <code>bash reproduce.sh ../../Memory_906/sweep</code> дополнительно перепроверит выжимку.</p>
+<p>В data файлы pairs содержат по одной строке на пару и оба видимых слова на k_W. Столбцы both_length и sham_length относятся к k_ℓ. В сводке d0…d15 дают частоты задержек, звёздочка объединяет рисунки или направления. В цензурах cN означает Δ &gt; N, где N — число оставшихся тактов. Совместные частоты сохраняют оба времени. В сверке сеток ноль в поле времени означает ненаблюдавшееся событие.</p>
+</details><details><summary>Независимый перебор и ограничения выборки</summary><h2 id="ind-независимая-дискретная-проверка-прогноза">Независимая дискретная проверка прогноза</h2>
+<p>Запуск из Lead_906 командой <code>python3 -B independent/audit.py</code>. Нужна только стандартная библиотека. Скрипт читает из родительского каталога один файл freeze/predictions.csv после построения независимого ответа. Он не использует журналы траекторий, seed, координаты и скорости, файлы prior и sweep.</p>
+<p>В независимом шаге у каждого узла два целочисленных канала. Нулём обозначена пустота, значение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>i</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">4i+c</annotation></semantics></math> хранит имя носителя и его цвет от 1 до 3. Перестройка отмечает все пары для склейки одновременно. Перенос сдвигает один канал по кругу. Цвета на встрече проходят цикл 1→2→3→1, одиночный носитель меняет 1 и 2. В прямом ходе обмен R возможен в конце такта, в обратном в начале. Для каждого посещённого перехода проверен возврат с тем же решением об обмене.</p>
+<p>Из всех двоичных строк длины 6 с тремя единицами получены все 20 подготовок. Имена сохраняются при движении. Для каждого знака и порта после каждого такта до 13 включительно храним множество всех достижимых состояний, объединяя совпадающие. Ветви с одинаковым результатом сливаются без изменения множества последующих вариантов. Учитываются оба возможных решения R во всякой разрешённой встрече. Начало слова всегда на B0.</p>
+<p>Для прогноза заново читаем одно видимое слово. Перенумерация носителей A от начала видимой строки допустима, поскольку перебираются все три выбора управляемого носителя. Выбор фиксирован на все три такта. Ответ включает все возможные длины при восьми последовательностях решений, без весов вероятности. При отсутствии разрешённой встречи два ответа эквивалентны. Сопоставление проверяет каждую строку, включая длину сейчас, возможные значения, воздержание, пропуски, дубли и лишние ключи.</p>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Показатель по уникальным ключам</th>
+<th style="text-align: right;">+</th>
+<th style="text-align: right;">−</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Знак и видимое слово</td>
+<td style="text-align: right;">4306</td>
+<td style="text-align: right;">3059</td>
+</tr>
+<tr class="even">
+<td>Однозначная длина через три такта</td>
+<td style="text-align: right;">3557</td>
+<td style="text-align: right;">1214</td>
+</tr>
+<tr class="odd">
+<td>Из них длина отличается от текущей</td>
+<td style="text-align: right;">2215</td>
+<td style="text-align: right;">768</td>
+</tr>
+<tr class="even">
+<td>Из них допускается несколько конечных слов</td>
+<td style="text-align: right;">3339</td>
+<td style="text-align: right;">989</td>
+</tr>
+<tr class="odd">
+<td>Исходная подготовка определяется однозначно</td>
+<td style="text-align: right;">4299</td>
+<td style="text-align: right;">3059</td>
+</tr>
+<tr class="even">
+<td>Однозначен такт наблюдения</td>
+<td style="text-align: right;">4268</td>
+<td style="text-align: right;">3050</td>
+</tr>
+<tr class="odd">
+<td>Однозначен исходный номер порта</td>
+<td style="text-align: right;">4029</td>
+<td style="text-align: right;">2786</td>
+</tr>
+<tr class="even">
+<td>Вся тройка определяется однозначно</td>
+<td style="text-align: right;">4002</td>
+<td style="text-align: right;">2780</td>
+</tr>
+</tbody>
+</table></div>
+<p>Все 7365 строк совпали. Доля по уникальным возможным словам не оценивает частоту их посещения молекулярной динамикой. Нулевая ошибка при попадании в однозначную ветвь следует из исчерпывающего перебора, если фактический шаг входит в проверенный класс.</p>
+<h3 id="ind-ограничения-подготовки">Ограничения подготовки</h3>
+<p>При фиксированном вакууме чередование двух троек с сохранением порядка внутри каждой охватывает 20 из 720 перестановок шести различных одиночных масок. Поэтому слово и знак часто позволяют восстановить происхождение среза даже без явной передачи такта или исходного слова. В пределах этого корпуса только у семи ключей возможно более одной подготовки. Не проверен перенос этих долей на произвольные раскраски.</p>
+<p>Если при чтении узнавать также, какие назначения порта возможны для этой подготовки из корпуса в пределах 13 тактов, дополнительно разрешаются 464 и 915 воздержаний соответственно. Это отдельная диагностика. Таблица прогноза осталась исходной, без такого ограничения.</p>
+<p>В отрицательном направлении первая проверка обмена всегда неактивна, поскольку двойных вершин нет. На первом срезе получаются 20 слов, для девяти выдан прогноз. В положительном направлении доступны 38 слов, для 26 выдан прогноз. Для 014528A первый срез при любом порте даёт в прямом ходе 82A4150 с прогнозом 7, в обратном D2A0041 с множеством {8, 9, 10}. Ни один выбор ответов у 012458A, A0 в отрицательном направлении не даёт различия длин между ветвями за 16 тактов.</p>
+<p>У both и sham первый разрешённый обмен при общей подготовке имеет одно решение. После него для оценки самого раннего возможного расхождения разрешены произвольные независимые ответы двух ветвей. Для 014528A и A0 слова могут разойтись не раньше тактов +3 и −6, длины не раньше +5 и −8 по ходу соответствующих ветвей. На прямом ходу первое различие обмена происходит после вычисления длины, а ближайший вход I сохраняет числа разбиений и слияний при таком обмене. Поэтому задержка при различии длины составляет как минимум два такта, что доказано в разделе о первой возможной задержке. На обратном ходу обмен предшествует перестройке. Такая асимметрия уже присутствует в порядке операций.</p>
+<h3 id="ind-файлы">Файлы</h3>
+<ul>
+<li>levels.csv содержит число назначений и видимых ключей на каждом срезе.</li>
+<li>starts.csv содержит границы числа выданных прогнозов, встреч и самых ранних различий по каждой подготовке и порту. Пустая ячейка для расхождения означает недостижимость на окне 16 тактов.</li>
+<li>ambiguity.csv содержит допустимые исходные слова, порты и такты для каждого ключа. Три списка приведены как отдельные проекции. Допустимы не обязательно все их комбинации. n_origins считает совместимые тройки. restricted показывает диагностический ответ при сужении множества портов.</li>
+<li>summary.json содержит сводку и SHA-256 проверенной таблицы. Поле issued_bounds_per_780 складывает экстремумы по 60 стартам и 13 тактам отдельно для каждого знака, разрешая свободный выбор ответов на каждом старте.</li>
+</ul>
+</details><details><summary>Файлы и команды повтора</summary><h2 id="files-lead_906">Lead_906</h2>
+<p>Расчёт 30 декабря 2026 года. Lead_906.html — автономный отчёт с распределениями по тактам. В REPORT.md изложены результаты и ограничения.</p>
+<h3 id="files-одна-команда-для-повтора">Одна команда для повтора</h3>
+<p>Для повтора на сохранённых траекториях с Python 3.12 достаточно стандартной библиотеки.</p>
+<div class="sourceCode" id="files-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="files-cb1-1"><a href="#files-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> reproduce.sh</span></code></pre></div>
+<p>Для полного нового расчёта LAMMPS предусмотрен режим full. Он требует Python API LAMMPS с lj/smooth/linear и библиотекой MPI. Файл md/requirements.txt содержит версии, md/WHEELS.sha256 хранит хеши двух использованных колёс. Расчёт сделан в Linux x86-64. При наличии среды с настроенным LAMMPS достаточно последней команды.</p>
+<div class="sourceCode" id="files-cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="files-cb2-1"><a href="#files-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv ../lead-env</span>
+<span id="files-cb2-2"><a href="#files-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ../lead-env/bin/activate</span>
+<span id="files-cb2-3"><a href="#files-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> pip install <span class="at">-r</span> md/requirements.txt</span>
+<span id="files-cb2-4"><a href="#files-cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">LD_LIBRARY_PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$VIRTUAL_ENV</span><span class="st">/lib:</span><span class="va">${LD_LIBRARY_PATH</span><span class="op">:-</span><span class="va">}</span><span class="st">&quot;</span></span>
+<span id="files-cb2-5"><a href="#files-cb2-5" aria-hidden="true" tabindex="-1"></a><span class="va">JOBS</span><span class="op">=</span>8 <span class="fu">bash</span> reproduce.sh full</span></code></pre></div>
+<p>Скрипт работает во временной копии и сверяет дискретные выходы с сохранёнными. Оба режима заново строят до проверки траекторий весь прогнозный словарь, сверяют его с контрольной суммой и запускают независимые дискретные расчёты. Режим full пересчитывает MD для 1 056 сопоставлений на каждой сетке, включая 96 на прежних стартовых словах. Большой архивный перебор использует сохранённые решения об обменах. В разных вычислительных окружениях важен знак близких к нулю радиальных скоростей.</p>
+<p>Проверка целостности исходного архива из его корня выполняется командой <code>python3 -B check_manifest.py verify .</code>. Для быстрого контроля ключевых чисел есть <code>python3 -B verify.py</code>. Пересборка страницы командой <code>python3 -B render.py</code> требует Pandoc. Открытие готовой страницы его не требует.</p>
+<h3 id="files-данные-и-последовательность">Данные и последовательность</h3>
+<div class="tablewrap" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Файлы</th>
+<th>Содержание</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PROTOCOL.md, DESIGN.sha256</td>
+<td>План и контрольные суммы до интегрирования. SHA-256 перечня 91e29ee59d2c1414621b4162968c6686e00edccc0b68a1397433712a5115d2df</td>
+</tr>
+<tr class="even">
+<td>FROZEN.sha256, freeze</td>
+<td>Словарь до MD и перечень его входов. SHA-256 перечня d1beeba6b427e2ec19c25d004b10ba46709e1c0708d2398135355de9dfe0205a</td>
+</tr>
+<tr class="odd">
+<td>prior, md</td>
+<td>Копии правил G, старого предиктора и кристалла из Memory_906(1).zip. Хеш архива 43febca4af49f866830d1e1334ec1f467a64dae2de85ed7d491af7ecb69c6130. Старые скрипты импортируются как модули</td>
+</tr>
+<tr class="even">
+<td>design.py, freeze.py</td>
+<td>Двадцать подготовок, достижимые слова и 24 варианта каждого прогноза</td>
+</tr>
+<tr class="odd">
+<td>atoms.py, study</td>
+<td>Расчёт префиксов истории W и эхо на двух сетках. Первое число в имени файла — индекс атомной пары в порядке 168/171, 91/102, 106/107, 0/1, далее seed и знак. Обозначение 0/1 в таблицах означает два атома</td>
+</tr>
+<tr class="even">
+<td>score.py, transfer.py, out</td>
+<td>Развёрнутые траектории, исходы прогноза, сопоставления замен, задержки и сводки</td>
+</tr>
+<tr class="odd">
+<td>sensitivity.py, out/thresholds.csv</td>
+<td>Дополнительная локальная проверка тонких столкновений с абсолютной скоростью не больше максимума из 0,001 и разницы между сетками</td>
+</tr>
+<tr class="even">
+<td>independent</td>
+<td>Вторая реализация кольца и сверка 7 365 строк без чтения MD</td>
+</tr>
+<tr class="odd">
+<td>lag</td>
+<td>Прежняя выборка. Извлечение, независимый повтор по битам R, распределения, цензура, границы медиан и координаты первых различий</td>
+</tr>
+<tr class="even">
+<td>proof</td>
+<td>Локальный критерий задержки, формальная проверка и отдельная сверка на архивных парах</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="files-как-читать-таблицы">Как читать таблицы</h3>
+<p>В out/2048 и out/1024 единица времени модели LJ делится на 2 048 и 1 024 шага соответственно. Один такт кольца занимает 1/8 единицы LJ. Файлы paths.csv содержат ход от 1 до 16 с неизменным направлением sign. Время исходной ориентации равно sign × k. Нулевой знак в сводках означает объединение направлений. Обозначение original относится к 7BC и 46980 при seed 90600 и 90601. Метка new относится к 20 новым словам при 90602 и 90603.</p>
+<p>Префикс до первого отражения кодируется целым 1. После каждого такта к его двоичной записи приписывается бит контакта. При прочих равных у всех начальных колец с одним префиксом одна и та же MD. Состояние обновляется однажды для группы и расходится по ветвям, где нужна разная команда. В sham всегда читается радиальная скорость свободной траектории. Для каждого такта сохранены решения и скорости. Полный поток всех атомных координат не архивировался. На выделенном старте посчитана также прямая траектория без объединения префиксов и проверено обратное движение.</p>
+<p>В forecasts.csv пустой forecast означает воздержание. В pairs.csv пустые номера событий означают отсутствие до конца окна. В pair_forecasts.csv решения different и same относятся ровно к k+3. Флаг diverged_by_h также учитывает более раннюю разность. В matched.csv k0…k3 — первые различия длины на четырёх парах. В distribution.csv d0…d15 дают количества завершённых пар для каждого значения задержки. Для старых 17 496 сравнений соответствующие числа содержатся в lag/data/summary.csv.</p>
+</details></main></body></html>

@@ -1,0 +1,63 @@
+name: Atlas 906 · Contact and memory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ROOT: analysis/R130_CONTACT_906_20261230
+  PYTHONDONTWRITEBYTECODE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  UCX_TLS: self
+  HWLOC_COMPONENTS: '-linux,stop'
+  HWLOC_SYNTHETIC: 'core:1 pu:1'
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [Lead_906, Trace_906, Origin_906, Passage_906]
+    env:
+      SUITE: ${{ matrix.suite }}
+      JOBS: '4'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            analysis/R130_CONTACT_906_20261230
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify numerical environment and LAMMPS wheels
+        run: |
+          set -euo pipefail
+          cd "$ROOT"
+          python -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          manifest="$PWD/Lead_906/md/WHEELS.sha256"
+          python -m pip download --quiet --only-binary=:all: -r Lead_906/md/requirements.txt --dest "$RUNNER_TEMP/wheels"
+          (cd "$RUNNER_TEMP/wheels" && sha256sum --check "$manifest")
+          python -m pip install --no-index --find-links "$RUNNER_TEMP/wheels" -r Lead_906/md/requirements.txt
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$VIRTUAL_ENV" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$VIRTUAL_ENV/lib:$(python -c 'import sysconfig;print(sysconfig.get_paths()["purelib"])')/lammps" >> "$GITHUB_ENV"
+          python --version
+          python -m pip freeze
+          lscpu
+      - name: Rebuild and verify the selected experiment
+        run: |
+          set -euo pipefail
+          cd "$ROOT"
+          time bash rebuild.sh "$SUITE"
+          test -s "out/verification/$SUITE.json"
+          echo "$SUITE verified from $GITHUB_SHA in $SECONDS s" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: contact-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.ROOT }}/out
+          retention-days: 30
+          compression-level: 6
+          if-no-files-found: error

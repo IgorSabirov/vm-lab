@@ -1,0 +1,107 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Друза 906 · После одного удара</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152b3f;background:#f2f5f6;font:16px/1.55 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1000px;padding:30px}header,section{border-bottom:1px solid #bfced8;padding:25px 0}header{padding-top:8px}
+h1,h2,h3,p{margin:0 0 14px}h1,h2,h3{line-height:1.13;text-wrap:balance}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.04em}h2{font-size:clamp(23px,3.3vw,32px);letter-spacing:-.03em}h3{font-size:20px;margin-top:20px}.kicker{color:#005f8e;letter-spacing:.1em;text-transform:uppercase;font-size:12px;font-weight:750;margin-bottom:13px}
+.lead{font-size:clamp(17px,2.3vw,21px)}.note,footer{font-size:14px;color:#445e72}p{max-width:85ch}.box{background:white;border-radius:12px;padding:18px 20px;margin:13px 0}.point{border-left:4px solid #196992;padding:14px 16px;background:#e0edf5}
+.tbl{overflow:auto;margin:14px 0;border-radius:9px}table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap}td,th{padding:9px 12px;text-align:right;border-bottom:1px solid #d4dfe7}th{background:#e1eaf1;font-size:14px}td:first-child,th:first-child{text-align:left;font-weight:660}tbody tr:nth-child(odd){background:#fff}
+.controls,.keys{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+button,select{appearance:auto;background:white;color:#1b364c;border:1px solid #98afbe;border-radius:8px;font:inherit;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#123754;border-color:#123754;color:#fff}button:hover{border-color:#14456e}
+label{display:flex;gap:6px;align-items:center}button:focus-visible,select:focus-visible{outline:3px solid #cc5a09}
+.legend{display:flex;gap:9px 20px;flex-wrap:wrap;font-size:14px;font-weight:650}.legend span:before{display:inline-block;content:"";vertical-align:middle;width:24px;border-top:3px solid #065d98;margin-right:6px}
+.legend span+span:before{border-top:3px dashed #a74606}svg{width:100%;display:block}input{width:100%;accent-color:#0a608c;cursor:pointer}
+#read{display:block;padding:9px 10px;background:#eef4f8;border-radius:6px;margin:5px 0 12px;font-weight:620}
+#fates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.fate{font-size:15px;padding:10px 13px;background:#f1f5f8;border-radius:8px}.fate b{display:block;margin-bottom:6px}.fate span{font-size:14px;color:#3f5c72;display:block;margin-top:7px}.keys{gap:6px;margin:8px 0 0}.keys button{font-size:14px;padding:5px 10px}footer{padding:20px 0}details{margin-top:14px}summary{cursor:pointer;color:#045582;font-weight:bold}
+@media(max-width:630px){main{padding:14px}section{padding:20px 0}body{font-size:15px}.box{padding:13px 10px}.controls{gap:7px}.controls button,.controls select{font-size:14px;padding:7px 9px}#fates{grid-template-columns:1fr;gap:8px}.legend{font-size:12px}td,th{font-size:13px;padding:7px 8px}.keys button{font-size:13px}.fate,.note{font-size:14px}}
+</style></head><body><main>
+<header><div class="kicker">Серия 906 · LAMMPS · 30 декабря 2026</div>
+<h1>Что стало с осколками после одного удара</h1>
+<p class="lead">@@LEAD@@</p>
+<p>Взяты все 16 родственных сборок четвёртого поколения. В каждой оставлены все 1 672 атома, включая отделившиеся при росте. На старте один раз добавлено 0,90 ε на атом. Дальше действовали одни и те же парные силы. Все частицы оставались в системе. Число циклов подсчитано после завершения движения.</p>
+</header>
+<section><div class="kicker">01 · Исходы</div>
+<h2>Разрушение и повторная сборка</h2>
+<p>В обе стороны от одного состояния после толчка прослежено по 153,6 единицы времени. В свободном пространстве осколки могут разойтись сколь угодно далеко. В отдельном контроле с периодическими границами они могут встретиться через противоположные грани куба.</p>
+@@OUTCOMES@@
+<p class="note">Каждая строка с нагрузкой охватывает 16 стартов. Разные ветви одних и тех же тел зависимы. Колонка «Собрались» требует предшествующего раскола. «Удержали» требует сложившегося после раскола тела на всей последней четверти наблюдения. «Друза» дополнительно требует двух различимых поверхностных ориентаций на девяти поздних срезах.</p>
+<p class="point">@@FINDING@@</p>
+</section>
+<section><div class="kicker">02 · Все ветви</div><h2>Как меняется масса осколков</h2>
+<p>Выберите исходное тело и геометрию. Слева показан ход в прошлое по свободным уравнениям от среза сразу после толчка, справа — ход в будущее. В центре одно и то же положение всех атомов. Сначала показана первая по имени ветвь со слиянием. Сводка включает все испытания. Для расчёта отрицательной ветви знак всех скоростей обращён.</p>
+<div class="box">
+<div class="controls"><label>Сборка <select id="body" aria-label="Номер сборки"></select></label>
+<button id="free" aria-pressed="true">Свободно</button><button id="box" aria-pressed="false">В кубе</button>
+<label>Радиус <select id="rad"><option value="0">2,30 σ</option><option value="2">1,48 σ</option></select></label></div>
+<div class="legend"><span>Крупнейшая часть</span><span>Вторая по размеру</span></div>
+<div id="graph"></div><input type="range" id="time" aria-label="Момент времени" min="-640" max="640" step="1" value="160">
+<output id="read" for="time"></output>
+<div class="keys"><button data-step="-640">−153,6</button><button data-step="-160">−38,4</button><button data-step="0">0</button><button data-step="160">+38,4</button><button data-step="640">+153,6</button></div>
+<div id="fates"></div>
+<div class="note">По вертикали указано число атомов. Затенены последние 38,4 в каждом направлении. Переключение радиуса меняет только график связности. Сводки под ним всегда относятся к исходному радиусу действия силы 2,30σ.</div>
+</div>
+<p class="note">«Ядра» обозначают число одних и тех же ГЦК-центров в двух различимых открытых доменах на девяти срезах. Пара выбрана по максимальному размеру меньшего из этих пересечений. «Связи» показывают, сколько соседних пар начала последнего интервала оставались соседями на всех девяти срезах с шагом 4,8. Доля измеряется для всей системы.</p>
+<details><summary>Исходы по каждой сборке</summary>@@ALL@@</details>
+</section>
+<section><div class="kicker">03 · Метки атомов</div>
+<h2>Встречались ли части снова</h2>
+@@MEET@@
+<p>Для проверки повторной сборки за двумя крупнейшими осколками в начале каждого разлома закреплены номера их атомов. На каждом срезе для каждой компоненты вычислена доля атомов первого осколка в ней и доля второго. Максимум меньшей из этих двух долей по всем компонентам и моментам даёт показатель совместного присутствия. При 100% оба исходных осколка целиком оказались вместе хотя бы на одном срезе.</p>
+<p class="note">Расстояние между центрами исходных наборов в конце рассчитано по непрерывным координатам, без свёртки в куб. Встречи через границу определяются по расстояниям в периодической ячейке. Контакты между наборами дополнительно проверены по сохранённым координатам каждые 4,8. При подсчёте циклов учитываются все 641 срез.</p>
+<h3>Контакты между материалом осколков</h3>
+@@SEAM@@
+<h3>Сохранение кристаллической структуры</h3>
+@@STRUCTURE@@
+<p class="note">Два зерна считаются различимыми при разориентации свыше 15° с учётом симметрии куба. Дополнительная строгая проверка требует минимум по 12 одних и тех же центров гранецентрированной кубической решётки в каждом из двух открытых доменов, различимых на всех девяти срезах. Она добавлена после первых восьми свободных ветвей. Нагрев может снизить число распознанных центров.</p>
+<h3>Те же атомы в обе стороны времени</h3>
+@@BOTH@@
+<p class="note">Для каждого временного интервала заново проверяется максимальная пара общих наборов атомов в двух различимых поверхностных доменах. Сравниваются 9 срезов с каждой стороны, 18 срезов вместе, те же 18 плюс центральный срез и все 65 срезов через 4,8. Учитываются только тела, остававшиеся едиными в обе стороны. Такой тест может пропустить движущееся или перестраивающееся зерно.</p>
+</section>
+<section><div class="kicker">04 · Контроль времени</div><h2>Возврат без численных поправок</h2>
+<p>Для первой по имени сборки 3m000 скорости однократно обращены на расстоянии 4,8 и 153,6 от центрального среза. Система тем же свободным ходом вернулась на соответствующий интервал. В расчёт не подставлялись эталонные кадры или поправки. Ошибка положения измерена для всех атомов по их номерам без совмещения тел.</p>
+@@ECHO@@
+<p>Короткий возврат проверяет реализацию динамики. Длинный показывает предел точности прямого обращения в конечной арифметике. Обе ветви от центрального среза описывают свободное уравнение. Предварительный рост с внешним охлаждением и создание самого толчка в эти уравнения не входят.</p>
+</section>
+<section><div class="kicker">05 · Условия измерения</div><h2>Что считалось циклом</h2>
+<p>Раскол засчитывается, если во второй по величине компоненте находится не меньше 20% массы. Повторная сборка требует в одной компоненте не меньше 95% всей массы и не меньше 90% атомов каждого из двух крупных осколков. Каждое состояние должно длиться хотя бы 4,8, то есть наблюдаться 21 срез подряд с шагом 0,24. Время события относится к первому срезу серии. Один цикл — подтверждённая пара этих событий. Никакой из порогов не управляет динамикой.</p>
+<p>Однотипные атомы с единичной массой. Потенциал Леннарда — Джонса со сдвигом силы до нуля на 2,30σ. Однократное начальное растяжение по нормированной оси (10, 2, 1). Прибавка скорости пропорциональна tanh(u/0,65) с вычетом среднего. Амплитуда рассчитана по добавочной энергии. Стандартный шаг 0,004, на ветвь приходится 38 400 шагов. Период куба 64σ. В начале через границы не возникло дополнительных контактов.</p>
+@@CHECKS@@
+<p class="note">Первоначальные условия взяты из Druse_Load_906. Это четвёртое поколение семьи V3− с общим предком, выросшее из осколков в случайных ваннах. Прошлые искусственно запущенные поколения не включены в подсчёт новых циклов. Наблюдение имеет конечную длительность. Прочность при следующем ударе, бесконечная устойчивость и способность к целенаправленному поиску здесь не проверялись.</p>
+</section>
+<footer>Друза 906 · Независимый от сети отчёт. В архиве — начальные условия, код, метки всех атомов, таблицы и контрольные расчёты.</footer>
+</main>
+<script>
+const Z=@@JSON@@;
+const get=id=>document.getElementById(id),fmt=(v,n=1)=>Number(v).toFixed(n).replace('.',',').replace('-','−');
+const names=Object.keys(Z).filter(t=>t.startsWith('free_')&&t.endsWith('_p')).map(t=>t.split('_')[1]).sort();
+for(let name of names)get('body').add(new Option(name,name)); get('body').add(new Option('3m000 без удара','no'));
+const first=Object.keys(Z).filter(k=>Z[k].res.G).sort()[0];
+let mode='free';
+if(first){get('body').value=first.split('_')[1];mode=first.split('_')[0];get('time').value=320;for(let k of ['free','box'])get(k).setAttribute('aria-pressed',k==mode)}
+
+function view(){
+ const choice=get('body').value,prefix=choice=='no'?mode+'0_3m000_':mode+'_'+choice+'_';
+ const [m,p]=[Z[prefix+'m'],Z[prefix+'p']],d=+get('rad').value,i=+get('time').value;
+ const w=get('graph').clientWidth,h=w>600?305:245,l=44,r=w-20,b=h-33,u=21;
+ const x=k=>l+(r-l)*(k+640)/1280,y=v=>b-(b-u)*v/1672;
+ let label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" font-size="12" fill="#38546c" text-anchor="'+a+'">'+t+'</text>';
+ let svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Размеры двух крупнейших частей во времени">';
+ for(let a of [-640,480])svg+='<rect x="'+x(a)+'" y="'+u+'" width="'+(x(a+160)-x(a))+'" height="'+(b-u)+'" fill="#e9f1f7"/>';
+ for(let v of [0,418,836,1254,1672])svg+='<path d="M'+l+' '+y(v)+' H '+r+'" stroke="#c0ced9"/>'+label(l-6,y(v)+4,v,'end');
+ for(let k=-640;k<=640;k+=(w<400?320:160))svg+=label(x(k),h-11,k===0?'0':fmt(.24*k),k===640?'end':k===-640?'start':'middle');
+ svg+='<path d="M'+x(0)+' '+u+' V '+b+'" stroke="#7d94a8" stroke-dasharray="4 3"/>';
+ let q=k=>(k<0?m:p).ts[Math.abs(k)];
+ for(let j=0;j<2;j++){let dots=[];for(let k=-640;k<=640;k++)dots.push(x(k).toFixed(2)+','+y(q(k)[j+d]).toFixed(2));
+ let c=j?'#a74606':'#065d98';
+ svg+='<polyline stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-dasharray="'+(j?'6 3':'none')+'" points="'+dots.join(' ')+'"/>';
+ svg+='<circle cx="'+x(i)+'" cy="'+y(q(i)[j+d])+'" r="4.3" fill="'+c+'"/>'}
+ svg+='<path d="M'+x(i)+' '+(u-8)+'V'+(b+5)+'" stroke="#172d44" stroke-width="1.2"/>';
+ get('graph').innerHTML=svg+'</svg>';get('read').textContent='t = '+fmt(i*.24,2)+'  ·  '+q(i)[d]+' и '+q(i)[d+1]+' атомов';
+ get('fates').innerHTML=[m,p].map((v,s)=>{const a=v.res;let msg=a.D?'Раскол при |t| = '+fmt(a.first_D,2)+'. '+(a.G?'Объединение при |t| = '+fmt(a.first_G,2)+'.':'Повторной сборки нет.'):'Крупного раскола нет.';
+ return '<div class="fate"><b>'+(s?'Вперёд':'Назад')+'</b>'+msg+'<span>В конце вместе '+a.final1+' из 1 672. <br>Ориентаций в начале и в конце крупнейшей части '+a.initial_orient+' → '+a.end_orient+'.<br>Ядра '+a.core1+' и '+a.core2+'. Связи '+fmt(100*a.common_edges)+'%.</span></div>'}).join('');
+}
+for(let id of ['free','box'])get(id).onclick=()=>{mode=id;for(let k of ['free','box'])get(k).setAttribute('aria-pressed',k==id);view()};
+for(let id of ['body','rad','time'])get(id).oninput=view;
+document.querySelectorAll('[data-step]').forEach(z=>z.onclick=()=>{get('time').value=z.dataset.step;view()});
+window.onresize=view;view();
+</script></body></html>

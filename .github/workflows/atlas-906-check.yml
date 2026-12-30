@@ -1,0 +1,41 @@
+name: Atlas 906 · Lineage and observations
+on:
+  pull_request:
+    paths:
+      - 'analysis/ATLAS_906_20261230/**'
+      - 'analysis/DRUSE_LOAD_SEAM_906_20261230/**'
+      - 'analysis/R131_REACH_906_20261230/**'
+      - 'analysis/R130_CONTACT_906_20261230/**'
+      - '.github/workflows/atlas-906-*.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/ATLAS_906_20261230/**'
+      - 'analysis/DRUSE_LOAD_SEAM_906_20261230/**'
+      - 'analysis/R131_REACH_906_20261230/**'
+      - 'analysis/R130_CONTACT_906_20261230/**'
+      - '.github/workflows/atlas-906-*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            analysis/ATLAS_906_20261230
+            analysis/DRUSE_LOAD_SEAM_906_20261230
+            analysis/R130_CONTACT_906_20261230
+            analysis/R131_REACH_906_20261230
+            analysis/DRUSE_906_20261230/Druse_Cycles_906/data
+            analysis/R131_LAYERS_906_20261230/archive
+            analysis/R131_TAIL_906_20261230/archive
+      - name: Check source paths, hashes and figures in the reports
+        working-directory: analysis/ATLAS_906_20261230
+        run: |
+          set -euo pipefail
+          python3 check_lineage.py
+          python3 check_results.py
