@@ -1,0 +1,1 @@
+(for pair in "raw 951" "rot 1697";do for w in 0.035 0.12;do for d in 0.04 0.30; do for a in 2.5 4.25;do for s in 1 -1;do echo "$pair $s $d $a $w";done;done;done;done;done)|xargs -P4 -n6 python3 pure.py > logs/pure.log 2>&1

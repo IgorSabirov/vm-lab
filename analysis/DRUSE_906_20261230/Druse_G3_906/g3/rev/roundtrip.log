@@ -1,0 +1,78 @@
+[1798614779.273421] [d0504b9ed6d3:6    :0]       tcp_iface.c:912  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory
+encoded fracture 40 max x and v 1.0658141036401503e-14 1.7430501486614958e-13 elapsed 7.09
+control {'stage': 'fracture', 'control': 'negate_only', 'back_steps': 2400, 't_back': 9.6, 'rms_x': 7.80468921273877e-06, 'rms_v': 8.513089775122826e-05, 'max_x': 0.00013299824059997967}
+partition 515 1491
+forward growth 50 4.14
+forward growth 100 9.15
+forward growth 150 14.78
+forward growth 200 23.19
+forward growth 250 34.51
+encoded growth 275 max x and v 3.552713678800501e-15 6.272760089132134e-14 elapsed 38.67
+control {'stage': 'growth', 'control': 'negate_only', 'back_steps': 12660, 't_back': 50.64, 'rms_x': 1.008006160257987, 'rms_v': 0.9094868763399482, 'max_x': 3.6477189715748395}
+control {'stage': 'growth', 'control': 'undo_heat', 'back_steps': 12000, 't_back': 48.0, 'rms_x': 1.0177972125854047, 'rms_v': 1.2952241002903238, 'max_x': 3.438370869708526}
+inverse growth 250 1.24
+inverse growth 200 3.71
+inverse growth 150 6.54
+inverse growth 100 10.51
+inverse growth 50 13.57
+inverse growth 0 15.93
+inverse fracture 0 3.5
+G2 recovered 81de92551672d4e36e696e614971a7d980102e53f48219d52ec5c7b71959c41f
+{
+  "tag": "raw-042-010-p",
+  "g2_atoms": 2006,
+  "fragment": 515,
+  "n_bath": 950,
+  "archived_fracture": 3,
+  "archived_growth": 12,
+  "g2": "81de92551672d4e36e696e614971a7d980102e53f48219d52ec5c7b71959c41f",
+  "bath": "1e6bf6de21be272f33c8b524cf671c9135f4f43a36a0abc234c0a2c0f02a98dc",
+  "max_single_block_x": 1.0658141036401503e-14,
+  "max_single_block_v": 1.7430501486614958e-13,
+  "nonzero": 1664756,
+  "components": 2898690,
+  "fracture": {
+    "checks": 41,
+    "steps": 2400,
+    "max_ulp": 5820416
+  },
+  "growth": {
+    "checks": 276,
+    "steps": 16500,
+    "max_ulp": 339665680
+  },
+  "last_fracture_negate_only": {
+    "stage": "fracture",
+    "control": "negate_only",
+    "back_steps": "2400",
+    "t_back": "9.6",
+    "rms_x": "7.80468921273877e-06",
+    "rms_v": "8.513089775122826e-05",
+    "max_x": "0.00013299824059997967"
+  },
+  "last_growth_negate_only": {
+    "stage": "growth",
+    "control": "negate_only",
+    "back_steps": "12660",
+    "t_back": "50.64",
+    "rms_x": "1.008006160257987",
+    "rms_v": "0.9094868763399482",
+    "max_x": "3.6477189715748395"
+  },
+  "last_growth_undo_heat": {
+    "stage": "growth",
+    "control": "undo_heat",
+    "back_steps": "12000",
+    "t_back": "48.0",
+    "rms_x": "1.0177972125854047",
+    "rms_v": "1.2952241002903238",
+    "max_x": "3.438370869708526"
+  },
+  "packet_bytes": {
+    "final": 68217,
+    "growth": 2317356,
+    "partition": 76655,
+    "fracture": 459807
+  },
+  "total_packet_bytes": 2922035
+}
