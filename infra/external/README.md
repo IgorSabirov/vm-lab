@@ -19,6 +19,8 @@ PRIMAT включён в штатный монитор; контракт нау�
 
 [Mirror Twin Higgs / CLASS_TWIN](../../analysis/MIRROR_TWIN_HIGGS_20261207/README.md) — авторский решатель зеркальной рекомбинации, проверенный на входах #144. [Контракт](contracts/CLASS_TWIN.json) · [Результаты проверки интерфейса](../../analysis/MIRROR_TWIN_HIGGS_20261207/summary.json).
 
+[Метрономы M1, Икэгути и Weave](../../analysis/M1_METRONOMES_906_20261230/README.md) · [Доноры](../../analysis/M1_METRONOMES_906_20261230/DONORS.md) · [Оцифровка](../../analysis/M1_METRONOMES_906_20261230/video/README.md). Измерения одной записи, сверка механических параметров и контроль границ применимости. Пакет не добавляет внешних исполняемых зависимостей в монитор.
+
 ## Что выполняется автоматически
 
 12 ноября: добавлены `ANTHROPIC_HP` и `ANTHROPIC_BOOTSTRAP` — версии публикаций,
