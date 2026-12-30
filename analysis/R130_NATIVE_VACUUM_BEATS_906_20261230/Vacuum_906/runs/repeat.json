@@ -1,0 +1,52 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "commands": [
+    {
+      "cmd": "python3 -B vacuum.py",
+      "start_utc": "2026-12-30T07:20:25.484046+00:00",
+      "exit_code": 0,
+      "seconds": 5.699,
+      "stdout": "sign 1 complete sizes 128 steps 16512 site_steps 1414528 faults 0\nsign 1 extra sizes 12 steps 72 site_steps 172248 faults 0\nsign 1 all sizes 140 steps 16584 site_steps 1586776 faults 0\nsign -1 complete sizes 128 steps 16512 site_steps 1414528 faults 0\nsign -1 extra sizes 12 steps 72 site_steps 172248 faults 0\nsign -1 all sizes 140 steps 16584 site_steps 1586776 faults 0\n",
+      "stderr": "",
+      "script_sha256": "9c68a7239768c2eccea5367d71811ae005d008a46772b0e7295159e2519d91c7"
+    },
+    {
+      "cmd": "python3 -B vacuum_cross.py",
+      "start_utc": "2026-12-30T07:20:31.183532+00:00",
+      "exit_code": 0,
+      "seconds": 1.817,
+      "stdout": "rows 256 steps 33024 errors 0\n",
+      "stderr": "",
+      "script_sha256": "ad9b81dc065c42096fbb73965067fbab2054f11c13661aaa80bc62d9afffdf69"
+    },
+    {
+      "cmd": "python3 -B compare.py",
+      "start_utc": "2026-12-30T07:20:33.000833+00:00",
+      "exit_code": 0,
+      "seconds": 0.352,
+      "stdout": "Agreed: 768 period and horizon checks; 33168 frames.\n",
+      "stderr": "",
+      "script_sha256": "f12bfcb5245fcf8ab593831f5c5dda0eb252171a5859f58f2ef69b203b1d34aa"
+    },
+    {
+      "cmd": "python3 -B render.py",
+      "start_utc": "2026-12-30T07:20:33.352843+00:00",
+      "exit_code": 0,
+      "seconds": 0.081,
+      "stdout": "",
+      "stderr": "",
+      "script_sha256": "356436c9570005b18f52cd58c234cab34cb2aac10bee07d4b69eead86144843b"
+    }
+  ],
+  "matches": {
+    "REPORT.html": "2e3bbbab80efac902212723b1332e002f777a675a788d3caff17d68a7a9adf70",
+    "data/comparison.csv": "4e1af04adeaa9d43eaa3238d2adaa87165a9e592c51441575a88666404f3eec3",
+    "data/edges.csv": "7dbb9b781029897c6c32e289e18c69ab761bc7071b582875d7d56a2e3cc5b959",
+    "data/frames.csv": "47a6a60b8b9ffaa4b80663c69c3a9ff31283c4e0515facb82f8120141fbd0283",
+    "data/local.csv": "156ec27037e923cd37c26015f13f3ffc6204e600494009dc0489afb6c42b7fc3",
+    "data/names.csv": "c02bd7c4c1921183f7a3002bc34e7767faf9de6b61c499e78086dc13655cd9bb",
+    "data/runs.csv": "bbc55b4a45c9b7d7e296073d62ee21041cc0f6f89346ce5f2f5e616735d3f51f",
+    "vacuum_cross.csv": "88c8c14e188bc59e0cf6a0dec26aa600dbbb9c19163e3a6cc4a027389f0c8737"
+  }
+}

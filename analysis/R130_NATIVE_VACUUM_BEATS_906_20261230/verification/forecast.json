@@ -1,0 +1,37 @@
+{
+  "basis": "Saved local replays in the three submission archives and timing of the previous R130 Actions run 52695449706. Wall time depends on available CPUs. Intervals are estimates, not cutoffs.",
+  "environment": "GitHub-hosted ubuntu-24.04, Python 3.12, g++ -std=c++17 -O3 -fopenmp, two OpenMP threads",
+  "units": "seconds",
+  "estimate_including_per_study_manifest_excluding_checkout_and_publication": {
+    "Native_906": [
+      20,
+      180
+    ],
+    "Vacuum_906": [
+      5,
+      90
+    ],
+    "Beats_906": [
+      40,
+      360
+    ]
+  },
+  "local_calibration": {
+    "Native_906": 26.42,
+    "Vacuum_906": [
+      5.699,
+      1.817,
+      0.352,
+      0.081
+    ],
+    "Beats_906": {
+      "python3 -B named.py": 104.403,
+      "python3 -B census.py": 34.74,
+      "python3 -B rhythm_cross/check.py": 24.931,
+      "python3 -B clocks.py": 2.533,
+      "python3 -B verify.py": 19.7,
+      "python3 -B sharp.py": 1.565
+    }
+  },
+  "interpretation": "Beats command durations can overlap in the original local replay. This build runs the packages in dependency order."
+}
