@@ -32,7 +32,8 @@ def reference(original,reports):
  print(len(rows),'target files')
 def spec():
  r={}
- for line in Path('verification/reference.tsv').read_text().splitlines():
+ v=Path(__file__).resolve().parent/'verification'
+ for line in (v/'reference.tsv').read_text().splitlines()+(v/'supplement.tsv').read_text().splitlines():
   x,y,n,t,p=line.split('\t')
   assert p not in r and '..'not in Path(p).parts and p.startswith('Druse')
   r[p]=(x,y,int(n),int(t))
@@ -74,6 +75,6 @@ if __name__=='__main__':
  mode=sys.argv[1]
  if mode=='reference':reference(Path(sys.argv[2]),Path(sys.argv[3]))
  elif mode=='pack':pack(Path('.'),Path(sys.argv[2]),True)
- elif mode=='check':verify(Path('.'))
+ elif mode=='check':verify(Path(sys.argv[2]) if len(sys.argv)>2 else Path('.'))
  elif mode=='present':pack(Path('.'))
  else:raise SystemExit(mode)

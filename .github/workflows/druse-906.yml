@@ -16,112 +16,7 @@ env:
   HWLOC_COMPONENTS: '-linux,stop'
   HWLOC_SYNTHETIC: 'core:1 pu:1'
 jobs:
-  d0:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check vector arithmetic on the assigned runner
-        run: |
-          grep -m1 'model name' /proc/cpuinfo
-          grep -q -w avx512f /proc/cpuinfo || { echo 'Incompatible CPU for reference OpenBLAS. Request a different runner.'; exit 1; }
-          echo 'OPENBLAS_CORETYPE=SkylakeX' >> "$GITHUB_ENV"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            analysis/DRUSE_906_20261230
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-      - name: Install pinned Python and LAMMPS packages
-        run: |
-          set -euo pipefail
-          cd "$ROOT"
-          python -m venv "$RUNNER_TEMP/env"
-          source "$RUNNER_TEMP/env/bin/activate"
-          python -m pip download --quiet --only-binary=:all: --dest "$RUNNER_TEMP/wheels" -r requirements.txt
-          (cd "$RUNNER_TEMP/wheels"; sha256sum --check "$GITHUB_WORKSPACE/$ROOT/WHEELS.sha256")
-          python -m pip install --quiet --no-index --find-links "$RUNNER_TEMP/wheels" -r requirements.txt
-          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
-          echo "VIRTUAL_ENV=$VIRTUAL_ENV" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=$VIRTUAL_ENV/lib:$(python -c 'import sysconfig;print(sysconfig.get_paths()["purelib"])')/lammps" >> "$GITHUB_ENV"
-      - run: cd "$ROOT" && python parts.py clean
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52710808813
-          name: run-seeds
-          path: analysis/DRUSE_906_20261230
-      - name: Calculate from source
-        run: |
-          cd "$ROOT"
-          python -u parts.py d0 || { tail -n 12 */logs/*.log */g3/logs/*.log 2>/dev/null | tail -100 || true; exit 1; }
-      - if: success()
-        run: cd "$ROOT" && python parts.py collect d0 "$RUNNER_TEMP/out"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: success()
-        with:
-          name: run-d0
-          path: ${{ runner.temp }}/out/
-          if-no-files-found: error
-          compression-level: 0
-          overwrite: true
-          retention-days: 7
-  cycles:
-    strategy:
-      fail-fast: false
-      matrix:
-        key: [1p]
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check vector arithmetic on the assigned runner
-        run: |
-          grep -m1 'model name' /proc/cpuinfo
-          grep -q -w avx512f /proc/cpuinfo || { echo 'Incompatible CPU for reference OpenBLAS. Request a different runner.'; exit 1; }
-          echo 'OPENBLAS_CORETYPE=SkylakeX' >> "$GITHUB_ENV"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            analysis/DRUSE_906_20261230
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-      - name: Install pinned Python and LAMMPS packages
-        run: |
-          set -euo pipefail
-          cd "$ROOT"
-          python -m venv "$RUNNER_TEMP/env"
-          source "$RUNNER_TEMP/env/bin/activate"
-          python -m pip download --quiet --only-binary=:all: --dest "$RUNNER_TEMP/wheels" -r requirements.txt
-          (cd "$RUNNER_TEMP/wheels"; sha256sum --check "$GITHUB_WORKSPACE/$ROOT/WHEELS.sha256")
-          python -m pip install --quiet --no-index --find-links "$RUNNER_TEMP/wheels" -r requirements.txt
-          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
-          echo "VIRTUAL_ENV=$VIRTUAL_ENV" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=$VIRTUAL_ENV/lib:$(python -c 'import sysconfig;print(sysconfig.get_paths()["purelib"])')/lammps" >> "$GITHUB_ENV"
-      - run: cd "$ROOT" && python parts.py clean
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          github-token: ${{ github.token }}
-          run-id: 52710808813
-          name: run-seeds
-          path: analysis/DRUSE_906_20261230
-      - name: Calculate from source
-        run: |
-          cd "$ROOT"
-          python -u parts.py cycle${{ matrix.key }} || { tail -n 12 */logs/*.log */g3/logs/*.log 2>/dev/null | tail -100 || true; exit 1; }
-      - if: success()
-        run: cd "$ROOT" && python parts.py collect cycle${{ matrix.key }} "$RUNNER_TEMP/out"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: success()
-        with:
-          name: run-cycle${{ matrix.key }}
-          path: ${{ runner.temp }}/out/
-          if-no-files-found: error
-          compression-level: 0
-          overwrite: true
-          retention-days: 7
   third:
-    needs: [d0]
     runs-on: ubuntu-24.04
     steps:
       - name: Check vector arithmetic on the assigned runner
@@ -158,16 +53,18 @@ jobs:
           path: analysis/DRUSE_906_20261230
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
+          github-token: ${{ github.token }}
+          run-id: 52711295499
           name: run-d0
           path: analysis/DRUSE_906_20261230
       - name: Calculate from source
         run: |
           cd "$ROOT"
           python -u parts.py third || { tail -n 12 */logs/*.log */g3/logs/*.log 2>/dev/null | tail -100 || true; exit 1; }
-      - if: success()
+      - if: always()
         run: cd "$ROOT" && python parts.py collect third "$RUNNER_TEMP/out"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: success()
+        if: always()
         with:
           name: run-third
           path: ${{ runner.temp }}/out/
@@ -176,7 +73,7 @@ jobs:
           overwrite: true
           retention-days: 7
   verify:
-    needs: [cycles, third]
+    needs: third
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -204,6 +101,13 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: 52710808813
+          pattern: run-*
+          merge-multiple: true
+          path: analysis/DRUSE_906_20261230
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52711295499
           pattern: run-*
           merge-multiple: true
           path: analysis/DRUSE_906_20261230
@@ -261,10 +165,10 @@ jobs:
           set -euo pipefail
           cd "$ROOT"
           python materialize.py check
-          cut -f5 verification/reference.tsv > "$RUNNER_TEMP/targets"
+          cut -f5 verification/reference.tsv verification/supplement.tsv > "$RUNNER_TEMP/targets"
           git add -f --pathspec-from-file="$RUNNER_TEMP/targets"
           git diff --cached --shortstat
-          test "$(git diff --cached --name-only | wc -l)" -eq 1210
+          test "$(git diff --cached --name-only | wc -l)" -eq 1212
           test -z "$(git diff --cached --diff-filter=CDMRTUXB --name-only)"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Druse 906 · Restore verified LAMMPS outputs on Actions $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT from $GITHUB_SHA"
           git push origin "HEAD:$GITHUB_REF"

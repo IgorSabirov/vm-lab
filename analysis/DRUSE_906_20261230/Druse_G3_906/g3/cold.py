@@ -15,6 +15,10 @@ def control(tag):
  np.savez('cold/'+tag+'.npz',x=z,v=vv);return q
 if __name__=='__main__':
  Path('cold').mkdir(exist_ok=True)
+ # Freeze archive membership before simulation. Compute every eligible case.
+ with open('data/cold.csv',newline='') as f:
+  archived={r['tag'] for r in csv.DictReader(f)}
+ assert len(archived)==59
  out=[]
  for f in sorted(Path('cases').glob('*-ids.npz')):
   t=f.stem[:-4]
@@ -22,4 +26,9 @@ if __name__=='__main__':
   if np.all(get(t)[-1]==2):
    rec=control(t);out.append(rec)
    if rec['retained']>0:print(rec,flush=True)
- writeout('cold',out)
+ original=[r for r in out if r['tag'] in archived]
+ extra=[r for r in out if r['tag'] not in archived]
+ assert {r['tag'] for r in original}==archived and len(out)==61
+ writeout('cold',original)
+ writeout('cold_addendum',extra)
+ print('Cold controls',len(original),'archived +',len(extra),'additional',extra)
