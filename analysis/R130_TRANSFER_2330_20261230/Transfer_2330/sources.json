@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-30",
+  "original": {
+    "filename": "PairClock_906.zip",
+    "bytes": 3921827,
+    "sha256": "c81211c31062c84bca20cbd2e48234619c5963a70c48df930f976623c1002742",
+    "source": "PairClock_906, 2026-12-29, unmodified input archive",
+    "tables": [
+      "data/phase.csv",
+      "data/long.csv",
+      "data/certificates.json",
+      "data/metrics.csv",
+      "data/runs.csv"
+    ],
+    "use": "complete replay and frozen reference"
+  },
+  "adapted": {
+    "filename": "Audit_906(1).zip",
+    "bytes": 199729,
+    "sha256": "8c67dee72d19749947e874fbbe49d20d5870220f7d7944e83ffc27e5546b2a8e",
+    "source": "Audit_906, 2026-12-30. G verifier, growth and control files. Unchanged.",
+    "members": [
+      {
+        "path": "Audit_906/dense.py",
+        "filename": "dense.py",
+        "bytes": 1556,
+        "sha256": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3"
+      },
+      {
+        "path": "Audit_906/growth.csv",
+        "filename": "growth.csv",
+        "bytes": 3828,
+        "sha256": "a2231e42d065d06780bdb2df86950bbdfca3488d90ae3bc5868f113ca167327f"
+      },
+      {
+        "path": "Audit_906/growth.py",
+        "filename": "growth.py",
+        "bytes": 3248,
+        "sha256": "e4c43191f59384d46ec888ec59e879cd36cf376f153cc905a2a322b1ab580f9e"
+      },
+      {
+        "path": "Audit_906/growth.txt",
+        "filename": "growth.txt",
+        "bytes": 303,
+        "sha256": "53f5e76835278838ed44d90558e9e7e43a601e549748420dc4e81e48b4a5bdbc"
+      },
+      {
+        "path": "Audit_906/induct.py",
+        "filename": "induct.py",
+        "bytes": 6581,
+        "sha256": "7d4aa297f43ab490713be67f0a0f8928c0d4bfdba40a0a1af3cddd48e4e0dd27"
+      }
+    ]
+  },
+  "post": "See extras/sources.json for Memory and Elastic member hashes.",
+  "other": "ClockAudit_906.html, 2026-12-29, section 03, G+ and G- for 2033, periodic 0103. Metronomes_906.html, section on growth coefficients.",
+  "scope": "Local archive verification and new calculations. No GitHub workflows used or modified."
+}

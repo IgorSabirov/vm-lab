@@ -1,0 +1,52 @@
+{
+  "time_utc": "2026-12-30T06:38:56.985644+00:00",
+  "map": "G=LQI on cyclic words. Length at t=0 is input length, t counts complete applications of G or inverse.",
+  "known": "Seven starts, both signs and endpoints in PairClock, coefficients of 2033 and some controls already seen. 2330 is a replication. No new target trajectories yet. Masked worker given dynamics and design only.",
+  "design": "Run the original growth.py .; verify all 14 G branches with affine proof; a different algorithm estimates growth of 2330 without reference values. Repeat same measurements on third word. Gate: 2330 both branches have finite positive exact rational certificates. No coefficient fitting to select a branch.",
+  "primary": "23300000000000",
+  "selection": "Start 2330, add 10 empty vertices to preserve parity and go beyond short-word tables. Primitive. No claim of novelty in all prior work.",
+  "hypothesis": "Hgap: adding an even empty gap preserves both growth constants. This is a conjecture. Require both exact equalities. Absence of a certificate is inconclusive.",
+  "prediction": [
+    "18/7",
+    "21/20"
+  ],
+  "secondary": [
+    "233000",
+    "23300000",
+    "2330000000",
+    "233000000000",
+    "23300000000000",
+    "2330000000000000",
+    "233000000000000000",
+    "23300000000000000000",
+    "2330000000000000000000",
+    "233000000000000000000000"
+  ],
+  "secondary_hypothesis": "Same conjecture over the fixed set incl. primary; list every outcome.",
+  "deduced_control": {
+    "233023302330": [
+      "162/7",
+      "189/20"
+    ]
+  },
+  "control_reason": "G commutes with cyclic repetition, length multiplies by 3 and kappa by 9.",
+  "negative_control": "0103 periodic; 2303 same histogram as 2330, different rates.",
+  "other_comparison": "2033 same histogram",
+  "endpoints": [
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576
+  ],
+  "ols": "u(t)^2 against t with intercept on all ticks [0,T] and (T/2,T], (T/4,T]. Descriptive. No inference about irrationality. No regression used as proof.",
+  "exact": "No tolerance. For each affine block g=S-M, d=g*h, k=g/h. Use old anchors when available; otherwise search event states to 3000 then extend up to 50000 event states if needed, keep all failures. 0 <= t < 256 for contact protocol. Test unit difference and second difference separately. P=p*q.",
+  "inputs": {
+    "dense.py": "cc1a63eca348242880ab455fcb88af409d8ce0aa4bbc4adceee067fe4772d9d3",
+    "growth.csv": "a2231e42d065d06780bdb2df86950bbdfca3488d90ae3bc5868f113ca167327f",
+    "growth.py": "e4c43191f59384d46ec888ec59e879cd36cf376f153cc905a2a322b1ab580f9e",
+    "growth.txt": "53f5e76835278838ed44d90558e9e7e43a601e549748420dc4e81e48b4a5bdbc",
+    "induct.py": "7d4aa297f43ab490713be67f0a0f8928c0d4bfdba40a0a1af3cddd48e4e0dd27"
+  },
+  "masked_cpp": "936a78a5645bdd4ec3e0b120ac6560c5588b60bd0add6ed6112c159894d40bd9"
+}
