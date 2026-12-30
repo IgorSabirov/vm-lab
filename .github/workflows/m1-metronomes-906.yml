@@ -1,0 +1,41 @@
+name: M1 · метрономы и оцифровка 906
+on:
+  pull_request:
+    paths:
+      - 'analysis/M1_METRONOMES_906_20261230/**'
+      - '.github/workflows/m1-metronomes-906.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/M1_METRONOMES_906_20261230/**'
+      - '.github/workflows/m1-metronomes-906.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: analysis/M1_METRONOMES_906_20261230
+  PYTHONDONTWRITEBYTECODE: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.PACKAGE }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Recompute spectra and measurements from archived numerical inputs
+        working-directory: ${{ env.PACKAGE }}
+        run: |
+          set -eu
+          sha256sum -c SHA256SUMS
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python check.py
+          python video/reproduce.py
+          python video/scale.py
+          python diagram.py
+          sha256sum -c SHA256SUMS
