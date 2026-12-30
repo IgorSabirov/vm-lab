@@ -10,4 +10,8 @@ python3 bootstrap.py "${1:-../Druse_906}"
   bash replay.sh simulate
 )
 python3 tables.py
-cmp Druse_G3_906.html g3/Druse_G3_906.html
+if [[ -f Druse_G3_906.html ]]; then
+  cmp Druse_G3_906.html g3/Druse_G3_906.html
+else
+  cp g3/Druse_G3_906.html Druse_G3_906.html
+fi

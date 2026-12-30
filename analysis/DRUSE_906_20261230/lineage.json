@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-30",
+  "repository": "IgorSabirov/vm-lab",
+  "base": "384333ddfdcaf985a6ab6f5fb6d9fe1199e98e00",
+  "source_commit": "d3e6edb6a8134df8e987fe0af9f2d6d557ec5941",
+  "history": [
+    {
+      "id": "original",
+      "role": "question",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/384333ddfdcaf985a6ab6f5fb6d9fe1199e98e00/analysis/CLOSURE_TRANSFER_REVIEW_20261103/SOURCE_TEXT.txt#L337-L362",
+      "git_blob": "efd178b20f61e7b64c41d443f97f4353b7623119"
+    },
+    {
+      "id": "model",
+      "role": "question",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/7a21c7f77666c348164f598cae6154ef27e402a5/analysis/METRONOME_DEFECTS_20261210/molecules/README.md",
+      "git_blob": "1aeefb644f404c1d51fdd7babd909584ad9c2658"
+    },
+    {
+      "id": "field",
+      "role": "question",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/7a21c7f77666c348164f598cae6154ef27e402a5/analysis/METRONOME_DEFECTS_20261210/field_transfer/README.md",
+      "git_blob": "2836526c8920c222c3a9e5d2489843315d02cbdc"
+    },
+    {
+      "id": "vac",
+      "role": "question",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/384333ddfdcaf985a6ab6f5fb6d9fe1199e98e00/analysis/BH_VACANCY_STRUCTURAL_GAPS_20261207/qhole/inverse_controls/REPORT.md",
+      "git_blob": "c0aa5c011f25e8eff5c9f5bc8d965c380a9fc35b"
+    },
+    {
+      "id": "hist",
+      "role": "question",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/e49cdba4a27d252d38288943e9659cbdc4f4ed7e/analysis/R130_GEN_CORR_906_20261230/LINEAGE.md",
+      "git_blob": "07eb5212585668c5749ff0c1ce1f6aa216079b7a"
+    },
+    {
+      "id": "echo_catalog",
+      "role": "catalog_only",
+      "url": "https://github.com/IgorSabirov/vm-lab/blob/bb1c8b672e89d3d736ce3f35e2160c546cf41c10/infra/external/catalog/REGISTRY.json#L16444-L16472",
+      "git_blob": "b07107611308da16e7303f58aafe9574ad4da4fb"
+    },
+    {
+      "id": "Crystal_906.html",
+      "role": "chronology_only",
+      "sha256": "5072f654c77542a76779cc190d6a5af2e93e9867d4a1d50ccda95b50446510f7"
+    }
+  ],
+  "md_precursors": {
+    "archive_sha256": {
+      "Echo_906": "8e4c03a39cb7903b9eb19fbbc1a9aa435f62485abf633fcd5033ced87d7283e8",
+      "Elastic_906": "4e8a8b7cd7fc5d074c900ced9dfb97cb623f96c94c52246465fa5cb90da1195e",
+      "Memory_906": "43febca4af49f866830d1e1334ec1f467a64dae2de85ed7d491af7ecb69c6130"
+    },
+    "subdirectories": [
+      "Echo_906/crystal",
+      "Elastic_906/md",
+      "Memory_906/md"
+    ],
+    "shared_file_sha256": {
+      "sim.py": "d1eb84bd88da53cdba5455276e1f86aa8f3bb815cf1da4604e720baeafbf7222",
+      "lj.in": "1b0c38414a88663cfcce19086fd08032f17d10c40cb54a3887061940028ad672"
+    },
+    "transfer": [
+      "same LAMMPS and MPICH wheels",
+      "lj/smooth/linear 2.3"
+    ],
+    "transferred_arrays": 0
+  },
+  "packages": {
+    "Druse_906": {
+      "zip_sha256": "d5025ad3779bf5c6e17dfcd48877ba611dde493e763d02881605768b6e55eb3d",
+      "arrays": 283,
+      "bytes_with_html": 59624803
+    },
+    "Druse_G3_906": {
+      "zip_sha256": "3d3a59740d107a784344f76fa996259ebdc76d8a87bcfa196f38dfa043bba1fa",
+      "arrays": 389,
+      "bytes_with_html": 117946155
+    },
+    "Druse_Cycles_906": {
+      "zip_sha256": "36e799d4c0ab0d5db29fb6057496d47cf029df8acb22fe9ffe9fb169382a36d3",
+      "arrays": 535,
+      "bytes_with_html": 116823946
+    }
+  },
+  "edges": [
+    {
+      "from": "Druse_906",
+      "to": "Druse_G3_906",
+      "type": "state",
+      "via": "p0m_vac → pid[i1] → d0m_vac_1_raw",
+      "evidence": [
+        "Druse_G3_906/bootstrap.py",
+        "Druse_G3_906/g3/ancestor/transition.csv",
+        "Druse_G3_906/g3/data/G2G3.csv",
+        "Druse_G3_906/g3/data/paths.csv"
+      ]
+    },
+    {
+      "from": "Druse_906",
+      "to": "Druse_Cycles_906",
+      "type": "state",
+      "via": [
+        "p0m_vac",
+        "p1m_vac",
+        "p2m_vac",
+        "p3m_vac"
+      ],
+      "evidence": [
+        "Druse_Cycles_906/code/inputs.py",
+        "Druse_Cycles_906/PLAN.md",
+        "Druse_Cycles_906/tables/main.csv"
+      ]
+    },
+    {
+      "from": "Druse_G3_906",
+      "to": "Druse_Cycles_906",
+      "type": "code_and_protocol",
+      "via": [
+        "engine.py",
+        "grains.py",
+        "min_fragment=40",
+        "temperature_schedule"
+      ],
+      "evidence": [
+        "Druse_Cycles_906/code/run.py",
+        "Druse_Cycles_906/CONTROLS.md"
+      ]
+    },
+    {
+      "from": "Druse_G3_906",
+      "to": "Druse_Cycles_906",
+      "type": "comparison_only",
+      "via": "du/data/states/p0m_vac-break.npz → 0p",
+      "evidence": [
+        "Druse_Cycles_906/audit.json",
+        "Druse_Cycles_906/input/predecessor_check.txt"
+      ]
+    }
+  ],
+  "v0m": {
+    "seed": 222,
+    "parent": 1622,
+    "fragments": [
+      831,
+      776
+    ],
+    "debris": 15,
+    "old_centers": [
+      85,
+      88,
+      118,
+      122,
+      148,
+      152,
+      177,
+      562,
+      1641
+    ],
+    "g2_centers": [
+      1193,
+      1451,
+      1469,
+      1874,
+      1999
+    ],
+    "g3_seed_counts_by_birth": {
+      "p": [
+        0,
+        135,
+        380
+      ],
+      "m": [
+        0,
+        140,
+        386
+      ]
+    },
+    "primary_positive": 6,
+    "extra_positive": 7,
+    "bath2_linked_deep": {
+      "p": [
+        13,
+        7
+      ],
+      "m": [
+        17,
+        9
+      ]
+    }
+  },
+  "cycle": {
+    "nodes": 120,
+    "regrowth": 112,
+    "paths": 64,
+    "monotonic_S": [
+      "0p110",
+      "0p111",
+      "2p010"
+    ],
+    "reverse_chains": [
+      "0p000",
+      "0m000"
+    ]
+  },
+  "addendum": {
+    "package": "Druse_G3_906",
+    "archived_cold_count": 59,
+    "eligible_cold_count": 61,
+    "cases": [
+      "rot-1697-P120A425D30-m",
+      "rot-1697-P120A425D30-p"
+    ],
+    "extra_bytes": 17588,
+    "rows": "Druse_G3_906/g3/data/cold_addendum.csv",
+    "supplement": "verification/supplement.tsv",
+    "qualification": "Both registrations exceed 0.35 sigma. No measured surviving motif, loss not established."
+  }
+}

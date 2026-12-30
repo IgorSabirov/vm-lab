@@ -47,7 +47,7 @@ def cycle(tag):
   current=new
  tasks=[('backward',tag,'all')]if tag in ('0p','0m')else []
  if tag=='2p':tasks.extend(('refine',t)for t in ['2p','2p0','2p01','2p010'])
- tasks.extend(('probe',p.parent.name)for p in sorted(Path('data').glob('*/run.npz')))
+ tasks.extend(('probe',p.parent.name)for p in sorted(Path('data').glob(tag+'*/run.npz')))
  parallel(tasks)
 def collect(task,dest):
  for name in spec():
