@@ -1,0 +1,124 @@
+name: Atlas 906 · Verify and store reconstructed results
+on:
+  push:
+    branches: ['codex/906-contact-druse-reach-20261230']
+    paths: ['.github/workflows/atlas-906-collect-20261230.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'IgorSabirov/vm-lab' && github.event.before == '63c26eb679bd0106af906fb834f73d5c118d446b'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            analysis/ATLAS_906_20261230
+            analysis/R130_CONTACT_906_20261230
+            analysis/R131_REACH_906_20261230
+            analysis/DRUSE_LOAD_SEAM_906_20261230
+      - name: Fetch seven pinned workflow artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18230951380/zip" > "$RUNNER_TEMP/18230951380.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18231605862/zip" > "$RUNNER_TEMP/18231605862.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18230169031/zip" > "$RUNNER_TEMP/18230169031.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18231117239/zip" > "$RUNNER_TEMP/18231117239.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18230992217/zip" > "$RUNNER_TEMP/18230992217.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18232705276/zip" > "$RUNNER_TEMP/18232705276.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18232125992/zip" > "$RUNNER_TEMP/18232125992.zip"
+      - name: Check all digests and restrict additions to the reference file list
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import sys
+          (Path(sys.argv[1]) / "receipts.json").write_text('[{"id":18230951380,"studies":["Reach"],"digest":"sha256:5176a9605088cc431c3adc5da4a6949c7238232af9fef1c0d1f8c5bfe63e2389"},{"id":18231605862,"studies":["Lead"],"digest":"sha256:023e15d19350ad2dc921f650c8212e22c193940fe9f70552be8e36896dffcd68"},{"id":18230169031,"studies":["Trace"],"digest":"sha256:67e62d4bd49b672ff1b22f36e45571feacb9431e22300d9fa6f90b168f82f181"},{"id":18231117239,"studies":["Origin"],"digest":"sha256:22280e5f53dfa7e9ae234ae15e29bfe5ac9886b065a006cb4fb17f43c08e100f"},{"id":18230992217,"studies":["Passage"],"digest":"sha256:8b5303466a220c11b1db2c5a5501d4cf3ba959d3218e02278cba29e286cb4df7"},{"id":18232705276,"studies":["Stop","Seam"],"digest":"sha256:6aec48c1d12d3a3e54129e28ab90390b82b452cb37de395cbc604e3154801dd9"},{"id":18232125992,"studies":["Load"],"digest":"sha256:5a0c83fdfd50f2b19548254a8fec3ef71d38495ebef61908005c720988c8d166"}]')
+          """Read frozen GitHub Actions archives and restore only the published paths."""
+          from pathlib import Path
+          import hashlib
+          import json
+          import sys
+          import zipfile
+
+          base = Path("analysis/ATLAS_906_20261230")
+          inventory = base / "inventory.json"
+          if hashlib.sha256(inventory.read_bytes()).hexdigest() != "72b406acfdd2ab02d709d2fee9806739fe2bf2576e8e692fca2432cc1ae96338":
+              raise ValueError("Unexpected inventory")
+          objects = json.loads(inventory.read_bytes())["objects"]
+          downloads = Path(sys.argv[1])
+          receipts = json.loads((downloads / "receipts.json").read_bytes())
+          seen = set()
+          additions = []
+          results = {}
+          for receipt in receipts:
+              archive = downloads / (str(receipt["id"]) + ".zip")
+              with archive.open("rb") as f:
+                  if "sha256:" + hashlib.file_digest(f, "sha256").hexdigest() != receipt["digest"]:
+                      raise ValueError("Wrong artifact checksum: " + archive.name)
+              with zipfile.ZipFile(archive) as z:
+                  names = z.namelist()
+                  for key in receipt["studies"]:
+                      if key in seen:
+                          raise ValueError("Repeated study " + key)
+                      seen.add(key)
+                      study = objects[key]
+                      root = Path(study["root"])
+                      count = 0
+                      for rel, size, h, kind in study["members"]:
+                          path = root / rel
+                          name = root.name + "/" + rel
+                          if kind == "git":
+                              data = path.read_bytes()
+                          else:
+                              if path.exists() or path.is_symlink():
+                                  raise ValueError("Unexpected existing output " + str(path))
+                              if names.count(name) != 1 or z.getinfo(name).file_size != size:
+                                  raise ValueError("Missing, repeated or resized output " + name)
+                              data = z.read(name)
+                          if len(data) != size or hashlib.sha256(data).hexdigest() != h:
+                              raise ValueError("Reference mismatch " + name)
+                          if kind != "git":
+                              path.parent.mkdir(parents=True, exist_ok=True)
+                              with path.open("xb") as f:
+                                  f.write(data)
+                              additions.append(path.as_posix())
+                              count += 1
+                      results[key] = count
+                      print(key, "verified", len(study["members"]), "including restored", count)
+          if seen != set(objects) or len(set(additions)) != 687:
+              raise ValueError("Incomplete artifact inventory")
+          (downloads / "paths").write_bytes(b"".join(n.encode() + b"\0" for n in sorted(additions)))
+          print("All 1216 SHA-256 digests verified.")
+          PY
+          git add -f --pathspec-from-file="$RUNNER_TEMP/paths" --pathspec-file-nul
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import subprocess, hashlib, sys
+          from pathlib import Path
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          paths = (Path(sys.argv[1]) / 'paths').read_bytes()
+          if git("diff","--cached","--name-only","-z") != paths:
+              raise ValueError("Unexpected staged paths")
+          changed = set(paths.split(b'\0')[:-1])
+          index = git("ls-files", "-s", "-z").split(b'\0')[:-1]
+          data = b''.join(r + b'\0' for r in index if r.split(b'\t', 1)[1] in changed)
+          if hashlib.sha256(data).hexdigest() != "bb87911ac049756db6a0efab0688fedd35da2cfe6692df4954a596123c62f576":
+              raise ValueError("git object mismatch")
+          print("All 687 additions match the independent Git index.")
+          PY
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Store verified outputs of all eight 906 experiments from Actions'
+      - name: Fast-forward only the source branch of PR 321
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/codex/906-contact-druse-reach-20261230
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:$GITHUB_REF"
