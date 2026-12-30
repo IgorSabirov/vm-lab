@@ -1,0 +1,106 @@
+[
+  {
+    "utc": "2026-12-30T05:58:34.634494+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "scan/run.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 52.281,
+    "stderr": "d=2 complete\nd=3 complete\nd=4 complete\nd=5 complete\nd=6 complete\nd=7 complete\nd=8 complete\n",
+    "stdout": "checks 417 orbits 1724770 directed starts 13451186\n"
+  },
+  {
+    "utc": "2026-12-30T05:58:34.641511+00:00",
+    "command": [
+      "g++",
+      "-O3",
+      "-std=c++17",
+      "sparse.cpp",
+      "-o",
+      "relax_tmp"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 6.647,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "utc": "2026-12-30T05:58:41.288168+00:00",
+    "command": [
+      "./relax_tmp"
+    ],
+    "file": "data/sparse.csv",
+    "returncode": 0,
+    "seconds": 5.713,
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-30T05:58:34.643700+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "basic.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 2.009,
+    "stderr": "",
+    "stdout": "H_quiet 1607521 H false stable 1415120\nlifts Counter({('separate', 6, None): 40, ('separate', 5, None): 29, ('append', 6, None): 10, ('truncate', 5, None): 10, ('append', 5, None): 9, ('original', 2, -25): 4, ('tile', 4, -25): 4, ('tile', 6, -25): 4, ('tile', 8, -25): 4, ('original', 2, -26): 4, ('tile', 4, -26): 4, ('tile', 6, -26): 4, ('tile', 8, -26): 4, ('original', 2, -27): 2, ('tile', 4, -27): 2, ('tile', 6, -27): 2, ('tile', 8, -27): 2, ('separate', 5, -25): 1, ('append', 5, -25): 1})\nskip Counter({(-1, 1, 0, 0, 0, 0): 14, (1, 0, 0, 0, 0, 0): 10, (1, 0, 1, 0, 0, 0): 4})\n"
+  },
+  {
+    "utc": "2026-12-30T05:58:34.645735+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "growth/proof.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 15.783,
+    "stderr": "",
+    "stdout": "['096609D6', '-1', '27', '27', '12', '14', '2', '14', '2', '2', '1 6 5 4 3 2 0 11 10 9 8 1', '0 0 0 0 0 0 0 2 2 2 2 0', '111212232111', 1, 55]\n['099609E6', '-1', '27', '27', '12', '14', '2', '14', '2', '2', '7 6 5 4 9 8 0 11 4 3 2 1', '0 0 0 0 0 0 0 2 0 0 0 0', '232111111212', 1, 55]\n['09D609E6', '-1', '27', '27', '12', '14', '2', '14', '2', '2', '7 6 5 4 9 8 0 11 4 3 2 1', '0 0 0 0 0 0 0 2 0 0 0 0', '212111111212', 1, 55]\n['097609B6', '1', '50000', '928371', '3572', '660', '56', '28812', '448', '7', '351 884 2019 2539 3052 3422 0 370 883 1403 2538 3071', '6 14 32 40 48 54 0 6 14 22 40 48', '233213312332', 164, 51320]\n['09D609E6', '1', '50000', '1962114', '5308', '1361', '144', '107744', '2880', '36/5', '3540 4276 5306 736 1773 2511 0 738 1775 2513 3543 4279', '96 116 144 20 48 68 0 20 48 68 96 116', '113312213311', 291, 52722]\n['09660996', '1', '50000', '633112', '2144', '12592', '576', '385088', '92160', '18/5', '5 367 719 1080 1452 1799 0 347 719 1080 1432 1794', '0 96 192 288 384 480 0 96 192 288 384 480', '123211112321', 2971, 75184]\n"
+  },
+  {
+    "utc": "2026-12-30T05:58:34.647685+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "local/cone.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 9.86,
+    "stderr": "",
+    "stdout": "1 counts Counter({(0, 0): 702, (1, 0): 14, (0, 1): 9, (1, 1): 4}) edges 71344\n-1 counts Counter({(0, 0): 561, (0, 1): 150, (1, 1): 12, (1, 0): 6}) edges 71344\n"
+  },
+  {
+    "utc": "2026-12-30T05:59:26.919376+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "audit.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 5.524,
+    "stderr": "",
+    "stdout": "-1 R quiet_next 192401 0 1415120 5118072\n-1 R no_exit 192401 0 0 6533192\n-1 R phase23 192401 0 3780 6529412\n-1 R phase46 192401 0 7341 6525851\n-1 R second23 192401 0 16 6533176\n-1 R both 192401 0 0 6533192\n-1 H0 quiet_next 1607521 0 0 5118072\n-1 H0 no_exit 192401 1415120 0 5118072\n-1 H0 phase23 195913 1411608 268 5117804\n-1 H0 phase46 194904 1412617 4838 5113234\n-1 H0 second23 192409 1415112 8 5118064\n-1 H0 both 192401 1415120 0 5118072\n1 R quiet_next 192401 0 1415120 5118072\n1 R no_exit 192401 0 0 6533192\n1 R phase23 192401 0 4164 6529028\n1 R phase46 192401 0 19 6533173\n1 R second23 192401 0 30 6533162\n1 R both 192401 0 0 6533192\n1 H0 quiet_next 1607521 0 0 5118072\n1 H0 no_exit 192401 1415120 0 5118072\n1 H0 phase23 196537 1410984 28 5118044\n1 H0 phase46 192413 1415108 7 5118065\n1 H0 second23 192408 1415113 23 5118049\n1 H0 both 192401 1415120 0 5118072\ngate test 1031 Counter({(1, 24): 2124, (1, 25): 2040, (-1, 24): 1569, (-1, 26): 1136, (-1, 27): 1024, (-1, 25): 51})\n1 Counter({('0', '0'): 702, ('1', '0'): 14, ('0', '1'): 9, ('1', '1'): 4})\n-1 Counter({('0', '0'): 561, ('0', '1'): 150, ('1', '1'): 12, ('1', '0'): 6})\nsparse 96656 checked\n"
+  },
+  {
+    "utc": "2026-12-30T05:59:32.443870+00:00",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "legacy.py"
+    ],
+    "file": null,
+    "returncode": 0,
+    "seconds": 7.739,
+    "stderr": "",
+    "stdout": "All durations and growth coefficients agree.\n"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "command": "python3 -B source/Hybrid_906.py",
+    "utc": "2026-12-30T05:15:28.774083+00:00",
+    "seconds": 3.35,
+    "code": 0,
+    "stdout": "Слова: 30 -> 084 -> 12 -> C -> F0 -> A5 -> 30\nОт C через QI получается C0. Далее с XOR: F0 -> A5, без одного XOR: 30 -> 084.\nЧётные n от 2 до 32 в обоих направлениях: периоды слов 3n, имён с масками 6n.\nСвязь 0 проверены оба хода от X_1 до |t| = 273\nСвязь 1 проверены оба хода от X_1 до |t| = 560\nВсе размеченные слова длины 1..4: 69904 прошли обе проверки обратимости.\nИзменение длины через два шага при отключении XOR на первом: 31875 из 69904\nСо связью короче: 19825 длиннее: 12050 та же длина: 38029\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B classic/experiment.py",
+    "utc": "2026-12-30T05:15:32.124634+00:00",
+    "seconds": 2.927,
+    "code": 0,
+    "stdout": "classic OK 455 slices, 40 cyclic seeds\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B identity/identity.py",
+    "utc": "2026-12-30T05:15:35.052775+00:00",
+    "seconds": 1.188,
+    "code": 0,
+    "stdout": "identity: OK, 279 rows\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B loop/verify_loop.py",
+    "utc": "2026-12-30T05:15:36.241396+00:00",
+    "seconds": 0.582,
+    "code": 0,
+    "stdout": "[[1, 7, 7, 0, 0, 0], [2, 49, 35, 14, 0, 0], [3, 343, 151, 144, 48, 0], [4, 2401, 611, 1246, 412, 132]]\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B certify.py",
+    "utc": "2026-12-30T05:15:36.824228+00:00",
+    "seconds": 12.029,
+    "code": 0,
+    "stdout": "{\n  \"1\": {\n    \"growth\": 80,\n    \"cycle\": 1,\n    \"F_any_infinite\": 80,\n    \"F_center_infinite\": 78,\n    \"R_ever\": 15,\n    \"R_infinite\": 14,\n    \"R_ever_words\": [\n      \"03F3\",\n      \"03FF\",\n      \"06F9\",\n      \"07FC\",\n      \"0CFB\",\n      \"0CFC\",\n      \"0CFE\",\n      \"0CFF\",\n      \"0DFC\",\n      \"0DFE\",\n      \"0DFF\",\n      \"0FF3\",\n      \"0FFC\",\n      \"0FFE\",\n      \"0FFF\"\n    ],\n    \"P_only\": 16,\n    \"X_only\": 4\n  },\n  \"-1\": {\n    \"growth\": 80,\n    \"cycle\": 1,\n    \"F_any_infinite\": 77,\n    \"F_center_infinite\": 57,\n    \"R_ever\": 2,\n    \"R_infinite\": 2,\n    \"R_ever_words\": [\n      \"0BF7\",\n      \"0DFE\"\n    ],\n    \"P_only\": 16,\n    \"X_only\": 4\n  },\n  \"total_dense_ticks\": 19863\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B contact.py",
+    "utc": "2026-12-30T05:15:48.853974+00:00",
+    "seconds": 2.079,
+    "code": 0,
+    "stdout": "729 x 3 tagged returns up to three steps [('F', '06F9', 3), ('G', '0966', 3), ('G', '0976', 3), ('G', '0996', 3), ('G', '09B6', 3), ('G', '09D6', 3), ('G', '09E6', 3), ('G', '09F6', 3)] 81 precursors Counter({0: 81})\ncounterfactual 8 natural predecessors 8\nDFE 1 629 {0: 518, 26: 111} [78, 78, 39, 39]\nDFE -1 451 {0: 382, 20: 69} [57, 57, 27, 27]\nindependent dense DFE 1 [(1464, 82, [26, 26, 27]), (5812, 160, [52, 52, 53]), (13046, 238, [78, 78, 79])]\nindependent dense DFE -1 [(746, 62, [19, 19, 21]), (2872, 122, [39, 39, 41]), (6378, 182, [59, 59, 61])]\n",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B generate.py",
+    "utc": "2026-12-30T05:15:50.933604+00:00",
+    "seconds": 2.212,
+    "code": 0,
+    "stdout": "[[3, 729, 512, 253, 12, 4], [4, 11664, 8960, 3560, 144, 36], [5, 72900, 59120, 18760, 165, 33], [6, 291600, 245140, 63280, 48, 8]]\n",
+    "stderr": ""
+  }
+]
