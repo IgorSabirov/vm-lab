@@ -1,0 +1,151 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Друза 906 · Устойчивость к повторным ударам</title>
+<style>
+:root{color-scheme:light;--ink:#102942;--sub:#486078;--blue:#005aab;--gold:#ad4b06;--line:#cad7e1;--bg:#f4f7fa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.52 system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}main{max-width:980px;margin:auto;padding:24px}
+header,section{padding:22px 0 30px;border-bottom:1px solid var(--line)}header{padding-top:5px}h1,h2,h3,p{margin:0 0 12px}
+h1,h2{line-height:1.1;text-wrap:balance;letter-spacing:-.035em}h1{font-size:clamp(32px,5vw,52px);max-width:870px;margin:17px 0 18px}h2{font-size:clamp(23px,3.6vw,34px);margin:8px 0 17px}
+h3{font-size:18px;margin-top:20px}p{max-width:83ch}strong,b{font-weight:700}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-weight:735} .small,figcaption,summary,footer{font-size:14px;line-height:1.47;color:var(--sub)}
+.lede{font-size:clamp(18px,2.4vw,22px);line-height:1.4}.tip{background:#e8f1fa;border-left:3px solid var(--blue);padding:14px 17px;margin:12px 0;max-width:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}
+.card b{font-size:clamp(24px,4vw,33px);display:block;line-height:1.2}.card .small{margin:6px 0 0}
+figure{margin:18px 0 10px}figcaption{margin-top:8px}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid #d7e1e9}th{font-weight:620;color:var(--sub);font-size:13px;background:#eaf0f5}tbody tr:last-child td{border-bottom:0}tr:first-child th:first-child{border-top-left-radius:9px}tr:first-child th:last-child{border-top-right-radius:9px}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(odd){background:white}
+.twrap{overflow:auto;border-bottom:1px solid var(--line);margin:12px 0;border-radius:9px}.twrap td.em{font-weight:700;color:var(--blue)}.blue{color:var(--blue)}.gold{color:var(--gold)}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}label{font-size:13px;font-weight:600;color:var(--sub)}
+button,select{font:inherit;color:var(--ink);background:white;border:1px solid #a7bacb;border-radius:8px;min-height:41px;padding:8px 11px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible,select:focus-visible{outline:3px solid #c15e18}button:hover{border-color:var(--blue)}
+svg{display:block;width:100%;height:auto}.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#15293d;border-radius:12px;overflow:hidden}.pic{position:relative;background:#0b2035;overflow:hidden}.pic canvas{width:100%;height:auto;display:block;aspect-ratio:1.17;touch-action:none;cursor:grab}.lab{position:absolute;top:7px;left:11px;color:#deedff;font-size:13px;pointer-events:none}
+#chart{background:#fff;border-radius:9px}#detail{font-size:15px;margin:9px 0}details{margin:15px 0}summary{font-weight:bold;cursor:pointer;padding:9px 0}footer{padding:20px 0 50px}code{font-size:14px} select{max-width:100%}
+@media(max-width:600px){main{padding:14px}body{font-size:15px}th,td{padding:8px 6px;font-size:13px}th{font-size:12px}.card{padding:11px}.card .small{font-size:13px}.grid{gap:8px}section{padding:22px 0}button,select{padding:7px 10px;font-size:14px}.lab{font-size:11px;left:7px;top:6px}.pairgrid{grid-template-columns:1fr}.pic canvas{aspect-ratio:1.7}}
+@media print{body{background:#fff;font-size:11pt}button,select{display:none}.card,figure,table{break-inside:avoid}main{padding:0}.twrap{overflow:visible}section{padding-bottom:10px}}
+</style></head><body><main>
+<header><div class="tag">Серия 906 · LAMMPS · 30 декабря 2026</div>
+<h1>Становится ли друза прочнее после каждого разлома?</h1>
+<p class="lede">@@LEDE@@</p>
+<div class="grid"><div class="card"><b>@@STEPS@@</b><p class="small">переходов с ростом доли сохранённых контактов</p></div><div class="card"><b>@@UP@@</b><p class="small">полных путей с ростом на всех трёх переходах</p></div></div>
+</header>
+<section><div class="tag">01 · Четыре удара</div><h2>Сколько соседей остаётся вместе</h2>
+<p>На каждом теле до удара отмечены все пары атомов на расстоянии до 1,35σ. В момент t = 9,6 считаем, какая доля этих же пар снова находится в этом радиусе. Это величина <b>S</b>. Кратковременные разрывы между замерами она пропускает.</p>
+<div class="controls" id="metric"><button data-y="S" aria-pressed="true">Контакты S</button><button data-y="L" aria-pressed="false">Крупнейший осколок L</button><button data-y="C" aria-pressed="false">Связность C</button></div>
+<figure><div id="chart"></div><figcaption id="legend"></figcaption></figure>
+@@PRIMARY@@
+<p class="small">Плюс сохраняет скорости архивного тела. Минус меняет их знак. Такое же правило действует для скоростей в новых ваннах. В обеих сериях время идёт вперёд. Разброс показывает минимум и максимум среди отдельных тел. Средние дают равный вес каждой исходной друзе, обоим знакам и каждому потомку в семье.</p>
+<h3>Дочерняя друза против своего родителя</h3>
+@@STATS@@
+<p>@@STORY@@</p>
+<h3>Одна ветвь сохранила рост при уточнении расчёта</h3>
+<p>@@FOCUS@@</p>
+@@CANDIDATE@@
+<p class="small">@@SCOPE@@</p>
+<button id="showline">Открыть ветвь 2p010 ↓</button>
+</section>
+<section><div class="tag">02 · Атомы и родословные</div><h2>Любая ветвь, любой удар</h2>
+<p>Выберите один из @@NLEAF@@ путей. Ранг 0 означает самый тяжёлый осколок, ранг 1 — следующий. В расчёт вошли все осколки от 40 атомов. Код пути описывает уже полученное дерево.</p>
+<div class="controls"><label for="root">Родитель</label><select id="root"></select><label for="line">Ранги</label><select id="line"></select></div>
+<div class="controls" id="generation"><button data-g="1" aria-pressed="true">G1</button><button data-g="2" aria-pressed="false">G2</button><button data-g="3" aria-pressed="false">G3</button><button data-g="4" aria-pressed="false">G4</button><button id="home">Сброс вида</button></div>
+<div class="pairgrid"><div class="pic"><div class="lab">Перед ударом</div><canvas id="before"></canvas></div><div class="pic"><div class="lab">Через 9,6</div><canvas id="after"></canvas></div></div>
+<div id="detail"></div>
+<p class="small">Проведите пальцем по изображению для поворота обоих тел. Голубым и оранжевым обозначены два крупнейших осколка, белым — остальное вещество. До удара те же атомы показаны в цвете будущего осколка. Масштаб кадров подбирается отдельно. Использованы координаты расчёта с округлением до 0,001σ.</p>
+<div class="twrap" id="path"></div>
+</section>
+<section><div class="tag">03 · Что именно разрушилось</div>
+<h2>Разделение и перестройка соседей</h2>
+<p>Каждая утраченная пара попадает ровно в одну из двух групп. В первой атомы оказались в разных осколках. Во второй они остались в одном осколке, но перестали быть ближайшими соседями. Обе доли рассчитаны от всех исходных контактов.</p>
+@@LOSS@@
+<p>@@LOSSWORD@@</p>
+<p class="small">Упорядоченный центр определяется по геометрии оболочки из 12 соседей с локальной ГЦК- или ГПУ-укладкой. Доля относится ко всем атомам тела. Отдельно считается доля исходных упорядоченных центров, сохранивших тип после удара. Строгий локальный критерий чувствителен к поверхности.</p>
+</section>
+<section><div class="tag">04 · Контрольные опыты</div><h2>Что меняют доза и направление</h2>
+<p>Каждое тело перед ударом скопировано для трёх контрольных опытов. Копии не участвовали в дальнейшем росте. На первой энергия удара выровнена, на второй нагрузка слабее и перпендикулярна, третья свободно эволюционирует без удара. В таблице приведена сохранность контактов.</p>
+@@PROBES@@
+<p>@@PROSE@@</p>
+<p class="small">Основной импульс фиксирован по форме и амплитуде. Его фактическая добавка к кинетической энергии зависит от тела и его скоростей. В выровненных пробах решено уравнение ΔK = Σ(v·Δv + |Δv|²/2) при единичных массах. Энергия дана в единицах ε на атом.</p>
+<details><summary>Порог контакта, размер, численный шаг и фон</summary>
+@@RADII@@
+<p>@@DT@@</p><p>@@BASE@@</p>
+</details></section>
+<section><div class="tag">05 · Обращение времени</div>
+<h2>Что возвращается из осколков</h2>
+<p>Из конечного разлома G4 выполнен обратный проход по двум заранее указанным цепям V0−. Внутри каждой цепи три раза обращены рост и перенос осколка, четыре раза — свободное движение после удара и добавка скоростей.</p>
+@@RETURN@@
+<p>@@REV@@</p>
+<p class="tip">Для точного возврата нужны боковые осколки, частицы вне выросшего тела, карты индексов, сдвиги центра масс, импульсы, множители термостата и поправки округления. На входе декодера нет промежуточных траекторий. Обратный проход проверяет воспроизводимость численного расчёта. Самопроизвольное восстановление целого по форме одного осколка здесь не показано.</p>
+</section>
+<section><div class="tag">06 · Границы вывода</div>
+<h2>Что проверено в этой серии</h2>
+<p>@@LIMIT@@</p>
+<details open><summary>Условия и проверка расчёта</summary>
+<p>Стартовые тела взяты из Druse_906, файлы p0m_vac … p3m_vac. Удар по V0− со знаком плюс воспроизводит прежние координаты и скорости побитно. Каждый удар проходит через центр масс вдоль единичной оси, пропорциональной (1, 0,2, 0,1). К скоростям добавляется 2,15 e tanh(u/0,65) за вычетом среднего. Координата u — проекция на ось. Положение дефектов при ударе и посеве не используется.</p>
+<p>Одноатомная система со свободной поверхностью, потенциал Леннарда — Джонса со сдвигом силы и энергии, радиус 2,30σ. Связные компоненты после удара определяются с тем же радиусом. Каждый осколок от 40 атомов дополняется отдельной ванной до 1 672 частиц. Общее число атомов во всём дереве меняется. Режим роста длится 66 единиц, коэффициенты термостата 0,62 при цели 0,222 и 0,60 при цели 0,055. Размер выросшего тела определяется по крупнейшей компоненте при 1,48σ.</p>
+<p>@@QC@@</p>
+</details>
+</section>
+<footer>Друза 906 · Численный опыт в приведённых единицах LJ. В архиве находятся исходные состояния, таблицы, проверочные программы и обратные пакеты. Для просмотра этой страницы сеть не требуется.</footer>
+</main>
+<script>
+const D=@@FRONT@@;
+const $=x=>document.getElementById(x),percent=x=>(100*x).toFixed(2).replace('.',',')+' %';
+let key='S',gen=1,rot=[-.18,.18];
+function graph(){
+ const rows=['all','p','m'].map(k=>D.chart[k].map(q=>q[key]*100)),v=rows.flat();
+ const width=Math.max(295,$('chart').clientWidth),h=width<540?225:260,margin=45,r=width-39,bot=h-36;
+ const min=Math.min(...v),max=Math.max(...v),step=(max-min>3?2:max-min>1?.5:max-min>.45?.25:.1);
+ const lower=Math.floor(min/step)*step-step,upper=Math.ceil(max/step)*step+step;
+ const xx=i=>margin+(r-margin)*i/3,yy=y=>bot-(y-lower)/(upper-lower)*(bot-24);
+ let svg='<svg role="img" aria-label="Средние по поколениям, проценты" viewBox="0 0 '+width+' '+h+'">';
+ function tx(x,y,s,color='#53677e',align='middle',w=400){return '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+color+'" font-size="12" font-weight="'+w+'">'+s+'</text>'}
+ for(let j=0;j<=Math.round((upper-lower)/step);j++){
+  let t=lower+j*step,y=yy(t);svg+='<path d="M '+(margin-3)+' '+y+' H '+(r+15)+'" stroke="#dce5ec"/>'+tx(margin-8,y+4,Number(t.toFixed(2)).toLocaleString('ru'),'#53677e','end');
+ }
+ for(let i=0;i<4;i++)svg+=tx(xx(i),h-10,'G'+(i+1),'#102942','middle',650);
+ for(let k of [1,2,0]){
+  let c=['#102942','#005aab','#ad4b06'][k],ds=['','7 4','2 4'][k];
+  svg+='<polyline points="'+rows[k].map((y,i)=>[xx(i),yy(y)].join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(k?2:3)+'" stroke-dasharray="'+ds+'"/>';
+  rows[k].forEach((y,i)=>{let px=xx(i),py=yy(y);svg+='<circle cx="'+px+'" cy="'+py+'" r="'+(k?3:4)+'" fill="'+c+'"><title>'+y.toFixed(3)+'%</title></circle>';
+  if(!k){let top=Math.min(...rows.map(z=>yy(z[i])));svg+=tx(px,top-11,y.toFixed(2).replace('.',','),c,'middle',700)}});
+ }
+ $('chart').innerHTML=svg+'</svg>';
+ $('legend').innerHTML='<strong>Общее среднее</strong> показано сплошной линией. <b class="blue">Штрихи +</b> и <b class="gold">точки −</b> обозначают знак подготовки. Вертикальная шкала в процентах, диапазон меняется. '+({S:'S — сохранность исходных пар.',L:'L — доля атомов в крупнейшем фрагменте.',C:'C — вероятность того, что два разных случайных атома остались в одном фрагменте.'})[key];
+}
+function choices(){let a=D.paths.filter(s=>s.startsWith($('root').value));$('line').innerHTML=a.map(s=>'<option value="'+s+'">'+s.slice(2).split('').join(' · ')+'</option>').join('');refresh()}
+function unpack(s){const a=atob(s),buf=new Uint8Array(a.length);for(let j=0;j<a.length;j++)buf[j]=a.charCodeAt(j);return new Int16Array(buf.buffer)}
+let pair=[],group;
+function refresh(){
+ let tag=$('line').value,n=tag.slice(0,gen+1),q=D.nodes[n];
+ group=atob(q.colors);pair=[unpack(q.pre),unpack(q.post)];
+ $('detail').innerHTML='<b>'+n+' · '+q.n+' атомов.</b> Осколки по '+q.top+' и '+q.second+' атомов, остальные — '+q.debris+'. Сохранилось <b>'+q.retained+' из '+q.pairs+'</b> пар.';
+ $('path').innerHTML='<table><thead><tr><th>Удар</th><th>Атомы</th><th>Контакты S</th><th>Доля L</th></tr></thead><tbody>'+[1,2,3,4].map(i=>{let a=D.nodes[tag.slice(0,i+1)];return '<tr'+(gen==i?' style="font-weight:700;background:#dfedfa"':'')+'><td>G'+i+'</td><td>'+a.n+'</td><td>'+percent(a.S)+'</td><td>'+percent(a.L)+'</td></tr>'}).join('')+'</tbody></table>';paint()
+}
+function paint(){
+ for(let k=0;k<pair.length;k++){
+  const c=$(k?'after':'before'),a=pair[k],ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,px=Math.min(devicePixelRatio||1,2);
+  c.width=w*px;c.height=h*px;ctx.scale(px,px);
+  let ca=Math.cos(rot[0]),sa=Math.sin(rot[0]),cb=Math.cos(rot[1]),sb=Math.sin(rot[1]),pts=[],ex=0,ey=0,mz=0;
+  for(let i=0;i<a.length;i+=3){
+   let u=a[i]/1000,v=a[i+1]/1000,f=a[i+2]/1000;
+   let x=u*ca+f*sa,t=f*ca-u*sa,y=v*cb-t*sb,z=t*cb+v*sb;
+   ex=Math.max(ex,Math.abs(x));ey=Math.max(ey,Math.abs(y));mz=Math.max(mz,Math.abs(z));pts.push([x,y,z,group.charCodeAt(i/3)]);
+  }
+  const sc=Math.min((w-20)/(2*ex+1.25),(h-37)/(2*ey+1.25)),radius=Math.max(1.25,sc*.5);
+  pts.sort((a,b)=>a[2]-b[2]);
+  for(let [x,y,z,g] of pts){
+    ctx.fillStyle=['#7ccaff','#ffad4d','#f6f5f1'][g];ctx.globalAlpha=.62+.36*z/mz;
+    ctx.beginPath();ctx.arc(w/2+x*sc,(h+17)/2-y*sc,radius,0,Math.PI*2);ctx.fill();
+  }
+ }
+}
+for(const id of ['before','after']){
+ let c=$(id),last=null;
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+ c.onpointermove=e=>{if(last){rot[0]+=(e.clientX-last[0])*.012;rot[1]-=(e.clientY-last[1])*.012;last=[e.clientX,e.clientY];paint()}};
+ c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>last=null;
+}
+function toggle(id,b){for(let z of $(id).querySelectorAll('[aria-pressed]'))z.setAttribute('aria-pressed',String(z==b))}
+for(let b of document.querySelectorAll('[data-y]'))b.onclick=()=>{key=b.dataset.y;toggle('metric',b);graph()};
+for(let b of document.querySelectorAll('[data-g]'))b.onclick=()=>{gen=+b.dataset.g;toggle('generation',b);refresh()};
+$('home').onclick=()=>{rot=[-.18,.18];paint()};
+$('root').innerHTML=[0,1,2,3].flatMap(i=>['p','m'].map(s=>'<option value="'+i+s+'">V'+i+'− / '+(s=='p'?'+':'−')+'</option>')).join('');
+$('showline').onclick=()=>{$('root').value='2p';choices();$('line').value='2p010';refresh();$('root').scrollIntoView({block:'center'})};
+$('root').onchange=choices;$('line').onchange=refresh;choices();graph();window.onresize=()=>{graph();paint()};
+</script></body></html>

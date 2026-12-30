@@ -1,0 +1,124 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Друза 906 · Передача через второе разрушение</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#172946;font:17px/1.55 system-ui,sans-serif}main{max-width:906px;padding:30px 24px 80px;margin:auto}
+.k{font-size:12px;letter-spacing:1.4px;color:#974019;font-weight:750;text-transform:uppercase}h1,h2{font:normal 46px/1.1 Georgia,serif;margin:14px 0}h2{font-size:33px}h3{font-size:19px;margin:28px 0 5px}p{margin:13px 0}.intro{font:22px/1.48 Georgia,serif}
+a{color:#115b97;text-decoration-thickness:1px;text-underline-offset:3px}nav,.line{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:center}nav{font-size:15px;margin:16px 0 25px}section{border-top:1px solid #b2bdc6;margin:36px 0 0;padding-top:24px}
+article{background:#10243f;color:#eef5ff;border-radius:16px;padding:18px;margin:16px 0}canvas{width:100%;height:clamp(290px,53vw,440px);touch-action:none;display:block;cursor:grab;background:radial-gradient(#1a3556,#10243f)}canvas:active{cursor:grabbing}
+button,select{color:#f0f6ff;background:#1c385a;font:inherit;max-width:100%;font-size:14px;border:1px solid #7687a0;border-radius:6px;padding:7px 10px;cursor:pointer}button.active{background:#ffd591;color:#1b2840;border-color:#ffd591}.line{font-size:14px;gap:7px;margin-top:8px}input{accent-color:#f8b65a}input[type=range]{width:98%}article p,.legend{font-size:14px;color:#d0deef}.legend{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.stats{font-weight:650;line-height:1.4;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 6px;border-bottom:1px solid #c8d2d9}td:first-child,th:first-child{text-align:left}th{font-weight:650;color:#445873;background:#e9eef1}
+aside{padding:14px 18px;border-left:4px solid #ad521d;background:#f5ebda;margin:18px 0}summary{font-weight:650;cursor:pointer;color:#18588d}details{padding:10px 0}.small,details,footer{font-size:15px}footer{margin-top:30px;color:#536782}code{overflow-wrap:anywhere} .path{font:18px/1.45 ui-monospace,monospace;color:#154e83}
+@media(max-width:560px){main{padding:20px 14px 48px}body{font-size:16px}h1{font-size:36px}h2{font-size:28px}.intro{font-size:19px}article{margin:14px -5px;padding:12px}button,select{font-size:13px;padding:6px 8px}td,th{padding:8px 3px;font-size:12px}.path{font-size:14px}}
+</style><main><div class=k>Серия 906 · LAMMPS · 30 декабря 2026</div>
+<h1>Третье поколение без атомов затравки</h1>
+<p class=intro>Граница, обнаруженная при первом разломе V0−, продолжилась в третьем поколении. Между первым и третьим ростом полностью сменились атомы, на которых её впервые обнаружили.</p>
+<nav><a href="#model">Вращать модель</a><a href="#ids">Происхождение</a><a href="#test">Проверки</a><a href="#shift">Смещение</a><a href="#reverse">Время</a><a href="#design">Протокол</a></nav>
+<article id="model"><div class="line"><select id="branch" aria-label="Ветвь"><option value="p">Ветка + · ванна 2</option><option value="m">Ветка − · ванна 2</option></select><select id="color" aria-label="Режим окраски"><option>След границы</option><option>Происхождение атомов</option></select></div>
+<div class="line" id="tabs"></div><canvas id="main" aria-label="Положения атомов по траекториям LAMMPS"></canvas>
+<div class="line"><label><input type=checkbox id=only> Только выделенные</label><label><input type=checkbox id=half> Срез</label><button id=reset>Сброс</button></div>
+<div class=stats id=head></div><div class=legend id=key></div><p id=note></p><p>Поверните модель пальцем или мышью. У каждого кадра свой масштаб. Цветные центры видны сквозь остальное вещество. Линия соединяет соседние центры границы.</p></article>
+<section id=ids><div class=k>01 · Атoмная родословная</div><h2>От девяти прежних центров к пяти новым</h2>
+<p>В исходном зерне V0− были три вакансии, двойник в него не вводили. После первого растягивающего импульса в осколке Б обнаружены девять центров двойниковой границы. Семь атомов происходили из затравки, два из первой ванны. В парном опыте без импульса таких центров не было на всех 41 срезах.</p>
+<p>После второго роста девять исходных центров входят в одну связную группу из 50. В ней девять центров, удовлетворяющих тесту исключительно на атомах второй ванны. В прежнем подсчёте было десять новых центров. Один оказался вне этой группы.</p>
+<table><thead><tr><th>Перед третьим ростом</th><th>Ветка +</th><th>Ветка −</th></tr></thead><tbody>
+<tr><td>Атомов в осколке</td><td>515</td><td>526</td></tr><tr><td>Из исходного зерна</td><td>0</td><td>0</td></tr><tr><td>Из девяти центров первого разлома</td><td>0</td><td>0</td></tr><tr><td>Из первой ванны</td><td>135</td><td>140</td></tr><tr><td>Из второй ванны</td><td>380</td><td>386</td></tr><tr><td>Из группы 50 передано</td><td>15</td><td>15</td></tr><tr><td>Детектируются после разрушения</td><td>9</td><td>7</td></tr><tr><td>Из них центров новых троек второго роста</td><td>5</td><td>5</td></tr>
+</tbody></table>
+<p>Одни и те же пять атомов второй ванны сохранили роль центров при обоих знаках скоростей. Их индексы в полном массиве G₂ равны 1193, 1451, 1469, 1874, 1999. Все индексы в отчёте считаются от нуля.</p>
+<h3>Один путь можно проверить по атомам</h3>
+<p>Начальный центр с номером 177 у первого родителя стал атомом 90 в системе Б. К концу второго роста от него до атома 1193 есть цепочка соседних центров.</p>
+<div class=path>@PTH@</div>
+<p>Атом 1193 после пересадки имеет номер 259 в ветви +. В конце третьего роста на порции 2 от него до центра в глубине нового вещества есть путь</p>
+<div class=path>@PTH3@</div>
+<p>Первые три центра этого пути состоят из атомов второй ванны, последние два — из третьей. Вершины пути не содержат вещества первой ванны. Весь осколок всё ещё содержит его, поэтому влияние окружающих старых атомов сохраняется.</p>
+<aside>Индекс 1193 выбран при анализе траекторий. В обеих ветвях порции 2 его локальный признак детектируется на каждом из 41 среза разлома и 276 срезов роста, с интервалом 0,24. Это свидетельство на дискретных срезах. Между ними могли происходить кратковременные перестройки.</aside></section>
+<section id=test><div class=k>02 · Проверка на новом веществе</div><h2>Что выросло на осколках</h2>
+<p>Положение плоскости задаёт первый дефект. Её перенос оценён по старым атомам. ГПУ обозначает локальную гексагональную плотную упаковку, ГЦК — гранецентрированную кубическую. Центр засчитывается, если он имеет укладку ГПУ и с двух сторон от него есть атомы ГЦК с ожидаемыми ориентациями. Все три атома должны прийти из третьей ванны.</p>
+<p><b>Основной исход</b> требует группы из трёх или более связанных новых центров, соединённой через ту же плоскость с уцелевшими центрами. Ошибка локального совмещения на каждом переходе должна быть меньше 0,35σ. Для глубоких центров все три ближайших окружения тоже состоят из нового вещества.</p>
+<h3>Ванна 2 · подробный пример</h3>
+<table><thead><tr><th>Знак</th><th>G₃</th><th>Группа</th><th>Глубоко</th><th>RMS лок.</th><th>RMS всего</th><th>С t*</th></tr></thead><tbody>@COUNTS@</tbody></table>
+<p class=small>RMS приведена в σ. После t* группа из трёх новых центров определяется на всех оставшихся срезах. Во время роста в обеих ветвях пять отмеченных центров сохранили 60 из 60 контактов с ближайшими соседями на каждом срезе. В конце в ветви + из 15 связанных с прежней границей новых центров 13 составляют одну группу, в ветви − все 17 составляют одну группу.</p>
+<h3>Четыре парные ванны</h3>
+<table><thead><tr><th>Ванна</th><th>+ группа / глубоко</th><th>RMS +</th><th>− группа / глубоко</th><th>RMS −</th></tr></thead><tbody>@FIRST@</tbody></table>
+<p>Основной тест пройден в <b>@PRIMARY@</b> опытах. В @DEEP@ из восьми есть также связная группа из трёх и более глубоких центров. Звёздочка отмечает неопределённость из-за RMS. Такой опыт не засчитывался. Ветвь − на порции 1 не прошла тест по прежней плоскости. Она разобрана отдельно.</p>
+<p>При переносе по двум разным ГЦК-ядрам из 64 и 16 атомов в ветви + размеры групп в основной четвёрке совпали. Для ветви − надёжен перенос по 16 атомам. На трёх других плоскостях семейства {111} в основной восьмёрке совпадений не было. В дополнительной серии со смещением нагрузки на 0,60σ в двух опытах на другой плоскости появились группы из 9 и 5 центров. Их не причисляли к исходной границе.</p>
+<details><summary>Другой набор начальных состояний ванны</summary><table><thead><tr><th>Ванна</th><th>+ группа / глубоко</th><th>RMS +</th><th>− группа / глубоко</th><th>RMS −</th></tr></thead><tbody>@EXTRA@</tbody></table>
+<p>Результат @ADD@. С этими порциями также испытали осколки сестринской ветви А, не имевшие исходной границы. У них совпадений в проверяемой плоскости нет, но велика ошибка переноса. Причинный вывод о необходимости границы из такого контроля не следует.</p></details>
+<h3>Чувствительность к условиям</h3>
+<table><thead><tr><th>Порции 0 и 2</th><th>Прошли</th><th>Глубоко</th><th>Неясно</th></tr></thead><tbody>@SENS@</tbody></table>
+<p>В порции 2 при уменьшении шага с 0,004 до 0,002 группы изменились с 13 до 9 и с 17 до 15. В порции 0 при том же изменении обе ветви оказались ниже порога. На основной восьмёрке сужение полосы с ±0,55σ до ±0,35σ и углового допуска с 12° до 8° сохранило размеры засчитанных групп. Число центров чувствительно к динамике.</p>
+</section>
+<section id=shift><div class=k>03 · Дополнительный анализ после просмотра</div><h2>Граница сместилась на соседний слой?</h2>
+<p>Ветка −, ванна 1. Все семь прежних центров к концу роста перешли к локальной ГЦК-укладке. Отдельный поиск по семи параллельным слоям выявил второй участок на расстоянии одного межплоскостного шага. Плоскости отслеживались по 16 атомам одного ядра.</p>
+<article><div class=line><button id=before>До сдвига</button><button id=during>Оба слоя</button><button id=after>После</button><button id=last>Итог</button></div>
+<canvas id="shiftcv" aria-label="Атомные слои при смене укладки"></canvas><input id=slider type=range min=0 aria-label="Время роста"><div id=counts class=stats></div>
+<div class=legend><span><i style="background:#ffb653"></i>Исходный слой</span><span><i style="background:#79d9ff"></i>Соседний слой</span><span><i style="background:#d2b5ff"></i>Бывшие центры</span></div><p>Показана окрестность прежних центров радиусом 7,2σ. Вблизи перехода интервал между кадрами 0,24, вне этого окна показаны отдельные срезы. Числа относятся ко всему телу.</p></article>
+<p>В момент 17,28 впервые видны два центра на соседнем слое. Шесть срезов оба слоя присутствуют одновременно. В 18,72 на прежнем слое осталось ноль центров, на соседнем уже шесть. К концу опыта там 33 центра, включая все 13 атомов из ранее соседствовавшего нижнего слоя и 10 новых троек. Из них семь образуют связную группу.</p>
+<p>Относительный сдвиг нижнего слоя вдоль плоскости составил 0,620σ. Для остальных семи опытов он лежит между 0,035 и 0,166σ. При параметре решётки 1,55σ длина вектора a⟨112⟩/6 равна 0,633σ. Картина согласуется с миграцией двойниковой границы на один слой. Непрерывность процесса на каждом шаге интегратора не установлена.</p></section>
+<section id=reverse><div class=k>04 · Обратный ход</div><h2>Что восстановилось при обращении</h2>
+<p>Знаки + и − в таблицах выше обозначают противоположные начальные скорости тела G₂ и соответствующей ванны при одинаковом направлении нагрузки и теплоотвода. Оба опыта идут вперёд. Дополнительно обращены уже состоявшиеся стандартные траектории +0 и +2.</p>
+<table><thead><tr><th>Ванна</th><th>Только −v</th><th>С возвратом тепла</th><th>Совпадений</th><th>Поправок</th></tr></thead><tbody>@RETURN@</tbody></table>
+<p>Два столбца времени показывают, когда при движении из конца третьего роста ошибка координат впервые превысила 0,1σ. При обращении отдельного разлома за 9,6 единицы без поправок ошибка была 7,8·10⁻⁶σ.</p>
+<p>Для точного возврата переданы конечное состояние целиком, карта 515 атомов, 1 491 отделённая частица, множители теплоотвода, сдвиги центра масс, импульс и журнал численных ошибок обратного шага. На каждую ветвь 2 898 690 компонент в блоках поправок. Это существенная дополнительная информация. Сохранённые промежуточные координаты декодеру не передаются.</p>
+<aside>Для каждой траектории выполнено 18 900 шагов вперёд и столько же назад. У обеих совпали 276 контрольных сумм роста и 41 разлома. Блок разлома общий. Побитно восстановлены 2 006 атомов G₂ до удара и начальная ванна из 950 частиц. По одной форме G₃ такого восстановления не получено.</aside></section>
+<section id=design><div class=k>05 · Область вывода</div><h2>Где проходит граница результата</h2>
+<p>Одна родословная V0−, повторные разломы копий одного состояния и парные порции одной ванны. Проценты воспроизведения для произвольных кристаллов по этим данным вычислять нельзя. Ось и смещение нагрузки выбирались с учётом положения зерна и известного дефекта, чтобы отделить материал без затравки. Форму осколка и третьего поколения динамика сформировала свободно.</p>
+<p><b>Более сильное условие.</b> В дополнительном опыте из осколков 242 и 246 атомов, содержащих только вторую ванну, тоже выращены третьи поколения. Видимый мотив уже при разломе потерян, совмещение ненадёжно, прежняя плоскость в приросте не обнаружена. При отдельном охлаждении без ванны у @COLD@ таких фрагментов размером от 100 атомов ни один из отслеживаемых новых центров второй ванны не прошёл тот же тест. Передача через полностью обновлённое вещество осколка остаётся открытой.</p>
+<details><summary>Входные данные, отбор и измерение</summary><p>Использованы состояния Druse_906. Для G₂ Б взято крупнейшее тело в 2 006 атомов, все они подвижны. Удар в основных ветвях имеет вид Δv = 2,15 e tanh[(u − 2,535685)/0,65] за вычетом среднего, где u — проекция положения относительно центра масс на e = (0,094086, 0,907345, −0,409722). Нагрузку приложили на 0,10σ дальше проекции крайнего атома затравки. Дальше следовали 2 400 шагов без охлаждения. В основной серии перенесён крупнейший естественно отделившийся осколок без исходных атомов, граница связности 2,3σ. Запрещённых атомов из осколка не удаляли.</p>
+<p>Всего проверено @TOTAL@ разломов в основном и поисковых режимах. Для G₃ выполнено @GROW@ ростов на осколках и четыре контроля одной плотной ванны без осколка. Исходная попытка на сестринском теле дала свободные обломки из 3 и 17 атомов. Их не выращивали из-за нижней границы 40. Для сестринской ветви взяты следующие смещения 0,60σ и другие парные ванны. У первой четвёрки ванн исключены также возможные наложения на те два мелких обломка.</p>
+<p>LAMMPS, lj/smooth/linear, 2,3σ. Свободная поверхность. Третья ванна — 950 атомов, радиус до 10,5σ, начальная температура 0,25. Новые частицы разнесены минимум на 1,04σ и отстоят от сравниваемых осколков на 1,14σ или более. Температура плавно регулируется каждые 0,24 по отклонению от 0,222 с коэффициентом 0,62 в течение 60 единиц, затем цель 0,055 с коэффициентом 0,6 в течение 6 единиц. В контролях отдельно менялись первый коэффициент до 0,30 и конечная цель до 0,105. Энергия при охлаждении не сохраняется.</p>
+<p>Исходная плоскость установлена по девяти центрам и соседним ориентациям после первого разрушения. Её перенесли в G₂ по 56 близким атомам, затем в основную ветвь G₃ по 40 атомам вокруг переданных центров вторых троек. ГЦК проверяется с учётом кубических симметрий. Расстояние до центра ≤1,35σ, проекция на нормаль по модулю больше 0,50σ с правильных сторон. Порог связности 1,35σ. Для глубокого центра все три участника удалены больше 1,40σ от любого атома осколка. Это геометрическое определение, силы действуют до 2,3σ.</p></details>
+<footer>Серия 906 · 30.12.2026 · Все изображения построены по координатам расчёта. Метод, таблицы и полные состояния доступны в Druse_G3_906.zip.</footer></section></main>
+<script>
+const all=@JSON@,el=s=>document.getElementById(s),palette=['#859ab4','#ffb653','#79d9ff','#d7b7ff','#fff8d8'],born=['#fcac48','#8d9ea8','#59baf4','#eee4d7'];
+function view(c,migrate=false){
+ let Y=0,X=0,atoms=[],sz=1,focus=-1,path=[];
+ function draw(){
+ const w=c.clientWidth,h=c.clientHeight,d=Math.min(2,window.devicePixelRatio||1),g=c.getContext('2d');
+ c.width=w*d;c.height=h*d;g.scale(d,d);let scale=.47*Math.min(w,h)/sz,ca=Math.cos(Y),sa=Math.sin(Y),cb=Math.cos(X),sb=Math.sin(X);
+ let half=!migrate&&el('half').checked,only=!migrate&&el('only').checked,col=!migrate&&el('color').selectedIndex,pts=atoms.map(([x,y,z,f,t],i)=>{
+ let b=-x*sa+z*ca;return [w/2+scale*(x*ca+z*sa),h/2-scale*(y*cb-b*sb),y*sb+b*cb,f,t,i]});
+ const display=pts.filter(p=>(!half||p[2]<=0)&&(!only||p[4])).sort((a,b)=>col?a[2]-b[2]:(!!a[4]-!!b[4])||a[2]-b[2]);
+ for(let [x,y,z,b,t,i]of display){
+ let color=col?born[b]:(migrate?['#7c99b2','#d2b5ff','#ffb653','#79d9ff'][t]:palette[t]);
+ let radius=Math.max(1.4,scale*(t&&!col?.49:.44));
+ g.globalAlpha=col?.91:!t?(migrate?.11:.16):1;
+ let gr=g.createRadialGradient(x-radius*.3,y-radius*.4,radius*.05,x,y,radius);
+ gr.addColorStop(0,'#fff');gr.addColorStop(.35,color);gr.addColorStop(1,'#253951');g.fillStyle=gr;
+ g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.fill()
+ }
+ g.globalAlpha=1;
+ if(!migrate&&!col&&!half){
+ if(path.length>1){g.lineWidth=2;g.strokeStyle='#fff';g.beginPath();path.forEach((j,i)=>{let q=pts[j];if(i==0)g.moveTo(q[0],q[1]);else g.lineTo(q[0],q[1])});g.stroke()}
+ if(focus>=0){let [x,y]=pts[focus];g.lineWidth=2;g.strokeStyle='#fff';g.beginPath();g.arc(x,y,Math.max(6,scale*.6),0,Math.PI*2);g.stroke();g.fillStyle='#fff';g.font='bold 12px system-ui';g.fillText('1193',x+scale*.65,y-6)}
+ }
+ g.fillStyle='#dae4f3';g.fillRect(6,h-9,scale*2,2);g.font='12px system-ui';g.fillText('2σ',6,h-15)
+ }
+ function set(d){
+ let u=Uint8Array.from(atob(d.data),t=>t.charCodeAt(0)),v=new DataView(u.buffer);atoms=[];sz=d.rad+.5;path=d.path;focus=d.focus;
+ for(let i=0;i<d.n;i++){let j=8*i;atoms.push([0,2,4].map(k=>v.getInt16(j+k,true)/500).concat([u[j+6],u[j+7]]))}
+ draw()
+ }
+ let last=null;c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=e};
+ c.onpointermove=e=>{if(!last)return;Y+=(e.clientX-last.clientX)*.012;X-=(e.clientY-last.clientY)*.012;last=e;draw()};
+ c.onpointerup=c.onpointercancel=()=>last=null;
+ function reset(){Y=migrate?0:-.64;X=migrate?0:.54;draw()}
+ window.addEventListener('resize',draw);reset();return {set,draw,reset}
+}
+const main=view(el('main')),side=view(el('shiftcv'),true),words=['Разлом I · Б','Рост II','Разлом II','Осколок','Рост III'];
+let at=4;words.forEach((s,i)=>{let t=document.createElement('button');t.textContent=s;t.onclick=()=>{at=i;update()};el('tabs').appendChild(t)});
+function update(){
+ const s=el('branch').value,d=at<2?all.common[at]:all.tree[s][at-2],colors=!!el('color').selectedIndex;
+ [...el('tabs').children].forEach((b,i)=>{b.classList.toggle('active',at===i);b.setAttribute('aria-pressed',at==i)});
+ el('head').textContent=words[at]+' · '+d.n+' атомов'+(at===4?' · из третьей ванны '+d.b[3]:'');
+ let keys=colors?['Затравка','Ванна I','Ванна II','Ванна III']:[
+ ['Первые центры'],['Граница','Исходные центры','Новые центры'],['Осколок','Пять центров'],['Граница','Пять центров'],['Связный участок','Пять центров','Прирост','Глубокие центры']][at];
+ el('key').innerHTML=keys.map((w,i)=>'<span><i style="background:'+(colors?born[i]:palette[i+1])+'"></i>'+w+' '+(colors?d.b[i]:d.m[i+1])+'</span>').join('');
+ el('note').textContent=['Б после первого разлома. Здесь находятся все девять исходных центров.','Белая линия ведёт от одного из девяти центров до атома второй ванны 1193.','Выделен естественно отделившийся осколок, использованный для роста. Здесь показаны все атомы обоих кусков и мелкие обломки.','Пять голубых центров происходят из второй ванны. В осколке нет ни одного атома затравки.','Видна часть границы, связанная через центры только из второй и третьей ванн. Белая линия ведёт от атома 1193 до глубокого центра.'][at];
+ if(colors)el('note').textContent='Цвет указывает на происхождение. Числа относятся к целому кадру до применения фильтров.';
+ main.set(d)
+}
+for(let a of ['branch','color','half','only'])el(a).onchange=update;
+el('reset').onclick=()=>{el('half').checked=el('only').checked=false;el('color').selectedIndex=0;main.reset();update()};update();
+const bar=el('slider');bar.max=all.changes.length-1;
+function show(j){if(j!=null)bar.value=all.changes.findIndex(q=>q.j==j);let d=all.changes[+bar.value];side.set(d);el('counts').textContent='t = '+(d.j*.24).toFixed(2).replace('.',',')+' · Исходный слой '+d.old+' · Соседний '+d.move}
+bar.oninput=()=>show();for(let [id,j]of [['before',71],['during',72],['after',78],['last',275]])el(id).onclick=()=>{side.reset();show(j)};show(72)
+</script></html>
