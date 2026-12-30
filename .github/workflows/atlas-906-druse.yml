@@ -1,0 +1,81 @@
+name: Atlas 906 · Load, Stop and Seam
+on:
+  push:
+    branches: ['codex/906-contact-druse-reach-20261230']
+    paths:
+      - 'analysis/DRUSE_LOAD_SEAM_906_20261230/**'
+      - '.github/workflows/atlas-906-druse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ROOT: analysis/DRUSE_LOAD_SEAM_906_20261230
+  PYTHONDONTWRITEBYTECODE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  UCX_TLS: self
+  HWLOC_COMPONENTS: '-linux,stop'
+  HWLOC_SYNTHETIC: 'core:1 pu:1'
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [load, stop]
+    env:
+      SUITE: ${{ matrix.suite }}
+      JOBS: '4'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            analysis/DRUSE_LOAD_SEAM_906_20261230
+            analysis/DRUSE_906_20261230/Druse_Cycles_906/data
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify numerical environment and LAMMPS wheels
+        run: |
+          set -euo pipefail
+          cd "$ROOT"
+          python -m venv "$RUNNER_TEMP/venv"
+          source "$RUNNER_TEMP/venv/bin/activate"
+          manifest="$PWD/Druse_Load_906/WHEELS.sha256"
+          python -m pip download --quiet --only-binary=:all: -r Druse_Load_906/requirements.txt --dest "$RUNNER_TEMP/wheels"
+          (cd "$RUNNER_TEMP/wheels" && sha256sum --check "$manifest")
+          python -m pip install --no-index --find-links "$RUNNER_TEMP/wheels" -r Druse_Load_906/requirements.txt
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$VIRTUAL_ENV" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$VIRTUAL_ENV/lib:$(python -c 'import sysconfig;print(sysconfig.get_paths()["purelib"])')/lammps" >> "$GITHUB_ENV"
+          python --version
+          python -m pip freeze
+          lscpu
+      - name: Validate inputs and reproduce trajectories
+        run: |
+          set -euo pipefail
+          cd "$ROOT"
+          bash rebuild.sh check
+          time bash rebuild.sh "$SUITE"
+          if [[ "$SUITE" == stop ]]; then
+            time bash rebuild.sh seam
+            test -s Druse_Stop_906/rebuild.json
+            test -s Druse_Seam_906/rebuild.json
+            mkdir -p built
+            mv Druse_Stop_906 Druse_Seam_906 built/
+          else
+            test -s Druse_Load_906/rebuild.json
+            mkdir -p built
+            mv Druse_Load_906 built/
+          fi
+          echo "Verified $SUITE from $GITHUB_SHA in $SECONDS s" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: druse-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.ROOT }}/built
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
