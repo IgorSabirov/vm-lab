@@ -1,0 +1,60 @@
+<figure id="plot">
+<style>
+#plot .leg{display:grid;grid-template-columns:1fr 1fr;gap:12px;line-height:1.3;font-variant-numeric:tabular-nums;font-size:15px}
+#plot .leg div{min-width:0;border-top:3px solid currentColor;padding:8px 0}
+#plot .leg b{display:block;font-size:1.06em;margin-bottom:6px}
+#plot svg{width:100%;display:block;margin:4px 0}
+#plot svg text{font:17px system-ui,sans-serif;fill:#253e57}
+#plot button{display:block;margin:12px 0 8px;white-space:normal;max-width:100%}
+#plot .av{font-weight:bold;display:block;margin-top:10px}
+#plot .sub{margin:8px 0}
+@media(max-width:520px){#plot svg text{font-size:23px}#plot .leg{font-size:14px}}
+</style>
+<div class="tag">ГОРЯЧАЯ РЕШЁТКА · ШАГ 1/2048</div>
+<figcaption>Дистанция 168–171 на всём пути</figcaption>
+<label for="seed">Инициализация и такт различающего чтения</label>
+<select id="seed">
+<option value="90816">90816 · −13</option>
+<option value="90813">90813 · +10</option>
+<option value="90819">90819 · −8</option>
+<option value="90824">90824 · −8</option>
+</select>
+<svg viewBox="0 0 650 330" id="fig" role="img" aria-label="Расстояния двух ветвей. Верхняя пунктирная линия отмечает радиус действия силы."></svg>
+<div class="leg"><div id="a" style="color:#174bb6"></div><div id="b" style="color:#993800"></div></div>
+<label for="moment" class="av" id="cursor"></label>
+<input id="moment" type="range" min="0" max="4096" step="1" value="3072">
+<button id="reset">Вернуться к моменту чтения</button>
+<p class="sub" id="info"></p>
+<p class="sub">Слева направо растёт время от подготовки по модулю. Пунктир по вертикали отмечает R, сплошная линия — выбранный срез. Оранжевая кривая нанесена штрихами. Ось расстояния в σ.</p>
+</figure>
+<script>
+(()=>{
+const D=__SERIES__, by=k=>document.getElementById(k),s=by('seed'),t=by('moment'),fig=by('fig');
+const x=i=>54+i*575/4096,y=r=>280-(r-.6)*140,colors=['#174bb6','#993800'];
+const fmt=(u,n=5)=>Number(u).toFixed(n).replace('.',',');
+const line=(a,b,c,d,z='#dce2eb',type='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+z+'" stroke-width="1.8" '+type+'/>';
+const text=(a,b,txt,m='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+m+'">'+txt+'</text>';
+function update(){
+ let dat=D[s.value],i=+t.value,d=dat[0].sign;
+ by('cursor').textContent='Время '+fmt(d*i/2048,6)+' LJ';
+ by('sel').setAttribute('transform','translate('+x(i)+' 0)');
+ dat.forEach((r,j)=>{
+   by('ring'+j).setAttribute('cy',y(r.q[i]));
+   by(j?'b':'a').innerHTML='<b>'+r.w+' · '+fmt(r.q[i])+' σ</b>Тест при R<br>'+fmt(r.test,6)+'<br>'+(r.R?'Обмен':'Без обмена')
+ });
+}
+function reset(){
+ const dat=D[s.value],p=dat[0],at=256*(p.k-(p.sign<0));let g='';
+ for(let r of [.8,1.2,1.6,2.,2.3]){
+  g+=line(54,y(r),629,y(r),r===2.3?'#2b3949':'#dce2eb',r===2.3?'stroke-dasharray="8 6"':'')+text(43,y(r)+7,fmt(r,1),'end')
+ }
+ g+=text(60,26,'Граница действия силы','start');
+ for(let i=0;i<=4096;i+=1024)g+=text(x(i),310,fmt(i*p.sign/2048,1));
+ g+=line(x(at),50,x(at),280,'#30384b','stroke-dasharray="6 5"');
+ dat.forEach((r,j)=>{g+='<polyline points="'+r.q.map((a,i)=>x(i).toFixed(2)+','+y(a).toFixed(2)).join(' ')+'" fill="none" stroke="'+colors[j]+'" stroke-width="3" '+(j?'stroke-dasharray="8 5"':'')+'/>'});
+ fig.innerHTML=g+'<g id="sel">'+line(0,52,0,280,'#515c68')+'<circle id="ring0" r="5" fill="'+colors[0]+'"/><circle id="ring1" r="8" stroke="'+colors[1]+'" fill="none" stroke-width="3"/></g>';
+ t.value=at;by('info').textContent='Чтение на такте '+(p.sign<0?'−':'+')+p.k+' в момент '+fmt(p.sign*at/2048,3)+' LJ. Слова после такта — '+dat.map(r=>r.ring).join(' и ')+'.';update()
+}
+by('reset').onclick=reset;t.oninput=update;s.onchange=reset;reset()
+})();
+</script>

@@ -1,0 +1,25 @@
+<figure id="panel">
+<div class="tag">R130 &nbsp; / &nbsp; ЗАДЕРЖКА ВНУТРИ ПАРЫ</div>
+<figcaption>Сколько тактов проходит от первого различия слов до различия длин</figcaption>
+<label>Подготовка кольца<select id="cohort"></select></label>
+<label>Единица по горизонтали<select id="unit"><option value="pct">Доля завершённых пар, %</option><option value="n">Количество пар</option></select></label>
+<div id="info" class="metrics"></div>
+<div class="histrow hhead"><span>Δ</span><div>Вперёд (+)</div><div>Назад (−)</div></div>
+<div id="graph" aria-live="polite"></div>
+<p class="sub" id="note"></p><div class="sub">Доли рассчитаны для каждого направления отдельно. Шкала полос общая. Δ = 0 означает одновременное расхождение. Интервал после последней измеренной задержки до 15 включительно содержит только нулевые частоты. Сетка MD 1/2048.</div>
+</figure>
+<script>
+const sets=__DATA__, get=x=>document.getElementById(x);
+for(const [id,r] of Object.entries(sets))get('cohort').add(new Option(r[0],id));
+const fmt=(x,d=0)=>Number(x).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+function draw(){
+const [name,plus,minus]=sets[get('cohort').value], pct=get('unit').value==='pct', adj=(r,x)=>pct?100*x/r.obs:x;
+const vs=[plus,minus];let hi=Math.max(1,...vs.flatMap(r=>r.d.map(v=>adj(r,v))));
+const item=(r,v)=>'<div class="'+(r===minus?'neg':'pos')+'"><span class="scale"><i style="width:'+100*adj(r,v)/hi+'%;opacity:'+(v?1:0)+'"></i></span><b>'+(pct?(v>0&&adj(r,v)<0.05?'&lt;0,05%':fmt(adj(r,v),1)+'%'):fmt(v))+'</b></div>';
+get('info').innerHTML=vs.map((r,j)=>'<span>'+(j?'Назад':'Вперёд')+' · медиана<b>'+fmt(r.med,r.med%1?1:0)+'</b>из '+fmt(r.obs)+' задержек</span>').join('');
+let last=Math.max(...vs.map(r=>r.d.reduce((k,x,i)=>x?i:k,0)));
+get('graph').innerHTML=Array.from({length:last+1},(u,i)=>'<div class="histrow"><span>'+i+'</span>'+vs.map(r=>item(r,r.d[i])).join('')+'</div>').join('');
+get('note').textContent='К концу окна разошлись только слова у '+fmt(plus.cens)+' пар вперёд и '+fmt(minus.cens)+' назад. Слово осталось одинаковым у '+fmt(plus.no)+' и '+fmt(minus.no)+' пар соответственно. Все эти случаи вынесены за пределы графика.';
+}
+get('unit').addEventListener('change',draw);get('cohort').addEventListener('change',draw);draw();
+</script>
