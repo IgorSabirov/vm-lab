@@ -1,0 +1,44 @@
+<section class="panel" hidden id="panel">
+<h3>Четыре траектории</h3>
+<p class="sub">Сравните каждую ветвь с её нетронутой копией. Знак Δ отмечает ветвь с импульсом. Справа указана длина.</p>
+<div class="controls">
+<button data-t="-3">−3</button><button data-t="0">Старт</button><button data-t="6">+6</button><button data-t="7">+7</button><button id="switch" style="margin-left:auto" aria-pressed="false">Показать Γ</button>
+</div>
+<label for="time">Срез <b id="now"></b></label>
+<input id="time" type="range" min="-8" max="8" step="1" value="6">
+<div id="show"></div>
+<p id="answer" aria-live="polite"></p>
+<p class="sub" id="hint"></p>
+</section>
+<script>
+(()=>{
+const D=@@DATA@@, $=i=>document.getElementById(i);
+const g=w=>Array.from(w,c=>{const a=parseInt(c,16);return Number(Boolean(a&5))+2*Number(Boolean(a&10))}).join('');
+const canon=w=>[...w].map((_,j)=>w.slice(j)+w.slice(0,j)).sort()[0];
+const buttons=Array.from(document.querySelectorAll('[data-t]'));
+let gamma=false;
+function draw(){
+ const t=+$('time').value, data=D[t], labels=['X','ΔX','Y','ΔY'];
+ $('now').textContent='t = '+(t>0?'+':'')+t;
+ $('show').replaceChildren();
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===t)));
+ $('switch').textContent=gamma?'Показать маски':'Показать Γ';
+ $('switch').setAttribute('aria-pressed',String(gamma));
+ for(const [j,w] of data.entries()){
+  const name=document.createElement('span'),line=document.createElement('div'),num=document.createElement('span');
+  line.className='masks';name.textContent=labels[j];num.textContent=w.length;
+  Array.from(gamma?canon(g(w)):w).forEach((c,i)=>{
+   const el=document.createElement('b');el.textContent=c;
+   if(!gamma&&(j%2)&&t===0&&i===6)el.className='flag';
+   if(!gamma&&(j%2)&&t===6&&i===6)el.className='split';
+   line.append(el);
+  });$('show').append(name,line,num);
+ }
+ const same=j=>canon(g(data[j]))===canon(g(data[j+1]));
+ $('answer').textContent=['X','Y'].map((s,i)=>s+' — '+(same(2*i)?'геометрия сохранена':'геометрия изменилась')).join('. ')+'.';
+ $('hint').textContent=gamma?'Γ показана с минимального поворота. Цифра 3 здесь означает занятость обоих портов.':t===6?'Подчёркнуты маски 3 и 7 в двух ветвях после импульса. Следующий шаг разделит длины.':t===0?'Подчёркнуто единственное изменение 2 → 8. Схема занятости осталась общей.':t===-3?'Перед обратной перестройкой работают L⁻¹ и Q⁻¹. После деления в ΔX уже десять вершин.':'Маски даны в порядке расчёта. При сравнении геометрии учитываются циклические повороты.';
+}
+buttons.forEach(b=>b.onclick=()=>{$('time').value=b.dataset.t;draw()});
+$('switch').onclick=()=>{gamma=!gamma;draw()};$('time').oninput=draw;draw();$('panel').hidden=false;
+})()
+</script>

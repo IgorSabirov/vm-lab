@@ -1,0 +1,13 @@
+claim_id,reference,method,expected,observed,tolerance,unit,status
+R1,inputs/Hybrid_906.py,source full run,69904,69904,0,words,OK
+R2,inputs/ring/results/all.csv,source full run and diff,3078,3078,0,rays,OK
+R3,results/trajectories.csv,crosscheck.py,9220,9220,0,quadruples,OK
+R4,results/preimages.csv,crosscheck.py,88,88,0,words,OK
+R5,results/small.csv,combinatorics per sign,46332,46332,0,pairs,OK
+R6,results/independent.csv,dense.py comparison,2340,2340,0,integer fields,OK
+R7,results/permutations.csv,permutation count,40320,40320,0,maps,OK
+R8,results/entropy.csv,block order multiplicity equality,22,22,0,orders,OK
+R9,invariants/minors.json,maximum rank one site,14,14,0,rank,OK
+R10,invariants/minors.json,maximum rank two sites,239,239,0,rank,OK
+R11,energy/period.csv,exact return time verified,18,18,0,ticks,OK
+R12,results/reverse_check.csv,return of masks and tags,16,16,0,trajectories,OK

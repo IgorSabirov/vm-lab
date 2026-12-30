@@ -1,0 +1,57 @@
+name: R130 recovery, opinion and twin
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE_DIR: analysis/R130_RECOVERY_TWIN_906_20261230
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [Recovery, Opinion, Twin]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.PACKAGE_DIR }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install the report renderer and record the runner
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o pandoc.tgz https://github.com/jgm/pandoc/releases/download/3.1.11.1/pandoc-3.1.11.1-linux-amd64.tar.gz
+          echo "07635f6953201ee261bf90e821b8fe36c045e5a6fbae2ae6b1c2127715432942  pandoc.tgz" | sha256sum -c -
+          tar -xzf pandoc.tgz pandoc-3.1.11.1/bin/pandoc
+          echo "$RUNNER_TEMP/pandoc-3.1.11.1/bin" >> "$GITHUB_PATH"
+          uname -a
+          lscpu
+          free -h
+          df -h .
+          g++ --version
+          python3 --version
+          node --version
+      - name: Compute from the compact inputs and verify frozen manifests
+        shell: bash
+        env:
+          STUDY: ${{ matrix.package }}
+          OMP_NUM_THREADS: '4'
+        run: |
+          cd "$PACKAGE_DIR"
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT checkout $(git rev-parse HEAD)"
+          pandoc --version
+          /usr/bin/time -v bash build.sh "$STUDY" "$RUNNER_TEMP/built"
+          sha256sum "$RUNNER_TEMP/built/"*.zip >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f "archive/${STUDY}_906.zip" ]]; then
+            cmp "archive/${STUDY}_906.zip" "$RUNNER_TEMP/built/${STUDY}_906.zip"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r130-906-${{ matrix.package }}
+          path: ${{ runner.temp }}/built/*.zip
+          if-no-files-found: error
+          compression-level: 0

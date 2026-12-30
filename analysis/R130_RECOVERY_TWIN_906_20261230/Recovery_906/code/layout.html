@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recovery 906 · Восстановление геометрии</title>
+<style>
+:root{color-scheme:light;--paper:#f3f2ed;--ink:#14253d;--blue:#174eba;--rust:#a44606;--line:#ccd1d9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:32px 26px 90px}header{padding:5px 0 19px;border-top:4px solid var(--ink)}
+h1,h2,h3,summary{line-height:1.16;letter-spacing:-.025em}h1{font-size:clamp(2rem,6.3vw,3.65rem);margin:20px 0}h2{margin:44px 0 15px;padding-top:18px;border-top:1px solid var(--line);font-size:1.52em}h3{margin:25px 0 10px;font-size:1.15em}p,ul{margin:12px 0}ul{padding-left:22px}li{margin-bottom:8px}
+.meta,small,.legend{font-size:.83rem;letter-spacing:.01em;color:#43536b}.meta{font-weight:700;display:flex;justify-content:space-between;margin-top:8px}.lead{font-size:1.18em;max-width:720px;margin-bottom:4px}.card,details{border:1px solid var(--line);background:#fff;border-radius:13px;padding:20px;margin:14px 0}summary{font-size:1.16em;cursor:pointer;font-weight:690}details h1{font-size:1.35em}details{font-size:.95em}
+label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}select,input,button{font:inherit;color:inherit;background:white;border:1px solid #94a1b3;border-radius:6px;max-width:100%;padding:7px}button{cursor:pointer}select,button{font-size:.92rem}input[type=range]{flex:1;min-width:80px;accent-color:var(--blue);padding:0}
+.controls,.legend,.slider{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.slider{flex-wrap:nowrap}.slider output{font-weight:bold;font-variant-numeric:tabular-nums;min-width:88px}.legend{justify-content:flex-start;gap:20px;padding-top:12px}.legend span:before{display:inline-block;width:23px;vertical-align:middle;content:"";margin-right:7px;border-top:3px solid var(--blue)}.legend span+span:before{border-top:3px dashed var(--rust)}
+svg{width:100%;height:auto;display:block;margin:14px 0;overflow:visible}#read{font-size:.97rem;padding:10px 0;font-variant-numeric:tabular-nums}#read b{color:var(--blue)}#read strong{color:var(--rust)}
+.mask{font:normal clamp(11px,2.9vw,18px)/1.7 ui-monospace,monospace;letter-spacing:.07em;white-space:pre;overflow-x:auto;background:#edf1f8;padding:10px;border-radius:6px}mark{color:#812f00;background:#ffdda9}code,pre{font: .92em/1.4 ui-monospace,monospace;overflow-wrap:anywhere;background:#e7eaf0;border-radius:4px;padding:1px 3px}pre{white-space:pre-wrap;padding:12px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;font-size:.93em;width:100%;margin:12px 0;line-height:1.38}td,th{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:#dfe6f0}td code{white-space:nowrap}a{color:var(--blue)}.foot{font-size:.89rem;margin-top:24px}.nav{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0;font-size:.94rem}
+@media(max-width:580px){main{padding:17px 13px 52px}body{font-size:16px}.card,details{padding:12px}td,th{padding:7px 5px;font-size:.94em}.controls{justify-content:flex-start}.legend{gap:8px}.mask{letter-spacing:0}label{font-size:14px}.slider output{min-width:68px}.meta{font-size:11px}}
+@media print{.card,details{break-inside:avoid}body{font-size:11pt;background:white}.controls,.slider,.nav{display:none}}
+</style>
+<main><header><div class="meta"><span>R130　/　RECOVERY 906</span><span>30.12.2026</span></div>
+<h1>Когда геометрия восстанавливается</h1>
+<p class="lead">Два кольца. Одна и та же перестановка семи масок. Через такт первое кольцо вернулось к невозмущённой геометрии. У второго на этом шаге произошло лишнее слияние.</p>
+</header>
+<div class="card"><div class="controls"><label>Кольцо <select id="pair"><option value="1">B</option><option value="0">A</option></select></label><label>Время <select id="dir"><option value="1">вперёд</option><option value="-1">назад</option></select></label><label>Закон <select id="law"><option>G</option><option>S</option></select></label><label>Шкала <select id="scale"><option value="12">12 тактов</option><option value="64">64 такта</option><option value="all">весь расчёт</option></select></label></div>
+<div class="legend"><span>Без удара</span><span>После удара</span>Длина кольца, вершин</div>
+<svg id="graph" role="img" aria-label="Длина кольца по тактам у двух копий"></svg>
+<div class="slider"><output id="time"></output><button id="back" aria-label="Предыдущий такт">−</button><input type="range" aria-label="Номер такта" id="tick" min="0" max="12" value="1"><button id="next" aria-label="Следующий такт">+</button></div>
+<div id="read" aria-live="polite"></div>
+<div id="early"><div id="state" class="mask"></div><small>Γ — занятые порты, М — полные маски. Штрих обозначает удар. Выделены разные позиции при одинаковой длине в исходном порядке записи. Равенство Γ проверено с учётом поворота.</small></div>
+</div>
+<div class="nav"><a href="#text">Результаты</a><a href="#proof">Доказательство</a><a href="#energy">Энергия</a><a href="#joint">Когерентная модель</a></div>
+<article id="text"><!--BODY--></article>
+<h2>Доказательства и дополнительные опыты</h2>
+<details id="proof"><summary>Почему различие сохраняется при росте</summary><!--G--></details>
+<details id="energy"><summary>Классификация локальных энергий</summary><!--E--></details>
+<details id="joint"><summary>Полный период модели с регистром</summary><!--Q--></details>
+<p class="foot">Все графики используют сохранённые целочисленные данные. Приложения ссылаются на файлы из каталогов geometry, invariants и energy архива Recovery_906.zip.</p></main>
+<script>
+const series=/*DATA*/,states=/*MASKS*/,el=id=>document.getElementById(id)
+function draw(){
+const key=el('law').value+el('dir').value,D=series[key],k=+el('pair').value,c=k*2,S=el('scale').value,N=S=='all'?D.length-1:+S
+el('tick').max=N
+const t=+el('tick').value,d=D[t],v=D.slice(0,N+1),hi=Math.max(...v.map(r=>Math.max(r[c],r[c+1]))),lo=Math.min(...v.map(r=>Math.min(r[c],r[c+1]))),L=Math.max(0,lo-1),U=hi+1
+const svg=el('graph'),W=svg.clientWidth<460?366:694,H=218,X=i=>39+(W-55)*i/N,Y=j=>H-31-(H-49)*(j-L)/(U-L)
+svg.setAttribute('viewBox','0 0 '+W+' '+H)
+let html=''
+for(let i of [...new Set([L,Math.round((U+L)/2),U])])html+='<path stroke="#d4dae3" d="M39 '+Y(i)+' H'+(W-16)+'"/><text text-anchor="end" fill="#384c64" font-size="12" x="33" y="'+(Y(i)+4)+'">'+i+'</text>'
+for(let i=0;i<=4;i++)html+='<text text-anchor="middle" font-size="12" fill="#384c64" x="'+X(N*i/4)+'" y="'+(H-8)+'">'+(el('dir').value*N*i/4)+'</text>'
+html+='<path stroke="#4b576d" d="M'+X(t)+' 10V'+(H-30)+'"/>'
+for(let j=0;j<2;j++){let color=j?'#a44606':'#174eba';html+='<path fill="none" stroke-linejoin="round" stroke="'+color+'" stroke-width="'+(j?2:3.2)+'" stroke-dasharray="'+(j?'6 4':'none')+'" d="M'+v.map((a,i)=>X(i).toFixed(2)+' '+Y(a[c+j]).toFixed(2)).join(' L')+'"/><circle cx="'+X(t)+'" cy="'+Y(d[c+j])+'" r="'+(j?3:5)+'" fill="'+color+'"/>'}
+svg.innerHTML=html;el('time').textContent='t = '+(t*el('dir').value)
+el('read').innerHTML='Длины <b>'+d[c]+'</b> и <strong>'+d[c+1]+'</strong>. Геометрия '+(d[4+k]?'совпадает':'различна')+'. Списки событий текущего шага '+(d[6+k]?'совпадают.':'различаются.')
+el('early').hidden=t>12
+if(t<=12){let a=states[key+'_'+t][c],b=states[key+'_'+t][c+1],show=(s,q)=>[...s].map((ch,i)=>s.length==q.length&&q[i]!=ch?'<mark>'+ch+'</mark>':ch).join('')
+el('state').innerHTML=['Γ   '+a[0],'Γ′  '+show(b[0],a[0]),'М   '+a[1],'М′  '+show(b[1],a[1])].join('\n')}}
+for(const id of ['dir','law','pair','scale','tick'])el(id).oninput=draw
+el('back').onclick=()=>{el('tick').stepDown();draw()};el('next').onclick=()=>{el('tick').stepUp();draw()}
+window.onresize=draw;window.onhashchange=()=>{let d=el(location.hash.slice(1));if(d&&d.tagName=='DETAILS')d.open=true};draw()
+</script></html>

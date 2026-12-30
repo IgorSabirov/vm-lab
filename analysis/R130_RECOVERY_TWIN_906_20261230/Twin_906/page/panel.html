@@ -1,0 +1,46 @@
+<section class="panel" hidden id="panel">
+<h3>Сравнить четыре кольца по тактам</h3>
+<p class="sub">Знак Δ отмечает повреждённую ветвь. Справа указана полная длина. В режиме Γ все строки приведены к минимальному повороту. Подсвечены маски в месте удара и на первом различающем контакте.</p>
+<div class="controls">
+<button data-t="-1">−1</button><button data-t="0">Удар</button><button data-t="2">+2</button><button data-t="5">+5</button><button data-t="10">+10</button><button id="switch" style="margin-left:auto" aria-pressed="false">Показать Γ</button>
+</div>
+<label for="time">Срез <b id="now"></b></label>
+<input id="time" type="range" min="-14" max="14" step="1" value="2">
+<div id="show"></div>
+<p id="answer" aria-live="polite"></p>
+<p class="sub" id="hint"></p>
+</section>
+<script>
+(()=>{
+const D=@@DATA@@, $=i=>document.getElementById(i);
+const g=w=>Array.from(w,c=>{const a=parseInt(c,16);return Number(Boolean(a&5))+2*Number(Boolean(a&10))}).join('');
+const canon=w=>[...w].map((_,j)=>w.slice(j)+w.slice(0,j)).sort()[0];
+const buttons=Array.from(document.querySelectorAll('[data-t]'));
+let gamma=false;
+function draw(){
+ const t=+$('time').value, data=D[t], labels=['X','ΔX','Y','ΔY'];
+ $('now').textContent='t = '+(t>0?'+':'')+t;
+ $('show').replaceChildren();
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===t)));
+ $('switch').textContent=gamma?'Показать маски':'Показать Γ';
+ $('switch').setAttribute('aria-pressed',String(gamma));
+ for(const [j,w] of data.entries()){
+  const name=document.createElement('span'),line=document.createElement('div'),num=document.createElement('span');
+  line.className='masks';name.textContent=labels[j];num.textContent=w.length;
+  const text=gamma?canon(g(w)):w, ref=gamma?canon(g(data[j-j%2])):data[j-j%2];
+  Array.from(text).forEach((c,i)=>{
+   const el=document.createElement('b');el.textContent=c;
+   if(!gamma && t===0 && i>=8&&i<=12)el.className='flag';
+   if(!gamma && t===2 && i===8)el.className='split';
+   if(gamma && j%2 && c!==ref[i])el.className='flag';
+   line.append(el);
+  });$('show').append(name,line,num);
+ }
+ const same=j=>canon(g(data[j]))===canon(g(data[j+1]));
+ $('answer').textContent=['X','Y'].map((s,i)=>s+' — '+(same(2*i)?'Γ совпадает':'Γ различается')).join('. ')+'.';
+ $('hint').textContent=gamma?'Цифры 0, 1, 2 и 3 обозначают пустоту, A, B и оба занятых порта. Подчёркнуты несовпадения при данном выравнивании.':t===2?'Маски 3 и 7 дают одну занятость. В следующий такт делится только 3.':t===0?'В обеих строках заменены пять позиций. Средняя маска 5 или 1 переносится без изменения.':t===5?'У X остался след в цвете A₆. Переключитесь на Γ, чтобы проверить совпадение.':t===10?'Все длины равны. Переключитесь на Γ, чтобы увидеть остаточное различие Y.':'Режим масок сохраняет начало записи, выбранное алгоритмом. Кольца сравниваются с точностью до поворота.';
+}
+buttons.forEach(b=>b.onclick=()=>{$('time').value=b.dataset.t;draw()});
+$('switch').onclick=()=>{gamma=!gamma;draw()};$('time').oninput=draw;draw();$('panel').hidden=false;
+})()
+</script>
