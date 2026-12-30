@@ -1,0 +1,487 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>906 · Как перестройка даёт паре имя</title><style>*{box-sizing:border-box}html{background:#f5f4ee;color:#182739;font:17px/1.62 system-ui,sans-serif}body{max-width:938px;margin:0 auto;padding:0 27px 90px}main{background:white;border:1px solid #d9dfe6;border-top:6px solid #204789;padding:18px clamp(15px,5vw,56px) 48px}h1,h2,h3{line-height:1.18;letter-spacing:-.025em;color:#132e57}h1{font-size:clamp(30px,5vw,47px);margin-bottom:14px}h2{border-top:2px solid #344f79;margin-top:2em;padding-top:1em;font-size:clamp(24px,3.6vw,32px)}h3{font-size:22px;margin-top:1.7em}nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}nav a{color:#204789;text-decoration:none;background:#fff;border:1px solid #bfc7d3;border-radius:4px;padding:4px 11px;font-size:14px}a{color:#184997;text-underline-offset:3px}nav a:hover,nav a:focus{background:#e5edfa}p,li{overflow-wrap:anywhere}blockquote,section{margin:1.2em 0;padding:.8em 1em;background:#edf3fb;border-left:4px solid #204789;color:#102e58}blockquote p{margin:0}section{background:#fff5e7;border-color:#b2611d}section h3{margin:4px 0 .7em}select{font:16px ui-monospace,monospace;padding:9px;margin-top:.7em;border:1px solid #8d5736;background:white;border-radius:6px;max-width:100%}#mainline{font-weight:700}li+li{margin-top:10px}table{border-collapse:collapse;width:100%;font-size:.91rem;line-height:1.4;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #d4dfee}th{background:#213f6b;color:white}tr.even{background:#f4f7fa}td:not(:first-child){min-width:55px} @media(max-width:600px){html{font-size:16px}body{padding:0 6px 45px}main{padding:10px 15px 24px}td,th{padding:7px}nav{margin:7px 0}}@media print{html,main{background:white;font-size:11pt}nav,section{display:none}main,body{padding:0;border:none;max-width:none}h2,h3{break-after:avoid}table,blockquote{break-inside:avoid}th{background:white;color:#132e57}.scroll{overflow:visible}}
+body {max-width:995px} main {box-shadow:0 6px 24px #1527480a}
+blockquote {font-variant-numeric:tabular-nums} blockquote p+p{margin-top:.7em}
+h2, h3 {scroll-margin-top:1rem} section {color:#162b49; border-radius:0 10px 10px 0}
+section p {margin:.65em 0} section .scroll{background:white;border-radius:4px;margin:12px 0}
+.scroll {max-width:100%;overscroll-behavior-inline:contain} th{font-weight:600} mark {background:#ffe3a1;color:#321d08;font-weight:700}
+select{display:block;margin:5px 0 5px;min-width:80px; color:#132e57}
+.controls{display:flex;flex-wrap:wrap;gap:10px 24px} label{font-size:.88rem;font-weight:600}
+nav a{font-size:15px} section code{font-family:ui-monospace,monospace;font-size:.94em}
+header{font-size:13px;font-weight:750;letter-spacing:.11em;color:#223e68;padding:24px 0 0}footer{padding:14px 0;color:#475869;font-size:.88rem}
+h1{font-size:clamp(32px,5vw,50px)}p{line-height:1.58}td,th{min-width:52px}strong{color:#173964}
+.controls{gap:10px 15px}
+section{padding:clamp(10px,3vw,23px);margin:24px 0 32px}
+#chart{max-width:620px;margin:12px auto;font-size:23px;font-weight:650;background:white;border-radius:8px}
+#chart svg{display:block;width:100%}
+.measure{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:10px;color:#293951}
+.measure span{font-size:14px}.measure b{display:inline-block;white-space:pre-wrap;font:700 18px ui-monospace,monospace;margin-left:5px;color:#154581}
+.names{font:16px/1.6 ui-monospace,monospace;word-spacing:.4rem}
+.hint{font-size:.865rem;color:#485769}
+#signals td{font:15px/1.4 ui-monospace,monospace}#signals td:last-child{white-space:nowrap}
+#signals td:nth-child(2){min-width:120px}#signals tr:nth-child(even){background:#f4f7fa}
+@media(max-width:560px){#chart{font-size:26px} #signals td{font-size:13px}body{padding:0 5px 32px}.controls{gap:4px 10px}header{padding-left:7px}.hint{font-size:.82rem}}
+math[display="block"]{overflow-x:auto;overflow-y:hidden;padding:10px 0;max-width:100%} math{font-size:1.08em} .clock{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.clock span{border:1px solid #9d7040;padding:5px 9px;border-radius:5px;background:white;color:#152e54;font:600 17px ui-monospace,monospace}
+#out,#out2{margin-top:18px}.trace{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;line-height:1.2}.trace b{font-size:15px;min-width:100px}
+.trace span{padding:6px;border:1px solid #9a8068;border-radius:3px;background:white;font:16px ui-monospace,monospace}
+.trace .hit{background:#173964;border-color:#173964;color:white}
+section .names{margin-top:4px;font-size:15px;max-height:130px;overflow-y:auto}
+@media(max-width:560px){.trace{gap:4px}.trace span{padding:4px}.trace b{min-width:78px}math[display=block]{font-size:.97em}}
+section .line,.controls{display:flex;align-items:center;gap:10px;margin:1em 0}.controls{flex-wrap:wrap;justify-content:space-between}section select{margin:0}#j{flex:1;min-width:0;accent-color:#7a3f16}button{font-size:18px;height:40px;min-width:37px;background:white;border:1px solid #894519;border-radius:6px;color:#172e50;cursor:pointer}button:disabled{opacity:.36}#merge{font-size:15px;padding:5px 9px}#tick{min-width:52px}#caption{font-size:.89rem}#words{font-size:14px;overflow:auto}#status{min-height:3em;font-weight:640}.hint{line-height:1.35}.strip{display:flex;align-items:stretch;margin:4px 0;font-size:.9rem}.strip b{width:35px;padding-right:2px}.strip i{font-style:normal;flex:1;text-align:center;background:white;color:#6a6862;min-width:0}.strip i.hot,.signals td.on{background:#1d4070;color:#fff;font-weight:bold}.strip i.pointer{box-shadow:inset 0 0 0 2px #bd5a0d;background-color:#ffdf9c;color:#1d3357}.signals{background:white}.signals td,.signals th{min-width:0;text-align:center;padding:7px 5px;font-variant-numeric:tabular-nums}.signals tbody th{background:#e0e9f5;color:#1c3558}.signals td strong{font-family:monospace;letter-spacing:.1em}.scroll{margin-block:15px}code{white-space:nowrap}h2{scroll-margin:12px}summary{cursor:pointer}math[display=block]{display:block;text-align:center}
+@media(max-width:530px){.signals td,.signals th{font-size:13px;padding:6px 3px}.strip i{font-size:11px}.strip b{font-size:12px;width:25px}#view .hint{font-size:13px}label select{padding:5px}#view{margin-inline:-6px}table td,table th{padding:7px}math{font-size:1em}}
+</style></head><body id="top"><header>СЕРИЯ 906 &nbsp; / &nbsp; ДИНАМИЧЕСКАЯ ГЕОМЕТРИЯ</header><nav><a href="#1-где-стоит-третий-манометр">Три роли</a><a href="#2-трит-о-расстановке">Опыт</a><a href="#3-интервал-равен-расстоянию">Закон</a><a href="#4-что-меняет-обращение-времени">Два луча</a><a href="#5-где-роль-переходит-дальше">Смена роли</a><a href="#6-что-именно-проверено">Проверка</a></nav><main><noscript><style>section{display:none}</style></noscript><h1 id="как-перестройка-даёт-паре-имя">Как перестройка даёт паре имя</h1>
+<p><strong>Серия 906 · Арриги и Власов · два направления времени</strong></p>
+<blockquote>
+<p>На растущем семействе кольцо само выделяет участников по их работе. Информативная встреча происходит между участниками <strong>двух разных перестроек</strong>. Интервал на одном носителе в точности равен пространственному зазору у места слияния. На трёх проверочных расстановках третий канал возвращает целый трит, потерянный первыми двумя. Универсального переключателя именных журналов в законе G нет.</p>
+</blockquote>
+<h2 id="1-где-стоит-третий-манометр">1. Где стоит третий манометр</h2>
+<p>У прежних расчётов была внешняя нумерация. Сейчас шаг получает только кольцо и направление времени. Для анализа перечислены все срабатывания четырёх ветвей перестройки и все девять пар. У 291 из 501 прежних растущих обратных стартов нашлись три физические пары без общих участников. Их работы за каждый установившийся блок различны.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Обозначение</th>
+<th>Работа по ходу обратного расчёта</th>
+<th>Участники</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M</td>
+<td>Одно слияние <code>1·2 → 3</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>M</mi></msub><mo>,</mo><msub><mi>B</mi><mi>M</mi></msub></mrow><annotation encoding="application/x-tex">A_M,B_M</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>V</td>
+<td>Два деления подряд <code>3 → 1·2</code> и <code>C → 8·4</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>V</mi></msub><mo>,</mo><msub><mi>B</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">A_V,B_V</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>U</td>
+<td>Одно деление <code>C → 8·4</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>U</mi></msub><mo>,</mo><msub><mi>B</mi><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">A_U,B_U</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>Буквы сокращают описание увиденных действий. Определять их по номеру, первому событию или приоритету операции не пришлось. В этой главе M, V и U обозначают роли на обратном хвосте. При обращении того же участка действия обращаются.</p>
+<p>На линии <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>M</mi></msub><annotation encoding="application/x-tex">A_M</annotation></semantics></math> происходят ровно три прохождения. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> есть изменение длины в прямой хронологии. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>U</mi></msub><annotation encoding="application/x-tex">Y_U</annotation></semantics></math> есть старший бит цвета <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>U</mi></msub><annotation encoding="application/x-tex">A_U</annotation></semantics></math>, умноженный на младший бит B в его вершине. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><annotation encoding="application/x-tex">E_{MV}</annotation></semantics></math> обозначает прохождение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>M</mi></msub><annotation encoding="application/x-tex">A_M</annotation></semantics></math> с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math>.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Партнёр <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>M</mi></msub><annotation encoding="application/x-tex">A_M</annotation></semantics></math></th>
+<th style="text-align: right;">Цвет <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>M</mi></msub><annotation encoding="application/x-tex">A_M</annotation></semantics></math></th>
+<th style="text-align: right;">D</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>U</mi></msub><annotation encoding="application/x-tex">Y_U</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><annotation encoding="application/x-tex">E_{MV}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>M</mi></msub><annotation encoding="application/x-tex">B_M</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>U</mi></msub><annotation encoding="application/x-tex">B_U</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>На всех тактах блока выполняется точное разбиение индикатора прохождений</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>M</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><mo>=</mo><mi>+</mi><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mo>+</mo><msub><mi>Y</mi><mi>U</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E(A_M)=[D=+1]+E_{MV}+Y_U.
+</annotation></semantics></math></p>
+<p>У самой сливающейся пары <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>M</mi><mi>M</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><mo>=</mo><mi>+</mi><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">E_{MM}=[D=+1]</annotation></semantics></math>. Встреча <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>M</mi><mi>U</mi></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>U</mi><mi>M</mi></mrow></msub><mo>=</mo><msub><mi>Y</mi><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">E_{MU}=E_{UM}=Y_U</annotation></semantics></math> уже отмечена вторым выходом. Остаётся единственная строка с двумя нулями. Такие нули бывают и при отсутствии встречи. <strong>Пропущенная пара сама никогда не меняет длину на этом хвосте.</strong> Она соединяет участника единственного слияния и участника двойного деления. На её встрече цвета равны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math>, это единственная маска <code>6</code> за блок. В обратном ходе через один шаг на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math> появляется цвет 3. Отдельного датчика маски в закон не добавлено.</p>
+<p>Для <code>130320</code> и <code>46980</code> в старой нумерации M = 02, V = 11, U = 20. Поэтому прежнее <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>02</mn></msub><annotation encoding="application/x-tex">E_{02}</annotation></semantics></math> повторяет отметку длины, а пропущенное прохождение имеет старый номер 01. Его физическая роль сохраняется при любой смене номеров. На предыдущем опыте с тремя сдвигами имён менялся внешний вопрос о партнёре. Ниже меняется сама геометрия.</p>
+<h2 id="2-трит-о-расстановке">2. Трит о расстановке</h2>
+<p>Три кольца длины 11 имеют одинаковые числа носителей, одинаковые начальные цвета в каждом потоке и одну ориентацию A и B. На <strong>всём обратном луче</strong> их записи <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><msub><mi>Y</mi><mi>U</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(D,Y_U)</annotation></semantics></math> совпадают. Также совпадают длины и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mo>−</mo></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\kappa_-=2</annotation></semantics></math>. Отсчёт q внутри блока начинается с нуля.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Кольцо</th>
+<th>Зазоры x, y</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q(E_{MV})</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>V</mi><mi>M</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q(E_{VM})</annotation></semantics></math></th>
+<th>У слияния до I</th>
+<th>После I</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>κ</mi><mo>+</mo></msub><annotation encoding="application/x-tex">\kappa_+</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>41020000884</code></td>
+<td>1, 5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td><code>5127</code></td>
+<td><strong>537</strong></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td><code>40010200884</code></td>
+<td>3, 3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td><code>512A</code></td>
+<td><strong>53A</strong></td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td><code>40000102884</code></td>
+<td>5, 1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3</td>
+<td><code>B12A</code></td>
+<td><strong>B3A</strong></td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Во всех трёх случаях на q = 8 сливаются соседи <code>1·2</code>. Уже в полном состоянии после этого шага в центре находится <code>3</code>. Слева и справа у него различаются соседние маски. В прямом ходе этот же трёхвершинный фрагмент стоит на входе деления <code>3</code>. Время и место заданы самой перестройкой. Три маски показаны для проверки состояния, в состав измерения они не включены.</p>
+<p><strong>Что делает с этим сам гибрид.</strong> На следующем обратном такте исходное правило Власова применяет цикл к занятым с двух сторон вершинам и обмен к одиночным. Центр общий. На флангах срабатывают разные ветви самого закона.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Срез</th>
+<th>Где включается цикл помимо центра</th>
+<th>После <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">L^{-1}</annotation></semantics></math></th>
+<th>Встречи у центра после <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">Q^{-1}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>537</code></td>
+<td>справа</td>
+<td><code>5FE</code></td>
+<td><code>FF</code></td>
+</tr>
+<tr class="even">
+<td><code>53A</code></td>
+<td>ни на одном фланге</td>
+<td><code>5FA</code></td>
+<td><code>FF</code></td>
+</tr>
+<tr class="odd">
+<td><code>B3A</code></td>
+<td>слева</td>
+<td><code>DFA</code></td>
+<td><code>FF</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Это физическое использование различия внутри G. В двух крайних случаях цвет 3 доставляется на один из флангов в последний такт. В среднем случае он на обоих уже удерживается одиночным обменом. Сдвиг сводит все три случая к двум соседним контактам 33 с одним и тем же <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>U</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y_U=1</annotation></semantics></math>. Полные состояния продолжают различаться. В законе нет операции, которая собирает два решения на флангах в отдельную трёхзначную переменную.</p>
+<section id="view"><h3>Три кольца на одном шаге</h3>
+<div class="controls"><label>Блок k <select id="k"><option>0</option><option>1</option><option>2</option><option>5</option><option>10</option></select></label>
+<label>Обход <select id="dir"><option value="-1">Назад</option><option value="1">Вперёд</option></select></label>
+<button id="merge">К слиянию</button></div>
+<p id="caption"></p>
+<div class="line"><button id="prev" aria-label="Предыдущий шаг">−</button><input type="range" id="j" min="0" max="12" value="8" aria-label="Номер такта"><button id="next" aria-label="Следующий шаг">+</button><b id="tick"></b></div>
+<div id="strips" aria-hidden="true"></div>
+<p class="hint">◆ Прохождение E на каждом кольце. Вертикальная отметка показывает текущий шаг.</p>
+<div class="scroll"><table class="signals"><thead><tr><th>x / y</th><th>D</th><th>Y<sub>U</sub></th><th>E<sub>MV</sub></th><th>A<sub>V</sub></th><th>B<sub>V</sub></th><th>Центр</th></tr></thead><tbody id="grid"></tbody></table></div>
+<p id="status" aria-live="polite"></p>
+<details><summary>Маски на входе I при выбранном обходе</summary><pre id="words"></pre></details>
+<p class="hint">Вперёд и назад показаны два обхода одного участка. При смене знака сохраняется событие. q отсчитывается от начала обратного блока, j от начала выбранного обхода. Столбцы A и B показывают цвета пары V. Центр показан со стороны одной вершины, на выходе обратного I и входе прямого I. Последние три столбца служат для проверки.</p></section>
+
+<p>При равновероятном выборе одной из трёх ориентированных расстановок X получаем</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>∣</mo><msup><mi>D</mi><mo>−</mo></msup><mo>,</mo><msubsup><mi>Y</mi><mi>U</mi><mo>−</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>log</mo><mn>2</mn></msub><mn>3</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>∣</mo><msup><mi>D</mi><mo>−</mo></msup><mo>,</mo><msubsup><mi>Y</mi><mi>U</mi><mo>−</mo></msubsup><mo>,</mo><msubsup><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow><mo>−</mo></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H(X\mid D^-,Y_U^-)=\log_2 3,\qquad
+H(X\mid D^-,Y_U^-,E_{MV}^-)=0 .
+</annotation></semantics></math></p>
+<p>Первая отметка <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><annotation encoding="application/x-tex">E_{MV}</annotation></semantics></math> достаточна и сама по себе на этой тройке при известном начале. Результат доказывает добавочную информацию над заданными двумя каналами. Из него не следует минимальность трёх приборов для любой задачи. При отождествлении отражения с одновременным обменом потоков крайние варианты образуют один класс. Трит относится к ориентированному кольцу.</p>
+<h2 id="3-интервал-равен-расстоянию">3. Интервал равен расстоянию</h2>
+<p>Пусть x и y — любые положительные нечётные числа, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k\geq0</annotation></semantics></math> целое, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">s=x+y</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>s</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">S=s+2</annotation></semantics></math>. Пробелы отделяют группы масок. Степень нуля указывает число пустых вершин.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>k</mi></msub><mo>=</mo><mn>4</mn><mspace width="0.167em"></mspace><msup><mn>0</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"></mspace><mn>1</mn><mspace width="0.167em"></mspace><mn>0</mn><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><msup><mn>0</mn><mrow><mi>y</mi><mo>−</mo><mn>1</mn></mrow></msup><mspace width="0.167em"></mspace><mn>8</mn><mspace width="0.167em"></mspace><mn>8</mn><mspace width="0.167em"></mspace><msup><mn>0</mn><mrow><mn>2</mn><mi>k</mi></mrow></msup><mspace width="0.167em"></mspace><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W_k=4\,0^{x-1}\,1\,0\,2\,0^{y-1}\,8\,8\,0^{2k}\,4 .
+</annotation></semantics></math></p>
+<p>Для каждого такого состояния, с точностью до поворота кольца и с сохранением участников,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>7</mn><mo>+</mo><mn>2</mn><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msub><mi>W</mi><mi>k</mi></msub><mo>=</mo><msub><mi>W</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>N</mi><mi>k</mi></msub><mo>=</mo><mi>s</mi><mo>+</mo><mn>5</mn><mo>+</mo><mn>2</mn><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G^{-(s+7+2k)} W_k=W_{k+1},\qquad N_k=s+5+2k.
+</annotation></semantics></math></p>
+<p>Двойное деление V происходит в q = 1, 2. Единственное слияние M происходит в q = S. Последнее деление U происходит в q = S + 2. Поэтому D равно −1 на 1, 2 и S + 2, равно +1 на S и равно нулю в остальные моменты. Единственная единица <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>U</mi></msub><annotation encoding="application/x-tex">Y_U</annotation></semantics></math> стоит в S + 1. При фиксированной сумме s оба сигнала совпадают на всех блоках. Прирост длины 2 и наклон длительности 2 дают <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mo>−</mo></msub><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\kappa_-=2^2/2=2</annotation></semantics></math>. Каждое прохождение одной пары повторяется с той же второй разностью 2. Различие сохраняет фаза.</p>
+<p>Время и цвета на всех девяти прохождениях приведены в одном порядке. Строки соответствуют участникам A, столбцы участникам B. В ячейке сначала время, затем цвета.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>A и B</th>
+<th>M</th>
+<th>V</th>
+<th>U</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M</td>
+<td>S · 11</td>
+<td>x + 2 · 21</td>
+<td>S + 1 · 33</td>
+</tr>
+<tr class="even">
+<td>V</td>
+<td>y + 2 · 12</td>
+<td>2 · 22</td>
+<td>y + 3 · 31</td>
+</tr>
+<tr class="odd">
+<td>U</td>
+<td>S + 1 · 33</td>
+<td>x + 3 · 13</td>
+<td>S + 2 · 22</td>
+</tr>
+</tbody>
+</table></div>
+<p>Отсчитывать время от внешнего нуля не требуется. На <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math> от двойного деления до следующего прохождения проходит ровно x тактов. На <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>V</mi></msub><annotation encoding="application/x-tex">A_V</annotation></semantics></math> проходит y. Сразу после слияния M поместим начало координат в возникшую вершину <code>3</code>. На полном кольце в этот момент</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>M</mi></msub><mo>=</mo><msub><mi>B</mi><mi>M</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>A</mi><mi>U</mi></msub><mo>=</mo><mi>−</mi><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mi>U</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>A</mi><mi>V</mi></msub><mo>=</mo><mi>x</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mi>V</mi></msub><mo>=</mo><mi>−</mi><mi>y</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_M=B_M=0,\quad A_U=-1,\quad B_U=1,\quad A_V=x,\quad B_V=-y \pmod{N}.
+</annotation></semantics></math></p>
+<p>Следовательно, если <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>d</mi><mi>A</mi><mo>+</mo></msubsup><annotation encoding="application/x-tex">d_A^+</annotation></semantics></math> обозначает расстояние до первого занятого A-порта строго вправо от центра, а <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>d</mi><mi>B</mi><mo>−</mo></msubsup><annotation encoding="application/x-tex">d_B^-</annotation></semantics></math> — до первого занятого B-порта строго влево, то</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>V</mi><mi>V</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>d</mi><mi>A</mi><mo>+</mo></msubsup><mo>=</mo><mi>x</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>V</mi><mi>M</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>V</mi><mi>V</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>d</mi><mi>B</mi><mo>−</mo></msubsup><mo>=</mo><mi>y</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{q(E_{MV})-q(E_{VV})=d_A^+=x,\qquad
+q(E_{VM})-q(E_{VV})=d_B^-=y.}
+</annotation></semantics></math></p>
+<p>Для соответствия носителей здесь важны индексы потоков. Интервал на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math> измеряет зазор в потоке A, а интервал на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>V</mi></msub><annotation encoding="application/x-tex">A_V</annotation></semantics></math> измеряет зазор в потоке B. Каждое вычитание связывает две последовательные встречи <strong>одного носителя</strong>. Пространственный смысл зазора фиксирует перестройка другой пары. Обход участка в обратном порядке сохраняет абсолютные интервалы. Никакая переменная со значением счётчика x или y не вставлена в шаг.</p>
+<h3 id="как-передаётся-цвет-3">Как передаётся цвет 3</h3>
+<p>В обратном ходе контакт <code>6</code> с цветами 21 переходит через обратную перестановку в 13. На следующем прохождении <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math> встречает <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>U</mi></msub><annotation encoding="application/x-tex">A_U</annotation></semantics></math>. Ещё через такт цвет 3 оказывается у <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>U</mi></msub><annotation encoding="application/x-tex">A_U</annotation></semantics></math>. В другом потоке работает зеркальная цепочка.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Кто несёт цвет 3</th>
+<th>Все смещения q на входе обратной перестройки</th>
+<th style="text-align: right;">Число тактов</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math></td>
+<td>x + 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>V</mi></msub><annotation encoding="application/x-tex">A_V</annotation></semantics></math></td>
+<td>y + 3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>U</mi></msub><annotation encoding="application/x-tex">A_U</annotation></semantics></math></td>
+<td>x + 4 … S + 1 включительно</td>
+<td style="text-align: right;">y</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>U</mi></msub><annotation encoding="application/x-tex">B_U</annotation></semantics></math></td>
+<td>y + 4 … S + 1 включительно</td>
+<td style="text-align: right;">x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Обмен одиночного носителя сохраняет 3. Два пути от двойного деления до одновременных встреч 33 имеют длительности <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x+1+y</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y+1+x</annotation></semantics></math>. Первый участок в одном пути длиннее ровно настолько, насколько короче последний. Поэтому общий приход в S + 1 теряет порядок промежуточных встреч. Третий канал видит промежуточный контакт.</p>
+<p>В единственный момент, когда <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>V</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">c(A_V)=3</annotation></semantics></math>, цвет <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math> равен 1 при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x&lt;y</annotation></semantics></math>, 3 при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x=y</annotation></semantics></math>, 2 при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x&gt;y</annotation></semantics></math>. На 291 срезе эти случаи встретились 57, 177 и 57 раз. Это распределённая запись. В этот момент <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>V</mi></msub><annotation encoding="application/x-tex">A_V</annotation></semantics></math> встречает <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>U</mi></msub><annotation encoding="application/x-tex">B_U</annotation></semantics></math>, а <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math> находится в другой вершине. При следующем контакте двух V их цвета снова 22.</p>
+<h3 id="предел-локального-чтения">Предел локального чтения</h3>
+<p>После слияния M маска слева равна <code>B</code> при y = 1 и <code>5</code> иначе. Справа стоит <code>7</code> при x = 1 и <code>A</code> иначе. Так получаются три разных фрагмента раздела 2. При (3,5) и (5,3) в обоих случаях уже видно <code>53A</code>. Это объясняет, почему соседние маски нельзя превращать в универсальную таблицу ответа.</p>
+<p>Для любого фиксированного радиуса R можно взять нечётное <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mi>R</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a&gt;R+2</annotation></semantics></math> и три варианта <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>2</mn><mo>,</mo><mi>a</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mn>2</mn><mo>,</mo><mi>a</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(a-2,a+2),(a,a),(a+2,a-2)</annotation></semantics></math>. Длина одна и та же. В момент слияния оба V лежат за пределами R. Внутри видны те же маски и пустоты. В момент <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>V</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">c(A_V)=3</annotation></semantics></math> в центре стоит <code>7</code>, слева <code>2</code>, прочие занятые места находятся на смещениях <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-(x+1),-(x+2),-(y+2)</annotation></semantics></math>. Снова локальные картины совпадают. Такой мгновенный срез вокруг одного из этих событий не определяет порядок на всём семействе. На длительное наблюдение запрет не распространяется.</p>
+<h2 id="4-что-меняет-обращение-времени">4. Что меняет обращение времени</h2>
+<p>Нужно различать проход <strong>того же блока в обратном порядке</strong> и <strong>два бесконечных луча от одного старта</strong>.</p>
+<p>Для одного блока от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>k</mi></msub><annotation encoding="application/x-tex">W_k</annotation></semantics></math> до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">W_{k+1}</annotation></semantics></math> длина по времени <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>s</mi><mo>+</mo><mn>7</mn><mo>+</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">T=s+7+2k</annotation></semantics></math>. Событие q при проходе назад стоит на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>T</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">j=T-1-q</annotation></semantics></math> при проходе вперёд из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">W_{k+1}</annotation></semantics></math>. Расстояния и абсолютные интервалы совпадают. На прямом участке сначала происходит <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><annotation encoding="application/x-tex">E_{MV}</annotation></semantics></math> и лишь через x тактов завершается соответствующий интервал на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>V</mi><mi>V</mi></mrow></msub><annotation encoding="application/x-tex">E_{VV}</annotation></semantics></math>. Одного знания о будущей работе недостаточно для причинной команды заранее выбрать B. Вершины и контакты уже существуют в текущем состоянии.</p>
+<p>Для двух лучей из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>k</mi></msub><annotation encoding="application/x-tex">W_k</annotation></semantics></math> с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">s=6</annotation></semantics></math> до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>0</mn></msub><annotation encoding="application/x-tex">W_0</annotation></semantics></math> по прямому ходу проходит <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H=k(k+12)</annotation></semantics></math> тактов. До этой границы геометрия проходится в обратном порядке. Затем три траектории расходятся по первым двум показаниям. Для продолжения прямого хода отслеживаются те же физические участники, выделенные на обратном хвосте. Все номера тактов от нуля.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">k</th>
+<th style="text-align: right;">Одинаковый участок H</th>
+<th style="text-align: right;">Первое различие <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><msub><mi>Y</mi><mi>U</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(D,Y_U)</annotation></semantics></math> вперёд</th>
+<th style="text-align: right;">Различимы все три по <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><msub><mi>Y</mi><mi>U</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(D,Y_U)</annotation></semantics></math> вперёд</th>
+<th style="text-align: right;">По истории <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><annotation encoding="application/x-tex">E_{MV}</annotation></semantics></math> вперёд</th>
+<th style="text-align: right;">По <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><annotation encoding="application/x-tex">E_{MV}</annotation></semantics></math> назад</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">247</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Назад два показания совпадают навсегда. Вперёд первые <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><annotation encoding="application/x-tex">E_{MV}</annotation></semantics></math> стоят в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">y+2+2k</annotation></semantics></math>. На такте <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">5+2k</annotation></semantics></math> два старта уже дали отметку в разные моменты, третий ещё молчит. Отсюда срок полного различения. Для k = 0 первые 27 шагов проверены напрямую. При k &gt; 0 времена различия первых двух показаний сдвигаются на H по тождеству для блока. Значит, совместное окно двух лучей с одинаковыми первыми двумя записями можно сделать сколь угодно длинным. Для всей бесконечной оси этих трёх слов неоднозначность снимает уже прямой луч.</p>
+<h3 id="когда-одна-пара-работает-на-обоих-хвостах">Когда одна пара работает на обоих хвостах</h3>
+<p>Выполнен отдельный перебор 199 017 маркированных стартов с тремя A и тремя B, длиной от 3 до 6, первым A в вершине 0 и всеми 729 раскрасками на каждой расстановке. Номера отслеживают мировые линии только для проверки. Для каждой из четырёх ветвей I проверено, все ли её срабатывания принадлежат одной паре и все ли срабатывания обратной операции на противоположном луче принадлежат той же паре. Пустая ветвь не засчитывалась.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Условие</th>
+<th style="text-align: right;">Окно [80,192)</th>
+<th style="text-align: right;">Окно [192,320)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Общий исполнитель сопряжённых операций</td>
+<td style="text-align: right;">2 355</td>
+<td style="text-align: right;">2 355</td>
+</tr>
+<tr class="even">
+<td>Из них с доказанным периодом</td>
+<td style="text-align: right;">2 319</td>
+<td style="text-align: right;">2 319</td>
+</tr>
+<tr class="odd">
+<td>Из них с доказанным ростом</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td>Одна такая операция совпадает с каждым E в обе стороны</td>
+<td style="text-align: right;">1 227</td>
+<td style="text-align: right;">1 227</td>
+</tr>
+<tr class="odd">
+<td>Из последней строки с ростом</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Списки по сопряжению совпали. Все 36 растущих стартов относятся к одной орбите, в том числе <code>46980</code> и <code>7B0120</code>. Общий представитель при другом срезе — <code>08C40F</code>. Оба хвоста каждого из 36 стартов проверены индукцией. Конечный отбор не исключает других орбит, которые войдут в нужный режим позже.</p>
+<p>На <code>46980</code> одна физическая пара, в начальных индексах 11, вперёд сливает <code>8·4</code>, затем <code>1·2</code>. Назад делит <code>3</code>, затем <code>C</code>. Прямые прохождения этой пары повторяют цвета 33, 11, 22. Двойное действие приходится на 22. Назад начиная с j = 78 каждое её прохождение даёт 22. Времена этих отметок для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n\ge0</annotation></semantics></math> равны</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>j</mi><mo>+</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>33</mn><mi>n</mi><mo>+</mo><mn>22</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>j</mi><mo>−</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>10</mn><mi>n</mi><mo>+</mo><mn>78</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+j_+(n)=9n^2+33n+22,\qquad j_-(n)=n^2+10n+78.
+</annotation></semantics></math></p>
+<p>Вторые разности 18 и 2, число прохождений этой пары за повтор 3 и 1. Часы дают <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>/</mi><msup><mn>1</mn><mn>2</mn></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">18/3^2=2/1^2=2</annotation></semantics></math>. Независимая геометрия даёт то же по <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mn>2</mn></msup><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">g^2/d</annotation></semantics></math>, а именно <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>6</mn><mn>2</mn></msup><mi>/</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">6^2/18</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">2^2/2</annotation></semantics></math>. При этом на обоих хвостах двойная отметка видна в двух соседних значениях <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">D=-1</annotation></semantics></math>. У неё есть собственный исполнитель и собственный период, но такой импульс уже содержится в длине. На переходе в обратном ходе при j = 88 два действия компенсируются. Замена работы пары соседними значениями D там ошибается на такт.</p>
+<h2 id="5-где-роль-переходит-дальше">5. Где роль переходит дальше</h2>
+<p>Второй режим в прежнем списке 501 старта даёт 210 срезов на 17 орбитах с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mo>−</mo></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\kappa_-=6</annotation></semantics></math>. Здесь все три пары выполняют одну работу. На <code>7BC</code> начала двойных делений идут в обратном блоке так.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Старые номера</th>
+<th style="text-align: right;">Деление 3</th>
+<th style="text-align: right;">Деление C</th>
+<th style="text-align: right;">Интервал до своего следующего C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td>22</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table></div>
+<p>Перед первым делением от текущего исполнителя в каждом потоке начинаются три дуги с чётностями (нечётная, чётная, чётная). Для A направление счёта по убыванию индексов вершин, для B по возрастанию. Сама двойная перестройка переводит длины дуг <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(u,v,w)</annotation></semantics></math> в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>u</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(w+1,u+1,v)</annotation></semantics></math> при отсчёте от новой нечётной дуги. Роль переходит следующей паре. Через три передачи все зазоры выросли на два.</p>
+<p>На всей временной оси этих 17 орбит ровно три пары имеют равные цвета при каждом своём прохождении. Назад это три исполнителя. Вперёд геометрию меняют все девять, у той же тройки операций больше всего. Все три участника группы имеют одинаковый циклический порядок признаков с разными фазами. По одному типу операции навсегда назначить одного из них нельзя. Геометрия выделяет очередного исполнителя уже до события. Индекс хранить ей не требуется.</p>
+<h3 id="контроль-на-четырёх-носителях-каждого-направления">Контроль на четырёх носителях каждого направления</h3>
+<p>На <code>41BA209</code> и <code>6015728</code> первая перестройка вперёд в j = 1 — слияние <code>8·4</code>, исполнители соответственно 32 и 10. Назад в j = 0 делится <code>C</code> у 10 и 32. Их различие переставляет роли зеркально. Если оставлять только тип и время действий, оба журнала совпадают. В исходной привязке <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><msub><mi>Y</mi><mn>2</mn></msub><mo>,</mo><msub><mi>E</mi><mn>02</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(D,Y_2,E_{02})</annotation></semantics></math> совпадают на всей оси. Для шести других пар есть относительный сдвиг ±2 такта. Этот пример ограничивает перенос результата 3 + 3 на 4 + 4.</p>
+<h2 id="6-что-именно-проверено">6. Что именно проверено</h2>
+<p>Закон сохранён. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mi>L</mi><mi>Q</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">G=LQI</annotation></semantics></math>, где I реализует <code>3 ↔︎ 1·2</code> и <code>C ↔︎ 8·4</code>, Q смещает A влево на один порт, L действует перестановкой (12) на одиночном и (123) на обоих занятых портах. В обратном ходе выполняются <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>L</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><msup><mi>Q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>,</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">L^{-1},Q^{-1},I</annotation></semantics></math>. Маска с цветами <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math> кодируется как <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>2</mn></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>2</mn></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>4</mn><mo stretchy="false" form="prefix">⌊</mo><mi>a</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>8</mn><mo stretchy="false" form="prefix">⌊</mo><mi>b</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">(a\bmod 2)+2(b\bmod 2)+4\lfloor a/2\rfloor+8\lfloor b/2\rfloor</annotation></semantics></math>, ноль означает пустой порт. В частности, маска <code>3</code> обозначает два цвета 1. Цвет 3 одного носителя кодируется двумя битами его порта.</p>
+<p>E учитывает прохождения с обменом порядка, включая скрытые слияния. На входе I по ходу расчёта вперёд это совмещения кроме <code>C</code> и слияния <code>8·4</code>, назад совмещения кроме <code>3</code> и слияния <code>1·2</code>. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mrow><mi mathvariant="normal">п</mi><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">л</mi><mi mathvariant="normal">е</mi></mrow></msub><mo>−</mo><msub><mi>N</mi><mrow><mi mathvariant="normal">д</mi><mi mathvariant="normal">о</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D=\mathrm{sign}\,(N_{\mathrm{после}}-N_{\mathrm{до}})</annotation></semantics></math> с множителем +1 для прямого обхода и −1 для обратного. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">Y_i</annotation></semantics></math> снят на том же входе I. Моменты на прямом луче соответствуют физическому t = j, на обратном t = −1−j.</p>
+<p><strong>Проверка уникальности.</strong> Сопоставлялись все 27 вариантов выбора линии A, позиции второго выхода Y и партнёра B для E на этой линии. Сохранены две проверяемые цели. На каждом прохождении линии пара <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(D,Y)</annotation></semantics></math> должна воспроизводить прежний код её цвета 1, 2, 3, соответственно 10, 00, 01. Положительные D, единицы Y и импульсы E должны разбивать все её прохождения на три непустых непересекающихся множества. Эти цели служат проверкой данных. Они не являются условием движения.</p>
+<ul>
+<li>На каждом из 291 обратного старта с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mo>−</mo></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\kappa_-=2</annotation></semantics></math> проходит ровно один вариант <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>M</mi></msub><mo>,</mo><msub><mi>Y</mi><mi>U</mi></msub><mo>,</mo><msub><mi>B</mi><mi>V</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A_M,Y_U,B_V)</annotation></semantics></math>. Все 10 476 независимых перестановок номеров A и B дают те же физические места. Если убрать требование совпадения с прежним цветовым кодом, у 135 стартов появляется второй вариант, у 156 остаётся один.</li>
+<li>В исходной маркировке на 97 стартах уже стояли подходящие <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>,</mo><msub><mi>Y</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">A_0,Y_2</annotation></semantics></math>. В 33 из них прежний <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mn>02</mn></msub><annotation encoding="application/x-tex">E_{02}</annotation></semantics></math> оказался именно пропущенным прохождением. Прежние 32 старта проверяли другое условие <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">c=1+b</annotation></semantics></math> при сдвиге внешних имён B. В них 02 соответствует слиянию.</li>
+<li>На 210 обратных стартах с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>κ</mi><mo>−</mo></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\kappa_-=6</annotation></semantics></math> и на прямых блоках всех 25 представителей оба условия не выполняются совместно. Этот вывод ограничен указанным кодом и тремя выходами.</li>
+<li>На выбранном семействе <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>M</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>M</mi><mi>V</mi></mrow></msub><mo>+</mo><msub><mi>Y</mi><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">Y_M=E_{MV}+Y_U</annotation></semantics></math>. Если разрешить также смотреть на второй носитель тем же цветовым прибором, получится другой способ узнать импульс. Дополнительное показание в опыт не вводилось.</li>
+</ul>
+<p><strong>Когда имя доступно.</strong> Роли можно восстановить по занятости того же потока в радиусе два. В порядке A рядом стоят U, M, перед U порт свободен, оставшийся носитель есть V. Для B порядок зеркален. Форма сохраняется на всех блоках, даже при совпавших цветах. У 30 из 291 стартов она устойчива от начала, у остальных 261 устанавливается позднее, самое позднее с j = 85. У <code>130320</code> цветовая таблица верна с j = 34, расположение с j = 38, начало использованного блока j = 46. До установления нельзя присваивать эту форму прошлому по одному будущему событию.</p>
+<p><strong>Как доказана формула.</strong> В <code>src/family.py</code> исходные координаты на входе обратного I отсчитаны от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>V</mi></msub><annotation encoding="application/x-tex">B_V</annotation></semantics></math> против порядка записи кольца. Для A в порядке M,V,U они равны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x+1,1,x+2)</annotation></semantics></math>, для B в порядке V,M,U равны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>N</mi><mo>−</mo><mi>y</mi><mo>,</mo><mi>N</mi><mo>−</mo><mi>y</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,N-y,N-y-1)</annotation></semantics></math>. Цвета соответственно 1,2,1 и 2,1,1. Каждое сравнение линейных выражений проверяется для всех неотрицательных значений трёх целых параметров. При неопределённом знаке область разбивается на границу и остаток. Получилась 21 область, вместе покрывающая все положительные нечётные x,y и неотрицательные k. Вдали от контактов пропускаются только свободные сдвиги с известной чётностью. Проверен возврат в те же координаты при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math>, все действия I, девять прохождений, цвета и положение носителей. Это машинная индукция для данного семейства.</p>
+<p><strong>Независимый контроль.</strong> В <code>src/plain.py</code> шаг на списке масок не принимает меток или ролей. Проверены 324 блока, 12 474 перехода с обратным восстановлением, а также 7 038 сопоставлений трёх показаний с размеченным расчётом. Участники используются при аудите, номер и состояние прибора в динамику не возвращаются. Прежние 501 старта образуют 25 орбит по полному состоянию до поворота и сдвига времени. Полнота поиска возможных поздних режимов не предполагается.</p>
+<p><strong>Вывод.</strong> У кольца есть внутренний способ выделить исполнителей, породить нужную встречу и передать её след цветом. Во втором режиме оно передаёт саму роль. Обнаружить в состоянии физическую метку и получить от автомата готовый адрес выбранного журнала — разные требования. Доказано первое. Специального выхода, счётчика расстояний или команды переключения в G нет.</p>
+<p><a href="#top">К началу ↑</a></p></main><footer>Серия 906 · 29 декабря 2026 · Расчёт и сертификаты в Roles_906.zip</footer><script>const panels={"0-1":[[0,0,0,0,2,2,"14800002201",11,"14800002201"],[1,-1,0,0,1,1,"43000088004",11,"412000088004"],[2,-1,0,0,2,2,"1C0000220001",12,"1840000220001"],[3,0,0,1,1,1,"6010008800004",13,"6010008800004"],[4,0,0,0,2,3,"104002200000B",13,"104002200000B"],[5,0,0,0,1,2,"4010880000085",13,"4010880000085"],[6,0,0,0,2,1,"1042200000205",13,"1042200000205"],[7,0,0,0,1,2,"4098000008005",13,"4098000008005"],[8,1,0,0,3,1,"1270000020005",13,"370000020005"],[9,0,1,0,2,2,"F4000080000F",12,"F4000080000F"],[10,-1,0,0,1,1,"41000200008C",12,"4100020000884"],[11,0,0,0,2,2,"1400800002201",13,"1400800002201"],[12,0,0,0,1,1,"4102000088004",13,"4102000088004"]],"0-3":[[0,0,0,0,2,2,"10048002201",11,"10048002201"],[1,-1,0,0,1,1,"40030088004",11,"400120088004"],[2,-1,0,0,2,2,"100C00220001",12,"1008400220001"],[3,0,0,0,1,1,"4020108800004",13,"4020108800004"],[4,0,0,0,2,2,"1800422000001",13,"1800422000001"],[5,0,0,1,1,1,"6000980000004",13,"6000980000004"],[6,0,0,0,3,3,"100270000000B",13,"100270000000B"],[7,0,0,0,2,2,"408A400000085",13,"408A400000085"],[8,1,0,0,1,1,"12A0100000205",13,"3A0100000205"],[9,0,1,0,2,2,"F0040000800F",12,"F0040000800F"],[10,-1,0,0,1,1,"40010002008C",12,"4001000200884"],[11,0,0,0,2,2,"1004008002201",13,"1004008002201"],[12,0,0,0,1,1,"4001020088004",13,"4001020088004"]],"0-5":[[0,0,0,0,2,2,"10000482201",11,"10000482201"],[1,-1,0,0,1,1,"40000388004",11,"400001288004"],[2,-1,0,0,2,2,"10000C220001",12,"1000084220001"],[3,0,0,0,1,1,"4000209800004",13,"4000209800004"],[4,0,0,0,3,2,"1008027000001",13,"1008027000001"],[5,0,0,0,2,1,"40208A4000004",13,"40208A4000004"],[6,0,0,0,1,2,"1802A01000001",13,"1802A01000001"],[7,0,0,1,2,1,"608A004000004",13,"608A004000004"],[8,1,0,0,1,3,"12A000100000B",13,"3A000100000B"],[9,0,1,0,2,2,"F0000400008F",12,"F0000400008F"],[10,-1,0,0,1,1,"40000100028C",12,"4000010002884"],[11,0,0,0,2,2,"1000040082201",13,"1000040082201"],[12,0,0,0,1,1,"4000010288004",13,"4000010288004"]],"1-1":[[0,0,0,0,2,2,"1480000220001",13,"1480000220001"],[1,-1,0,0,1,1,"4300008800004",13,"41200008800004"],[2,-1,0,0,2,2,"1C000022000001",14,"184000022000001"],[3,0,0,1,1,1,"601000880000004",15,"601000880000004"],[4,0,0,0,2,3,"10400220000000B",15,"10400220000000B"],[5,0,0,0,1,2,"401088000000085",15,"401088000000085"],[6,0,0,0,2,1,"104220000000205",15,"104220000000205"],[7,0,0,0,1,2,"409800000008005",15,"409800000008005"],[8,1,0,0,3,1,"127000000020005",15,"37000000020005"],[9,0,1,0,2,2,"F400000080000F",14,"F400000080000F"],[10,-1,0,0,1,1,"4100000200008C",14,"410000020000884"],[11,0,0,0,2,2,"140000800002201",15,"140000800002201"],[12,0,0,0,1,1,"410002000088004",15,"410002000088004"],[13,0,0,0,2,2,"140080000220001",15,"140080000220001"],[14,0,0,0,1,1,"410200008800004",15,"410200008800004"]],"1-3":[[0,0,0,0,2,2,"1004800220001",13,"1004800220001"],[1,-1,0,0,1,1,"4003008800004",13,"40012008800004"],[2,-1,0,0,2,2,"100C0022000001",14,"100840022000001"],[3,0,0,0,1,1,"402010880000004",15,"402010880000004"],[4,0,0,0,2,2,"180042200000001",15,"180042200000001"],[5,0,0,1,1,1,"600098000000004",15,"600098000000004"],[6,0,0,0,3,3,"10027000000000B",15,"10027000000000B"],[7,0,0,0,2,2,"408A40000000085",15,"408A40000000085"],[8,1,0,0,1,1,"12A010000000205",15,"3A010000000205"],[9,0,1,0,2,2,"F004000000800F",14,"F004000000800F"],[10,-1,0,0,1,1,"4001000002008C",14,"400100000200884"],[11,0,0,0,2,2,"100400008002201",15,"100400008002201"],[12,0,0,0,1,1,"400100020088004",15,"400100020088004"],[13,0,0,0,2,2,"100400800220001",15,"100400800220001"],[14,0,0,0,1,1,"400102008800004",15,"400102008800004"]],"1-5":[[0,0,0,0,2,2,"1000048220001",13,"1000048220001"],[1,-1,0,0,1,1,"4000038800004",13,"40000128800004"],[2,-1,0,0,2,2,"10000C22000001",14,"100008422000001"],[3,0,0,0,1,1,"400020980000004",15,"400020980000004"],[4,0,0,0,3,2,"100802700000001",15,"100802700000001"],[5,0,0,0,2,1,"40208A400000004",15,"40208A400000004"],[6,0,0,0,1,2,"1802A0100000001",15,"1802A0100000001"],[7,0,0,1,2,1,"608A00400000004",15,"608A00400000004"],[8,1,0,0,1,3,"12A00010000000B",15,"3A00010000000B"],[9,0,1,0,2,2,"F000040000008F",14,"F000040000008F"],[10,-1,0,0,1,1,"4000010000028C",14,"400001000002884"],[11,0,0,0,2,2,"100004000082201",15,"100004000082201"],[12,0,0,0,1,1,"400001000288004",15,"400001000288004"],[13,0,0,0,2,2,"100004008220001",15,"100004008220001"],[14,0,0,0,1,1,"400001028800004",15,"400001028800004"]],"2-1":[[0,0,0,0,2,2,"148000022000001",15,"148000022000001"],[1,-1,0,0,1,1,"430000880000004",15,"4120000880000004"],[2,-1,0,0,2,2,"1C00002200000001",16,"18400002200000001"],[3,0,0,1,1,1,"60100088000000004",17,"60100088000000004"],[4,0,0,0,2,3,"1040022000000000B",17,"1040022000000000B"],[5,0,0,0,1,2,"40108800000000085",17,"40108800000000085"],[6,0,0,0,2,1,"10422000000000205",17,"10422000000000205"],[7,0,0,0,1,2,"40980000000008005",17,"40980000000008005"],[8,1,0,0,3,1,"12700000000020005",17,"3700000000020005"],[9,0,1,0,2,2,"F40000000080000F",16,"F40000000080000F"],[10,-1,0,0,1,1,"410000000200008C",16,"41000000020000884"],[11,0,0,0,2,2,"14000000800002201",17,"14000000800002201"],[12,0,0,0,1,1,"41000002000088004",17,"41000002000088004"],[13,0,0,0,2,2,"14000080000220001",17,"14000080000220001"],[14,0,0,0,1,1,"41000200008800004",17,"41000200008800004"],[15,0,0,0,2,2,"14008000022000001",17,"14008000022000001"],[16,0,0,0,1,1,"41020000880000004",17,"41020000880000004"]],"2-3":[[0,0,0,0,2,2,"100480022000001",15,"100480022000001"],[1,-1,0,0,1,1,"400300880000004",15,"4001200880000004"],[2,-1,0,0,2,2,"100C002200000001",16,"10084002200000001"],[3,0,0,0,1,1,"40201088000000004",17,"40201088000000004"],[4,0,0,0,2,2,"18004220000000001",17,"18004220000000001"],[5,0,0,1,1,1,"60009800000000004",17,"60009800000000004"],[6,0,0,0,3,3,"1002700000000000B",17,"1002700000000000B"],[7,0,0,0,2,2,"408A4000000000085",17,"408A4000000000085"],[8,1,0,0,1,1,"12A01000000000205",17,"3A01000000000205"],[9,0,1,0,2,2,"F00400000000800F",16,"F00400000000800F"],[10,-1,0,0,1,1,"400100000002008C",16,"40010000000200884"],[11,0,0,0,2,2,"10040000008002201",17,"10040000008002201"],[12,0,0,0,1,1,"40010000020088004",17,"40010000020088004"],[13,0,0,0,2,2,"10040000800220001",17,"10040000800220001"],[14,0,0,0,1,1,"40010002008800004",17,"40010002008800004"],[15,0,0,0,2,2,"10040080022000001",17,"10040080022000001"],[16,0,0,0,1,1,"40010200880000004",17,"40010200880000004"]],"2-5":[[0,0,0,0,2,2,"100004822000001",15,"100004822000001"],[1,-1,0,0,1,1,"400003880000004",15,"4000012880000004"],[2,-1,0,0,2,2,"10000C2200000001",16,"10000842200000001"],[3,0,0,0,1,1,"40002098000000004",17,"40002098000000004"],[4,0,0,0,3,2,"10080270000000001",17,"10080270000000001"],[5,0,0,0,2,1,"40208A40000000004",17,"40208A40000000004"],[6,0,0,0,1,2,"1802A010000000001",17,"1802A010000000001"],[7,0,0,1,2,1,"608A0040000000004",17,"608A0040000000004"],[8,1,0,0,1,3,"12A0001000000000B",17,"3A0001000000000B"],[9,0,1,0,2,2,"F00004000000008F",16,"F00004000000008F"],[10,-1,0,0,1,1,"400001000000028C",16,"40000100000002884"],[11,0,0,0,2,2,"10000400000082201",17,"10000400000082201"],[12,0,0,0,1,1,"40000100000288004",17,"40000100000288004"],[13,0,0,0,2,2,"10000400008220001",17,"10000400008220001"],[14,0,0,0,1,1,"40000100028800004",17,"40000100028800004"],[15,0,0,0,2,2,"10000400822000001",17,"10000400822000001"],[16,0,0,0,1,1,"40000102880000004",17,"40000102880000004"]],"5-1":[[0,0,0,0,2,2,"148000022000000000001",21,"148000022000000000001"],[1,-1,0,0,1,1,"430000880000000000004",21,"4120000880000000000004"],[2,-1,0,0,2,2,"1C00002200000000000001",22,"18400002200000000000001"],[3,0,0,1,1,1,"60100088000000000000004",23,"60100088000000000000004"],[4,0,0,0,2,3,"1040022000000000000000B",23,"1040022000000000000000B"],[5,0,0,0,1,2,"40108800000000000000085",23,"40108800000000000000085"],[6,0,0,0,2,1,"10422000000000000000205",23,"10422000000000000000205"],[7,0,0,0,1,2,"40980000000000000008005",23,"40980000000000000008005"],[8,1,0,0,3,1,"12700000000000000020005",23,"3700000000000000020005"],[9,0,1,0,2,2,"F40000000000000080000F",22,"F40000000000000080000F"],[10,-1,0,0,1,1,"410000000000000200008C",22,"41000000000000020000884"],[11,0,0,0,2,2,"14000000000000800002201",23,"14000000000000800002201"],[12,0,0,0,1,1,"41000000000002000088004",23,"41000000000002000088004"],[13,0,0,0,2,2,"14000000000080000220001",23,"14000000000080000220001"],[14,0,0,0,1,1,"41000000000200008800004",23,"41000000000200008800004"],[15,0,0,0,2,2,"14000000008000022000001",23,"14000000008000022000001"],[16,0,0,0,1,1,"41000000020000880000004",23,"41000000020000880000004"],[17,0,0,0,2,2,"14000000800002200000001",23,"14000000800002200000001"],[18,0,0,0,1,1,"41000002000088000000004",23,"41000002000088000000004"],[19,0,0,0,2,2,"14000080000220000000001",23,"14000080000220000000001"],[20,0,0,0,1,1,"41000200008800000000004",23,"41000200008800000000004"],[21,0,0,0,2,2,"14008000022000000000001",23,"14008000022000000000001"],[22,0,0,0,1,1,"41020000880000000000004",23,"41020000880000000000004"]],"5-3":[[0,0,0,0,2,2,"100480022000000000001",21,"100480022000000000001"],[1,-1,0,0,1,1,"400300880000000000004",21,"4001200880000000000004"],[2,-1,0,0,2,2,"100C002200000000000001",22,"10084002200000000000001"],[3,0,0,0,1,1,"40201088000000000000004",23,"40201088000000000000004"],[4,0,0,0,2,2,"18004220000000000000001",23,"18004220000000000000001"],[5,0,0,1,1,1,"60009800000000000000004",23,"60009800000000000000004"],[6,0,0,0,3,3,"1002700000000000000000B",23,"1002700000000000000000B"],[7,0,0,0,2,2,"408A4000000000000000085",23,"408A4000000000000000085"],[8,1,0,0,1,1,"12A01000000000000000205",23,"3A01000000000000000205"],[9,0,1,0,2,2,"F00400000000000000800F",22,"F00400000000000000800F"],[10,-1,0,0,1,1,"400100000000000002008C",22,"40010000000000000200884"],[11,0,0,0,2,2,"10040000000000008002201",23,"10040000000000008002201"],[12,0,0,0,1,1,"40010000000000020088004",23,"40010000000000020088004"],[13,0,0,0,2,2,"10040000000000800220001",23,"10040000000000800220001"],[14,0,0,0,1,1,"40010000000002008800004",23,"40010000000002008800004"],[15,0,0,0,2,2,"10040000000080022000001",23,"10040000000080022000001"],[16,0,0,0,1,1,"40010000000200880000004",23,"40010000000200880000004"],[17,0,0,0,2,2,"10040000008002200000001",23,"10040000008002200000001"],[18,0,0,0,1,1,"40010000020088000000004",23,"40010000020088000000004"],[19,0,0,0,2,2,"10040000800220000000001",23,"10040000800220000000001"],[20,0,0,0,1,1,"40010002008800000000004",23,"40010002008800000000004"],[21,0,0,0,2,2,"10040080022000000000001",23,"10040080022000000000001"],[22,0,0,0,1,1,"40010200880000000000004",23,"40010200880000000000004"]],"5-5":[[0,0,0,0,2,2,"100004822000000000001",21,"100004822000000000001"],[1,-1,0,0,1,1,"400003880000000000004",21,"4000012880000000000004"],[2,-1,0,0,2,2,"10000C2200000000000001",22,"10000842200000000000001"],[3,0,0,0,1,1,"40002098000000000000004",23,"40002098000000000000004"],[4,0,0,0,3,2,"10080270000000000000001",23,"10080270000000000000001"],[5,0,0,0,2,1,"40208A40000000000000004",23,"40208A40000000000000004"],[6,0,0,0,1,2,"1802A010000000000000001",23,"1802A010000000000000001"],[7,0,0,1,2,1,"608A0040000000000000004",23,"608A0040000000000000004"],[8,1,0,0,1,3,"12A0001000000000000000B",23,"3A0001000000000000000B"],[9,0,1,0,2,2,"F00004000000000000008F",22,"F00004000000000000008F"],[10,-1,0,0,1,1,"400001000000000000028C",22,"40000100000000000002884"],[11,0,0,0,2,2,"10000400000000000082201",23,"10000400000000000082201"],[12,0,0,0,1,1,"40000100000000000288004",23,"40000100000000000288004"],[13,0,0,0,2,2,"10000400000000008220001",23,"10000400000000008220001"],[14,0,0,0,1,1,"40000100000000028800004",23,"40000100000000028800004"],[15,0,0,0,2,2,"10000400000000822000001",23,"10000400000000822000001"],[16,0,0,0,1,1,"40000100000002880000004",23,"40000100000002880000004"],[17,0,0,0,2,2,"10000400000082200000001",23,"10000400000082200000001"],[18,0,0,0,1,1,"40000100000288000000004",23,"40000100000288000000004"],[19,0,0,0,2,2,"10000400008220000000001",23,"10000400008220000000001"],[20,0,0,0,1,1,"40000100028800000000004",23,"40000100028800000000004"],[21,0,0,0,2,2,"10000400822000000000001",23,"10000400822000000000001"],[22,0,0,0,1,1,"40000102880000000000004",23,"40000102880000000000004"]],"10-1":[[0,0,0,0,2,2,"1480000220000000000000000000001",31,"1480000220000000000000000000001"],[1,-1,0,0,1,1,"4300008800000000000000000000004",31,"41200008800000000000000000000004"],[2,-1,0,0,2,2,"1C000022000000000000000000000001",32,"184000022000000000000000000000001"],[3,0,0,1,1,1,"601000880000000000000000000000004",33,"601000880000000000000000000000004"],[4,0,0,0,2,3,"10400220000000000000000000000000B",33,"10400220000000000000000000000000B"],[5,0,0,0,1,2,"401088000000000000000000000000085",33,"401088000000000000000000000000085"],[6,0,0,0,2,1,"104220000000000000000000000000205",33,"104220000000000000000000000000205"],[7,0,0,0,1,2,"409800000000000000000000000008005",33,"409800000000000000000000000008005"],[8,1,0,0,3,1,"127000000000000000000000000020005",33,"37000000000000000000000000020005"],[9,0,1,0,2,2,"F400000000000000000000000080000F",32,"F400000000000000000000000080000F"],[10,-1,0,0,1,1,"4100000000000000000000000200008C",32,"410000000000000000000000020000884"],[11,0,0,0,2,2,"140000000000000000000000800002201",33,"140000000000000000000000800002201"],[12,0,0,0,1,1,"410000000000000000000002000088004",33,"410000000000000000000002000088004"],[13,0,0,0,2,2,"140000000000000000000080000220001",33,"140000000000000000000080000220001"],[14,0,0,0,1,1,"410000000000000000000200008800004",33,"410000000000000000000200008800004"],[15,0,0,0,2,2,"140000000000000000008000022000001",33,"140000000000000000008000022000001"],[16,0,0,0,1,1,"410000000000000000020000880000004",33,"410000000000000000020000880000004"],[17,0,0,0,2,2,"140000000000000000800002200000001",33,"140000000000000000800002200000001"],[18,0,0,0,1,1,"410000000000000002000088000000004",33,"410000000000000002000088000000004"],[19,0,0,0,2,2,"140000000000000080000220000000001",33,"140000000000000080000220000000001"],[20,0,0,0,1,1,"410000000000000200008800000000004",33,"410000000000000200008800000000004"],[21,0,0,0,2,2,"140000000000008000022000000000001",33,"140000000000008000022000000000001"],[22,0,0,0,1,1,"410000000000020000880000000000004",33,"410000000000020000880000000000004"],[23,0,0,0,2,2,"140000000000800002200000000000001",33,"140000000000800002200000000000001"],[24,0,0,0,1,1,"410000000002000088000000000000004",33,"410000000002000088000000000000004"],[25,0,0,0,2,2,"140000000080000220000000000000001",33,"140000000080000220000000000000001"],[26,0,0,0,1,1,"410000000200008800000000000000004",33,"410000000200008800000000000000004"],[27,0,0,0,2,2,"140000008000022000000000000000001",33,"140000008000022000000000000000001"],[28,0,0,0,1,1,"410000020000880000000000000000004",33,"410000020000880000000000000000004"],[29,0,0,0,2,2,"140000800002200000000000000000001",33,"140000800002200000000000000000001"],[30,0,0,0,1,1,"410002000088000000000000000000004",33,"410002000088000000000000000000004"],[31,0,0,0,2,2,"140080000220000000000000000000001",33,"140080000220000000000000000000001"],[32,0,0,0,1,1,"410200008800000000000000000000004",33,"410200008800000000000000000000004"]],"10-3":[[0,0,0,0,2,2,"1004800220000000000000000000001",31,"1004800220000000000000000000001"],[1,-1,0,0,1,1,"4003008800000000000000000000004",31,"40012008800000000000000000000004"],[2,-1,0,0,2,2,"100C0022000000000000000000000001",32,"100840022000000000000000000000001"],[3,0,0,0,1,1,"402010880000000000000000000000004",33,"402010880000000000000000000000004"],[4,0,0,0,2,2,"180042200000000000000000000000001",33,"180042200000000000000000000000001"],[5,0,0,1,1,1,"600098000000000000000000000000004",33,"600098000000000000000000000000004"],[6,0,0,0,3,3,"10027000000000000000000000000000B",33,"10027000000000000000000000000000B"],[7,0,0,0,2,2,"408A40000000000000000000000000085",33,"408A40000000000000000000000000085"],[8,1,0,0,1,1,"12A010000000000000000000000000205",33,"3A010000000000000000000000000205"],[9,0,1,0,2,2,"F004000000000000000000000000800F",32,"F004000000000000000000000000800F"],[10,-1,0,0,1,1,"4001000000000000000000000002008C",32,"400100000000000000000000000200884"],[11,0,0,0,2,2,"100400000000000000000000008002201",33,"100400000000000000000000008002201"],[12,0,0,0,1,1,"400100000000000000000000020088004",33,"400100000000000000000000020088004"],[13,0,0,0,2,2,"100400000000000000000000800220001",33,"100400000000000000000000800220001"],[14,0,0,0,1,1,"400100000000000000000002008800004",33,"400100000000000000000002008800004"],[15,0,0,0,2,2,"100400000000000000000080022000001",33,"100400000000000000000080022000001"],[16,0,0,0,1,1,"400100000000000000000200880000004",33,"400100000000000000000200880000004"],[17,0,0,0,2,2,"100400000000000000008002200000001",33,"100400000000000000008002200000001"],[18,0,0,0,1,1,"400100000000000000020088000000004",33,"400100000000000000020088000000004"],[19,0,0,0,2,2,"100400000000000000800220000000001",33,"100400000000000000800220000000001"],[20,0,0,0,1,1,"400100000000000002008800000000004",33,"400100000000000002008800000000004"],[21,0,0,0,2,2,"100400000000000080022000000000001",33,"100400000000000080022000000000001"],[22,0,0,0,1,1,"400100000000000200880000000000004",33,"400100000000000200880000000000004"],[23,0,0,0,2,2,"100400000000008002200000000000001",33,"100400000000008002200000000000001"],[24,0,0,0,1,1,"400100000000020088000000000000004",33,"400100000000020088000000000000004"],[25,0,0,0,2,2,"100400000000800220000000000000001",33,"100400000000800220000000000000001"],[26,0,0,0,1,1,"400100000002008800000000000000004",33,"400100000002008800000000000000004"],[27,0,0,0,2,2,"100400000080022000000000000000001",33,"100400000080022000000000000000001"],[28,0,0,0,1,1,"400100000200880000000000000000004",33,"400100000200880000000000000000004"],[29,0,0,0,2,2,"100400008002200000000000000000001",33,"100400008002200000000000000000001"],[30,0,0,0,1,1,"400100020088000000000000000000004",33,"400100020088000000000000000000004"],[31,0,0,0,2,2,"100400800220000000000000000000001",33,"100400800220000000000000000000001"],[32,0,0,0,1,1,"400102008800000000000000000000004",33,"400102008800000000000000000000004"]],"10-5":[[0,0,0,0,2,2,"1000048220000000000000000000001",31,"1000048220000000000000000000001"],[1,-1,0,0,1,1,"4000038800000000000000000000004",31,"40000128800000000000000000000004"],[2,-1,0,0,2,2,"10000C22000000000000000000000001",32,"100008422000000000000000000000001"],[3,0,0,0,1,1,"400020980000000000000000000000004",33,"400020980000000000000000000000004"],[4,0,0,0,3,2,"100802700000000000000000000000001",33,"100802700000000000000000000000001"],[5,0,0,0,2,1,"40208A400000000000000000000000004",33,"40208A400000000000000000000000004"],[6,0,0,0,1,2,"1802A0100000000000000000000000001",33,"1802A0100000000000000000000000001"],[7,0,0,1,2,1,"608A00400000000000000000000000004",33,"608A00400000000000000000000000004"],[8,1,0,0,1,3,"12A00010000000000000000000000000B",33,"3A00010000000000000000000000000B"],[9,0,1,0,2,2,"F000040000000000000000000000008F",32,"F000040000000000000000000000008F"],[10,-1,0,0,1,1,"4000010000000000000000000000028C",32,"400001000000000000000000000002884"],[11,0,0,0,2,2,"100004000000000000000000000082201",33,"100004000000000000000000000082201"],[12,0,0,0,1,1,"400001000000000000000000000288004",33,"400001000000000000000000000288004"],[13,0,0,0,2,2,"100004000000000000000000008220001",33,"100004000000000000000000008220001"],[14,0,0,0,1,1,"400001000000000000000000028800004",33,"400001000000000000000000028800004"],[15,0,0,0,2,2,"100004000000000000000000822000001",33,"100004000000000000000000822000001"],[16,0,0,0,1,1,"400001000000000000000002880000004",33,"400001000000000000000002880000004"],[17,0,0,0,2,2,"100004000000000000000082200000001",33,"100004000000000000000082200000001"],[18,0,0,0,1,1,"400001000000000000000288000000004",33,"400001000000000000000288000000004"],[19,0,0,0,2,2,"100004000000000000008220000000001",33,"100004000000000000008220000000001"],[20,0,0,0,1,1,"400001000000000000028800000000004",33,"400001000000000000028800000000004"],[21,0,0,0,2,2,"100004000000000000822000000000001",33,"100004000000000000822000000000001"],[22,0,0,0,1,1,"400001000000000002880000000000004",33,"400001000000000002880000000000004"],[23,0,0,0,2,2,"100004000000000082200000000000001",33,"100004000000000082200000000000001"],[24,0,0,0,1,1,"400001000000000288000000000000004",33,"400001000000000288000000000000004"],[25,0,0,0,2,2,"100004000000008220000000000000001",33,"100004000000008220000000000000001"],[26,0,0,0,1,1,"400001000000028800000000000000004",33,"400001000000028800000000000000004"],[27,0,0,0,2,2,"100004000000822000000000000000001",33,"100004000000822000000000000000001"],[28,0,0,0,1,1,"400001000002880000000000000000004",33,"400001000002880000000000000000004"],[29,0,0,0,2,2,"100004000082200000000000000000001",33,"100004000082200000000000000000001"],[30,0,0,0,1,1,"400001000288000000000000000000004",33,"400001000288000000000000000000004"],[31,0,0,0,2,2,"100004008220000000000000000000001",33,"100004008220000000000000000000001"],[32,0,0,0,1,1,"400001028800000000000000000000004",33,"400001028800000000000000000000004"]]};
+'use strict';
+const by=id=>document.getElementById(id);
+function model(k,sign,j){
+  const n=13+2*k,q=sign<0?j:n-1-j;
+  const rows=[1,3,5].map(x=>{
+    const seq=panels[k+'-'+x], row=seq[q],w=row[8],middle=w.at(-1)+w.slice(0,2);
+    const state=sign<0?row[6]:row[8];
+    const tq=seq.find(r=>r[3]===1)[0];
+    const mark=sign<0?tq:n-1-tq;
+    return {x,y:6-x,d:row[1],b:row[2],e:row[3],a:row[4],v:row[5],middle,state,mark};
+  });
+  return {q,j,n,rows};
+}
+function draw(){
+  const k=+by('k').value,s=+by('dir').value,t=by('j'),n=13+2*k;
+  t.max=n-1;t.value=Math.min(+t.value,n-1);
+  const j=+t.value, {q,rows}=model(k,s,j);
+  by('tick').textContent='j = '+j;
+  by('prev').disabled=j===0;by('next').disabled=j===n-1;
+  by('caption').textContent=(s<0?'Назад от W('+k+') к W('+(k+1)+')':'Вперёд от W('+(k+1)+') к W('+k+')')+'   ·   q = '+q+'   ·   '+n+' шагов';
+  const pulse=value=>'<td'+(value?' class="on"':'')+'>'+value+'</td>';
+  by('grid').innerHTML=rows.map(r=>'<tr><th scope="row">'+r.x+' / '+r.y+'</th><td>'+r.d+'</td><td>'+r.b+'</td>'+pulse(r.e)+'<td>'+r.a+'</td><td>'+r.v+'</td><td>'+(q===8?'<strong>'+r.middle+'</strong>':'·')+'</td></tr>').join('');
+  const marks=rows.filter(r=>r.e).map(r=>r.x);
+  by('status').textContent=q===8?'У всех D = +1. Образ одной и той же перестройки в полном кольце различен для всех трёх расстановок.':
+      marks.length?'Только при x = '+marks[0]+' прошла встреча M с V по линии A. У всех трёх колец D и Y равны нулю.':
+      q===6?'Участник B пары V имеет три разных цвета, хотя оба первых показания совпадают.':
+      q===2?'Прохождение пары V при цветах 22. От него до смешанного контакта по обратному ходу ровно x тактов.':
+      q===9?'Две встречи 33 одновременно. Обе последовательности контактов пришли к общей отметке Y.':
+      q===1?'Цвета пары V равны 11. Это первая часть двойного деления по обратному ходу.':
+      q===10?'Пара U выполняет одиночное деление по обратному ходу.':
+      'Первые два показания одинаковы. Шаги с E = 1 отмечены на шкале ромбом.';
+  by('strips').innerHTML=rows.map(r=>'<div class="strip"><b>x '+r.x+'</b>'+Array.from({length:n},(_,h)=>'<i class="'+(h===r.mark?'hot ':'')+(h===j?'pointer':'')+'">'+(h===r.mark?'◆':h===j?'│':'·')+'</i>').join('')+'</div>').join('');
+  by('words').textContent=rows.map(r=>'x '+r.x+'   '+r.state).join('\n');
+}
+by('k').onchange=()=>{by('j').value=by('dir').value<0?8:4+2*(+by('k').value);draw()};
+by('dir').onchange=()=>{by('j').value=12+2*(+by('k').value)-(+by('j').value);draw()};
+by('j').oninput=draw;
+by('prev').onclick=()=>{by('j').value=Math.max(0,+by('j').value-1);draw()};
+by('next').onclick=()=>{by('j').value=+by('j').value+1;draw()};
+by('merge').onclick=()=>{by('j').value=by('dir').value<0?8:4+2*(+by('k').value);draw()};
+draw();
+</script></body></html>

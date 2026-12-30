@@ -1,0 +1,18 @@
+OMP_NUM_THREADS=3 bash reproduce.sh 
+Tue Dec 29 12:33:04 UTC 2026
+verify: 162 files; SHA256SUMS.json SHA-256 4bd8fa981b0c7b4fcd1101bc595853ac46abec43c4626e1a8bf0ca5c1654c443
+verify: 88 files; SHA256SUMS.json SHA-256 8f9fc10312581e177a69175a730da2b8a9a6d6cf27f10bbee8413eb6077a9292
+independent search Counter({'root': 189, 'period': 34, 'linear': 17})
+initial sizes [(1, 1), (2, 4), (3, 13), (4, 43), (5, 133), (6, 438), (7, 1405), (8, 4663), (9, 15501)]
+all stored G timestamps cross-checked 3081987 in 2196 records
+Matched 266412 reference rows, each including length, splits and merges. Verified balances and equal +/- periods.
+First returns, both directions, unlabelled masks: 141 G and 1911 S.
+All numerical outputs matched.
+Exact infinite forecast checks Counter({('E', 'forever'): 1098, ('T', 'forever'): 1041, ('T', 'finite'): 57})
+All tables matched.
+
+real	2m24.383s
+user	7m31.699s
+sys	0m1.600s
+exit=0
+Tue Dec 29 12:35:28 UTC 2026

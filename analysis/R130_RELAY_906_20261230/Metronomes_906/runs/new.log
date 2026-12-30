@@ -1,0 +1,73 @@
+Tue Dec 29 12:37:42 UTC 2026
+[1, 1, 9, 18, 1, 3, 24, 2, 0]
+[1, 2, 225, 720, 2, 6, 1852, 112, 0]
+[1, 3, 3969, 18144, 4, 11, 54174, 3672, 0]
+1157B k+ 2 k- 100/111 A 61/555
+1517B k+ 2 k- 20 A -9/5
+All ten clocks, split times and forward geometry coincide. First different backward lengths at 2.
+[1, 4, 65025, 391680, 5, 13, 1265864, 87744, 0]
+[-1, 1, 9, 18, 1, 2, 40, 8, 0]
+[-1, 2, 225, 720, 3, 8, 2728, 436, 0]
+[-1, 3, 3969, 18144, 5, 14, 75594, 10650, 0]
+[-1, 4, 65025, 391680, 7, 20, 1739592, 237832, 0]
+Y totals 1408340 1355657 578160 358790
+rank >= 26 bound 1771017911828899/18889465931478580854784 9.375690759353681e-08
+rank >= 36 bound 185027014649341/9444732965739290427392 1.959049719251199e-08
+rank >= 36 bound 91540906201447/4722366482869645213696 1.9384540893535278e-08
+rank >= 26 bound 762692475128223/9444732965739290427392 8.075320688206699e-08
+rank >= 26 bound 337959868468415/18889465931478580854784 1.7891446465154828e-08
+rank >= 36 bound 253554491117513/18889465931478580854784 1.342306299380196e-08
+-12 -4 baseline 0.049148749932 +0.000000000000
+-12 -4 record 0.048220497177 -0.000928252756
+-12 -4 uncompute 0.049148749932 +0.000000000000
+-12 -4 uniform 0.049148749932 +0.000000000000
+12 6 baseline 0.062067615662 +0.000000000000
+12 6 record 0.063115438835 +0.001047823173
+12 6 uncompute 0.062067615662 -0.000000000000
+12 6 uniform 0.062067615662 -0.000000000000
+Counter({('extra', 'sqrt'): 134, ('extra', 'period'): 22, ('main', 'sqrt'): 14, ('alias', 'sqrt'): 2})
+{('main', 1): Counter({'pairs': 61, 'active': 61, 'c1': 61, 'gcd_exact': 61, 'index_exact': 16, 'equal_estimates_wrong': 0}), ('main', -1): Counter({'pairs': 61, 'active': 61, 'c1': 61, 'gcd_exact': 61, 'index_exact': 3, 'equal_estimates_wrong': 0}), ('extra', -1): Counter({'pairs': 328, 'active': 306, 'c1': 305, 'gcd_exact': 305, 'index_exact': 61, 'bounded': 21, 'c2': 1, 'silent': 1, 'equal_estimates_wrong': 0}), ('extra', 1): Counter({'pairs': 328, 'active': 307, 'c1': 307, 'gcd_exact': 307, 'index_exact': 53, 'bounded': 21, 'equal_estimates_wrong': 0}), ('alias', -1): Counter({'pairs': 320, 'active': 264, 'c1': 236, 'gcd_exact': 236, 'index_exact': 156, 'silent': 56, 'c2': 28, 'equal_estimates_wrong': 24})}
+0 1 22201 ok
+F 1 13 OK
+F -1 8 OK
+Y 1 11 OK
+Y -1 8 OK
+V 1 8 OK
+V -1 8 OK
+X 1 19 OK
+X -1 8 OK
+S 1 14 OK
+S -1 8 OK
+G 1 8 OK
+G -1 8 OK
+14 histograms 36 words 31 pairs
+F 1 36
+F -1 72
+Y 1 108
+Y -1 144
+V 1 180
+V -1 216
+X 1 252
+X -1 288
+S 1 324
+S -1 360
+G 1 396
+0 -1 22201 ok
+1 1 63 ok
+1 -1 63 ok
+G -1 432
+18 further branches with histogram 00123
+2 1 27783 ok
+2 -1 27783 ok
+C1 and G reference rows 88804 and Geo bins 50122 matched exactly
+Tagged versus bare identical at every integer slice, including Geo controls
+remaining after each filter [36, 12, 6, 4, 3, 1]
+148 G root certificates. Unequal net terms: [['1323', -1, '2', 1, 2, 1, 0, 1, 0, 2]]
+84 main branches 217934 dense steps. All checks matched.
+OK. All classical CSVs match. Quantum rank witnesses and probability tests passed.
+
+real	0m47.535s
+user	3m15.351s
+sys	0m2.039s
+exit=0
+Tue Dec 29 12:38:29 UTC 2026

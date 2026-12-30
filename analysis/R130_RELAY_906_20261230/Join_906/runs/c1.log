@@ -1,0 +1,23 @@
+Definition 4 | endpoints on the three-cycle
+  printed    27 candidate pairs, 3 typed edges, w_i -> w_(i-1)
+  forward    27 candidate pairs, 3 typed edges, w_i -> w_(i+1)
+Q alone | input 120, direct tau = 003 in original name order
+  edges     sources    Q^2 word    original names and edges
+  printed   printed    120         no
+  printed   diagram    120         no
+  forward   printed    210         yes
+  forward   diagram    003         yes
+  5460 named inputs, L=1..6 | forward Q^2=tau, TQT Q=id, I^2=id
+  Forward edges with printed sources give Q^2=tau^(-1).
+One a at the first 3 | times alone vs identity of its partner
+  2330      any b: [0, 1, 3, 5, 8, 12, 16] ...   original b: [0, 5, 16] ...   second difference: 6
+  23302330  any b: [0, 1, 3, 5, 8, 12, 16] ...   original b: [0, 16, 56] ...   second difference: 24
+Forward F=QI | Eq. (26) and Theorem 1 | split at t increments u(t+1)
+  Sharpness at L=pq | checked all 81 ordered pairs 1 <= p,q <= 9
+  2330   p=2 q=3   gain=6/6   u(0..4)=[4, 6, 8, 8, 10]
+    (T0, first interval) by increasing interval: [(0, 5), (0, 6), (1, 7), (1, 8), (3, 9), (3, 10)]
+    calendar u(1000000000000) = 3464104   |   18 tagged meetings checked before 30
+  2303   p=2 q=3   gain=5/6   u(0..4)=[4, 6, 7, 9, 9]
+    (T0, first interval) by increasing interval: [(0, 5), (0, 6), (1, 7), (2, 8), (2, 9), (4, 10)]
+    calendar u(1000000000000) = 3464104   |   18 tagged meetings checked before 31
+L=1..6 | 632 rotation classes, 254 saturated, 16301 tagged meetings checked

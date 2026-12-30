@@ -1,0 +1,24 @@
+*{box-sizing:border-box}html{background:#f5f4ee;color:#182739;font:17px/1.62 system-ui,sans-serif}body{max-width:938px;margin:0 auto;padding:0 27px 90px}main{background:white;border:1px solid #d9dfe6;border-top:6px solid #204789;padding:18px clamp(15px,5vw,56px) 48px}h1,h2,h3{line-height:1.18;letter-spacing:-.025em;color:#132e57}h1{font-size:clamp(30px,5vw,47px);margin-bottom:14px}h2{border-top:2px solid #344f79;margin-top:2em;padding-top:1em;font-size:clamp(24px,3.6vw,32px)}h3{font-size:22px;margin-top:1.7em}nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}nav a{color:#204789;text-decoration:none;background:#fff;border:1px solid #bfc7d3;border-radius:4px;padding:4px 11px;font-size:14px}a{color:#184997;text-underline-offset:3px}nav a:hover,nav a:focus{background:#e5edfa}p,li{overflow-wrap:anywhere}blockquote,section{margin:1.2em 0;padding:.8em 1em;background:#edf3fb;border-left:4px solid #204789;color:#102e58}blockquote p{margin:0}section{background:#fff5e7;border-color:#b2611d}section h3{margin:4px 0 .7em}select{font:16px ui-monospace,monospace;padding:9px;margin-top:.7em;border:1px solid #8d5736;background:white;border-radius:6px;max-width:100%}#mainline{font-weight:700}li+li{margin-top:10px}table{border-collapse:collapse;width:100%;font-size:.91rem;line-height:1.4;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #d4dfee}th{background:#213f6b;color:white}tr.even{background:#f4f7fa}td:not(:first-child){min-width:55px} @media(max-width:600px){html{font-size:16px}body{padding:0 6px 45px}main{padding:10px 15px 24px}td,th{padding:7px}nav{margin:7px 0}}@media print{html,main{background:white;font-size:11pt}nav,section{display:none}main,body{padding:0;border:none;max-width:none}h2,h3{break-after:avoid}table,blockquote{break-inside:avoid}th{background:white;color:#132e57}.scroll{overflow:visible}}
+body {max-width:995px} main {box-shadow:0 6px 24px #1527480a}
+blockquote {font-variant-numeric:tabular-nums} blockquote p+p{margin-top:.7em}
+h2, h3 {scroll-margin-top:1rem} section {color:#162b49; border-radius:0 10px 10px 0}
+section p {margin:.65em 0} section .scroll{background:white;border-radius:4px;margin:12px 0}
+.scroll {max-width:100%;overscroll-behavior-inline:contain} th{font-weight:600} mark {background:#ffe3a1;color:#321d08;font-weight:700}
+select{display:block;margin:5px 0 5px;min-width:80px; color:#132e57}
+.controls{display:flex;flex-wrap:wrap;gap:10px 24px} label{font-size:.88rem;font-weight:600}
+nav a{font-size:15px} section code{font-family:ui-monospace,monospace;font-size:.94em}
+#pr td{white-space:nowrap;font: .92rem/1.5 ui-monospace,monospace}
+#lv, #px{font-weight:650}small{line-height:1.45;display:block} footer{font-size:.85rem;color:#394962;padding:22px 0}
+@media print {.scroll table {font-size:9.2pt}td,th{padding:4px} #up{display:none}}
+section{background:#f3f6fb;border-left:4px solid #203f73;padding:14px 16px}
+.controls{align-items:end}select,button{font:600 1rem system-ui;border:1px solid #7187a1;border-radius:6px;color:#163e76;background:#fff;padding:7px 9px}
+button{cursor:pointer;touch-action:manipulation;min-width:41px}button:hover,button:focus{border-color:#173765;background:#dce7f7}input{accent-color:#16498a;width:100%;margin:12px 0;min-height:24px}
+figure{margin:14px 0 6px;background:white;border:1px solid #ccd7e8;border-radius:7px;padding:8px 5px}svg{display:block;width:100%;height:auto}figcaption {text-align:center;font-size:14px;line-height:1.4;margin-top:5px}
+.pager{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.steps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1em}
+.steps span{display:inline-block;background:white;border:1px solid #c3d3e9;padding:5px 9px;font-size:16px;border-radius:6px}
+.data{background:white;border:1px solid #c3d3e9;padding:12px;border-radius:6px;font-size:.92rem}.data p{margin:.4em 0}.data code{color:#152c55;overflow-wrap:anywhere}
+#arrangement{font:600 18px ui-monospace,monospace}
+#compare{font-weight:bold}#jump{margin-top:.7em}
+details{margin:.6em 0}summary {cursor:pointer;font-weight:600}
+@media(max-width:540px){section{margin:1em -8px;padding:11px 10px}.controls{gap:10px} .steps span{font-size:14px}button,select{font-size:16px}.data{padding:8px} main{padding-bottom:16px}}
