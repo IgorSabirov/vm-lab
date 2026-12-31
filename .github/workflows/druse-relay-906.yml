@@ -65,17 +65,17 @@ jobs:
           READY: ${{ steps.inputs.outputs.ready }}
         run: |
           out="$RUNNER_TEMP/druse"
-          case "$BLOCK" in
-            ablate|renewal|seam|cavity)
-              time python -u tools/restore.py aux "$out" "$BLOCK" ;;
-            *)
-              if [[ "$READY" == true ]]; then
-                time python -u tools/batch.py "$BLOCK" "$out"
-              else
-                mkdir -p "$out/deferred"
-                echo "$BLOCK" > "$out/deferred/$BLOCK"
-              fi ;;
-          esac
+          if [[ "$READY" != true ]]; then
+            mkdir -p "$out/deferred"
+            echo "$BLOCK" > "$out/deferred/$BLOCK"
+          else
+            case "$BLOCK" in
+              ablate|renewal|seam|cavity)
+                time python -u tools/restore.py aux "$out" "$BLOCK" ;;
+              *)
+                time python -u tools/batch.py "$BLOCK" "$out" ;;
+            esac
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: druse-part-${{ matrix.block }}
@@ -136,6 +136,11 @@ jobs:
       - working-directory: ${{ env.PACKAGE }}
         run: |
           out="$RUNNER_TEMP/druse"
+          for module in ablate renewal seam cavity; do
+            if [[ -f "$out/deferred/$module" ]]; then
+              time python -u tools/restore.py aux "$out" "$module"
+            fi
+          done
           for block in {0..15}; do
             if [[ -f "$out/deferred/$block" ]]; then
               time python -u tools/batch.py "$block" "$out"
