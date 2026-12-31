@@ -36,6 +36,29 @@ jobs:
           python -V
           g++ --version
           lscpu
+      - id: inputs
+        working-directory: ${{ env.PACKAGE }}
+        run: |
+          if grep -qw avx512vl /proc/cpuinfo; then
+            export OPENBLAS_CORETYPE=SkylakeX
+            echo "OPENBLAS_CORETYPE=$OPENBLAS_CORETYPE" >> "$GITHUB_ENV"
+          fi
+          tmp=$(mktemp -d)
+          cp -a Druse_Relay_906/contact "$tmp/contact"
+          src="$PWD/Druse_Relay_906_S2"
+          (
+            cd "$tmp/contact"
+            bash LJfast/build.sh
+            S2OUT="$tmp" PYTHONPATH="$PWD" python "$src/run.py" prep
+          )
+          cut -d, -f1-4,13-14 "$src/results/input.csv" > "$tmp/reference"
+          cut -d, -f1-4,13-14 "$tmp/results/input.csv" > "$tmp/computed"
+          test "$(wc -l < "$tmp/reference")" -eq 481
+          if cmp "$tmp/reference" "$tmp/computed"; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          fi
       - working-directory: ${{ env.PACKAGE }}
         env:
           BLOCK: ${{ matrix.block }}
@@ -45,7 +68,12 @@ jobs:
             ablate|renewal|seam|cavity)
               time python -u tools/restore.py aux "$out" "$BLOCK" ;;
             *)
-              time python -u tools/batch.py "$BLOCK" "$out" ;;
+              if [[ "${{ steps.inputs.outputs.ready }}" == true ]]; then
+                time python -u tools/batch.py "$BLOCK" "$out"
+              else
+                mkdir -p "$out/deferred"
+                echo "$BLOCK" > "$out/deferred/$BLOCK"
+              fi ;;
           esac
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -73,6 +101,30 @@ jobs:
           python -V
           g++ --version
           lscpu
+      - id: inputs
+        working-directory: ${{ env.PACKAGE }}
+        run: |
+          if grep -qw avx512vl /proc/cpuinfo; then
+            export OPENBLAS_CORETYPE=SkylakeX
+            echo "OPENBLAS_CORETYPE=$OPENBLAS_CORETYPE" >> "$GITHUB_ENV"
+          fi
+          tmp=$(mktemp -d)
+          cp -a Druse_Relay_906/contact "$tmp/contact"
+          src="$PWD/Druse_Relay_906_S2"
+          (
+            cd "$tmp/contact"
+            bash LJfast/build.sh
+            S2OUT="$tmp" PYTHONPATH="$PWD" python "$src/run.py" prep
+          )
+          cut -d, -f1-4,13-14 "$src/results/input.csv" > "$tmp/reference"
+          cut -d, -f1-4,13-14 "$tmp/results/input.csv" > "$tmp/computed"
+          test "$(wc -l < "$tmp/reference")" -eq 481
+          if cmp "$tmp/reference" "$tmp/computed"; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          fi
+      - run: test "${{ steps.inputs.outputs.ready }}" = true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: druse-part-*
@@ -80,10 +132,17 @@ jobs:
           merge-multiple: true
       - working-directory: ${{ env.PACKAGE }}
         run: |
-          time python -u tools/restore.py finish "$RUNNER_TEMP/druse"
-          python tools/restore.py strict "$RUNNER_TEMP/druse"
+          out="$RUNNER_TEMP/druse"
+          for block in {0..15}; do
+            if [[ -f "$out/deferred/$block" ]]; then
+              time python -u tools/batch.py "$block" "$out"
+            fi
+            test -s "$out/parts/$block/time.json"
+          done
+          time python -u tools/restore.py finish "$out"
+          python tools/restore.py strict "$out"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: success() || failure()
+        if: (success() || failure()) && steps.inputs.outputs.ready == 'true'
         with:
           name: Druse_Relay_906-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/druse/
