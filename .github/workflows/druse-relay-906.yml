@@ -62,13 +62,14 @@ jobs:
       - working-directory: ${{ env.PACKAGE }}
         env:
           BLOCK: ${{ matrix.block }}
+          READY: ${{ steps.inputs.outputs.ready }}
         run: |
           out="$RUNNER_TEMP/druse"
           case "$BLOCK" in
             ablate|renewal|seam|cavity)
               time python -u tools/restore.py aux "$out" "$BLOCK" ;;
             *)
-              if [[ "${{ steps.inputs.outputs.ready }}" == true ]]; then
+              if [[ "$READY" == true ]]; then
                 time python -u tools/batch.py "$BLOCK" "$out"
               else
                 mkdir -p "$out/deferred"
@@ -124,7 +125,9 @@ jobs:
           else
             echo 'ready=false' >> "$GITHUB_OUTPUT"
           fi
-      - run: test "${{ steps.inputs.outputs.ready }}" = true
+      - env:
+          READY: ${{ steps.inputs.outputs.ready }}
+        run: test "$READY" = true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: druse-part-*
