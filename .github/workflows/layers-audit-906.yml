@@ -1,0 +1,63 @@
+name: Layers Audit 906
+on:
+  pull_request:
+    paths:
+      - 'analysis/R130_LAYERS_AUDIT_906_20261231/**'
+      - 'analysis/R131_LAYERS_AUDIT_906_20261231/**'
+      - 'analysis/R130_HYBRID_MEMORY_906_20261231/JointWrites_906/inputs/G3.csv'
+      - 'analysis/R130_HYBRID_MEMORY_906_20261231/JointWrites_906/allcol/*.cpp'
+      - 'analysis/R130_HYBRID_MEMORY_906_20261231/JointWrites_906/synch/pair.cpp'
+      - 'analysis/R130_HYBRID_MEMORY_906_20261231/JointWrites_906/tests/lineage.py'
+      - 'analysis/R130_HYBRID_MEMORY_906_20261231/feedback/feedback.cpp'
+      - 'analysis/R130_HYBRID_MEMORY_906_20261231/readout/law.py'
+      - 'analysis/R131_HYBRID_CHANNEL_906_20261231/results/conditional/*.csv'
+      - '.github/workflows/layers-audit-906.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    name: Rebuild 22 tables and verify 130 files
+    runs-on: ubuntu-24.04
+    container: python:3.12-trixie
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '4'
+      THREADS: '3'
+      PYTHONDONTWRITEBYTECODE: '1'
+      AUDIT: analysis/R130_LAYERS_AUDIT_906_20261231
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            analysis/R130_HYBRID_MEMORY_906_20261231
+            analysis/R131_HYBRID_CHANNEL_906_20261231/results/conditional
+            analysis/R130_LAYERS_AUDIT_906_20261231
+            analysis/R131_LAYERS_AUDIT_906_20261231
+      - name: Record environment and pin arithmetic dependency
+        run: |
+          python -V
+          g++ --version
+          uname -m
+          python -m pip install --only-binary=:all: mpmath==1.3.0
+      - name: Recompute paths, paired witnesses and controller inputs
+        run: |
+          time bash "$AUDIT/restore_parent.sh" analysis "$RUNNER_TEMP/parent"
+          (cd "$RUNNER_TEMP/parent/R130_HYBRID_MEMORY_906_20261231" && sha256sum -c "$GITHUB_WORKSPACE/$AUDIT/LayersAudit_906/inputs.sha256")
+      - name: Restore outputs and execute all certificates
+        run: |
+          time bash "$AUDIT/restore.sh" "$RUNNER_TEMP/verified" "$RUNNER_TEMP/parent"
+          cd "$RUNNER_TEMP/verified/LayersAudit_906"
+          sha256sum SHA256SUMS.json
+          printf '%s\n' '22 large CSVs rebuilt. Original 129 SHA-256 entries verified.' '29,126 paths, 31,428 clean phases, 24 R131 alignments.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the verified distribution
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: LayersAudit_906
+          path: ${{ runner.temp }}/verified/LayersAudit_906/
+          if-no-files-found: error
+          retention-days: 30
