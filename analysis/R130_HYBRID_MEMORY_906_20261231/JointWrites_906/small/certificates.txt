@@ -1,0 +1,116 @@
+ordinary preparation 0EEEE 7 steps -> 4F9AE
+sign 1 L 1C7A9 -> 4F9AE altered to 4B9A6 actors ('A2', 'B4')
+writes [('A2', (2, 'B1'), 3, 1), ('B4', (2, 'A4'), 3, 1)]
+0 4F9AE 4B9A6 3 5 5 - | - 5B8EE 1B8E6
+1 56277 4627D 3 5 5 - | - 42777 4277C
+2 18999 1899F 3 5 5 - | - 09999 099DB
+3 0EEEE 0EEB6 4 5 5 - | - 4EEEA 4EBE2
+4 1777A 17678 3 5 5 - | - 5772B 56729
+5 59986 5D98E 3 5 5 - | - 198C7 598CF
+6 4E2F9 5E2F3 3 5 6 - | S1/A1/B4 4A7BC 4A7B07
+first difference 6 frozenset({('S1', 'A1', 'B4')}) prior contacts {'A2': ['B4', 'B3', 'B2', 'B1'], 'B4': ['A1', 'A2', 'A3', 'A4', 'A1']}
+7 1A96F 1A9609 3 5 6 - | - 0BC7B 0BC219
+8 06F96 06F84E 4 5 5 - | J2/A2/B3 47BC2 47ECA
+9 196F8 197FA 3 5 5 - | - 1C7A9 1D7AB
+clock 3334333343
+returns 10 10 same tagged rotation True alternate on same cycle? False
+extra eligible single B1 first dE 1 3 2
+extra eligible single A3 first dE 5 3 1
+subset ('A2',) first dE 8 4 3
+subset ('B4',) first dE 8 4 3
+
+ordinary preparation 0EEEE -3 steps -> 4F9AE
+sign -1 L 4F9AE -> 1C7A9 altered to 1D7AB actors ('A2', 'B4')
+writes [('A2', (3, 'B1'), 2, 3), ('B4', (3, 'A4'), 2, 3)]
+0 196F8 197FA 3 5 5 - | - 196F8 197FA
+1 06F96 06FCE 4 5 6 - | S2/A2/B3 06F96 06F84E
+first difference 1 frozenset({('S2', 'A2', 'B3')}) prior contacts {'A2': ['B2'], 'B4': []}
+2 1A96F 1A9609 3 5 6 - | - 1A96F 1A9609
+3 4E2F9 5E2F12 3 5 5 - | J1/A1/B4 4E2F9 5E2F3
+4 59986 5D98E 3 5 5 - | - 59986 5D98E
+5 1777A 17678 3 5 5 - | - 1777A 17678
+6 0EEEE 0EEB6 4 5 5 - | - 0EEEE 0EEB6
+7 18999 1899F 3 5 5 - | - 18999 1899F
+8 56277 4627D 3 5 5 - | - 56277 4627D
+9 4F9AE 4B9A6 3 5 5 - | - 4F9AE 4B9A6
+clock 3433334333
+returns 10 10 same tagged rotation True alternate on same cycle? False
+extra eligible single B1 first dE 2 3 4
+extra eligible single A3 first dE 1 4 3
+subset ('A2',) first dE 3 3 2
+subset ('B4',) first dE 3 3 2
+
+sign 1 L 2BC46 -> 86F1D altered to 8EB19 actors ('B2', 'A2', 'A4')
+writes [('B2', (3, 'A1'), 1, 3), ('A2', (2, 'B3'), 3, 1), ('A4', (2, 'B4'), 3, 1)]
+0 86F1D 8EB19 3 5 5 - | - C7B58 CBB18
+1 F9652 F6642 3 5 5 - | - BC707 E6607
+2 6F909 7DD09 4 5 5 - | - 7B81C 7D81D
+3 9624F 9B24B 3 5 5 - | - C265B 9A61B
+4 F8D56 EAD46 3 5 5 - | - ADD47 AFC46
+5 ABB19 A3F1D 3 5 6 - | S1/A1/B2 BBB18 B07B58
+first difference 5 frozenset({('S1', 'A1', 'B2')}) prior contacts {'B2': ['A2', 'A3', 'A4', 'A1'], 'A2': ['B2', 'B1', 'B4', 'B3'], 'A4': ['B3', 'B2', 'B1', 'B4']}
+6 66642 609652 3 5 6 - | - 66606 21C706
+7 DDD0D 84F90D 4 5 5 - | J2/A2/B1 DD85D DB85C
+8 BB25B B625F 3 5 5 - | - BA71B E275B
+9 6A946 78956 3 5 5 - | - 2BC46 29D47
+clock 3343333433
+returns 10 10 same tagged rotation True alternate on same cycle? False
+extra eligible single B3 first dE 1 3 2
+subset ('B2',) first dE 3 3 2
+subset ('A2',) first dE 1 3 2
+subset ('A4',) first dE 6 3 2
+subset ('B2', 'A2') first dE 11 3 2
+subset ('B2', 'A4') first dE 3 3 2
+subset ('A2', 'A4') first dE 1 3 2
+
+sign -1 L 86F1D -> 2BC46 altered to 29D47 actors ('B2', 'A2', 'A4')
+writes [('B2', (1, 'A1'), 3, 2), ('A2', (3, 'B3'), 2, 3), ('A4', (3, 'B4'), 2, 3)]
+0 6A946 78956 3 5 5 - | - 6A946 78956
+1 BB25B B625F 3 5 5 - | - BB25B B625F
+2 DDD0D CF90D 4 5 6 - | S2/A2/B1 DDD0D 84F90D
+first difference 2 frozenset({('S2', 'A2', 'B1')}) prior contacts {'B2': ['A4'], 'A2': ['B4'], 'A4': ['B1', 'B2']}
+3 66642 609652 3 5 6 - | - 66642 609652
+4 ABB19 A12F1D 3 5 5 - | J1/A1/B2 ABB19 A3F1D
+5 F8D56 EAD46 3 5 5 - | - F8D56 EAD46
+6 9624F 9B24B 3 5 5 - | - 9624F 9B24B
+7 6F909 7DD09 4 5 5 - | - 6F909 7DD09
+8 F9652 F6642 3 5 5 - | - F9652 F6642
+9 86F1D 8EB19 3 5 5 - | - 86F1D 8EB19
+clock 3343333433
+returns 10 10 same tagged rotation True alternate on same cycle? False
+extra eligible single B3 first dE 11 3 2
+subset ('B2',) first dE 1 3 2
+subset ('A2',) first dE 3 3 2
+subset ('A4',) first dE 6 3 2
+subset ('B2', 'A2') first dE 1 3 2
+subset ('B2', 'A4') first dE 4 3 2
+subset ('A2', 'A4') first dE 3 3 2
+
+sign 1 L 0AD74 -> 0AB91 altered to 0A3D1 actors ('B2', 'A2')
+writes [('B2', (2, 'A1'), 3, 1), ('A2', (3, 'B3'), 1, 3)]
+0 0AB91 0A3D1 2 5 6 - | S1/A1/B2 0BB90 0B0790
+first difference 0 frozenset({('S1', 'A1', 'B2')}) prior contacts {'B2': [], 'A2': []}
+1 066E0 0609E0 3 5 6 - | - 466A0 421CA0
+2 1DDA0 184FA0 2 5 5 - | J2/A2/B1 5D8A1 4DAA1
+3 5B2A4 1BAA4 1 5 5 - | - 1A2E5 1AAE1
+4 4A875 4AA74 1 5 5 - | - 0AD74 0AF64
+clock 23211
+returns 5 5 same tagged rotation True alternate on same cycle? False
+extra eligible single A1 first dE 5 2 1
+subset ('B2',) first dE 1 3 2
+subset ('A2',) first dE 2 2 1
+
+sign -1 L 0AB91 -> 0AD74 altered to 0AF64 actors ('B2', 'A2')
+writes [('B2', (3, 'A1'), 2, 3), ('A2', (1, 'B3'), 3, 2)]
+0 4A875 4AA74 1 5 5 - | - 4A875 4AA74
+1 5B2A4 1BAA4 1 5 5 - | - 5B2A4 1BAA4
+2 1DDA0 1CFA0 2 5 6 - | S2/A2/B1 1DDA0 184FA0
+first difference 2 frozenset({('S2', 'A2', 'B1')}) prior contacts {'B2': [], 'A2': []}
+3 066E0 0609E0 3 5 6 - | - 066E0 0609E0
+4 0AB91 0A12D1 2 5 5 - | J1/A1/B2 0AB91 0A3D1
+clock 11232
+returns 5 5 same tagged rotation True alternate on same cycle? False
+extra eligible single A1 first dE 3 3 2
+subset ('B2',) first dE 4 2 1
+subset ('A2',) first dE 3 3 2
+
