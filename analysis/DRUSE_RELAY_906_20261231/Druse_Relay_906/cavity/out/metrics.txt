@@ -1,0 +1,49 @@
+('one', 'twin') 21 reuse 0 position D same new3 F all
+0.15 21 21 21 0 0 21
+0.3 21 21 21 0 0 21
+0.45 21 21 21 0 0 21
+('three', 'twin') 21 reuse 0 position D same new3 F all
+0.15 21 21 21 21 0 21
+0.3 21 21 21 21 0 21
+0.45 21 21 21 21 0 21
+('ball', 'twin') 21 reuse 0 position D same new3 F all
+0.15 3 0 0 0 0 0
+0.3 3 0 0 0 0 0
+0.45 3 0 0 0 0 0
+('one', 'fcc') 21 reuse 0 position D same new3 F all
+0.15 21 0 0 0 21 21
+0.3 21 0 0 0 21 21
+0.45 21 0 0 0 21 21
+('three', 'fcc') 21 reuse 0 position D same new3 F all
+0.15 21 0 0 0 20 20
+0.3 21 0 0 0 20 20
+0.45 21 0 0 0 20 20
+('ball', 'fcc') 21 reuse 0 position D same new3 F all
+0.15 3 0 0 0 0 0
+0.3 3 0 0 0 0 0
+0.45 3 0 0 0 0 0
+opt failures 5
+local drift 3.724744461168284e-05
+('fcc', '0') 21 run 21 init D,F 0 18 last D,F all13 0 18 16 D rising, all, last3, loose, local 0 0 0 0 -
+('fcc', '1') 21 run 21 init D,F 0 17 last D,F all13 0 17 17 D rising, all, last3, loose, local 0 0 0 0 -
+('twin', '0') 21 run 21 init D,F 17 0 last D,F all13 17 0 14 D rising, all, last3, loose, local 1 16 17 18 -
+('twin', '1') 21 run 21 init D,F 18 0 last D,F all13 17 0 16 D rising, all, last3, loose, local 0 17 17 18 -
+gas drift 6.812292094197372e-05
+('fcc', '0') 21 run 19 init D,F 0 3 last D,F all13 0 4 3 D rising, all, last3, loose, local 0 0 0 0 0
+('fcc', '1') 21 run 20 init D,F 0 2 last D,F all13 0 5 5 D rising, all, last3, loose, local 0 0 0 0 0
+('fcc', '2') 21 run 19 init D,F 0 3 last D,F all13 0 3 3 D rising, all, last3, loose, local 0 0 0 0 0
+('twin', '0') 21 run 21 init D,F 3 0 last D,F all13 4 0 4 D rising, all, last3, loose, local 1 3 4 4 4
+('twin', '1') 21 run 20 init D,F 2 0 last D,F all13 2 0 2 D rising, all, last3, loose, local 0 2 2 2 2
+('twin', '2') 21 run 21 init D,F 3 0 last D,F all13 5 0 4 D rising, all, last3, loose, local 2 3 4 5 5
+peel ('0.004',) 0 128 Counter({('2', '2'): 60, ('1', '1'): 56, ('0', '0'): 10, ('0', '2'): 2}) 60 56
+peel ('0.004',) 10 128 Counter({('0', '1'): 111, ('0', '0'): 11, ('0', '2'): 3, ('2', '2'): 2, ('1', '1'): 1}) 2 1
+peel ('0.002',) 0 128 Counter({('2', '2'): 60, ('1', '1'): 56, ('0', '0'): 10, ('0', '2'): 2}) 60 56
+peel ('0.002',) 10 128 Counter({('0', '1'): 111, ('0', '0'): 9, ('0', '2'): 5, ('2', '2'): 2, ('1', '1'): 1}) 2 1
+peel ('0.001',) 0 128 Counter({('2', '2'): 60, ('1', '1'): 56, ('0', '0'): 10, ('0', '2'): 2}) 60 56
+peel ('0.001',) 10 128 Counter({('0', '1'): 111, ('0', '0'): 10, ('0', '2'): 5, ('2', '2'): 1, ('1', '1'): 1}) 1 1
+common ('0',) [(0, 0), (0, 0), (0, 0), (0, 0)] {'----': 32}
+common ('10',) [(0, 0), (0, 0), (0, 0), (0, 0)] {'----': 13}
+switch ('-2',) [(0, 0), (0, 0), (0, 0), (0, 0)] {'----': 32}
+switch ('-1',) [(30, 0), (0, 27), (0, 28), (22, 0)] {'DFF-': 7, 'DFFD': 17, '---D': 1, 'DF-D': 1, 'D-FD': 2, '-FFD': 1, 'DF--': 1, 'D-F-': 1, 'D---': 1}
+switch ('0',) [(32, 0), (0, 28), (0, 28), (28, 0)] {'DFFD': 23, 'DF-D': 2, 'D-FD': 2, 'DFF-': 2, 'DF--': 1, 'D-F-': 1, 'D--D': 1}
+switch ('10',) [(32, 0), (0, 28), (0, 28), (28, 0)] {'DFFD': 23, 'DF-D': 2, 'D-FD': 2, 'DFF-': 2, 'DF--': 1, 'D-F-': 1, 'D--D': 1}
