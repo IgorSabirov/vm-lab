@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12", "scope": "offline algebra and re-tabulation, no physical evolution or inference",
+  "vm_lab": "e49471ae3bb455ccbf8ed36044575a8a73986b20", "direct_waves": "901ae9499e32ab0aa59f2449e863f0c25f08e66f",
+  "sources_seen": ["Dyer, Chung & Moore Tab. S1 and Figs. 3-4", "vm-lab verify_resolution.py and CHECKS.json", "6_DW_ratio.py and file layout CCE 0004"],
+  "test_1": "12 S1 simulations in (2,2). Compare author dropout_times to independent run endpoints. 1M integer grid, require exact match of endpoints for identical inputs. Compare published unstarred tmax to last active grid node, keep all intervals including negative starts. For ambiguous starred rows list all exits. Never equate window start with duration. Check 0004 without DW and 0010 in 33 when available.",
+  "test_2": "Run vm-lab symbolic verification on private copies. Check the strong branch energy via horizon thermodynamics and independent mass parameter. Check both roots of T=THP using the null orbit extremum, no numeric tolerance for identities; control pure AdS and heat capacity sign. Expected x=1/2,1, kappa R=3 and LR ratio sqrt(8/5).",
+  "test_3": "Exploratory causal round trips at x=1. Common static exterior, launch and read at light ring. Integrate outgoing plus ingoing radial null time, compare analytic primitive and quadrature at eps=1e-1,1e-2,1e-3,1e-4, and outer AdS return. Use 60 decimal digits, absolute tolerance 1e-40 for rounding and quadrature. No estimator or source calibration.",
+  "prior": "No noise or random sampling. No signal detection thresholds inferred from this work.",
+  "timing": "Local algebra and parsing only. Expected 0.5 to 10 s based on importing Python, sympy and short symbolic reductions. No evolution of vm-lab, no BBN, no new NR, no GitHub runs."
+}
