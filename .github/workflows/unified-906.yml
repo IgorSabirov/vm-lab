@@ -21,14 +21,14 @@ jobs:
       OPENBLAS_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           sparse-checkout: |
             .github/workflows
             analysis/R130_UNIFIED_906_20270101
             analysis/R131_LAYERS_906_20261230/Layers_906/echo/base
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Assemble portable kit, including all pinned R131 inputs
@@ -38,7 +38,7 @@ jobs:
           cd kit
           sha256sum --quiet -c SHA256SUMS
           python3 hybrid906.py --version
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hybrid-906-kit
           path: Hybrid906_1.zip
@@ -61,7 +61,7 @@ jobs:
         env:
           R131_REBUILD_CLOCKS: "1"
         run: python3 hybrid906.py all --jobs 4 --out results906
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: success()
         with:
           name: hybrid-906-checks
