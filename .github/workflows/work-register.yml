@@ -1,0 +1,34 @@
+name: Publish work register
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Work register check]
+    types: [completed]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: work-register-main
+  cancel-in-progress: false
+jobs:
+  register:
+    if: github.ref == 'refs/heads/main' && (github.repository == 'IgorSabirov/vm-lab' || github.repository == 'IgorSabirov/ToV')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: tools/work_register
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tools/work_register -v
+      - name: Rebuild from public Git trees and publish only to work-register
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B tools/work_register/register.py --publish
