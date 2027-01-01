@@ -1,0 +1,240 @@
++ set -eu
++++ dirname author.sh
+++ cd .
+++ pwd
++ base=WORKDIR/testcopy/ghpack
++ mkdir -p WORKDIR/recheck/mechanics
+++ cd WORKDIR/recheck/mechanics
+++ pwd
++ dest=WORKDIR/recheck/mechanics
++ export OPENBLAS_NUM_THREADS=1 OMP_WAIT_POLICY=PASSIVE NT=8 PYTHONDONTWRITEBYTECODE=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_WAIT_POLICY=PASSIVE
++ NT=8
++ PYTHONDONTWRITEBYTECODE=1
++ D=WORKDIR/testcopy/ghpack/analysis/M1_S64G_20261216
++ E=WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216
++ cd WORKDIR/testcopy/ghpack/analysis/M1_S64G_20261216
++ sha256sum -c SHA256SUMS
+M1_S64G.csv: OK
+M1_S64G.png: OK
+METHOD.md: OK
+PLAN.md: OK
+README.md: OK
+data/blocks.csv: OK
+data/coarse.log: OK
+data/coarse_events.csv: OK
+data/coarse_state.csv: OK
+data/force_test.json: OK
+data/off.log: OK
+data/off_events.csv: OK
+data/off_state.csv: OK
+data/physical.log: OK
+data/physical_events.csv: OK
+data/physical_state.csv: OK
+data/static.log: OK
+data/static_events.csv: OK
+data/static_state.csv: OK
+data/summary.json: OK
+data/unprojected.log: OK
+data/unprojected_events.csv: OK
+data/zero.log: OK
+data/zero_events.csv: OK
+data/zero_state.csv: OK
+inputs/first.csv: OK
+inputs/origin.json: OK
+inputs/writesym.npz: OK
+reproduce.sh: OK
+requirements.txt: OK
+src/analyze.py: OK
+src/build.sh: OK
+src/check.cpp: OK
+src/check.py: OK
+src/field.hpp: OK
+src/freecheck.py: OK
+src/grav.cpp: OK
+src/mech.cpp: OK
+src/plot.py: OK
+src/run.py: OK
+src/self.hpp: OK
+src/solver.cpp: OK
+src/verify.py: OK
++ python3 src/verify.py
+OK. 7 x 64 positive crossings per series. Secondary checks use observed values for regression.
++ cd WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216
++ python3 check_manifest.py verify .
+verify: 129 files; SHA256SUMS.json SHA-256 4cb6013c93011e847711ee9608a726362e5aa1af1c46fc434ba73a19afa6e10c
++ sh check.sh
+verify: 129 files; SHA256SUMS.json SHA-256 4cb6013c93011e847711ee9608a726362e5aa1af1c46fc434ba73a19afa6e10c
+OK: numerical self-checks passed. Published comparisons are separate.
+BG map rows: [('DW', 'agree'), ('DW_fixed', 'agree'), ('MD', 'agree'), ('B1', 'agree'), ('B4', 'agree'), ('B5', 'agree'), ('B7', 'agree')]
+FOPT [('F05', 5.0, 3.5102725179251553), ('F10', 4.5, 4.533887475009797), ('text72', 8.0, 269.2363745150869), ('target', 6.305199704217294, 103.23221621830683)]
+OK: independently matched 5 points, checked redundant/novel readouts, rejected singular noise and jump.
+B2 trial, centered relative error at h=1e-8: 3.5857332658650876e-09
+PASS: PBH, BH1, instantaneous inertia, active probe and R135
+symmetry f 1.407918226448146e-11 < 1e-07
+symmetry Tg 5.486722187697524e-13 < 1e-07
+symmetry H 2.7660732623232245e-12 < 1e-07
+symmetry Tfront 3.372524481903838e-12 < 1e-07
+symmetry v 2.133542570208337e-11 < 1e-07
+symmetry area_c_per_s 2.2686199653511892e-11 < 1e-07
+symmetry J0 4.9997531830330867e-14 < 1e-07
+symmetry J1 6.38723973783983e-13 < 1e-07
+symmetry J2 1.6287095794900456e-13 < 1e-07
+symmetry J3 5.749835512422903e-14 < 1e-07
+df/dt 1.3322676295501878e-15 < 1e-12
+root solver 0.1 1.4440643125723795e-11 < 1e-07
+root solver 0.5 1.5960094357225785e-10 < 1e-07
+root solver 0.9 8.159972697541207e-12 < 1e-07
+root solver 0.99 1.2556866657575938e-10 < 1e-07
+quadrature 2.276228532605007e-06 < 3e-06
+old mesh vs linx Yp 3.626712263837817e-09 < 1e-05
+old mesh vs linx D_H 6.986780709539175e-09 < 1e-05
+old mesh vs primat Yp 3.0540441287030262e-09 < 1e-05
+old mesh vs primat D_H 4.678278431313743e-09 < 1e-05
+matched Yp 1.810524197232155e-08 < 2e-06
+cross-method Yp 1.9788898519834675e-08 < 2e-06
+matched D_H 2.7465496099665643e-08 < 2e-06
+cross-method D_H 2.8174674149283874e-08 < 2e-06
+budget base 1.4308172424648546e-09 < 1e-07
+baryon base 4.397593400540245e-12 < 1e-09
+budget scaled 1.5680037268595015e-09 < 1e-07
+baryon scaled 5.284661597215745e-14 < 1e-09
+budget constants 2.0527131106007346e-09 < 1e-07
+baryon constants 2.177813485104707e-12 < 1e-09
+budget less_heat 3.0851845522761323e-09 < 1e-07
+baryon less_heat 2.6001423236721166e-13 < 1e-09
+budget speed_only 2.652508879208426e-09 < 1e-07
+baryon speed_only 7.771561172376096e-15 < 1e-09
+geometry inversion base 1.4105725695268134e-06 < 1e-05
+geometry inversion scaled 1.0688697498206778e-06 < 1e-05
+equal periods 3.4872105203476167e-13 < 1e-10
+linear stability 0.9879734298352997 < 1.0
+kick sign A 4.440917109604925e-07 < 0.001
+kick sign tuned 0.0 < 0.001
+kick 1.343962722444303e-06 < 0.001
+repeat 6 8.88178328750655e-06 < 0.001
+PASS
+++ mktemp -d
++ temp=TMPDIR
++ trap 'rm -rf "$temp"' EXIT
++ cp -R WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216/bbn_m1 TMPDIR/287
++ cd TMPDIR/287
++ rm -r out
++ mkdir out
++ g++ -O3 -std=c++17 -shared -fPIC m1.cpp -o mechanical.so
++ python3 m1.py
++ python3 equal.py
++ mkdir WORKDIR/recheck/mechanics/287
++ cp out/equal.log out/m1.log out/m1.csv out/equal_period.csv out/ticks.csv out/harmonics.csv WORKDIR/recheck/mechanics/287/
++ for f in out/*.csv
++ cmp -s out/equal_period.csv WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216/bbn_m1/out/equal_period.csv
++ echo 'same out/equal_period.csv'
+same out/equal_period.csv
++ for f in out/*.csv
++ cmp -s out/harmonics.csv WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216/bbn_m1/out/harmonics.csv
++ echo 'same out/harmonics.csv'
+same out/harmonics.csv
++ for f in out/*.csv
++ cmp -s out/m1.csv WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216/bbn_m1/out/m1.csv
++ echo 'same out/m1.csv'
+same out/m1.csv
++ for f in out/*.csv
++ cmp -s out/orbit_A.csv WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216/bbn_m1/out/orbit_A.csv
++ echo 'same out/orbit_A.csv'
+same out/orbit_A.csv
++ for f in out/*.csv
++ cmp -s out/orbit_mass_only.csv WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216/bbn_m1/out/orbit_mass_only.csv
++ echo 'same out/orbit_mass_only.csv'
+same out/orbit_mass_only.csv
++ for f in out/*.csv
++ cmp -s out/orbit_matched.csv WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216/bbn_m1/out/orbit_matched.csv
++ echo 'same out/orbit_matched.csv'
+same out/orbit_matched.csv
++ for f in out/*.csv
++ cmp -s out/ticks.csv WORKDIR/testcopy/ghpack/analysis/PROFUMO_DM_M1_20261216/bbn_m1/out/ticks.csv
++ echo 'same out/ticks.csv'
+same out/ticks.csv
++ cp -R WORKDIR/testcopy/ghpack/analysis/M1_S64G_20261216 TMPDIR/286
++ cd TMPDIR/286
++ mkdir WORKDIR/recheck/mechanics/286
++ python3 src/analyze.py
+{
+  "peak": {
+    "cycle": 54,
+    "meter": 4,
+    "signed_fs": 59.34243095468623
+  },
+  "peak_interval": {
+    "cycle": 35,
+    "meter": 1,
+    "signed_fs": 6.537389456859616
+  },
+  "first_rms_fs": 0.9626931283317472,
+  "last_rms_fs": 34.3441562311142,
+  "rms32_fs": 27.64843329773445,
+  "rms64_without_common_phase_fs": 28.452365749114737,
+  "start_abs_error_fs": 8.764242749315088e-07,
+  "grid_max_fs": 5.3074544798192846e-05,
+  "grid_rms_fs": 1.2173943135415123e-05,
+  "grid_interval_max_fs": 1.3426391110016311e-05,
+  "grid_abs_clock_max_s": 3.5357317074158345e-10,
+  "dynamic_self_max_fs": 0.08508419848287119,
+  "max_history_reread_difference_fs": 24.660472062869363,
+  "E0_J": 6.891559574057035e-08,
+  "sampled_max_cross_fraction": 2.2559113241760234e-10,
+  "max_free_energy_drift_fraction": 5.299064012032062e-07,
+  "last_energy_sample_s": 36.4,
+  "max_zero_fs": 0.0,
+  "last_physical_s": 36.47496617644466,
+  "common_clock_shift_64_us": [
+    -1.36887570079125,
+    -1.5278523690653856,
+    -1.5186852238002757,
+    -1.6324732072803272,
+    -1.583525829573773,
+    -1.6073200654886932,
+    -1.5328750464504992
+  ]
+}
++ python3 src/verify.py
+OK. 7 x 64 positive crossings per series. Secondary checks use observed values for regression.
++ for f in M1_S64G.csv data/blocks.csv data/summary.json
++ cmp -s M1_S64G.csv WORKDIR/testcopy/ghpack/analysis/M1_S64G_20261216/M1_S64G.csv
++ echo 'same M1_S64G.csv'
+same M1_S64G.csv
++ for f in M1_S64G.csv data/blocks.csv data/summary.json
++ cmp -s data/blocks.csv WORKDIR/testcopy/ghpack/analysis/M1_S64G_20261216/data/blocks.csv
++ echo 'same data/blocks.csv'
+same data/blocks.csv
++ for f in M1_S64G.csv data/blocks.csv data/summary.json
++ cmp -s data/summary.json WORKDIR/testcopy/ghpack/analysis/M1_S64G_20261216/data/summary.json
++ echo 'same data/summary.json'
+same data/summary.json
++ cp M1_S64G.csv data/blocks.csv data/summary.json WORKDIR/recheck/mechanics/286/
++ sh src/build.sh
++ python3 src/check.py
+{
+  "spring_relative": 1.0657992832323125e-16,
+  "probe_sites": 42,
+  "E0_J": 6.891559574057035e-08,
+  "strain_probe": 0.0024823429788436535,
+  "A_force_error_vs_taylor": 3.810797567839151e-14,
+  "delta_force_error_vs_taylor": 1.8237424609564065e-11,
+  "delta_force_error_vs_exact": 5.6460693991104045e-06,
+  "A_torque_error": 1.816029129175804e-14,
+  "delta_torque_error": 3.135440767838064e-08
+}
++ cp data/force_test.json WORKDIR/recheck/mechanics/286/
++ python3 src/run.py replay_zero --ms 1.25 --sub 6.25 --g 0 --seconds 0.60
+Namespace(name='replay_zero', g=0.0, ms=1.25, sub=6.25, seconds=0.6, cut=0)
+t=0.000 elapsed 0.07 s  ticks=0,0 E=6.8915585681e-08 dE=0 maxU=8.04e-06 q=0
+count 1 elapsed s 1.0536938220000138 first fs [0. 0. 0. 0. 0. 0. 0.] last fs [0. 0. 0. 0. 0. 0. 0.]
++ python3 src/run.py replay_physical --ms 1.25 --sub 6.25 --cut 5 --seconds 0.60
+Namespace(name='replay_physical', g=1.0, ms=1.25, sub=6.25, seconds=0.6, cut=5)
+t=0.000 elapsed 0.89 s  ticks=0,0 E=6.8915585681e-08 dE=-1.9641e-27 maxU=8.04e-06 q=0
+count 1 elapsed s 9.084323482999935 first fs [ 1.68852515  1.61416665  0.20614987 -0.96289504 -0.14432135  0.14608597
+ -0.13769846] last fs [ 1.68852515  1.61416665  0.20614987 -0.96289504 -0.14432135  0.14608597
+ -0.13769846]
++ cp data/replay_physical_events.csv data/replay_physical_state.csv data/replay_zero_events.csv data/replay_zero_state.csv WORKDIR/recheck/mechanics/286/
++ rm -rf TMPDIR

@@ -1,0 +1,45 @@
+384 1 mask 2 named 4
+384 -1 mask 2 named 4
+348 1 mask 3 named 6
+348 -1 mask 3 named 6
+{
+  "R130_sha256": "d46a47443e610ffe42a0160aaae0487e6c0a9be9e6b96bf72ce39962cf7cf9a1",
+  "active_period_3": 100,
+  "input_words": 69904,
+  "mask_period_3": 1432,
+  "reference": "https://github.com/IgorSabirov/ToV/blob/3a22e3f9afbafb4b6c66b5378e8f5acc85cb5d25/experiments/EXP-r130-crosscheck/r130_reference.py",
+  "report": [
+    {
+      "n": 3,
+      "named_period": 6,
+      "type": "plus",
+      "words": 12
+    },
+    {
+      "n": 3,
+      "named_period": 6,
+      "type": "silent",
+      "words": 1332
+    },
+    {
+      "n": 4,
+      "named_period": 6,
+      "type": "minus",
+      "words": 8
+    },
+    {
+      "n": 4,
+      "named_period": 6,
+      "type": "plus",
+      "words": 32
+    },
+    {
+      "n": 4,
+      "named_period": ">12",
+      "type": "synchronous",
+      "words": 48
+    }
+  ]
+}
+1 midpoint rule 0.8269933431478032 analytic 0.8269933431326881
+4 midpoint rule 0.20674833584363206 analytic 0.20674833578317203

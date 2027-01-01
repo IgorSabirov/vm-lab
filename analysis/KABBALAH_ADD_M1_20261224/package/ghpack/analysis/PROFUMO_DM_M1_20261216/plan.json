@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-16",
+  "mode": "retrospective technical verification of existing results",
+  "outcomes_already_inspected": true,
+  "base_sha": "e49471ae3bb455ccbf8ed36044575a8a73986b20",
+  "scope": "Replay formula tests. Recompute diagnostics from archived M1/R135 outputs. No new physical run, publication code or external service.",
+  "inputs": ["profumo/inputs/benchmarks.csv", "bh1/*.csv", "bbn_m1/out/*.csv", "bbn_m1/inputs/active.cpp"],
+  "plan": [
+    "Compare 5 matched PBH points against power law, include fixed bias control. Original criteria in profumo/plan*.json.",
+    "Recover the 3 M1 x BH1 contributions from all 6 orders and 8 substitutions per mesh. Compare means and total within 0.00001 ns, allowing float subtraction of periods in seconds.",
+    "Check the inertia counterexample and derivative with three symmetric time steps using projected q + tv, not orbit integration. Final absolute error < 1e-8 kg/s, well below 1.77e-3. Zero control at u=0.",
+    "Verify M1 period and probe across 160, 80, 40 us, six ticks and both signs. Use the original 1e-10 s and 0.001 ns thresholds.",
+    "Check archived R135 symmetry, eight-nuclide network and speed-only control. Original tolerances in bbn_m1/verify.py. Check P00(r) against P00(r/s) within 1e-7, consistent with the history checks."
+  ],
+  "runtime": "Local packaging checks, Python 3.12 and numpy. Prior formula replay 0.084 s. Allow 0.3 to 4 s including NumPy startup and table reads. No new solver run for R135/BH1/M1.",
+  "selection": "The full history replay in bbn_m1 is optional and separate from the archive verification. No new scientific readiness or category decision."
+}

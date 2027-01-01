@@ -1,0 +1,45 @@
+2026-12-24T06:00:10Z
+Python 3.12.16
+g++ (Debian 14.2.0-19) 14.2.0
+ADD_Hidden.zip: OK
+ADD_Restart.zip: OK
+bash reproduce.sh --analysis ../repeat
+verify: 33 files; SHA256SUMS.json SHA-256 a7a06c41fc6b54a987d7e15739108fac643bc46adfe9a2f377c7b610519c98dc
+Output WORKDIR/rfinal/repeat
+verify: 51 files; SHA256SUMS.json SHA-256 e2bd38efef067c1f0c601a956661947e7805d374f472541559d7a002b524d218
+mask stationary, named periodic: [((False, False), 5620), ((False, True), 3456), ((True, False), 7830), ((True, True), 4)]
+finite 3460 exact phases 52254 event phases 22898
+full period: products alone / separate mask / position / reverse 3445 3455 3460 3460
+split and merge inventories match 3390 uniform delay exists 3374
+anonymous products on standard atomic inputs 18 signatures, max multiplicity of time 1
+symbolic inverses, true reassembly, controls, both signs and cuts PASS
+Independent interval calculation. Matches 3460 periodic orbits in both directions. No differences.
+Repeated words. 4 families x 32 lengths x 2 signs PASS
+All tables and logs match byte for byte.
+python3 independent.py <repeat/results> <output>
+cycles rows 3460 fields 10 PASS
+fixed rows 4 fields 10 PASS
+memory rows 40 fields 5 PASS
+traces rows 96 fields 7 PASS
+{
+  "rows": 3460,
+  "full_phases": 52254,
+  "active_phases": 22898,
+  "complete_period": {
+    "output_period": 3445,
+    "with_separate_mask": 3455,
+    "with_positions": 3460,
+    "reverse_with_positions": 3460
+  },
+  "fixed": [
+    "06184349",
+    "06838429",
+    "06b843e9",
+    "06d38479"
+  ],
+  "000_inactive_period": 2,
+  "069_active_period": 4,
+  "fields_compared": 35512,
+  "different_fields": 0
+}
+elapsed_s=19 exit_code=0

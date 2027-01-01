@@ -1,0 +1,85 @@
+{
+  "through_n": 64,
+  "rings": {
+    "2330": {
+      "any_b": [
+        0,
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        21,
+        27,
+        33,
+        40,
+        48,
+        56
+      ],
+      "original_b": [
+        0,
+        5,
+        16,
+        33,
+        56
+      ],
+      "second_differences_on_original_b": [
+        6,
+        6,
+        6
+      ],
+      "n_a": 2,
+      "n_b": 3
+    },
+    "23302330": {
+      "any_b": [
+        0,
+        1,
+        3,
+        5,
+        8,
+        12,
+        16,
+        21,
+        27,
+        33,
+        40,
+        48,
+        56
+      ],
+      "original_b": [
+        0,
+        16,
+        56
+      ],
+      "second_differences_on_original_b": [
+        24
+      ],
+      "n_a": 4,
+      "n_b": 6
+    }
+  },
+  "first_partner_disagreement": 5,
+  "bit_history_distinguishes": false,
+  "partner_tags_external": true,
+  "name_observer": "not inferred from bit histories",
+  "control_words": 5460
+}
+local None
+prefix_increment 10
+mask None
+partner_history 5
+0 1 1 1 1
+1 (R0,LL1) (R0,LL1) 0 0
+2 (L0,LR0) (L0,LR0) None None
+3 (R3,L0) (R7,L0) 2 6
+4 (L3,LR3) (L7,LR7) None None
+5 (RR2,L3) (RR6,L7) 1 5
+6 (LR2,LRR2) (LR6,LRR6) None None
+7 (RL2,LR2) (RL6,LR6) None None
+8 (RLL2,RL2) (RLL6,RL6) 0 4
+9 (LLL2,LRLL2) (LLL6,LRLL6) None None
+10 (RRR1,LLL2) (RRR5,LLL6) None None
+11 RR1 RR5 None None
+12 (RLR1,LRR1) (RLR5,LRR5) 2 2

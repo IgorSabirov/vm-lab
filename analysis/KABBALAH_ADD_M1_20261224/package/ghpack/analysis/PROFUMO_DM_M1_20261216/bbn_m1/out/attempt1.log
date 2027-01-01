@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "./wall.py", line 122, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "./wall.py", line 101, in main
+    a,b=map(native,('base','scaled'))
+    ^^^
+  File "./wall.py", line 75, in native
+    report('events_'+tag,dict(events=summ['events'],n=len(rows),max_energy_res=float(max(sub['energy_residual'])),weak_quad_max=max(sub['quadrature_abs_error_s_inv']),weak=weak['approximation']))
+                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>' not supported between instances of 'dict' and 'dict'

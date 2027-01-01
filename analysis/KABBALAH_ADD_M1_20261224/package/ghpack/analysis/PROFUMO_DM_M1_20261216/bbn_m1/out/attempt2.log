@@ -1,0 +1,15 @@
+events_base {'events': {'0.5': {'time_s': 0.2666406381148573, 'censored': False}, '0.9': {'time_s': 0.6416920629737104, 'censored': False}, '0.99': {'time_s': 0.7935413096429657, 'censored': False}}, 'n': 259, 'max_energy_res': 1.1755174611494112e-09, 'weak_quad_max': np.float64(8.10056756426887e-12), 'weak': 'Born_static_nucleons_lifetime_normalized'}
+Traceback (most recent call last):
+  File "./wall.py", line 123, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "./wall.py", line 102, in main
+    a,b=map(native,('base','scaled'))
+    ^^^
+  File "./wall.py", line 64, in native
+    rows,meta=m.solve('00')
+              ^^^^^^^^^^^^^
+  File "./inputs/r135/history.py", line 488, in solve
+    "nucleation":self.kernel.spec,"wall":self.wall.spec,
+                                         ^^^^^^^^^^^^^^
+AttributeError: 'Dilated' object has no attribute 'spec'
