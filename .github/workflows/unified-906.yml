@@ -1,0 +1,70 @@
+name: Hybrid 906
+on:
+  pull_request:
+    paths:
+      - hybrid906.py
+      - analysis/R130_UNIFIED_906_20270101/**
+      - .github/workflows/unified-906.yml
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Recompute both rays, interaction tables and R131
+        default: true
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            analysis/R130_UNIFIED_906_20270101
+            analysis/R131_LAYERS_906_20261230/Layers_906/echo/base
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Assemble portable kit, including all pinned R131 inputs
+        run: |
+          python3 hybrid906.py pack --out Hybrid906_1.zip
+          unzip -q Hybrid906_1.zip -d kit
+          cd kit
+          sha256sum --quiet -c SHA256SUMS
+          python3 hybrid906.py --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-906-kit
+          path: Hybrid906_1.zip
+          if-no-files-found: error
+          compression-level: 0
+      - name: Test the standalone copy on both time rays
+        working-directory: kit
+        run: |
+          python3 -m pip install -r analysis/R130_UNIFIED_906_20270101/requirements.txt
+          python3 -m unittest -v analysis.R130_UNIFIED_906_20270101.test_entry
+      - name: Verify reversible operators and tagged orbits
+        if: github.event_name == 'pull_request' || !inputs.full
+        working-directory: kit
+        run: |
+          python3 hybrid906.py check
+          python3 hybrid906.py tags
+      - name: Rebuild all tables
+        if: github.event_name == 'workflow_dispatch' && inputs.full
+        working-directory: kit
+        env:
+          R131_REBUILD_CLOCKS: "1"
+        run: python3 hybrid906.py all --jobs 4 --out results906
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: hybrid-906-checks
+          path: kit/results906/
+          if-no-files-found: error
+          retention-days: 14

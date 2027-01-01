@@ -14,7 +14,7 @@ def execute(action,dest,jobs,version,fingerprint):
     from . import controls, probes, sweep, tagged
     dest=Path(dest)
     dest.mkdir(exist_ok=True,parents=True)
-    order=("check","tags","probes","timing","structural","cube","effects","external")
+    order=("check","tags","probes","timing","structural","cube","effects","external","summary")
     for stage in order if action=="all" else (action,):
         record=dest/("stage_"+stage+".json")
         record.unlink(missing_ok=True)
@@ -49,6 +49,9 @@ def execute(action,dest,jobs,version,fingerprint):
             assert result["expanded"]
             from .external.contrast import check
             result["contrast"]=check(dest)
+        elif stage=="summary":
+            from . import summary
+            result=summary.run(dest)
         else: raise ValueError(stage)
         elapsed=round(time.monotonic()-started,3)
         info=dict(version=version,kernel=fingerprint,stage=stage,seconds=elapsed,checks=result)

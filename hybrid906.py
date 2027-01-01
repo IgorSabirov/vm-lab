@@ -59,12 +59,18 @@ def main():
     p.add_argument("--no-swap",dest="swap",action="store_false",default=None)
     p.add_argument("--omit",action="append",help="one-based omission, e.g. 6=R or 1=DW")
     for k in ("cut","width","probe","seed"):p.add_argument("--"+k,type=int)
-    for stage in ("check","tags","probes","timing","structural","cube","effects","external","all"):
+    p=sub.add_parser("pack",help="verify the snapshot and package all local and shared inputs")
+    p.add_argument("--out",type=Path,default=Path("Hybrid906_1.zip"))
+    for stage in ("check","tags","probes","timing","structural","cube","effects","external","summary","all"):
         p=sub.add_parser(stage)
         p.add_argument("--out",type=Path,default=Path("results906"))
         p.add_argument("--jobs",type=int,default=2)
     a=parser.parse_args()
     if not __debug__:parser.error("run without -O")
+    if a.action=="pack":
+        from analysis.R130_UNIFIED_906_20270101.package import pack
+        print(json.dumps(pack(a.out)))
+        return
     if a.action=="run":
         try: return one(a)
         except ValueError as ex: parser.error(str(ex))
