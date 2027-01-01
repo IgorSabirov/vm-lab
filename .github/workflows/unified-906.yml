@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: Recompute both rays, interaction tables and R131
+        description: Recompute 906.1 tables, R131 and joint 906.2 experiments
         default: true
         type: boolean
 permissions:
@@ -33,15 +33,15 @@ jobs:
           python-version: "3.12"
       - name: Assemble portable kit, including all pinned R131 inputs
         run: |
-          python3 hybrid906.py pack --out Hybrid906_1.zip
-          unzip -q Hybrid906_1.zip -d kit
+          python3 hybrid906.py pack --out Hybrid906_2.zip
+          unzip -q Hybrid906_2.zip -d kit
           cd kit
           sha256sum --quiet -c SHA256SUMS
           python3 hybrid906.py --version
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hybrid-906-kit
-          path: Hybrid906_1.zip
+          path: Hybrid906_2.zip
           if-no-files-found: error
           compression-level: 0
       - name: Test the standalone copy on both time rays
@@ -49,6 +49,7 @@ jobs:
         run: |
           python3 -m pip install -r analysis/R130_UNIFIED_906_20270101/requirements.txt
           python3 -m unittest -v analysis.R130_UNIFIED_906_20270101.test_entry
+          python3 -m unittest -v analysis.R130_UNIFIED_906_20270101.joint.test_q7 analysis.R130_UNIFIED_906_20270101.joint.test_decompose analysis.R130_UNIFIED_906_20270101.joint.test_joint
       - name: Verify reversible operators and tagged orbits
         if: github.event_name == 'pull_request' || !inputs.full
         working-directory: kit
@@ -60,7 +61,9 @@ jobs:
         working-directory: kit
         env:
           R131_REBUILD_CLOCKS: "1"
-        run: python3 hybrid906.py all --jobs 4 --out results906
+        run: |
+          python3 hybrid906.py all --jobs 4 --out results906
+          python3 hybrid906.py joint-all --jobs 4 --out results906/joint
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: success()
         with:
