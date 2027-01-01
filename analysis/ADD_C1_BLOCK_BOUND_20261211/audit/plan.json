@@ -1,0 +1,42 @@
+{
+  "repository": "IgorSabirov/vm-lab",
+  "pr": 270,
+  "head": "b45f05f06643d1c48621bc14ba3c27bce638f6a8",
+  "base": "e49471ae3bb455ccbf8ed36044575a8a73986b20",
+  "historical_data": "d2d0252f4237087552e61cb69894ad3fd6dec0aa",
+  "run": 44082471150,
+  "scope": [
+    "analytical forward conditional block bound",
+    "horizon 64, words lengths 1..7 up to rotation",
+    "archived uniform trajectories 202611170..173 both directions, 4096 steps"
+  ],
+  "known_before_run": [
+    "PR reports 114376 windows and no violations",
+    "counts, first rows and published endpoints read; no independent implementation copied from author"
+  ],
+  "acceptance": {
+    "counts": "exact; compare every rotation-class row",
+    "proof": "derive oriented arc update and both bounds including size one and excluded endpoint",
+    "archive": "ZIP digest against API; enclosed manifest; byte equality of each archived CSV and word file against frozen Git blobs; compare all 8 uncompressed CSV hashes to PR",
+    "entropy": "compare log(exact integer binomial) at every row; allow 8 times sum of ulps of three log-Gamma inputs of log-binomial, floor 1e-12; retained residuals",
+    "controls": [
+      "one type only",
+      "one coincident pair, size one",
+      "mutate closed right endpoint and include pre-extinction state"
+    ]
+  },
+  "estimate_seconds": {
+    "author_checks": [
+      5,
+      60
+    ],
+    "independent_short": [
+      5,
+      90
+    ],
+    "historical_uniform_repeat": [
+      15,
+      240
+    ]
+  }
+}

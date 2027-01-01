@@ -1,0 +1,65 @@
+[
+  {
+    "name": "prior",
+    "utc": "2026-12-12T05:08:09.530818+00:00",
+    "seconds": 3.43571,
+    "exit": 0,
+    "command": "sh code/old.sh <out>",
+    "files": 4,
+    "byte_differences": []
+  },
+  {
+    "name": "meter",
+    "utc": "2026-12-12T05:08:12.968316+00:00",
+    "seconds": 3.151,
+    "exit": 0,
+    "command": "python3 -B code/meter.py <out>",
+    "files": 3,
+    "byte_differences": []
+  },
+  {
+    "name": "curves",
+    "utc": "2026-12-12T05:08:16.120597+00:00",
+    "seconds": 0.11811,
+    "exit": 0,
+    "command": "python3 -B code/curves.py <out>",
+    "files": 5,
+    "byte_differences": []
+  },
+  {
+    "name": "checks",
+    "utc": "2026-12-12T05:08:16.240722+00:00",
+    "seconds": 2.96853,
+    "exit": 0,
+    "command": "python3 -B code/exhaust.py <out>",
+    "files": 4,
+    "byte_differences": []
+  },
+  {
+    "name": "orders",
+    "utc": "2026-12-12T05:08:19.211278+00:00",
+    "seconds": 0.67438,
+    "exit": 0,
+    "command": "python3 -B code/orders.py <out>",
+    "files": 2,
+    "byte_differences": []
+  },
+  {
+    "name": "history",
+    "utc": "2026-12-12T05:08:19.886748+00:00",
+    "seconds": 1.67831,
+    "exit": 0,
+    "command": "python3 -B code/history.py <out>",
+    "files": 3,
+    "byte_differences": []
+  },
+  {
+    "name": "quiet",
+    "utc": "2026-12-12T05:08:21.566300+00:00",
+    "seconds": 0.65824,
+    "exit": 0,
+    "command": "python3 -B code/quiet.py <out>",
+    "files": 3,
+    "byte_differences": []
+  }
+]
