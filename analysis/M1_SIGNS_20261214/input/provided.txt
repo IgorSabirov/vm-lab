@@ -1,0 +1,298 @@
+python3 << 'PY'
+import numpy as np
+from numpy.polynomial.hermite_e import hermegauss
+d=np.load('/tmp/m1p/results/all7.npz')
+u=np.array([1,-1,1,-1,1,-1,0])
+key='22.84973078062173'
+M=d[key][::2]  # (7,14) all angles? wait M is 14x14, [::2] is 7 angle rows, all 14 input quad
+print('M', M.shape)
+# their code: M=d[key][::2][u!=0] so rows of differing angles only
+Mu=M[u!=0]
+print('Mu', Mu.shape)
+C=(Mu[:,::2]-1j*Mu[:,1::2])/np.sqrt(2)
+Y=d[key+'K0.0'][::2,::2][u!=0][:,u!=0]
+V=.5*Mu@Mu.T+Y
+print('V', V.shape, 'C', C.shape)
+h=1/np.sqrt(np.diag(V))
+S=V*np.outer(h,h)
+Cn=h[:,None]*C
+
+def gh(C,R,u,n,factor):
+    m=C.shape[0]
+    xs,ws=hermegauss(n)
+    ws=ws/np.sqrt(2*np.pi)
+    E=R-np.eye(m)
+    # vectorized in chunks
+    total=0j
+    # use mesh for small n
+    grids=np.meshgrid(*([xs]*m), indexing='ij')
+    t=np.stack([g.ravel() for g in grids],1)
+    wgrids=np.meshgrid(*([ws]*m), indexing='ij')
+    w=np.prod(np.stack([g.ravel() for g in wgrids],1),1)
+    w=w/np.prod(t,1)
+    quad=np.einsum('ia,ab,ib->i', t, E, t)
+    weight=w*np.exp(-0.5*quad)
+    r=t@C
+    pos=u[u!=0]>0  # not this
+    # u is full 7
+    z=np.prod(r[:,np.where(u>0)[0]].conj(),1)*np.prod(r[:,np.where(u<0)[0]],1)
+    imag=np.sum(weight*z.imag)
+    return -factor*2*imag
+
+fac=(2/np.pi)**3
+# n=4 may be enough
+for n in (4,6):
+    s=gh(Cn,S,u,n,fac)
+    print('n', n, 'contrast', s)
+PYM (7, 14)
+Mu (6, 14)
+V (6, 6) C (6, 7)
+n 4 contrast -0.4477879957326251
+n 6 contrast -0.44778799573262545$ python3 << 'PY'
+import numpy as np, itertools, csv
+from numpy.polynomial.hermite_e import hermegauss
+d=np.load('/tmp/m1p/results/all7.npz')
+om=d['omega']
+pairs={'135/246':np.array([1.,-1,1,-1,1,-1,0.]),
+       '156/237':np.array([1.,-1,-1,0.,1,1,-1.])}
+targets={'135/246':float(d['targets'][0]), '156/237':float(d['targets'][1])}
+time_keys=[]
+for k in d.files:
+    if 'K' in k or '_' in k or k in ('omega','targets'):
+        continue
+    time_keys.append((float(k), k))
+time_keys.sort()
+nodes={}
+for m in (2,4,6):
+    xs,ws=hermegauss(4)
+    ws=ws/np.sqrt(2*np.pi)
+    grids=np.meshgrid(*([xs]*m), indexing='ij')
+    t=np.stack([g.ravel() for g in grids],1)
+    wgrids=np.meshgrid(*([ws]*m), indexing='ij')
+    w=np.prod([g.ravel() for g in wgrids],0)/np.prod(t,1)
+    nodes[m]=(t,w)
+fac={m:(2/np.pi)**(m/2) for m in (2,4,6)}
+
+def contrast(C,V,u):
+    m=C.shape[0]
+    if m==0 or m%2==1:
+        return 0.0
+    h=1/np.sqrt(np.diag(V))
+    S=V*np.outer(h,h)
+    Cn=h[:,None]*C
+    t,w=nodes[m]
+    E=S-np.eye(m)
+    quad=np.einsum('ia,ab,ib->i', t, E, t)
+    weight=w*np.exp(-0.5*quad)
+    r=t@Cn
+    z=np.prod(r[:,u>0].conj(),1)*np.prod(r[:,u<0],1)
+    return float(-fac[m]*2*np.sum(weight*z.imag))
+
+def coupled(key, mask):
+    M=d[key][::2][mask]
+    C=(M[:,::2]-1j*M[:,1::2])/np.sqrt(2)
+    Y=d[key+'K0.0'][::2,::2][np.ix_(mask,mask)]
+    V=.5*M@M.T+Y
+    return C,V
+
+def free(mask, t):
+    idx=np.flatnonzero(mask)
+    C=np.zeros((len(idx),7), complex)
+    for a,j in enumerate(idx):
+        C[a,j]=np.exp(-1j*om[j]*t)/np.sqrt(2)
+    return C, 0.5*np.eye(len(idx))
+
+rows=[]
+for name,u in pairs.items():
+    tstar=targets[name]
+    kstar=[k for t,k in time_keys if abs(t-tstar)<1e-8][0]
+    best={2:[0,None,None],4:[0,None,None]}
+    for bits in itertools.product([0,1], repeat=7):
+        mask=np.array(bits, dtype=bool)
+        m=int(mask.sum())
+        if m==0: continue
+        sites=''.join(str(i+1) for i in np.flatnonzero(mask))
+        if m%2==0 and m<=6:
+            dc=contrast(*coupled(kstar, mask), u)
+            df=contrast(*free(mask, tstar), u)
+        else:
+            dc=df=0.0
+        rows.append((name,tstar,m,sites,dc,df))
+    for t,key in time_keys:
+        for m in (2,4):
+            for comb in itertools.combinations(range(7), m):
+                mask=np.zeros(7, dtype=bool); mask[list(comb)]=True
+                dc=contrast(*coupled(key, mask), u)
+                if abs(dc)>best[m][0]:
+                    best[m]=[abs(dc), t, ''.join(str(i+1) for i in comb)]
+    print('BEST', name, best, flush=True)
+
+with open('/tmp/m1p/predict/subsets_tstar.csv','w') as f:
+    w=csv.writer(f)
+    w.writerow(['pair','t','m','sites','contrast_board','contrast_free'])
+    w.writerows(rows)
+print('--- nonzero at t* ---')
+for r in rows:
+    if abs(r[4])>1e-10 or abs(r[5])>1e-10:
+        print('%s m=%d sites=%s board=%.6e free=%.6e'%(r[0], r[2], r[3], r[4], r[5]))
+PYBEST 135/246 {2: [0.0017272973147257583, 360.0, '25'], 4: [0.08982766910424725, 360.0, '2456']}
+BEST 156/237 {2: [0.027442225584331185, 360.0, '26'], 4: [0.06571012053922783, 360.0, '2567']}
+--- nonzero at t* ---
+135/246 m=2 sites=67 board=-4.161795e-10 free=-0.000000e+00
+135/246 m=2 sites=57 board=-1.068734e-09 free=-0.000000e+00
+135/246 m=2 sites=56 board=3.843130e-08 free=-0.000000e+00
+135/246 m=2 sites=47 board=1.743360e-09 free=-0.000000e+00
+135/246 m=2 sites=46 board=-1.156535e-07 free=-0.000000e+00
+135/246 m=2 sites=45 board=-6.234066e-08 free=-0.000000e+00
+135/246 m=4 sites=4567 board=-2.666005e-06 free=-0.000000e+00
+135/246 m=2 sites=37 board=-1.436063e-09 free=-0.000000e+00
+135/246 m=2 sites=36 board=-1.127944e-07 free=-0.000000e+00
+135/246 m=2 sites=35 board=2.475032e-08 free=-0.000000e+00
+135/246 m=4 sites=3567 board=3.536456e-06 free=-0.000000e+00
+135/246 m=2 sites=34 board=-3.242057e-07 free=-0.000000e+00
+135/246 m=4 sites=3467 board=-2.401682e-07 free=-0.000000e+00
+135/246 m=4 sites=3457 board=5.100881e-07 free=-0.000000e+00
+135/246 m=4 sites=3456 board=-2.060756e-04 free=-0.000000e+00
+135/246 m=2 sites=27 board=1.984435e-09 free=-0.000000e+00
+135/246 m=2 sites=26 board=6.653924e-08 free=-0.000000e+00
+135/246 m=2 sites=25 board=-7.317809e-08 free=-0.000000e+00
+135/246 m=4 sites=2567 board=-2.143337e-06 free=-0.000000e+00
+135/246 m=2 sites=24 board=-1.005903e-07 free=-0.000000e+00
+135/246 m=4 sites=2467 board=-3.157179e-08 free=-0.000000e+00
+135/246 m=4 sites=2457 board=3.846490e-06 free=-0.000000e+00
+135/246 m=4 sites=2456 board=-8.080007e-05 free=-0.000000e+00
+135/246 m=2 sites=23 board=-1.030055e-07 free=-0.000000e+00
+135/246 m=4 sites=2367 board=-5.733795e-06 free=-0.000000e+00
+135/246 m=4 sites=2357 board=5.656247e-07 free=-0.000000e+00
+135/246 m=4 sites=2356 board=-1.208683e-05 free=-0.000000e+00
+135/246 m=4 sites=2347 board=4.881020e-06 free=-0.000000e+00
+135/246 m=4 sites=2346 board=-3.074301e-04 free=-0.000000e+00
+135/246 m=4 sites=2345 board=2.944150e-05 free=-0.000000e+00
+135/246 m=6 sites=234567 board=3.053701e-04 free=-0.000000e+00
+135/246 m=2 sites=17 board=2.273268e-09 free=-0.000000e+00
+135/246 m=2 sites=16 board=-3.713995e-08 free=-0.000000e+00
+135/246 m=2 sites=15 board=-1.437866e-07 free=-0.000000e+00
+135/246 m=4 sites=1567 board=3.247761e-07 free=-0.000000e+00
+135/246 m=2 sites=14 board=6.264732e-08 free=-0.000000e+00
+135/246 m=4 sites=1467 board=2.789601e-06 free=-0.000000e+00
+135/246 m=4 sites=1457 board=4.027240e-06 free=-0.000000e+00
+135/246 m=4 sites=1456 board=-2.246758e-04 free=-0.000000e+00
+135/246 m=2 sites=13 board=-6.106760e-08 free=-0.000000e+00
+135/246 m=4 sites=1367 board=3.920113e-07 free=-0.000000e+00
+135/246 m=4 sites=1357 board=-1.333402e-06 free=-0.000000e+00
+135/246 m=4 sites=1356 board=-1.104188e-05 free=-0.000000e+00
+135/246 m=4 sites=1347 board=4.525643e-06 free=-0.000000e+00
+135/246 m=4 sites=1346 board=3.416742e-05 free=-0.000000e+00
+135/246 m=4 sites=1345 board=-2.093475e-06 free=-0.000000e+00
+135/246 m=6 sites=134567 board=7.842844e-04 free=-0.000000e+00
+135/246 m=2 sites=12 board=-1.610134e-08 free=-0.000000e+00
+135/246 m=4 sites=1267 board=4.329196e-06 free=-0.000000e+00
+135/246 m=4 sites=1257 board=3.741533e-06 free=-0.000000e+00
+135/246 m=4 sites=1256 board=-2.855144e-04 free=-0.000000e+00
+135/246 m=4 sites=1247 board=9.552887e-06 free=-0.000000e+00
+135/246 m=4 sites=1246 board=-1.472506e-04 free=-0.000000e+00
+135/246 m=4 sites=1245 board=-6.961633e-05 free=-0.000000e+00
+135/246 m=6 sites=124567 board=-1.324326e-03 free=-0.000000e+00
+135/246 m=4 sites=1237 board=5.501734e-06 free=-0.000000e+00
+135/246 m=4 sites=1236 board=-1.750458e-04 free=-0.000000e+00
+135/246 m=4 sites=1235 board=-2.671827e-04 free=-0.000000e+00
+135/246 m=6 sites=123567 board=-1.544136e-03 free=-0.000000e+00
+135/246 m=4 sites=1234 board=-1.898888e-04 free=-0.000000e+00
+135/246 m=6 sites=123467 board=6.740983e-03 free=-0.000000e+00
+135/246 m=6 sites=123457 board=9.061112e-03 free=-0.000000e+00
+135/246 m=6 sites=123456 board=-4.477880e-01 free=-5.160246e-01
+156/237 m=2 sites=67 board=-2.656904e-09 free=-0.000000e+00
+156/237 m=2 sites=57 board=-4.964211e-09 free=-0.000000e+00
+156/237 m=2 sites=56 board=-6.611923e-09 free=-0.000000e+00
+156/237 m=2 sites=47 board=-2.515901e-10 free=-0.000000e+00
+156/237 m=4 sites=4567 board=-6.756981e-07 free=-0.000000e+00
+156/237 m=2 sites=37 board=2.502405e-08 free=-0.000000e+00
+156/237 m=2 sites=36 board=1.615623e-08 free=-0.000000e+00
+156/237 m=2 sites=35 board=1.311604e-08 free=-0.000000e+00
+156/237 m=4 sites=3567 board=5.568275e-05 free=-0.000000e+00
+156/237 m=2 sites=34 board=-4.917265e-10 free=-0.000000e+00
+156/237 m=4 sites=3467 board=-1.681164e-06 free=-0.000000e+00
+156/237 m=4 sites=3457 board=-1.414075e-06 free=-0.000000e+00
+156/237 m=4 sites=3456 board=-1.372962e-06 free=-0.000000e+00
+156/237 m=2 sites=27 board=1.925641e-08 free=-0.000000e+00
+156/237 m=2 sites=26 board=1.556149e-08 free=-0.000000e+00
+156/237 m=2 sites=25 board=8.754224e-09 free=-0.000000e+00
+156/237 m=4 sites=2567 board=1.091328e-04 free=-0.000000e+00
+156/237 m=2 sites=24 board=-2.526956e-10 free=-0.000000e+00
+156/237 m=4 sites=2467 board=-2.113333e-06 free=-0.000000e+00
+156/237 m=4 sites=2457 board=-1.950991e-06 free=-0.000000e+00
+156/237 m=4 sites=2456 board=-1.645134e-06 free=-0.000000e+00
+156/237 m=2 sites=23 board=7.051547e-09 free=-0.000000e+00
+156/237 m=4 sites=2367 board=1.245939e-04 free=-0.000000e+00
+156/237 m=4 sites=2357 board=7.261963e-05 free=-0.000000e+00
+156/237 m=4 sites=2356 board=4.446008e-05 free=-0.000000e+00
+156/237 m=4 sites=2347 board=-1.866191e-06 free=-0.000000e+00
+156/237 m=4 sites=2346 board=-1.596080e-06 free=-0.000000e+00
+156/237 m=4 sites=2345 board=-1.049226e-06 free=-0.000000e+00
+156/237 m=6 sites=234567 board=-1.029243e-03 free=-0.000000e+00
+156/237 m=2 sites=17 board=7.456182e-09 free=-0.000000e+00
+156/237 m=2 sites=16 board=9.564905e-09 free=-0.000000e+00
+156/237 m=2 sites=15 board=-3.893421e-09 free=-0.000000e+00
+156/237 m=4 sites=1567 board=3.568521e-05 free=-0.000000e+00
+156/237 m=4 sites=1467 board=1.436061e-07 free=-0.000000e+00
+156/237 m=4 sites=1457 board=-1.336572e-08 free=-0.000000e+00
+156/237 m=4 sites=1456 board=3.170478e-07 free=-0.000000e+00
+156/237 m=2 sites=13 board=5.389690e-09 free=-0.000000e+00
+156/237 m=4 sites=1367 board=9.865533e-05 free=-0.000000e+00
+156/237 m=4 sites=1357 board=4.746100e-05 free=-0.000000e+00
+156/237 m=4 sites=1356 board=-1.583865e-06 free=-0.000000e+00
+156/237 m=4 sites=1347 board=-1.306758e-06 free=-0.000000e+00
+156/237 m=4 sites=1346 board=-9.257902e-07 free=-0.000000e+00
+156/237 m=4 sites=1345 board=3.165683e-08 free=-0.000000e+00
+156/237 m=6 sites=134567 board=-2.268908e-03 free=-0.000000e+00
+156/237 m=2 sites=12 board=1.290344e-09 free=-0.000000e+00
+156/237 m=4 sites=1267 board=4.739716e-05 free=-0.000000e+00
+156/237 m=4 sites=1257 board=-8.740616e-06 free=-0.000000e+00
+156/237 m=4 sites=1256 board=-5.113869e-06 free=-0.000000e+00
+156/237 m=4 sites=1247 board=-1.496209e-06 free=-0.000000e+00
+156/237 m=4 sites=1246 board=-9.730241e-07 free=-0.000000e+00
+156/237 m=4 sites=1245 board=-3.742607e-07 free=-0.000000e+00
+156/237 m=6 sites=124567 board=-5.094738e-03 free=-0.000000e+00
+156/237 m=4 sites=1237 board=9.945665e-05 free=-0.000000e+00
+156/237 m=4 sites=1236 board=8.555884e-05 free=-0.000000e+00
+156/237 m=4 sites=1235 board=4.722795e-05 free=-0.000000e+00
+156/237 m=6 sites=123567 board=4.760018e-01 free=5.160246e-01
+156/237 m=4 sites=1234 board=-6.618306e-07 free=-0.000000e+00
+156/237 m=6 sites=123467 board=-2.787254e-03 free=-0.000000e+00
+156/237 m=6 sites=123457 board=-3.595028e-03 free=-0.000000e+00
+156/237 m=6 sites=123456 board=-2.751599e-03 free=-0.000000e+00$ python3 << 'PY'
+import numpy as np
+from numpy.polynomial.hermite_e import hermegauss
+d=np.load('/tmp/m1p/results/all7.npz')
+om=d['omega']
+pairs={'135/246':np.array([1.,-1,1,-1,1,-1,0.]),
+       '156/237':np.array([1.,-1,-1,0.,1,1,-1.])}
+xs,ws=hermegauss(4); ws=ws/np.sqrt(2*np.pi)
+m=6
+grids=np.meshgrid(*([xs]*m), indexing='ij')
+t=np.stack([g.ravel() for g in grids],1)
+wgrids=np.meshgrid(*([ws]*m), indexing='ij')
+w=np.prod([g.ravel() for g in wgrids],0)/np.prod(t,1)
+fac=(2/np.pi)**3
+def contrast(C,V,u):
+    h=1/np.sqrt(np.diag(V)); S=V*np.outer(h,h); Cn=h[:,None]*C
+    E=S-np.eye(6)
+    quad=np.einsum('ia,ab,ib->i', t, E, t)
+    weight=w*np.exp(-0.5*quad)
+    r=t@Cn
+    z=np.prod(r[:,u>0].conj(),1)*np.prod(r[:,u<0],1)
+    return float(-fac*2*np.sum(weight*z.imag))
+for name,u in pairs.items():
+    mask=u!=0
+    for label in ('360.0','719.312','180.0'):
+        M=d[label][::2][mask]
+        C=(M[:,::2]-1j*M[:,1::2])/np.sqrt(2)
+        Y=d[label+'K0.0'][::2,::2][np.ix_(mask,mask)]
+        V=.5*M@M.T+Y
+        print(name, label, 'six', contrast(C,V,u))
+PY135/246 360.0 six 0.23742357179153079
+135/246 719.312 six -0.04679243759507626
+135/246 180.0 six 0.20773097436286217
+156/237 360.0 six -0.10033956929120684
+156/237 719.312 six 0.00036721763543556834
+156/237 180.0 six -0.27900184731340527
