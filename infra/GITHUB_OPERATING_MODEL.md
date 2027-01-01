@@ -107,7 +107,7 @@ GitHub не становится сам по себе автономным аг�
 
 ## 9. Точка входа
 
-- [Начало проекта](../README.md)
+- [Начало проекта](../docs/README.md)
 - [Правила агента](../AGENTS.md)
 - [Наука отдельно от инфраструктуры](../SCIENCE_INFRASTRUCTURE_SEPARATION.md)
 - [Issue Form](../.github/ISSUE_TEMPLATE/research-task.yml)
