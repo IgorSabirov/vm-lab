@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Четыре фотона • π⁺π⁻</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f7f2;color:#122d40;margin:0;font-variant-numeric:tabular-nums}main{max-width:800px;padding:26px 18px;margin:auto}h1{font-size:clamp(1.6rem,5vw,2.5rem);letter-spacing:-.04em;line-height:1.13;margin:12px 0}h2{font-size:18px;margin:22px 0 4px}p{margin:8px 0 13px}.meta{color:#416270;font-size:13px;letter-spacing:.04em}button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:#134963}button,select{background:white;border:1px solid #aec0c6;padding:8px;border-radius:6px}select{max-width:100%;margin-bottom:16px}button:active{background:#ddedfa}.rail,.summary{display:flex;align-items:center;justify-content:space-between;gap:8px}.summary{align-items:stretch}.summary>div{flex:1;background:#fff;border-top:3px solid #124f88;padding:12px}.summary>div+div{border-color:#914919}.summary b{display:block;font-size:clamp(1.15rem,4vw,1.6rem);line-height:1.3}.rail input{width:100%;min-width:65px}.rail button{font-size:14px;white-space:nowrap}small{color:#4b6370}#status{margin:7px 0 16px;text-align:center;font-size:14px;color:#47606b}svg{width:100%;display:block;background:white;margin:8px 0 0}table{width:100%;border-collapse:collapse;background:white;text-align:right;white-space:nowrap}th,td{padding:8px;font-size:clamp(11px,3.2vw,15px);border-bottom:1px solid #dee5e7}th:first-child,td:first-child{text-align:left}.alert{background:#fff0da;font-weight:600}.legend{color:#214d64;font-size:14px}footer{border-top:1px solid #b5c3c7;padding-top:12px;margin-top:23px;font-size:13px}
+</style>
+<main>
+<div class="meta">π⁺π⁻ → π⁰π⁰ → 4γ　 /　 344 ± 1 МэВ/c</div>
+<h1>Где исчезает знак подготовки</h1>
+<p>Два события с общей геометрией распада. Переместите ползунок от лаборатории к системе центра масс каждой пары.</p>
+<select id="example" aria-label="Пример"><option value="0">№ 2160　·　Порог энергии</option><option value="1">№ 4009　·　Граница по углу</option></select>
+<div class="rail"><button id="start">Лаборатория</button><input id="shift" type="range" min="0" max="100" value="0" aria-label="Процент устранённой быстроты"><button id="end">Центр масс</button></div>
+<div id="status"></div>
+<div class="summary"><div>●　+ε　∑p<sub>z</sub><b id="p"></b><small id="passp"></small></div><div>◆　−ε　∑p<sub>z</sub><b id="n"></b><small id="passn"></small></div></div>
+<h2 id="subtitle"></h2>
+<svg viewBox="0 0 620 150" id="graph" role="img" aria-label="Положение третьего фотона относительно порога"></svg>
+<p id="note"></p>
+<h2>Показания четырёх фотонов</h2>
+<div class="legend">Энергии в МэВ. Угол измерен от оси π⁺. Звёздочка указывает на непройденный порог.</div>
+<table><thead><tr><th>γ</th><th>E (+)</th><th>E (−)</th><th>cos θ (+)</th><th>cos θ (−)</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>Корреляции</h2>
+<table><thead><tr><th>Величина</th><th>+ε</th><th>−ε</th></tr></thead><tbody id="corr"></tbody></table>
+<footer>Для выделенных примеров все четыре фотона должны пройти E &gt; 30 МэВ и |cos θ| &lt; 0,9. Здесь пороги заново применяются в показанной системе отсчёта. Реальный лабораторный отбор происходит один раз. Изменение координат не вернёт потерянные события. Номер фотона соответствует случайному порядку в файле. Примеры выбраны по расхождению отбора и не отражают его частоту. При измерении в МэВ/c применяется c=1 в формулах.</footer>
+</main>
+<script>
+const q=id=>document.getElementById(id),ev=EVENTS_JSON,beta=BETA_LITERAL;
+const fmt=(v,k=4)=> (Math.abs(v)<.5*Math.pow(10,-k)?0:v).toFixed(k).replace('.',',').replace('-','−');
+function boost(k,r){let [e,x,y,z]=k,c=Math.cosh(r),s=Math.sinh(r);return [e*c+z*s,x,y,z*c+e*s]}
+const cosine=k=>k[3]/k[0], ok=k=>Math.abs(cosine(k))<.9&&k[0]>30;
+function draw(){
+let j=Number(q('example').value),f=q('shift').value/100,r=Math.atanh(beta)*(1-f),K=[1,-1].map(s=>ev[j].k.map(k=>boost(k,s*r)));
+q('status').textContent='Снято '+Math.round(f*100)+'% продольной быстроты';
+K.forEach((a,i)=>{let sign=i?'n':'p';q(sign).textContent=fmt(a.reduce((s,k)=>s+k[3],0))+' МэВ/c';q('pass'+sign).textContent=a.every(ok)?'Проходит 4 из 4':'Проходит '+a.filter(ok).length+' из 4'});
+let v=K.map(a=>j?Math.abs(cosine(a[2])):a[2][0]),cut=j?.9:30,span=j?.0009:.16, X=x=>318+(x-cut)/span*244;
+q('subtitle').textContent=j?'Фотон 3  ·  |cos θ| < 0,9':'Фотон 3  ·  E > 30 МэВ';
+let svg='<rect x="'+(j?74:318)+'" y="15" width="244" height="89" fill="#e2f2ec"/><path d="M74 104H562M318 12V105" stroke="#39596c" stroke-width="2"/>';
+[0,1].forEach(i=>{let x=X(v[i]),y=i?80:40,c=i?'#914919':'#124f88';svg+='<text x="17" y="'+(y+6)+'" font-size="22" fill="'+c+'">'+(i?'−ε':'+ε')+'</text><path d="M74 '+y+'H562" stroke="#bbc6ce" stroke-dasharray="3,4"/><g transform="translate('+x+' '+y+')" fill="'+c+'">'+(i?'<path d="M0 -10L10 0L0 10L-10 0Z"/>':'<circle r="8"/>')+'<text font-size="21" x="'+(x>305?-16:16)+'" y="7" text-anchor="'+(x>305?'end':'start')+'">'+fmt(v[i],j?6:5)+'</text></g>'});
+[-1,0,1].forEach(i=>{svg+='<text text-anchor="middle" font-size="19" x="'+X(cut+span*i)+'" y="133" fill="#415568">'+fmt(cut+span*i,j?4:2)+'</text>'});
+q('graph').innerHTML=svg;
+q('note').textContent='Выделенная область соответствует допуску. '+(f===1?'В центре масс обе записи совпали.':K[0].every(ok)===K[1].every(ok)?'Решения совпадают, хотя показания различны.':'Фотон 3 оказался по разные стороны границы.');
+q('rows').innerHTML=K[0].map((_,i)=>'<tr class="'+(K.every(a=>ok(a[i]))?'':'alert')+'"><td>'+(i+1)+'</td>'+K.map(a=>'<td>'+fmt(a[i][0])+(a[i][0]<=30?'*':'')+'</td>').join('')+K.map(a=>'<td>'+fmt(cosine(a[i]),5)+(Math.abs(cosine(a[i]))>=.9?'*':'')+'</td>').join('')+'</tr>').join('');
+let getM=(a,i,j)=>Math.sqrt(Math.max(0,2*(a[i][0]*a[j][0]-a[i].slice(1).reduce((s,x,k)=>s+x*a[j][k+1],0))));
+let metrics=[['∏ cos θᵢ',a=>a.map(cosine).reduce((x,y)=>x*y,1)],['m₁₂, МэВ/c²',a=>getM(a,0,1)],['m₁₃, МэВ/c²',a=>getM(a,0,2)],['m₁₄, МэВ/c²',a=>getM(a,0,3)]];
+q('corr').innerHTML=metrics.map(([k,fn])=>'<tr><td>'+k+'</td>'+K.map(a=>'<td>'+fmt(fn(a),7)+'</td>').join('')+'</tr>').join('');
+}
+q('start').onclick=()=>{q('shift').value=0;draw()};q('end').onclick=()=>{q('shift').value=100;draw()};q('shift').oninput=draw;q('example').onchange=()=>{q('shift').value=0;draw()};draw();
+</script></html>
