@@ -2,7 +2,7 @@
 
 [Автоматический реестр](README.md) · [Все источники](SOURCES.json) · [Снимок main](https://github.com/IgorSabirov/vm-lab/tree/fd04b5a2331dd1e59ed612137771496dd195022e)
 
-Проверено веток без служебной work-register — 268. PR — 227, открытых — 100. Коммитов по первому родителю main — 546.
+Проверено веток без служебной work-register — 269. PR — 228, открытых — 101. Коммитов по первому родителю main — 546.
 
 ## Пакеты analysis без прямого указания в карточке R
 
@@ -110,6 +110,7 @@
 
 | PR | Изменено путей учёта | Заголовок |
 |---:|---:|---|
+| [#331](https://github.com/IgorSabirov/vm-lab/pull/331) | 0 | Удалить корневой README.md |
 | [#329](https://github.com/IgorSabirov/vm-lab/pull/329) | 1 | ToV · Cycle906 — как внутренние флуктуации различают одну и три реализации |
 | [#326](https://github.com/IgorSabirov/vm-lab/pull/326) | 1 | R130 · Zero906 — нулевой срез, восстановление памяти и полный перебор в GitHub Actions |
 | [#325](https://github.com/IgorSabirov/vm-lab/pull/325) | 4 | R130 / R131 · Гибрид 906 — парная память, обратная связь и проверка передачи в BBN |
