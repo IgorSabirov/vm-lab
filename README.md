@@ -1,19 +1,20 @@
 # vm-lab · Рабочая очередь
 
-**Открыто 173** · Задачи 73 · PR 100 · Черновики PR 50 · Всего с архивом 329
+**Открыто 174** · Задачи 73 · PR 101 · Черновики PR 50 · Всего с архивом 330
 
 [HTML с поиском](https://github.com/IgorSabirov/vm-lab/raw/refs/heads/vm-lab-board/VM_Lab.html?download=1) · [Скачать ZIP](https://github.com/IgorSabirov/vm-lab/archive/refs/heads/vm-lab-board.zip) · [Данные](board.json) · [Обновления](https://github.com/IgorSabirov/vm-lab/actions/workflows/board.yml) · [Как устроена доска](https://github.com/IgorSabirov/vm-lab/blob/main/infra/BOARD.md)
 
-Снимок данных от 2027-01-01 13:55:18 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
+Снимок данных от 2027-01-01 14:09:21 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
 
 [Открытые PR](#pulls) · [Задачи](#tasks) · [Сверка](#review) · [Архив](#archive)
 
 <a name="pulls"></a>
 
-## Открытые PR · 100
+## Открытые PR · 101
 
 Номер | Состояние | Тема | Дата (UTC)
 ---|---|---|---
+[#330](https://github.com/IgorSabirov/vm-lab/pull/330) | Открыто | Автоматическая регистрация работ на GitHub и восстановление пропусков | 2027-01-01
 [#329](https://github.com/IgorSabirov/vm-lab/pull/329) | Открыто | ToV &#183; Cycle906 &#8212; как внутренние флуктуации различают одну и три реализации | 2027-01-01
 [#326](https://github.com/IgorSabirov/vm-lab/pull/326) | Открыто | R130 &#183; Zero906 &#8212; нулевой срез&#44; восстановление памяти и полный перебор в GitHub Actions | 2027-01-01
 [#325](https://github.com/IgorSabirov/vm-lab/pull/325) | Открыто | R130 &#47; R131 &#183; Гибрид 906 &#8212; парная память&#44; обратная связь и проверка передачи в BBN | 2026-12-31
