@@ -1,0 +1,56 @@
+name: R130 Balance906
+on:
+  pull_request:
+    paths:
+      - 'analysis/R130_BALANCE_906_20270101/**'
+      - '.github/workflows/r130-balance-906.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/R130_BALANCE_906_20270101/**'
+      - '.github/workflows/r130-balance-906.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: analysis/R130_BALANCE_906_20270101
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: ${{ env.PACKAGE }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Reproduce Balance906 and verify both full tables
+        shell: bash
+        working-directory: ${{ env.PACKAGE }}
+        run: |
+          set -euo pipefail
+          test ! -e generated
+          start=$SECONDS
+          bash rebuild.sh | tee "$RUNNER_TEMP/balance-replay.log"
+          node Balance906/code/test_viewer.cjs | tee -a "$RUNNER_TEMP/balance-replay.log"
+          cp "$RUNNER_TEMP/balance-replay.log" generated/replay.log
+          {
+            echo '## Balance906'
+            echo "Tested $(git rev-parse HEAD), run $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+            echo "Elapsed $((SECONDS-start)) seconds. CSV counts include one header per file."
+            echo '~~~'
+            cat generated/replay.log
+            wc -cl generated/*.csv
+            sha256sum Balance906/Balance906.html generated/*.csv
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the checked package including the archived Horizon .gitignore
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r130-balance-906
+          path: ${{ env.PACKAGE }}/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
