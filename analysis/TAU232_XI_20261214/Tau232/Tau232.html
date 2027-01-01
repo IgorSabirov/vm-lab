@@ -1,0 +1,93 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule 232 · Невидимые зеркальные пары</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152b40;--bg:#f5f6f3;--green:#08685c;--rust:#ab461d;--grey:#4a6373;font:16px/1.48 system-ui, sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:auto;padding:28px 18px 45px}h1{font-size:clamp(25px,4.4vw,38px);line-height:1.1;letter-spacing:-.035em;margin:9px 0}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0}small,.sub,summary{color:var(--grey);font-size:14px}.tag{font-size:12px;letter-spacing:.09em;font-weight:760;color:var(--green)}
+section{padding:20px;border:1px solid #dce2e0;border-radius:15px;background:white;margin-top:15px}button,select,input{font:inherit;background:#fff;color:var(--ink);padding:9px 12px;border-radius:9px;border:1px solid #c4ced2;max-width:100%;min-height:42px}button,summary,select{cursor:pointer}button:active{transform:translateY(1px)}button:hover{background:#eff5f5}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.43;cursor:default}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.pills button{font-size:14px;min-height:34px;padding:7px 10px}.pills button[aria-pressed=true]{background:#e2f3ef;border-color:var(--green);color:var(--green)}
+form{display:flex;gap:7px}input{font-family:monospace;flex:1;min-width:0;letter-spacing:.055em}select{width:100%;margin:10px 0}#judge{font-weight:700;line-height:1.35}#slider{width:100%;padding:0;accent-color:var(--green);margin:0}#stage{display:flex;align-items:center;gap:10px}#st{font-size:14px;white-space:nowrap}
+#grid{overflow-x:auto;padding:2px 0}.band{display:flex;gap:3px;min-width:max-content;align-items:center;margin:5px 0}.bit{display:grid;place-items:center;width:clamp(19px,4.2vw,35px);height:clamp(30px,5vw,41px);border-radius:5px;font-family:monospace;font-weight:bold;background:#ebeff1;color:#475c6b}.one{background:var(--green);color:white}.diff{outline:2px solid #c36130;outline-offset:-2px}.lbl{min-width:35px;font-weight:bold;font-size:14px}.metrics{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.metric{flex:1;min-width:100px;padding:10px;background:#f2f5f6;border-radius:9px;font-size:13px;color:var(--grey)}.metric strong{display:block;color:var(--ink);font-size:21px}
+.line{border-top:1px solid #e4e8e9;padding-top:10px;margin-top:14px}.bad{color:var(--rust)}.yes{color:var(--green)}#status{font-size:14px;margin-top:7px}#why{font-size:15px}code{font-family:monospace;overflow-wrap:anywhere}
+@media(max-width:540px){main{padding:19px 11px}section{padding:14px}.band{gap:2px}.bit{width:clamp(17px,5.44vw,26px)}.lbl{min-width:30px}.metrics{gap:5px}.metric{padding:8px;min-width:80px}.pills button{font-size:13px}.sub{font-size:13px}}
+</style>
+<main>
+<div class="tag">RULE 232　/　КОЛЬЦО</div>
+<h1>Что скрывает нулевой баланс</h1>
+<div class="sub">Из 152 слов длины 10 у 32 зеркало совпадает с оригиналом. Остальные образуют 60 пар. Выберите пару или измените исходное слово.</div>
+<section>
+<div class="row pills" id="eg"></div>
+<select id="preset" aria-label="Примеры и 152 слова длины 10"></select>
+<form id="entry"><input id="word" aria-label="Двоичное слово" autocomplete="off" spellcheck="false" pattern="[01]{1,100}" required maxlength="100"><button class="primary">Проверить</button></form>
+<div class="sub" style="margin-top:5px">От 1 до 100 битов. Начальные нули сохраняются.</div>
+</section>
+<section>
+<div id="judge" aria-live="polite"></div>
+<div class="metrics"><div class="metric">Задержка τ<strong id="tau"></strong></div><div class="metric">B исходного<strong id="b1"></strong></div><div class="metric">B зеркала<strong id="b2"></strong></div></div>
+<div id="stage"><b id="st"></b><input type="range" id="slider" aria-label="Такт" min="0" value="0"></div>
+<div id="grid"></div>
+<div class="row" style="margin:12px 0"><button id="back">←</button><button id="forward">Шаг →</button><button id="start">К началу</button><button id="last">К повтору</button></div>
+<div id="status"></div><div id="four" class="sub"></div>
+<div class="sub">Оранжевый контур отмечает несовпадения по адресам. Показаны шаги до первого повтора включительно.</div>
+</section>
+<section>
+<h2>Проверка без эволюции</h2>
+<div id="why"></div>
+<details class="line"><summary>Как устроен расчёт</summary>
+<p>J читает слово справа налево и инвертирует биты. На каждом такте все позиции одновременно принимают большинство из себя и двух соседей по кольцу. Баланс B равен числу единиц минус число нулей.</p>
+<p>Ставим метки на рёбрах 00 и 11. Проходим метки по кругу. Записываем расстояние до следующей метки, если обе одного типа. Учитываем и переход через начало слова. Если совпадают оба списка с учётом повторений, B всегда ноль. Полное чередование тоже сохраняет баланс.</p>
+<p>Первый такт с ненулевым балансом обозначен τ. При разной длине списков τ = 0. Если длины равны, но есть расхождение кратностей, τ = (d + 1)/2 для наименьшего такого расстояния d. Проверяется совпадение этого прогноза и прямого расчёта.</p>
+</details></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),J=s=>[...s].reverse().map(x=>1-x).join(''),B=s=>2*[...s].filter(x=>x==='1').length-s.length;
+function F(s){return [...s].map((c,i)=>Number([s[(i+s.length-1)%s.length],c,s[(i+1)%s.length]].filter(x=>x==='1').length>=2)).join('')}
+function shift(s){let k=(s+s).indexOf(J(s));return k>=s.length?-1:k}
+function classify(s){
+ let z=s,seen=new Map(),a=[],t=Infinity,join=Infinity;
+ while(!seen.has(z)){if(B(z)!==0)t=Math.min(t,a.length);if(J(z)===z)join=Math.min(join,a.length);seen.set(z,a.length);a.push(z);z=F(z)}
+ let e=seen.get(z),p=a.length-e;a.push(z);
+ let pos=[...s].map((c,i)=>s[(i+1)%s.length]===c?i:-1).filter(i=>i>=0),g=[[],[]];
+ pos.forEach((v,i)=>{let d=(i===pos.length-1?pos[0]+s.length:pos[i+1])-v;if(d%2)g[+s[v]].push(d)});
+ g.forEach(u=>u.sort((a,b)=>a-b));
+ let pred=Infinity;
+ if(g[0].length!==g[1].length)pred=0;
+ else for(const d of new Set(g.flat()))if(g[0].filter(v=>v===d).length!==g[1].filter(v=>v===d).length)pred=Math.min(pred,(d+1)/2);
+ if(pred!==t)throw Error('Расхождение критерия');
+ return {s,a,t,e,p,g,pred,join}
+}
+let r;const presets=[['0000111101','Пара из 60'],['1010011010','666'],['0101010101','Двухцикл'],['000101100111','Разные формы'],['111011000100','Слияние'],['0000110111','Виден на шаге 1']];
+const bitrow=(label,x,y)=>'<div class="band"><span class="lbl">'+label+'</span>'+[...x].map((v,i)=>'<span class="bit '+(v==='1'?'one ':'')+(v!==y[i]?'diff':'')+'">'+v+'</span>').join('')+'</div>';
+function draw(k){
+ k=+k;$('slider').value=k;$('st').textContent='Такт '+k+' / '+(r.a.length-1);
+ let x=r.a[k],y=J(x),l=shift(x);
+ const cnt=(a,b)=>[...a].reduce((v,_,i)=>v+Number(a.repeat(4).slice(i,i+4)===b),0);
+ const d=cnt(x,'0000')-cnt(x,'1111');
+ $('four').textContent='Четвёрки 0000 минус 1111 по кольцу. Для w получаем '+d+', для Jw получаем '+(-d)+'.';
+ $('grid').innerHTML=bitrow('w',x,y)+bitrow('Jw',y,x);
+ $('b1').textContent=B(x);$('b2').textContent=B(y);
+ $('back').disabled=$('start').disabled=k===0;$('forward').disabled=$('last').disabled=k===r.a.length-1;
+ $('status').textContent=(l===0?'Слова совпадают.':l<0?'Сдвигом совместить нельзя.':'Сдвиг верхнего слова влево на '+l+' даёт нижнее.')+' '+(r.p===1?'С такта '+r.e+' состояние постоянно.':'Чередование с периодом 2.');
+}
+function show(s){
+ r=classify(s);$('word').value=s;$('preset').value=s;$('slider').max=r.a.length-1;
+ $('tau').textContent=r.t===Infinity?'∞':r.t;
+ $('judge').className=r.t===Infinity?'yes':'bad';
+ $('judge').textContent=r.join===0?'Зеркало совпадает с исходным словом.':r.t===Infinity?(r.join===Infinity?'Слова всегда разные. Оба баланса всегда нулевые.':'Слова сливаются на такте '+r.join+'. Баланс всегда нулевой.'):'Баланс различает пару на такте '+r.t+'.';
+ $('why').innerHTML='Расстояния от 00 до 00　<code>'+(r.g[0].join(', ')||'∅')+'</code><br>Расстояния от 11 до 11　<code>'+(r.g[1].join(', ')||'∅')+'</code><p>'+(r.t===Infinity?'Списки совпадают.':'Списки различаются.')+' Прямой расчёт подтвердил прогноз τ = '+$('tau').textContent+'.</p>';
+ for(const b of $('eg').children)b.setAttribute('aria-pressed',b.dataset.word===s);
+ draw(0)
+}
+for(let [s,name] of presets){let b=document.createElement('button');b.textContent=name;b.dataset.word=s;b.onclick=()=>show(s);$('eg').append(b)}
+function group(label,words){let g=document.createElement('optgroup');g.label=label;for(let [s,name] of words)g.append(new Option(name,s));$('preset').append(g)}
+let pairs=[],singles=[];
+for(let i=0;i<1024;i++){let s=i.toString(2).padStart(10,'0');if(classify(s).t===Infinity){if(s===J(s))singles.push([s,s+' · самозеркальное']);else if(s<J(s))pairs.push(s)}}
+group('Другие примеры',presets.slice(3).map(([s,t])=>[s,s+' · '+t]));
+group('60 пар, оба направления',pairs.flatMap((s,k)=>[s,J(s)].map((x,i)=>[x,(k+1)+(i?'б':'а')+'　'+x+' ↔ '+J(x)])));
+group('32 самозеркальных',singles);
+$('entry').onsubmit=e=>{e.preventDefault();show($('word').value)};
+$('preset').onchange=e=>show(e.target.value);$('slider').oninput=e=>draw(e.target.value);
+$('back').onclick=()=>draw(+$('slider').value-1);$('forward').onclick=()=>draw(+$('slider').value+1);
+$('start').onclick=()=>draw(0);$('last').onclick=()=>draw(r.a.length-1);
+show(presets[0][0]);
+</script></html>

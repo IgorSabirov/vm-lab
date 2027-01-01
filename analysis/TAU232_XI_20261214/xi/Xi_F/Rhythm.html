@@ -1,0 +1,70 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ритм · выбор продолжения</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ed;color:#142d36;margin:0;font:17px/1.43 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:640px;margin:auto;padding:22px 17px 42px}header{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.7px;font-weight:700;color:#39595f}h1{font-size:clamp(26px,6vw,36px);line-height:1.08;letter-spacing:-1px;margin:22px 0 14px}p{margin:12px 0}small,.note{color:#4e6569;font-size:14px}button{font:inherit;font-weight:600;cursor:pointer;min-height:49px;padding:12px 14px;border-radius:14px;border:1px solid #cedbd8;background:#fff;color:#17363a;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button:disabled{cursor:default;opacity:.42}button:focus-visible{outline:3px solid #f6af50}button:active:not(:disabled){transform:scale(.985)}.row{display:flex;gap:9px;margin:10px 0}.row>*{flex:1}.go{width:100%;background:#08675e;color:white;border:0}.panel{background:#fff;border:1px solid #d7dcd5;border-radius:22px;padding:16px;margin:14px 0}.accent{color:#037263}svg{display:block;width:100%;height:auto}.tap{font-size:28px;height:172px;width:100%;background:#123c41;color:white;border:0;border-radius:20px}.tap:active{background:#08675e}.small{font-size:14px;width:100%}.stage{background:#10363e;color:white;text-align:center;padding:12px 12px 2px;border-radius:20px}.stage svg{max-height:220px}.idx{font-size:15px;letter-spacing:.4px}.choice{font-size:22px}.chosen{background:#c3ede1;border-color:#307863}progress{width:100%;height:7px;accent-color:#097566;margin-top:15px}table{width:100%;border-collapse:collapse;margin:18px 0;text-align:left}td,th{font-size:15px;border-bottom:1px solid #cad7d5;padding:8px 4px}.hint{min-height:42px;margin:6px 0;font-size:14px;color:#446067}hr{border:0;border-top:1px solid #cdd6d2;margin:25px 0}summary{cursor:pointer;font-size:15px}#txt{width:100%}a{color:#056c63}.brand{display:flex;gap:8px;align-items:center}.tiny{padding:4px 8px;min-height:30px;font-size:12px;background:transparent}b{font-weight:700}
+</style>
+<main><header><span class="brand"><span style="font-size:19px">∿</span> РИТМ / 01</span><span id="step">Локальная проба</span></header><section id="body"></section><noscript>Для пробы нужен браузер с JavaScript.</noscript></main>
+<script>
+'use strict';
+const $=q=>document.querySelector(q), B=$('#body'),head=$('#step'),ids=[0,1,2,3], demo=[[0,.18,.37,.61,1],[0,.32,.49,.82,1],[0,.14,.52,.76,1],[0,.27,.65,.84,1]];
+const KEY='xi_rhythm_1_03', names=['A','B','C','D'];
+let d,rec=[],token=0,maxgap=0,canSave=true;
+function random(n){let x=new Uint32Array(1);crypto.getRandomValues(x);return Math.floor(x[0]/4294967296*n)}
+function sh(a){a=a.slice();for(let j=a.length-1;j>0;--j){let k=random(j+1);[a[k],a[j]]=[a[j],a[k]]}return a}
+const avg=(a,b)=>Math.max(...a.map((x,i)=>Math.abs(x-b[i])));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){canSave=false}}
+function init(mode){d={version:'1.0',mode:mode,patterns:mode==='own'?[]:demo,raw:[],trials:[],schedule:[]};for(let b=0;b<6;b++){let a=sh(ids);if(d.schedule.length&&a[0]===d.schedule.at(-1).x)a.push(a.shift());for(let x of a)d.schedule.push({block:b+1,x,order:sh(ids)})}save();next()}
+function line(a){return '<svg aria-hidden="true" viewBox="0 0 310 44"><path d="M10 22h290" stroke="#9ab5ab" stroke-width="2"/>'+a.map(t=>'<circle cx="'+(10+t*290)+'" cy="22" r="7" fill="#08786c"/>').join('')+'</svg>'}
+function intro(){
+head.textContent='Локальная проба';
+B.innerHTML='<h1>Какие ритмы складываются в целое?</h1><p>Задай четыре коротких ритма. Затем выбери, при каком движении двух кругов ты чувствуешь единую фразу.</p><div class="panel"><b>Около 4 минут</b>'+line(demo[0])+line(demo[3])+'<small>Без звука и подсказок. В каждом раунде четыре варианта и возможность пропустить выбор.</small></div>'+(d?'<button class="go" id="resume">Продолжить · '+d.trials.length+' из 24</button><hr>':'')+'<button class="go" id="own">Задать свои ритмы</button><div class="row"><button id="preset">Взять четыре готовых</button></div><p class="note">Новый запуск заменит прошлую сессию. Данные остаются в этом браузере. Проба измеряет выбор ритма. О людях и их предпочтениях по её результату судить нельзя.</p>';
+if(d)$('#resume').onclick=next;
+$('#own').onclick=()=>init('own');$('#preset').onclick=()=>init('preset')}
+function next(){if(d.patterns.length<4)capture();else if(d.trials.length===24)finish();else trial()}
+function capture(){
+head.textContent='Запись '+(1+d.patterns.length)+' / 4';rec=[];
+B.innerHTML='<h1>Пять касаний</h1><p>Выстучи пять ударов одной фразы. В каждой новой записи меняй рисунок. Скорость мы выровняем.</p><button id="tap" class="tap">Коснись здесь</button><div id="strip" class="panel">'+line([])+'</div><div class="hint" id="hint" role="status">От первого до последнего удара — от 0,6 до 6 секунд.</div><div class="row"><button id="re">Заново</button><button class="go" disabled id="ok">Принять</button></div>';
+let pattern;$('#re').onclick=capture;$('#ok').onclick=()=>{d.raw.push(rec.map(t=>Math.round(t-rec[0])));d.patterns.push(pattern);save();next()};
+function tap(){if(rec.length>=5)return;rec.push(performance.now());$('#tap').textContent=rec.length+' / 5';if(rec.length<5)return;
+let T=rec[4]-rec[0];pattern=rec.map(v=>(v-rec[0])/T);
+if(!Number.isFinite(pattern[2]))return;
+$('#strip').innerHTML=line(pattern);let err='';if(T<600||T>6000)err='Повтори в более удобном темпе, от 0,6 до 6 секунд.';
+else if(pattern.slice(1).some((v,i)=>v-pattern[i]<.105))err='Два удара слишком близки для экрана. Повтори с большей паузой.';
+else if(d.patterns.some(a=>avg(a,pattern)<.065))err='Этот рисунок почти повторяет предыдущий. Попробуй другой.';
+$('#hint').textContent=err||'Ритм записан. Можно принять или повторить.';$('#ok').disabled=!!err}
+$('#tap').onpointerdown=e=>{e.preventDefault();tap()};$('#tap').onkeydown=e=>{if(!e.repeat&&(e.key===' '||e.key==='Enter')){e.preventDefault();tap()}}}
+function trial(){
+const n=d.trials.length,q=d.schedule[n];head.textContent='Раунд '+(n+1)+' / 24';
+B.innerHTML='<progress value="'+n+'" max="24"></progress><h1>Выбери пару</h1><p>Слева один и тот же ритм в этом раунде. Справа четыре варианта. В какой паре ты видишь целое?</p><div class="stage"><div class="idx" id="idx">Четыре показа подряд</div><svg viewBox="0 0 320 158"><circle cx="82" cy="77" r="58" fill="none" stroke="#335760"/><circle cx="238" cy="77" r="58" fill="none" stroke="#335760"/><circle id="l" cx="82" cy="77" r="21" fill="#8be0d1"/><circle id="r" cx="238" cy="77" r="21" fill="#ffcc88"/></svg></div><div class="row" id="replay"><button class="small" id="all">Посмотреть все</button></div><div id="pre" class="row">'+ids.map(i=>'<button class="tiny" data-demo="'+i+'">▶ '+(i+1)+'</button>').join('')+'</div><div class="row" id="choices">'+ids.map(i=>'<button class="choice" data-k="'+i+'">'+(i+1)+'</button>').join('')+'</div><div class="row"><button data-k="4" class="small">Ни один</button><button data-k="5" class="small">Затрудняюсь</button></div><div id="state" class="hint" role="status"></div>';
+let busy=false,seen=new Set(),plays=0;maxgap=0;
+let sel=[...document.querySelectorAll('[data-k]')],pre=[...document.querySelectorAll('[data-demo]')];
+function refresh(){for(let b of sel)b.disabled=busy||seen.size<4;for(let b of pre)b.disabled=busy;$('#all').disabled=busy;$('#state').textContent=busy?'Смотри на оба круга.':seen.size===4?'Выбери номер или повтори показ кнопкой ▶.':'Посмотри все четыре пары, прежде чем выбирать.'}
+function play(seq){if(busy)return;let cur=++token;busy=true;refresh();
+let from,last,bad=false;const a=$('#l'),b=$('#r');
+function radius(p,t){let u=Math.min(...p.map(x=>Math.abs(t-190-1420*x)));return 21+34*Math.exp(-.5*(u/52)**2)}
+function reset(){a.setAttribute('r',21);b.setAttribute('r',21);for(let x of pre)x.classList.remove('chosen')}
+function draw(t){
+if(cur!==token)return;if(from==null)from=t;
+if(last!=null){maxgap=Math.max(maxgap,t-last);if(t-last>105)bad=true}last=t;
+if(document.hidden||bad){reset();busy=false;refresh();$('#idx').textContent='Повтори показ';$('#state').textContent='Показ прервался. Запусти ещё раз.';return}
+let ms=t-from,slot=Math.floor(ms/1910),i=seq[slot];
+if(i===undefined){seq.forEach(x=>seen.add(x));plays+=seq.length;reset();busy=false;refresh();$('#idx').textContent='Показ завершён';$('#all').textContent='Ещё раз';return}
+$('#idx').textContent='Пара '+(i+1)+' / 4';pre.forEach((b,j)=>b.classList.toggle('chosen',i===j));
+a.setAttribute('r',radius(d.patterns[q.x],ms%1910));b.setAttribute('r',radius(d.patterns[q.order[i]],ms%1910));requestAnimationFrame(draw)}
+requestAnimationFrame(draw)}
+$('#all').onclick=()=>play(ids);pre.forEach((b,i)=>b.onclick=()=>play([i]));
+sel.forEach((b,k)=>b.onclick=()=>{if(seen.size<4||busy)return;d.trials.push({...q,selection:k,choice:k<4?q.order[k]:k==4?'none':'unsure',plays,maxFrameGapMs:Math.round(maxgap)});save();next()});
+refresh();if(n)play(ids);if(!canSave)head.textContent+=" · без сохранения"
+}
+function score(d){
+let info=ids.map(x=>{let T=d.trials.filter(t=>t.x===x),A=T.filter(t=>t.block<=4),C=T.filter(t=>t.block>4);
+let counts=ids.map(i=>A.filter(t=>t.choice===i).length),i=counts.findIndex(n=>n>=3);
+return {x,counts,f:i,num:i<0?0:C.filter(t=>t.choice===i).length,hold:C.map(t=>t.choice)}});
+for(let a of info){let b=info[a.f];a.stable=a.f>=0&&a.num===2;a.back=a.stable&&b.num===2&&b.f===a.x}
+return info}
+function finish(){
+let info=score(d),clear=info.filter(i=>i.stable).length,returned=info.filter(i=>i.back).length,self=info.filter(i=>i.back&&i.f===i.x).length;
+head.textContent='24 / 24'; B.innerHTML='<h1>Как повторялся выбор</h1><p>Устойчивый выбор получен для <b>'+clear+' из 4</b> ритмов. Обратный переход подтвердился для <b>'+returned+' из 4</b>, включая совпадение с самим собой у '+self+'.</p><table><thead><tr><th>Ритм</th><th>Выбор</th><th>Проверка</th><th>Возврат</th></tr></thead><tbody>'+info.map(a=>'<tr><td>'+names[a.x]+'</td><td>'+(names[a.f]||'—')+'</td><td>'+(a.f<0?'—':a.num+' / 2')+'</td><td>'+(a.back?(a.f===a.x?'К себе':'Да'):a.stable&&info[a.f].stable?'Нет':'Неясно')+'</td></tr>').join('')+'</tbody></table><p>'+ (clear<4?'Для общего вывода не хватает устойчивых выборов.':returned<4?'В этих четырёх ритмах второй выбор не всегда возвращал первый.':self===4?'Все четыре раза устойчиво выбран тот же самый ритм.':'В этих четырёх ритмах второй выбор возвращал первый. Повторяемость в других наборах ещё предстоит проверить.')+'</p><p class="note">Предварительный выбор требует согласия минимум в 3 из 4 первых показов. Для подтверждения он должен повториться в обоих последних. Условие возврата проверяется в обе стороны. Это результат одной сессии.</p><button class="go" id="export">Скачать ответы · JSON</button><div class="row"><button id="copy">Скопировать</button><button id="new">В начало</button></div><details><summary>Показать исходные ответы</summary><textarea rows="6" readonly id="txt"></textarea></details>';
+let file=JSON.stringify({...d,results:info},null,2);$('#txt').value=file;$('#new').onclick=intro;$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(file);$('#copy').textContent='Скопировано'}catch(e){$('details').open=true;$('#txt').select()}};$('#export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'application/json'}));a.download='Rhythm_results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)}
+}
+try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}intro();
+</script></html>

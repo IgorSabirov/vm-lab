@@ -1,0 +1,97 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Снег · Сквозной проход</title>
+<style>
+:root{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#162f41;background:#eff4f6;--g:#007667;--o:#b34916;--b:#457193;--u:#c4cdd1}*{box-sizing:border-box}body{margin:0}main{max-width:980px;padding:24px 18px 45px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;color:#446071;font-weight:650}header span{background:#dce8ec;padding:6px 11px;border-radius:15px;letter-spacing:0}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.045em;line-height:1.1;margin:26px 0 8px}h2{font-size:20px;letter-spacing:-.02em;margin:4px 0 12px}p{margin:8px 0 14px}small,.sub{color:#496070;font-size:14px}.card{background:white;border:1px solid #d9e3e7;padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 2px 4px #24445806}
+button,select,input,textarea{font:inherit;color:inherit}button,select,input[type=number]{cursor:pointer;background:white;border:1px solid #b5c6d0;border-radius:10px;padding:10px 12px;max-width:100%}button[aria-pressed=true],.act{background:#133d52;color:white;border-color:#133d52}button:hover{box-shadow:0 2px 8px #1234481c}nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}nav{margin-top:20px}nav button{font-size:14px;font-weight:600;flex:1 auto}textarea{width:100%;font:14px/1.55 ui-monospace,monospace;padding:12px;border:1px solid #becdd5;border-radius:10px}#custom{margin-top:12px}#h{width:82px}.numgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}.stat{border-radius:14px;padding:16px;background:white;border:1px solid #dbe5e9}.stat b{display:block;font-size:32px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.stat small{font-size:13px;display:block}.stat:nth-child(1) b{color:var(--g)}.stat:nth-child(2) b{color:var(--o)}
+.legend{display:flex;gap:7px 16px;flex-wrap:wrap;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.ok{background:var(--g)}.last{background:var(--o)}.multi{background:var(--b)}.unknown{background:repeating-linear-gradient(135deg,#cad5db,#cad5db 4px,#ecf0f2 4px,#ecf0f2 8px)}input[type=range]{width:100%;accent-color:#123e50}.timeline{display:grid;grid-template-columns:minmax(75px,25%) 1fr;align-items:center;gap:10px 12px;font-size:14px;overflow-wrap:anywhere}.bar{position:relative;display:flex;background:#eaf0f3;border-radius:6px;height:24px;overflow:hidden}.bar:after{content:'';position:absolute;top:0;height:100%;left:var(--at);width:2px;background:#10191e;box-shadow:1px 0 white,-1px 0 white}.axis{display:flex;justify-content:space-between;align-items:end;color:#587182;font-size:12px}.clock{font-size:17px;font-weight:680;color:#0c5966}.item{padding:10px 0;border-bottom:1px solid #e5ecee;display:flex;justify-content:space-between;gap:13px;overflow-wrap:anywhere}.item span{text-align:right}.focus{font-weight:650;color:#a73e12}
+summary{cursor:pointer;font-weight:600}details{margin:16px 0}#error{color:#9d351b;font-weight:600}#download{font-size:14px;margin:8px 0}a{color:#146779}#sample{margin-top:14px}#sample label{flex:1}#sample select{width:100%;font-size:15px}.explain{background:#e5f1f1;padding:12px 14px;border-radius:10px;font-size:15px;margin:12px 0}#note{min-height:24px}.muted{color:#4d6470}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e69a42} @media(max-width:630px){.numgrid{grid-template-columns:1fr 1fr}.card{padding:15px}main{padding:18px 12px}.stat{padding:12px}.row label{min-width:150px}.stat b{font-size:27px}.timeline{font-size:13px;gap:8px}.legend{font-size:12px}.item{font-size:14px}}
+</style>
+<main><header>МОСКВА &nbsp; / &nbsp; СНЕГ <span>Локальный расчёт</span></header>
+<h1>Когда открыт весь путь?</h1>
+<p class="sub">Проверка сквозной доступности. Каждый путь состоит из обязательных участков. Одно препятствие прерывает проход.</p>
+<nav><button id="d0">Четыре пути</button><button id="d1">Одна перестановка</button><button id="d2">Свои отметки</button></nav>
+<div id="sample" class="row">
+<label>Очередь работ<select id="which"><option value="0">Исходная</option><option value="1">Согласованная</option></select></label>
+<label>После завершения<select id="life"><option value="0">До конца часа</option><option value="15">Открыто 15 минут</option><option value="20">Открыто 20 минут</option><option value="10">Открыто 10 минут</option></select></label>
+</div>
+<div class="card" hidden id="custom"><h2>Журнал доступности</h2>
+<p class="sub">Вставь строки через точку с запятой. Время в целых минутах от начала наблюдения. Правая граница не входит. Код 1 означает подтверждённый проход, 0 — подтверждённую преграду, ? — нет данных. Пробелы во времени считаются неизвестными. Включи все обязательные участки, даже если по ним нет сведений. Заголовок необязателен.</p>
+<textarea id="csv" rows="9" aria-label="Журнал доступности"></textarea>
+<div class="row"><label>Период, мин <input id="h" type="number" min="1" max="1440" value="60"></label><button id="run" class="act">Рассчитать</button><button id="template">Пример</button></div>
+<small>Для нескольких маршрутов с общим участком повтори его строки в каждом. До 100 путей и 500 участков. Страница работает без сети. Маршруты с обходом оценивай раздельно.</small></div>
+<p id="error" role="alert"></p>
+<div id="view"><div id="note" class="explain"></div>
+<div class="numgrid" id="stats"></div>
+<section class="card"><h2>Готовность по минутам</h2><div class="legend"><span><i class="ok"></i>Открыто</span><span><i class="last"></i>Остался один участок</span><span><i class="multi"></i>Преград несколько</span><span><i class="unknown"></i>Данные неполны</span></div><br><div id="lines" class="timeline"></div>
+<div class="row" style="margin-top:16px"><span>Момент проверки</span><span id="time" class="clock"></span></div>
+<input id="minute" type="range" min="0" value="24" max="59" aria-label="Момент проверки">
+<div id="actions"></div><p class="sub" id="hint"></p>
+</section>
+<section class="card"><h2>Что мешало пройти</h2><p class="sub">Число минут, когда ровно один участок оставался закрытым при подтверждённой доступности всех остальных. Это верхняя граница времени, которое можно было бы вернуть мгновенным устранением этой преграды. Повторные строки разных путей не означают разные работы.</p>
+<div id="rank"></div><button id="download">Скачать расчёт · JSON</button>
+<details><summary>Как читать интервалы</summary><p>Сумма по всем путям за один час может быть больше 60 минут. Одно и то же время на двух разных путях считается дважды. Численность пешеходов здесь не учитывается.</p><p>При хотя бы одном неизвестном участке минута отмечается как неполная. Верхняя граница открытого времени включает лишь те неполные минуты, в которых нет известной преграды. Все результаты зависят от полноты перечня участков.</p><p>Применяй только проверенные интервалы доступности. Отметка о проезде машины сама по себе проход не подтверждает. Программа не назначает исполнителей и не меняет действующие приоритеты.</p></details>
+</section></div>
+<footer class="sub">Учебная модель и журнал наблюдения · 13 декабря 2026 г. Данные остаются на устройстве. Сохрани результат перед закрытием.</footer></main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),labels=['Открыто','Остался один участок','Несколько преград','Неполные данные'],colors=['ok','last','multi','unknown'];
+const sample='Путь;Участок;С;До;Статус\nПуть 1;Подход;0;10;0\nПуть 1;Подход;10;60;1\nПуть 1;Переход;0;25;0\nПуть 1;Переход;25;42;1\nПуть 1;Переход;42;60;0\nПуть 1;Площадка;0;60;1\nПуть 2;Подход;0;60;1\nПуть 2;Переход;0;10;?\nПуть 2;Переход;10;60;1';
+let mode=0,H=60,maps,exported;
+function add(parent,tag,txt,cls){let e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e}
+function preset(){
+ const sel=+$('which').value,L=+$('life').value||60;
+ let a=mode?[11,52,19,28,40]:[10,20,30,40],b=mode?(sel?[23,30,42,12,6]:[30,20,42,12,6]):(sel?[10,20,30,40]:[40,30,20,10]),rows=[];
+ a.forEach((t,i)=>[t,b[i]].forEach((s,j)=>{const r='Путь '+(i+1),z=j?'Сторона Б':'Сторона А';for(let [x,y,v] of [[0,s,0],[s,Math.min(s+L,60),1],[Math.min(s+L,60),60,0]])if(x<y)rows.push([r,z,x,y,v].join(';'))}));
+ return rows.join('\n')}
+function parse(s){
+ let r=new Map(),num=0;
+ if(!Number.isInteger(H)||H<1||H>1440)throw Error('Период от 1 до 1440 целых минут.');
+ s.trim().split(/\r?\n/).forEach((line,i)=>{
+ if(!line.trim())return;
+ let arr=line.split(';').map(z=>z.trim()),[k,e,a,b,v]=arr;
+ if(i===0&&v&&v.toLowerCase()==='статус')return;
+ if(!k||!e||arr.length!==5||!/^\d+$/.test(a)||!/^\d+$/.test(b)||+a>=+b||+b>H||!['0','1','?'].includes(v))throw Error('Проверь строку '+(i+1)+'. Нужны путь, участок, начало, конец и код.');
+ if(!r.has(k))r.set(k,new Map());let p=r.get(k);if(!p.has(e)){p.set(e,Array(H));num++}
+ if(r.size>100||num>500)throw Error('Слишком много путей или участков.');
+ let z=p.get(e);for(let t=+a;t<+b;t++){if(z[t]!=null)throw Error('Пересечение интервалов в строке '+(i+1)+'.');z[t]=v}
+ });if(!r.size)throw Error('Добавь наблюдения.');return r;
+}
+function calc(){
+ $('error').textContent='';$('view').hidden=true;H=mode===2?+$('h').value:60;
+ let raw=mode===2?$('csv').value:preset(),route;
+ try{route=parse(raw)}catch(e){$('error').textContent=e.message;return}
+ maps=[];const total=[0,0,0,0],hist=[];let upper=0;
+ for(let [name,sections] of route){
+ let times=[],why=[],c=[0,0,0,0],bounds=0;
+ for(let t=0;t<H;t++){
+ let missing=[],blocked=[];
+ for(let [e,row] of sections){if(row[t]==='0')blocked.push(e);else if(row[t]!=='1')missing.push(e)}
+ const st=missing.length?3:Math.min(blocked.length,2);times.push(st);c[st]++;total[st]++;
+ why.push(missing.length?'Нет данных · '+missing.join(', ')+(blocked.length?' / закрыто · '+blocked.join(', '):''):blocked.length?blocked.join(', '):'Путь открыт');
+ if(!blocked.length){upper++;bounds++}
+ }
+ for(let e of sections.keys()){let cnt=times.reduce((n,z,t)=>n+(z===1&&why[t]===e?1:0),0);if(cnt)hist.push({name,e,cnt})}
+ maps.push({name,times,why,minutes:c,openUpper:bounds});
+ }
+ hist.sort((a,b)=>b.cnt-a.cnt);exported={mode:['four','example45','own'][mode],observations:raw,horizon:H,labels,minutes:total,upper,paths:maps,uniqueBlocker:hist};
+ $('view').hidden=false;
+ $('note').textContent=mode===0?'Условный пример. Две бригады выполняют по четыре работы за 40 минут. Меняется очередь второй бригады. Переходы в этом примере не занимают времени.':mode===1?'Расчётный пример № 45. Бригада Б меняет местами пути 1 и 2 в своей очереди. Окончание обеих очередей остаётся на 52-й и 42-й минутах. Переходы учтены.':'По введённым наблюдениям подтверждено '+total[0]+' мин сквозного прохода. С учётом неизвестных участков возможно до '+upper+' мин.';
+ $('stats').replaceChildren();['Открыто, мин','Одна преграда, мин','Несколько, мин','Неполные, мин'].forEach((l,i)=>{let b=add($('stats'),'div',null,'stat');add(b,'b',String(total[i]));add(b,'small',l)});
+ let el=$('lines');el.replaceChildren();add(el,'div','Путь');let ax=add(el,'div',null,'axis');for(let t of [0,Math.floor(H/2),H])add(ax,'span',t+(t===H?' мин':''));
+ for(let m of maps){add(el,'div',m.name);let bar=add(el,'div',null,'bar');
+ for(let t=0;t<H;){let i=t;while(t<H&&m.times[t]===m.times[i])t++;let z=add(bar,'div',null,colors[m.times[i]]);z.style.width=((t-i)*100/H)+'%';z.title=labels[m.times[i]]+' · '+i+'–'+t+' мин'}}
+ $('minute').max=H-1;
+ $('rank').replaceChildren();for(let item of hist){let e=add($('rank'),'div',null,'item');add(e,'div',item.name+' · '+item.e);add(e,'b',item.cnt+' мин')}
+ if(!hist.length)add($('rank'),'p','Таких интервалов нет.');
+ clock()
+}
+function clock(){
+ let t=+$('minute').value;$('time').textContent=t+' мин';$('lines').style.setProperty('--at',((t+.5)*100/H)+'%');$('actions').replaceChildren();
+ for(let m of maps){let e=add($('actions'),'div',null,'item');add(e,'div',m.name);add(e,'span',m.why[t],m.times[t]===1?'focus':'muted')}
+ $('hint').textContent='Оранжевым выделен единственный закрытый участок. Перед передачей задания нужно проверить актуальность данных, ответственного и время до следующего заноса.'
+}
+function change(m){mode=m;[0,1,2].forEach(i=>$('d'+i).setAttribute('aria-pressed',String(m===i)));$('sample').style.display=m===2?'none':'flex';$('custom').hidden=m!==2;calc()}
+$('csv').value=sample;[0,1,2].forEach(i=>$('d'+i).onclick=()=>change(i));$('run').onclick=calc;$('template').onclick=()=>{$('csv').value=sample;$('h').value=60;calc()};
+$('csv').oninput=$('h').oninput=()=>{$('view').hidden=true;$('error').textContent='Пересчитай после изменений.'};
+$('which').onchange=$('life').onchange=calc;$('minute').oninput=clock;
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(exported,null,2)],{type:'application/json'}));a.download='route_minutes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)};change(0)
+</script></html>
