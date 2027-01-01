@@ -1,0 +1,10 @@
+{
+  "base": "3bcb8465d25cb6f97b90f1a574c682ed5dd56edb",
+  "prior_knowledge": "Prior combinatorial counts and old permutations are known. This checks reproducibility and completeness of the proof, not an out-of-sample prediction.",
+  "scope": "The 16-state minimal reversible lifts of the projected relation. No connectivity or single-orbit filter. The reference T keeps the external index.",
+  "first": "Read the pinned table. Compute supports, stabilizers, cycle decompositions of T and T^{-1}U, and the join of invariant partitions.",
+  "second": "Read only P and C. Enumerate directed support from all compatible involutions, fix light arrows by canonical naming, try all 8! remaining bijections. Compute ranks and simultaneous invariant dimensions by rational row reduction. Enumerate end symmetries directly.",
+  "expected": {"n_lifts":16,"projections":[8,8],"atoms":4,"by_sites":[1,4,6,4,1],"lost_dimension":[0,1,1,1,1],"symmetric":["0000","1111"]},
+  "controls": "T gives zero loss. The all-site rule respects every symmetry. One and three sites have equal stabilizer orders but unequal ranks.",
+  "comparison": "Join by images, compare integers exactly. Absolute tolerance zero. No random numbers, discretization or floating-point integration."
+}
