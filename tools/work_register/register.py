@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from inventory import VM, Trees, pages, scan, require, PRIO
-from work_publish import REPOS, api, head, publish, read_file
+from work_publish import REPOS, branches, previous, publish
 
 
 def encode(data):
@@ -126,22 +126,21 @@ def render(data, sources):
 
 def run(repo, write=False):
     require(repo in REPOS,'Wrong repository')
-    expected=head(repo)
-    prior=json.loads(read_file(repo,expected,'WORKS.json')) if expected else None
     with tempfile.TemporaryDirectory() as folder:
         g=Trees(folder)
         heads,refs=g.fetch(repo)
+        expected,prior=previous(g,repo)
         pulls=pages(repo)
         data,sources=scan(repo,g,heads,refs,pulls,prior)
-    files=render(data,sources)
-    print('REGISTER_SUMMARY '+json.dumps(data['summary'],sort_keys=True),flush=True)
-    require(api(repo,'git/ref/heads/main')['object']['sha']==heads['main'],'main moved, retry')
-    if write:
-        require(os.environ['GITHUB_SHA']==heads['main'],'Stale publishing workflow')
-        new=publish(repo,files,expected)
-        print('REGISTER_COMMIT',new,'unchanged' if new==expected else 'published')
-    else:
-        print('Read-only preview')
+        files=render(data,sources)
+        print('REGISTER_SUMMARY '+json.dumps(data['summary'],sort_keys=True),flush=True)
+        require(branches(g)['refs/heads/main']==heads['main'],'main moved, retry')
+        if write:
+            require(os.environ['GITHUB_SHA']==heads['main'],'Stale publishing workflow')
+            new=publish(g,repo,files,expected)
+            print('REGISTER_COMMIT',new,'unchanged' if new==expected else 'published')
+        else:
+            print('Read-only preview')
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as fp:
             fp.write('## Work register\n\n```json\n'+encode(data['summary']).decode()+'```\n')

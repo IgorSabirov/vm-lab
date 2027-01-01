@@ -93,9 +93,9 @@ class TestRegister(unittest.TestCase):
     def test_pagination(self):
         p=[dict(number=i,head={'sha':str(i).zfill(40)},state='open',merged_at=None,title='',
                 draft=False,base={'ref':'topic'}) for i in range(101)]
-        with patch('inventory.api',side_effect=[p[:100],p[100:]]):
+        with patch('inventory.batches',return_value=[p[:100],p[100:]]):
             self.assertEqual(len(pages(VM)),101)
-        with patch('inventory.api',side_effect=[p[:100],p[:1]]):
+        with patch('inventory.batches',return_value=[p[:100],p[:1]]):
             with self.assertRaises(ValueError):
                 pages(VM)
 

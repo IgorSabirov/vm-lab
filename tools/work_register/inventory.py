@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
-from work_publish import REPOS, api
+from work_publish import REPOS, batches
 
 VM = 'IgorSabirov/vm-lab'
 REGISTRY = 'analysis/NOW_RESULTS_SYNTHESIS_20261106/RESULTS_REGISTER.json'
@@ -40,9 +40,7 @@ def require(ok, msg):
 
 def pages(repo):
     pulls = {}
-    n = 1
-    while True:
-        batch = api(repo, f'pulls?state=all&sort=created&direction=asc&per_page=100&page={n}')
+    for batch in batches(repo):
         require(isinstance(batch, list), 'Missing PR page')
         for p in batch:
             k = p['number']
@@ -51,9 +49,7 @@ def pages(repo):
                     'Duplicate or invalid PR data')
             pulls[k] = dict(sha=sha, state='merged' if p['merged_at'] else p['state'],
                             title=p['title'], draft=p['draft'], base=p['base']['ref'])
-        if len(batch) < 100:
-            return pulls
-        n += 1
+    return pulls
 
 
 class Trees:

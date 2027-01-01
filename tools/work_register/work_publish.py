@@ -1,149 +1,156 @@
-"""Publish five deterministic files to the owned work-register branch only."""
+"""One fast-forward of a dedicated branch. No Contents or Git Data REST writes."""
 import base64
 import hashlib
 import json
 import os
 import re
-import time
+import subprocess
 import urllib.error
 import urllib.request
 
 REPOS = {"IgorSabirov/vm-lab", "IgorSabirov/ToV"}
-REF = "heads/work-register"
-NAMES = frozenset({"README.md", "WORKS.json", "WORKS.csv", "COVERAGE.md", "SOURCES.json"})
+REF = "refs/heads/work-register"
+NAMES = frozenset({"README.md","WORKS.json","WORKS.csv","COVERAGE.md","SOURCES.json"})
 MARKER = ".work-register"
 MAX_BLOB = 100_000_000
 
 
-def _check(ok, message):
+def check(ok, msg):
     if not ok:
-        raise ValueError(message)
+        raise ValueError(msg)
 
 
-def _sha(value):
-    _check(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{40}", value), "Invalid Git SHA")
-    return value
-
-
-def _blob(data):
+def blob_id(data):
     h = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0")
     h.update(data)
     return h.hexdigest()
 
 
-def _marker(repo):
+def marker(repo):
     return f"work-register v1 {repo}\n".encode()
 
 
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
-
-
-def _request(repo, path, method="GET", body=None):
-    _check(repo in REPOS, "Unexpected repository")
-    path = path.lstrip("/")
-    _check(".." not in path.split("?", 1)[0].split("/") and "\\" not in path, "Invalid API path")
-    url = f"https://api.github.com/repos/{repo}" + ("/" + path if path else "")
-    headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
-               "User-Agent": "work-register"}
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        headers["Authorization"] = "Bearer " + token
-    data = None
-    if body is not None:
-        headers["Content-Type"] = "application/json"
-        data = json.dumps(body, separators=(",", ":")).encode()
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    opener = urllib.request.build_opener(_NoRedirect())
-    for attempt in range(3):
-        try:
-            with opener.open(req, timeout=90) as response:
-                return json.load(response)
-        except (urllib.error.URLError, TimeoutError) as exc:
-            if method != "GET" or attempt == 2:
-                raise
-            if isinstance(exc, urllib.error.HTTPError) and exc.code not in (502, 503, 504):
-                raise
-            time.sleep(2**attempt)
-
-
-def api(repo, path):
-    return _request(repo, path)
-
-
-def head(repo):
+def response(req):
     try:
-        result = api(repo, "git/ref/" + REF)
-    except urllib.error.HTTPError as exc:
-        if exc.code != 404:
-            raise
-        return None
-    _check(result["ref"] == "refs/" + REF and result["object"]["type"] == "commit",
-           "Unexpected registry reference")
-    return _sha(result["object"]["sha"])
+        with urllib.request.urlopen(req,timeout=90) as result:
+            return json.load(result)
+    except urllib.error.HTTPError as e:
+        with e:
+            remaining=e.headers.get('x-ratelimit-remaining')
+            reset=e.headers.get('x-ratelimit-reset')
+            raise RuntimeError(f'PR metadata HTTP {e.code}, remaining={remaining}, reset={reset}') from e
 
 
-def _manifest(repo, sha):
-    result = api(repo, "git/trees/" + _sha(sha))
-    entries = result["tree"]
-    _check(result.get("truncated") is False and len(entries) == len(NAMES) + 1,
-           "Unexpected or incomplete work-register tree")
-    items = {e["path"]: _sha(e["sha"]) for e in entries
-             if e["mode"] == "100644" and e["type"] == "blob"}
-    _check(set(items) == NAMES | {MARKER} and items[MARKER] == _blob(_marker(repo)),
-           "Unowned or modified work-register tree")
-    return items
+def batches(repo):
+    """Page the PR connection, including drafts and closed PRs. No diff or bodies."""
+    check(repo in REPOS,'Unknown repository')
+    token=os.environ.get('GITHUB_TOKEN')
+    if not token:
+        page=1
+        while True:
+            rows=response(urllib.request.Request(
+                f'https://api.github.com/repos/{repo}/pulls?state=all&sort=created&direction=asc'
+                f'&per_page=100&page={page}',headers={'User-Agent':'work-register'}))
+            yield rows
+            if len(rows)<100:
+                return
+            page+=1
+    query="""query($name: String!, $after: String) {
+      repository(owner: "IgorSabirov", name: $name) {
+        pullRequests(first: 100, after: $after, orderBy: {field: CREATED_AT, direction: ASC}) {
+          pageInfo { hasNextPage endCursor }
+          totalCount
+          nodes { number state title isDraft headRefOid baseRefName }
+        }
+      }
+    }"""
+    cursor=None
+    seen=0
+    while True:
+        params={'query':query,'variables':{'name':repo.split('/')[1],'after':cursor}}
+        r=response(urllib.request.Request('https://api.github.com/graphql',
+            data=json.dumps(params).encode(),headers={'Authorization':'Bearer '+token,
+            'Content-Type':'application/json','User-Agent':'work-register'}))
+        if r.get('errors'):
+            raise RuntimeError('PR query failed: '+str([x.get('type') for x in r['errors']]))
+        conn=r['data']['repository']['pullRequests']
+        rows=conn['nodes']
+        seen+=len(rows)
+        yield [dict(number=p['number'], head={'sha':p['headRefOid']},state=p['state'].lower(),
+                    merged_at=p['state']=='MERGED', title=p['title'],draft=p['isDraft'],
+                    base={'ref':p['baseRefName']}) for p in rows]
+        if not conn['pageInfo']['hasNextPage']:
+            check(seen==conn['totalCount'],'PR inventory changed during scan')
+            break
+        new=conn['pageInfo']['endCursor']
+        check(new and new!=cursor,'No pagination progress')
+        cursor=new
 
 
-def read_file(repo, sha, path):
-    """Read an immutable register snapshot, including files over the Contents API limit."""
-    _check(path in NAMES, "Unknown registry file")
-    oid = _manifest(repo, sha)[path]
-    blob = api(repo, "git/blobs/" + oid)
-    _check(blob.get("sha") == oid and blob["encoding"] == "base64"
-           and 0 <= blob["size"] <= MAX_BLOB, "Invalid registry blob metadata")
-    raw = base64.b64decode("".join(blob["content"].split()), validate=True)
-    _check(len(raw) == blob["size"] and _blob(raw) == oid, "Registry blob mismatch")
-    return raw
+def manifest(g,repo,rev):
+    check(re.fullmatch('[a-f0-9]{40}',rev),'Malformed revision')
+    entries=g.entries(rev)
+    modes=g.git('ls-tree','-z',rev).split(b'\0')[:-1]
+    check(len(modes)==len(NAMES)+1 and all(row.startswith(b'100644 blob ') for row in modes)
+          and set(entries)==NAMES|{MARKER} and entries[MARKER][1]==blob_id(marker(repo)),
+          'Unknown work-register tree or ownership marker')
+    return {p:v[1] for p,v in entries.items()}
 
 
-def publish(repo, files: dict[str, bytes], expected: str | None) -> str:
-    """Compare-and-publish. A moved branch, unknown tree or incomplete output fails closed."""
-    _check(repo in REPOS and os.getenv("GITHUB_REPOSITORY") == repo
-           and os.getenv("GITHUB_REF") == "refs/heads/main"
-           and os.getenv("GITHUB_EVENT_NAME") in {"push", "schedule", "workflow_dispatch", "workflow_run"}
-           and os.getenv("GITHUB_TOKEN"), "Publication requires the trusted main workflow")
-    _check(set(files) == NAMES and all(isinstance(v, bytes) and 0 < len(v) <= MAX_BLOB
-                                       for v in files.values()), "Invalid registry output")
-    if expected is not None:
-        _sha(expected)
-    _check(head(repo) == expected, "Registry branch moved before publication")
-    before = _manifest(repo, expected) if expected is not None else {}
-    output = dict(files)
-    output[MARKER] = _marker(repo)
-    wanted = {name: _blob(raw) for name, raw in output.items()}
-    if before == wanted:
-        _check(head(repo) == expected, "Registry branch moved during comparison")
+def previous(g,repo):
+    rows=g.git('for-each-ref','--format=%(objectname)','refs/scanned/heads/work-register').splitlines()
+    if not rows:
+        return None,None
+    check(len(rows)==1,'Ambiguous register ref')
+    sha=rows[0].decode()
+    oid=manifest(g,repo,sha)['WORKS.json']
+    raw=g.bytes(oid)
+    check(blob_id(raw)==oid,'Snapshot hash mismatch')
+    return sha,json.loads(raw)
+
+
+def branches(g):
+    refs=g.git('ls-remote','--heads','origin','refs/heads/main',REF).decode().splitlines()
+    return {name:sha for sha,name in (r.split() for r in refs)}
+
+
+def send(g,repo,sha):
+    # The token is not in the URL or arguments. Credential use is confined to
+    # a single Git subprocess, the known origin and the work-register refspec.
+    target=f'https://github.com/{repo}.git'
+    check(g.git('remote','get-url','--push','origin').decode().strip()==target,'Unexpected remote')
+    auth=base64.b64encode(('x-access-token:'+os.environ['GITHUB_TOKEN']).encode()).decode()
+    env=dict(g.env,GIT_CONFIG_COUNT='1',GIT_CONFIG_KEY_0='http.https://github.com/.extraheader',
+             GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+auth)
+    subprocess.run(['git','-c','http.followRedirects=false','push','--quiet','origin',sha+':'+REF],
+                   cwd=g.path,env=env,check=True)
+
+
+def publish(g,repo,files,expected):
+    check(repo in REPOS and os.getenv('GITHUB_REPOSITORY')==repo and
+          os.getenv('GITHUB_REF')=='refs/heads/main' and os.getenv('GITHUB_TOKEN') and
+          os.getenv('GITHUB_EVENT_NAME') in {'push','schedule','workflow_run','workflow_dispatch'},
+          'Publication requires a trusted main workflow')
+    check(files.keys()==NAMES and all(isinstance(v,bytes) and 0<len(v)<=MAX_BLOB
+                                     for v in files.values()),'Invalid registry output')
+    old=manifest(g,repo,expected) if expected else {}
+    output={**files,MARKER:marker(repo)}
+    wanted={name:blob_id(raw) for name,raw in output.items()}
+    check(branches(g).get(REF)==expected,'Registry moved during scan')
+    if wanted==old:
         return expected
-    entries = []
+    entries=[]
     for name in sorted(output):
-        oid = wanted[name]
-        if before.get(name) != oid:
-            data = base64.b64encode(output[name]).decode("ascii")
-            new = _request(repo, "git/blobs", "POST", {"encoding": "base64", "content": data})
-            _check(new["sha"] == oid, "Blob upload mismatch")
-        entries.append(dict(path=name, mode="100644", type="blob", sha=oid))
-    tree = _sha(_request(repo, "git/trees", "POST", {"tree": entries})["sha"])
-    _check(_manifest(repo, tree) == wanted, "Staged tree mismatch")
-    commit = _sha(_request(repo, "git/commits", "POST", {
-        "message": "Register works and update source links",
-        "tree": tree, "parents": [expected] if expected else []})["sha"])
-    _check(head(repo) == expected, "Registry branch moved during publication")
-    if expected:
-        _request(repo, "git/refs/" + REF, "PATCH", {"sha": commit, "force": False})
-    else:
-        _request(repo, "git/refs", "POST", {"ref": "refs/" + REF, "sha": commit})
-    _check(head(repo) == commit and _manifest(repo, commit) == wanted,
-           "Published registry readback mismatch")
-    return commit
+        oid=g.git('hash-object','-w','--stdin',data=output[name]).decode().strip()
+        check(oid==wanted[name],'Blob mismatch')
+        entries.append(f'100644 blob {oid}\t{name}\n')
+    tree=g.git('mktree',data=''.join(entries).encode()).decode().strip()
+    parents=['-p',expected] if expected else []
+    sha=g.git('-c','user.name=github-actions[bot]',
+              '-c','user.email=41898282+github-actions[bot]@users.noreply.github.com',
+              'commit-tree',tree,*parents,'-m','Register works and refresh coverage').decode().strip()
+    check(manifest(g,repo,sha)==wanted,'Staged tree mismatch')
+    check(branches(g).get(REF)==expected,'Registry moved before publication')
+    send(g,repo,sha)
+    check(branches(g).get(REF)==sha,'Published ref mismatch')
+    return sha
