@@ -1,0 +1,70 @@
+name: CCC-SPARC author reproduction
+on:
+  push:
+    branches: ['research/ccc-tl-extension-20261205']
+    paths:
+      - '.github/workflows/ccc-sparc-reproduction.yml'
+      - 'analysis/CCC_TL_EXTENSION_20261205/RUN_PLAN.json'
+      - 'analysis/CCC_TL_EXTENSION_20261205/requirements.txt'
+      - 'analysis/CCC_TL_EXTENSION_20261205/prepare_and_run.py'
+      - 'analysis/CCC_TL_EXTENSION_20261205/publish_results.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ccc-sparc-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    if: github.repository == 'IgorSabirov/vm-lab' && github.ref == 'refs/heads/research/ccc-tl-extension-20261205'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Materialize exact author source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: rgupta-uottawa/CCC_SPARC
+          ref: 0a1b208227def246b43c691569adb2ae88b44231
+          path: analysis/CCC_TL_EXTENSION_20261205/vendor/CCC_SPARC
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: analysis/CCC_TL_EXTENSION_20261205/requirements.txt
+      - name: Install pinned author-runtime dependencies
+        run: python -m pip install --disable-pip-version-check -r analysis/CCC_TL_EXTENSION_20261205/requirements.txt
+      - name: Prepare the legacy author output directory
+        run: sudo mkdir -p /mnt/user-data/outputs && sudo chown "$(id -u):$(id -g)" /mnt/user-data
+      - name: Calibrate and run the unmodified author pipeline
+        id: execute
+        run: python analysis/CCC_TL_EXTENSION_20261205/prepare_and_run.py
+      - name: Preserve author source, environment, logs and outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ccc-sparc-reproduction-${{ github.run_id }}
+          path: |
+            analysis/CCC_TL_EXTENSION_20261205/vendor/CCC_SPARC/
+            analysis/CCC_TL_EXTENSION_20261205/runs/${{ github.run_id }}/
+            analysis/CCC_TL_EXTENSION_20261205/LATEST.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Publish exact donor snapshot and run evidence without deletions
+        if: always() && steps.execute.outcome != 'skipped'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python analysis/CCC_TL_EXTENSION_20261205/publish_results.py

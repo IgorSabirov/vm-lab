@@ -1,0 +1,62 @@
+name: MULTING v25 author reproduction
+on:
+  push:
+    branches: ['research/ccc-tl-extension-20261205']
+    paths:
+      - '.github/workflows/multing-v25-reproduction.yml'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/requirements-ci.txt'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/run.py'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/publish_results.py'
+      - 'analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/RUN_PLAN.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: multing-v25-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    if: github.repository == 'IgorSabirov/vm-lab' && github.ref == 'refs/heads/research/ccc-tl-extension-20261205'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13.5'
+          cache: pip
+          cache-dependency-path: analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/requirements-ci.txt
+      - name: Install pinned author-runtime dependencies
+        run: python -m pip install --disable-pip-version-check -r analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/requirements-ci.txt
+      - name: Run original MULTING v25 author source, unmodified
+        id: execute
+        run: python analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/run.py
+      - name: Preserve original ZIP, extracted source tree, logs and results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: multing-v25-reproduction-${{ github.run_id }}
+          path: |
+            analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/source_archive/
+            analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/vendor/archive/
+            analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/runs/${{ github.run_id }}/
+            analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/LATEST.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Publish exact author material and run evidence
+        if: always() && steps.execute.outcome != 'skipped'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python analysis/CCC_TL_EXTENSION_20261205/MULTING_v25/publish_results.py
