@@ -2,7 +2,7 @@
 
 [Автоматический реестр](README.md) · [Все источники](SOURCES.json) · [Снимок main](https://github.com/IgorSabirov/vm-lab/tree/121033b624c4befa03807b66e19e6127e3b5098d)
 
-Проверено веток без служебной work-register — 269. PR — 228, открытых — 100. Коммитов по первому родителю main — 547.
+Проверено веток без служебной work-register — 270. PR — 228, открытых — 100. Коммитов по первому родителю main — 547.
 
 ## Пакеты analysis без прямого указания в карточке R
 
@@ -116,7 +116,7 @@
 | [#314](https://github.com/IgorSabirov/vm-lab/pull/314) | 3 | R130 · Gen\_906 и Corr\_906 — происхождение шеститочечной корреляции и знак времени в Q7 |
 | [#313](https://github.com/IgorSabirov/vm-lab/pull/313) | 1 | R131 · Slice\_906 — форма нейтринного спектра, часы и выходы BBN |
 | [#296](https://github.com/IgorSabirov/vm-lab/pull/296) | 1 | R131 · BBN и CLASS при 158 кэВ и шесть подгонок с общей нормировкой A и B |
-| [#295](https://github.com/IgorSabirov/vm-lab/pull/295) | 3 | R130 / R131 · Карта каббалы, кольца Арриги и метрономы M1. Код, данные и пределы наблюдения |
+| [#295](https://github.com/IgorSabirov/vm-lab/pull/295) | 4 | R130 / R131 · Карта каббалы, кольца Арриги и метрономы M1. Код, данные и пределы наблюдения |
 | [#293](https://github.com/IgorSabirov/vm-lab/pull/293) | 0 | Bump pyyaml from 6.0.4 to 6.0.5 |
 | [#292](https://github.com/IgorSabirov/vm-lab/pull/292) | 1 | R130 · ADD — два функционала одной лестницы, возврат пары и задержки встреч |
 | [#291](https://github.com/IgorSabirov/vm-lab/pull/291) | 1 | R130/R131 · ADD — обход кольца и направление времени без назначения ролей |
@@ -164,7 +164,7 @@
 | [#223](https://github.com/IgorSabirov/vm-lab/pull/223) | 38 | Mirror partners: сохранить разбор и связи с целевыми R |
 | [#222](https://github.com/IgorSabirov/vm-lab/pull/222) | 37 | R150–R132: закрытие размерного энергетического масштаба через спектральную геометрию |
 | [#221](https://github.com/IgorSabirov/vm-lab/pull/221) | 32 | R132/R133/R150: two-contact continuum, Dirac factorization and marked-circle refinement |
-| [#219](https://github.com/IgorSabirov/vm-lab/pull/219) | 30 | R141–R148. Синхронизация реестра и воспроизводимых материалов с полной HTML-моделью |
+| [#219](https://github.com/IgorSabirov/vm-lab/pull/219) | 31 | R141–R148. Синхронизация реестра и воспроизводимых материалов с полной HTML-моделью |
 | [#218](https://github.com/IgorSabirov/vm-lab/pull/218) | 8 | R141–R147. Общая модель кольца, арифметики Ланглендса и геометрии Перельмана |
 | [#214](https://github.com/IgorSabirov/vm-lab/pull/214) | 6 | R143. Физическая генеалогия корпуса по представителям R142 |
 | [#213](https://github.com/IgorSabirov/vm-lab/pull/213) | 3 | R142 · Магические числа в физике |
@@ -175,9 +175,9 @@
 | [#205](https://github.com/IgorSabirov/vm-lab/pull/205) | 6 | R140 · Мера Хаара и квантовые истории на именованных графах ADD |
 | [#203](https://github.com/IgorSabirov/vm-lab/pull/203) | 4 | R139 · Мост Арриги — когерентный перенос при именованной перестройке ADD |
 | [#200](https://github.com/IgorSabirov/vm-lab/pull/200) | 3 | R138 · Доноры рекомбинации и роста между BBN и Lumina |
-| [#198](https://github.com/IgorSabirov/vm-lab/pull/198) | 3 | R137 · Lumina — independent research branch and registry update |
+| [#198](https://github.com/IgorSabirov/vm-lab/pull/198) | 4 | R137 · Lumina — independent research branch and registry update |
 | [#195](https://github.com/IgorSabirov/vm-lab/pull/195) | 3 | Register Lumina as a late-epoch donor for CCC+TL |
-| [#194](https://github.com/IgorSabirov/vm-lab/pull/194) | 3 | R136 · Температурная калибровка Shirogane и проверка фазовых скачков |
+| [#194](https://github.com/IgorSabirov/vm-lab/pull/194) | 4 | R136 · Температурная калибровка Shirogane и проверка фазовых скачков |
 | [#192](https://github.com/IgorSabirov/vm-lab/pull/192) | 0 | \[Copilot\] Тематическая проверка научных обновлений |
 | [#189](https://github.com/IgorSabirov/vm-lab/pull/189) | 0 | Продолжать тематическую проверку после лимита GitHub API |
 | [#185](https://github.com/IgorSabirov/vm-lab/pull/185) | 3 | R135. План полного прогона по 21 поставке и пять эталонов из данных доноров |

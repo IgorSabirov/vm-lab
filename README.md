@@ -7,7 +7,7 @@
 | Раздел | Число путей |
 |---|---:|
 | Основная ветка | 247 |
-| В открытых PR вне main | 75 |
+| В открытых PR вне main | 76 |
 | На боковых ветках вне main и открытых PR | 41 |
 | Закрытые PR без слияния | 0 |
 | Только в истории main | 0 |
@@ -40,7 +40,7 @@ analysis — 178 · document — 9 · experiment — 7 · inventory — 4 · mod
 | [analysis/GODEL\_ROSSER\_E\_20261213](https://github.com/IgorSabirov/vm-lab/tree/1f07643d05a9b26e3d017ac13285462236ea77d2/analysis/GODEL_ROSSER_E_20261213) | analysis | [#277](https://github.com/IgorSabirov/vm-lab/pull/277) |
 | [analysis/GROK\_TIME\_REVIEW\_20261128](https://github.com/IgorSabirov/vm-lab/tree/27b931c71c9c17c3fc3657c5ac868d431ad883a4/analysis/GROK_TIME_REVIEW_20261128) | analysis | [#235](https://github.com/IgorSabirov/vm-lab/pull/235) · [#229](https://github.com/IgorSabirov/vm-lab/pull/229) · [#227](https://github.com/IgorSabirov/vm-lab/pull/227) · [#225](https://github.com/IgorSabirov/vm-lab/pull/225) |
 | [analysis/J\_MAJORITY\_DELAY\_20261129](https://github.com/IgorSabirov/vm-lab/tree/27b931c71c9c17c3fc3657c5ac868d431ad883a4/analysis/J_MAJORITY_DELAY_20261129) | analysis | [#235](https://github.com/IgorSabirov/vm-lab/pull/235) · [#229](https://github.com/IgorSabirov/vm-lab/pull/229) · [#227](https://github.com/IgorSabirov/vm-lab/pull/227) |
-| [analysis/KABBALAH\_ADD\_M1\_20261224](https://github.com/IgorSabirov/vm-lab/tree/5d2b6ba5e467a7cf0ce3351dddc2b434c2dea3f0/analysis/KABBALAH_ADD_M1_20261224) | analysis | [#295](https://github.com/IgorSabirov/vm-lab/pull/295) |
+| [analysis/KABBALAH\_ADD\_M1\_20261224](https://github.com/IgorSabirov/vm-lab/tree/d8df0bc7ac60d586abaf2231da86bea6c3bd5be3/analysis/KABBALAH_ADD_M1_20261224) | analysis | [#295](https://github.com/IgorSabirov/vm-lab/pull/295) |
 | [analysis/M1\_E002\_CORRELATIONS\_20261213](https://github.com/IgorSabirov/vm-lab/tree/16b0b3bf9e4dcffe240130500f7dd6f9358b5008/analysis/M1_E002_CORRELATIONS_20261213) | analysis | [#276](https://github.com/IgorSabirov/vm-lab/pull/276) |
 | [analysis/M1\_S64G\_20261216](https://github.com/IgorSabirov/vm-lab/tree/3e4655a606e75e8ff43645b9e50c29999d6c7bfb/analysis/M1_S64G_20261216) | analysis | [#286](https://github.com/IgorSabirov/vm-lab/pull/286) |
 | [analysis/M1\_SELF\_20261212](https://github.com/IgorSabirov/vm-lab/tree/97a1e8d2731d21a9ec32968844fd5508dd41d672/analysis/M1_SELF_20261212) | analysis | [#274](https://github.com/IgorSabirov/vm-lab/pull/274) |
@@ -91,6 +91,7 @@ analysis — 178 · document — 9 · experiment — 7 · inventory — 4 · mod
 | [analysis/TOV\_CYCLE\_906\_20270101](https://github.com/IgorSabirov/vm-lab/tree/483cc570b73a6c89f624637e7a66a78757124402/analysis/TOV_CYCLE_906_20270101) | analysis | [#329](https://github.com/IgorSabirov/vm-lab/pull/329) |
 | [analysis/X26\_R040\_ANALYTIC\_BATH\_20261109](https://github.com/IgorSabirov/vm-lab/tree/cb8780fc8857fa036e456b63718030dbb37a4130/analysis/X26_R040_ANALYTIC_BATH_20261109) | analysis | [#2](https://github.com/IgorSabirov/vm-lab/pull/2) |
 | [analysis/XI\_CLASSES\_20261215](https://github.com/IgorSabirov/vm-lab/tree/d4927ac6a65040a6bd8fed24bf0aaa2a1af1d432/analysis/XI_CLASSES_20261215) | analysis | [#285](https://github.com/IgorSabirov/vm-lab/pull/285) |
+| [docs](https://github.com/IgorSabirov/vm-lab/tree/d8df0bc7ac60d586abaf2231da86bea6c3bd5be3/docs) | candidate | [#295](https://github.com/IgorSabirov/vm-lab/pull/295) · [#219](https://github.com/IgorSabirov/vm-lab/pull/219) · [#198](https://github.com/IgorSabirov/vm-lab/pull/198) · [#194](https://github.com/IgorSabirov/vm-lab/pull/194) |
 | [reproductions/BBN\_COSMO\_20261120](https://github.com/IgorSabirov/vm-lab/tree/d503ee0f1f89c99c8560803dc46277d544ef15ba/reproductions/BBN_COSMO_20261120) | reproduction | [#144](https://github.com/IgorSabirov/vm-lab/pull/144) · [#143](https://github.com/IgorSabirov/vm-lab/pull/143) · [#142](https://github.com/IgorSabirov/vm-lab/pull/142) · [#141](https://github.com/IgorSabirov/vm-lab/pull/141) |
 | [reproductions/R130\_COPILOT\_20261117](https://github.com/IgorSabirov/vm-lab/tree/0c3dc25a4443d96a133a9a8fdda19bf31d071886/reproductions/R130_COPILOT_20261117) | reproduction | [#88](https://github.com/IgorSabirov/vm-lab/pull/88) · [#87](https://github.com/IgorSabirov/vm-lab/pull/87) · [#86](https://github.com/IgorSabirov/vm-lab/pull/86) |
 | [reproductions/R141\_INTEGRATED\_20261122](https://github.com/IgorSabirov/vm-lab/tree/eab4d6a8d04d2dc6b688b7cbd2d79ae9da726b85/reproductions/R141_INTEGRATED_20261122) | reproduction | [#208](https://github.com/IgorSabirov/vm-lab/pull/208) |
