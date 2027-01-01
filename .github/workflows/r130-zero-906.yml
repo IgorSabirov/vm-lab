@@ -1,0 +1,61 @@
+name: R130 Zero906
+on:
+  pull_request:
+    paths:
+      - 'analysis/R130_ZERO_906_20270101/**'
+      - '.github/workflows/r130-zero-906.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/R130_ZERO_906_20270101/**'
+      - '.github/workflows/r130-zero-906.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: analysis/R130_ZERO_906_20270101
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.PACKAGE }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        working-directory: ${{ env.PACKAGE }}
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python -V
+          g++ --version
+      - name: Recompute 87380 cases from source and verify the full manifest
+        working-directory: ${{ env.PACKAGE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e Zero906/results/words.csv
+          start=$SECONDS
+          bash rebuild.sh
+          test "$(wc -l < Zero906/results/words.csv)" -eq 87381
+          {
+            echo "## Zero906"
+            echo "Commit $(git rev-parse HEAD), run $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+            echo "Rebuild and verification took $((SECONDS-start)) seconds."
+            echo '~~~'
+            sha256sum Zero906/results/words.csv Zero906/results/summary.json
+            cat Zero906/results/summary.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload verified table, report and reproduction code
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r130-zero-906
+          path: ${{ env.PACKAGE }}/
+          if-no-files-found: error
+          retention-days: 30
