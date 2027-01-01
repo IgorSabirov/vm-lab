@@ -1,10 +1,10 @@
 # vm-lab · Рабочая очередь
 
-**Открыто 174** · Задачи 73 · PR 101 · Черновики PR 50 · Всего с архивом 330
+**Открыто 174** · Задачи 73 · PR 101 · Черновики PR 50 · Всего с архивом 333
 
 [HTML с поиском](https://github.com/IgorSabirov/vm-lab/raw/refs/heads/vm-lab-board/VM_Lab.html?download=1) · [Скачать ZIP](https://github.com/IgorSabirov/vm-lab/archive/refs/heads/vm-lab-board.zip) · [Данные](board.json) · [Обновления](https://github.com/IgorSabirov/vm-lab/actions/workflows/board.yml) · [Как устроена доска](https://github.com/IgorSabirov/vm-lab/blob/main/infra/BOARD.md)
 
-Снимок данных от 2027-01-01 14:09:21 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
+Снимок данных от 2027-01-01 18:22:12 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
 
 [Открытые PR](#pulls) · [Задачи](#tasks) · [Сверка](#review) · [Архив](#archive)
 
@@ -14,14 +14,14 @@
 
 Номер | Состояние | Тема | Дата (UTC)
 ---|---|---|---
-[#330](https://github.com/IgorSabirov/vm-lab/pull/330) | Открыто | Автоматическая регистрация работ на GitHub и восстановление пропусков | 2027-01-01
+[#333](https://github.com/IgorSabirov/vm-lab/pull/333) | Открыто | R130 &#47; R131 &#183; Гибрид Арриги &#8212; Власова 906&#46;1&#46; Единый код&#44; генеалогия и воспроизводимые результаты | 2027-01-01
 [#329](https://github.com/IgorSabirov/vm-lab/pull/329) | Открыто | ToV &#183; Cycle906 &#8212; как внутренние флуктуации различают одну и три реализации | 2027-01-01
 [#326](https://github.com/IgorSabirov/vm-lab/pull/326) | Открыто | R130 &#183; Zero906 &#8212; нулевой срез&#44; восстановление памяти и полный перебор в GitHub Actions | 2027-01-01
 [#325](https://github.com/IgorSabirov/vm-lab/pull/325) | Открыто | R130 &#47; R131 &#183; Гибрид 906 &#8212; парная память&#44; обратная связь и проверка передачи в BBN | 2026-12-31
 [#314](https://github.com/IgorSabirov/vm-lab/pull/314) | Открыто | R130 &#183; Gen&#95;906 и Corr&#95;906 &#8212; происхождение шеститочечной корреляции и знак времени в Q7 | 2026-12-30
 [#313](https://github.com/IgorSabirov/vm-lab/pull/313) | Открыто | R131 &#183; Slice&#95;906 &#8212; форма нейтринного спектра&#44; часы и выходы BBN | 2026-12-30
 [#296](https://github.com/IgorSabirov/vm-lab/pull/296) | Открыто | R131 &#183; BBN и CLASS при 158 кэВ и шесть подгонок с общей нормировкой A и B | 2026-12-27
-[#295](https://github.com/IgorSabirov/vm-lab/pull/295) | Открыто | R130 &#47; R131 &#183; Карта каббалы&#44; кольца Арриги и метрономы M1&#46; Код&#44; данные и пределы наблюдения | 2026-12-24
+[#295](https://github.com/IgorSabirov/vm-lab/pull/295) | Открыто | R130 &#47; R131 &#183; Карта каббалы&#44; кольца Арриги и метрономы M1&#46; Код&#44; данные и пределы наблюдения | 2027-01-01
 [#293](https://github.com/IgorSabirov/vm-lab/pull/293) | Открыто | Bump pyyaml from 6&#46;0&#46;4 to 6&#46;0&#46;5 | 2026-12-21
 [#292](https://github.com/IgorSabirov/vm-lab/pull/292) | Открыто | R130 &#183; ADD &#8212; два функционала одной лестницы&#44; возврат пары и задержки встреч | 2026-12-18
 [#291](https://github.com/IgorSabirov/vm-lab/pull/291) | Открыто | R130&#47;R131 &#183; ADD &#8212; обход кольца и направление времени без назначения ролей | 2026-12-18
@@ -69,7 +69,7 @@
 [#223](https://github.com/IgorSabirov/vm-lab/pull/223) | Открыто | Mirror partners&#58; сохранить разбор и связи с целевыми R | 2026-11-28
 [#222](https://github.com/IgorSabirov/vm-lab/pull/222) | Черновик | R150&#8211;R132&#58; закрытие размерного энергетического масштаба через спектральную геометрию | 2026-11-28
 [#221](https://github.com/IgorSabirov/vm-lab/pull/221) | Черновик | R132&#47;R133&#47;R150&#58; two&#45;contact continuum&#44; Dirac factorization and marked&#45;circle refinement | 2026-11-26
-[#219](https://github.com/IgorSabirov/vm-lab/pull/219) | Открыто | R141&#8211;R148&#46; Синхронизация реестра и воспроизводимых материалов с полной HTML&#45;моделью | 2026-12-01
+[#219](https://github.com/IgorSabirov/vm-lab/pull/219) | Открыто | R141&#8211;R148&#46; Синхронизация реестра и воспроизводимых материалов с полной HTML&#45;моделью | 2027-01-01
 [#218](https://github.com/IgorSabirov/vm-lab/pull/218) | Открыто | R141&#8211;R147&#46; Общая модель кольца&#44; арифметики Ланглендса и геометрии Перельмана | 2026-11-24
 [#214](https://github.com/IgorSabirov/vm-lab/pull/214) | Открыто | R143&#46; Физическая генеалогия корпуса по представителям R142 | 2026-11-23
 [#213](https://github.com/IgorSabirov/vm-lab/pull/213) | Черновик | R142 &#183; Магические числа в физике | 2026-11-24
@@ -80,9 +80,9 @@
 [#205](https://github.com/IgorSabirov/vm-lab/pull/205) | Черновик | R140 &#183; Мера Хаара и квантовые истории на именованных графах ADD | 2026-11-24
 [#203](https://github.com/IgorSabirov/vm-lab/pull/203) | Черновик | R139 &#183; Мост Арриги &#8212; когерентный перенос при именованной перестройке ADD | 2026-11-22
 [#200](https://github.com/IgorSabirov/vm-lab/pull/200) | Черновик | R138 &#183; Доноры рекомбинации и роста между BBN и Lumina | 2026-11-22
-[#198](https://github.com/IgorSabirov/vm-lab/pull/198) | Черновик | R137 &#183; Lumina &#8212; independent research branch and registry update | 2026-11-22
+[#198](https://github.com/IgorSabirov/vm-lab/pull/198) | Черновик | R137 &#183; Lumina &#8212; independent research branch and registry update | 2027-01-01
 [#195](https://github.com/IgorSabirov/vm-lab/pull/195) | Черновик | Register Lumina as a late&#45;epoch donor for CCC&#43;TL | 2026-11-22
-[#194](https://github.com/IgorSabirov/vm-lab/pull/194) | Черновик | R136 &#183; Температурная калибровка Shirogane и проверка фазовых скачков | 2026-11-22
+[#194](https://github.com/IgorSabirov/vm-lab/pull/194) | Черновик | R136 &#183; Температурная калибровка Shirogane и проверка фазовых скачков | 2027-01-01
 [#192](https://github.com/IgorSabirov/vm-lab/pull/192) | Черновик | &#91;Copilot&#93; Тематическая проверка научных обновлений | 2026-12-05
 [#189](https://github.com/IgorSabirov/vm-lab/pull/189) | Открыто | Продолжать тематическую проверку после лимита GitHub API | 2026-11-21
 [#185](https://github.com/IgorSabirov/vm-lab/pull/185) | Черновик | R135&#46; План полного прогона по 21 поставке и пять эталонов из данных доноров | 2026-11-21
@@ -198,12 +198,15 @@
 
 <a name="review"></a>
 
-## Влиты после начала сбоя · 26
+## Влиты после начала сбоя · 29
 
 PR, которые открыли и влили после сверки 12 декабря 2026 г., 10:03 МСК. Наличие карточек в частном Project не проверялось.
 
 Номер | Состояние | Тема | Дата (UTC)
 ---|---|---|---
+[#332](https://github.com/IgorSabirov/vm-lab/pull/332) | Влит | Навигация vm&#45;lab и метод сопоставления в docs после &#8470;331 | 2027-01-01
+[#331](https://github.com/IgorSabirov/vm-lab/pull/331) | Влит | Удалить корневой README&#46;md | 2027-01-01
+[#330](https://github.com/IgorSabirov/vm-lab/pull/330) | Влит | Автоматическая регистрация работ на GitHub и восстановление пропусков | 2027-01-01
 [#328](https://github.com/IgorSabirov/vm-lab/pull/328) | Влит | R130 &#183; Balance906 &#8212; законы сохранения&#44; выбор удара и направление времени по длинам | 2027-01-01
 [#327](https://github.com/IgorSabirov/vm-lab/pull/327) | Влит | R130 &#183; Horizon906 &#8212; задержка наблюдаемого изменения и восстановление 1 118 480 входов | 2027-01-01
 [#324](https://github.com/IgorSabirov/vm-lab/pull/324) | Влит | Druse&#95;Relay&#95;906 &#183; S0&#44; S1&#44; S2 | 2026-12-31
