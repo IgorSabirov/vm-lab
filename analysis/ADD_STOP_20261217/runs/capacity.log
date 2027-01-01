@@ -1,0 +1,68 @@
+./ADD_capacity.md: OK
+./data/examples.csv: OK
+./data/gaps.csv: OK
+./data/masks.csv: OK
+./data/new_events.csv.gz: OK
+./data/new_frames.csv: OK
+./data/new_gaps.csv: OK
+./data/new_rays.csv: OK
+./data/new_results.csv: OK
+./data/summary.json: OK
+./data/sweep.csv: OK
+./inputs/enumX.txt: OK
+./inputs/events.csv.gz: OK
+./inputs/holdout.txt: OK
+./inputs/prediction.csv: OK
+./inputs/rays.csv: OK
+./reproduce.sh: OK
+./src/check.py: OK
+./src/full.cpp: OK
+./src/sweep.cpp: OK
+./src/test_new.py: OK
+/tmp/tmp.Wz1zWxBRct/frames.csv: OK
+{
+  "c1_only_or_c2_only": 2182,
+  "classes": {
+    "alternating": 39,
+    "only1": 1091,
+    "only2": 1091,
+    "quiet": 1858,
+    "simultaneous": 289
+  },
+  "events_raw": 116368,
+  "four_populations": {
+    "alternating": 39,
+    "only1": 588,
+    "only2": 588,
+    "quiet": 979,
+    "simultaneous": 289
+  },
+  "gap_histogram": {
+    "-9": 6,
+    "-6": 126,
+    "-4": 485,
+    "-3": 378,
+    "-2": 2496,
+    "-1": 2237,
+    "1": 2211,
+    "2": 2478,
+    "3": 378,
+    "4": 560,
+    "6": 126,
+    "9": 6
+  },
+  "input_words": 4368,
+  "named_roundtrips": 8736,
+  "signs": {
+    "-1": 5728,
+    "1": 5759
+  },
+  "sweep_input_words": 1118480,
+  "triples": 11487,
+  "words_with_triples": 2182,
+  "wrong_corrected": 0,
+  "wrong_raw": 8668
+}
+
+New rings, rings with triples, triples, range, errors: 64 64 2373 (-24, 30) 0
+OK
