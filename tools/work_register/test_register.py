@@ -82,6 +82,14 @@ class TestRegister(unittest.TestCase):
                                                        unlisted_runs=1,without_run=1))
         self.assertEqual(data['summary']['states'],dict(main=4,branch=1))
 
+    def test_unusual_roots(self):
+        sha=self.commit({'E.md':'review','05_MATTER.md':'collection','unknown/new':'data',
+                         'tools/not_work.py':'','WORKS.md':'','donor_readmes/tools/sample':'',
+                         'results/VM_WORKSPACE_SNAPSHOTS/copy/file':'', 'README.md':''})
+        self.assertEqual({k:v[0] for k,v in self.g.discover(sha).items()},
+                         {'E.md':'document','05_MATTER.md':'document','unknown':'candidate',
+                          'donor_readmes':'source_bundle'})
+
     def test_pagination(self):
         p=[dict(number=i,head={'sha':str(i).zfill(40)},state='open',merged_at=None,title='',
                 draft=False,base={'ref':'topic'}) for i in range(101)]

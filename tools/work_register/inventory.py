@@ -23,6 +23,13 @@ AUX = {'analysis/REGISTRY_LINKS', 'analysis/REPOSITORY_INDEX_20261204',
        'analysis/NOW_RESULTS_SYNTHESIS_20261106', 'analysis/FOUNDATIONS_LITERATURE_20261103'}
 SKIP = {'results/VM_WORKSPACE_SNAPSHOTS', 'closure/donor_readmes'}
 DOC = ('.md', '.html', '.htm', '.pdf', '.tex', '.ipynb', '.rst', '.zip')
+SERVICE_DIRS = {'architecture','catalog','continuity','decisions','examples','hypotheses','infra',
+                'questions','schemas','templates','tests','third_party','tools','__pycache__'}
+SERVICE_DOCS = {'README.md','WORKS.md','AGENTS.md','CONTRIBUTING.md','START_HERE.md',
+                'ARCHITECTURE.md','ARCHITECTURE_DECISIONS.md','GUEST_GUIDE.md',
+                'IMPLEMENTATION_PLAN.md','PROGRAMME_MAP.md','COPILOT.md','REPORT_FORMAT.md',
+                'COMPUTE_AUTHORITY.md','RUNTIME_GATE.md','RESEARCH_LINEAGE.md','RESEARCH_SCOPE.md',
+                'SCIENCE_INFRASTRUCTURE_SEPARATION.md','NOW_INTEGRATED_STATUS.md'}
 PRIO = ('main', 'open', 'branch', 'closed', 'history', 'archived')
 
 
@@ -125,8 +132,13 @@ class Trees:
                 listing(name,oid,ROOTS[name])
             elif typ=='tree' and (name=='boundary' or name.endswith('_exp')):
                 paths[name] = ('model',typ,oid)
-            elif typ=='blob' and (name.lower().endswith(DOC[1:]) or
-                    re.match(r'^(?:R\d+|Q\d+|E\d+|EXP-|[A-Za-z0-9_]*906).*\.md$',name)):
+            elif name.startswith('.'):
+                continue
+            elif typ=='tree' and name=='donor_readmes':
+                paths[name] = ('source_bundle',typ,oid)
+            elif typ=='tree' and name not in SERVICE_DIRS:
+                paths[name] = ('candidate',typ,oid)
+            elif typ=='blob' and name.lower().endswith(DOC) and name not in SERVICE_DOCS:
                 paths[name] = ('document',typ,oid)
         return paths
 
