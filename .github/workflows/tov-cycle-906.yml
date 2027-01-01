@@ -1,0 +1,41 @@
+name: ToV Cycle906
+on:
+  pull_request:
+    paths:
+      - 'analysis/TOV_CYCLE_906_20270101/**'
+      - '.github/workflows/tov-cycle-906.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/TOV_CYCLE_906_20270101/**'
+      - '.github/workflows/tov-cycle-906.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: analysis/TOV_CYCLE_906_20270101
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: ${{ env.PACKAGE }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Recompute both directions and compare exact outputs
+        working-directory: ${{ env.PACKAGE }}
+        run: |
+          set -eu
+          python3 -B audit.py --check
+          cmp correlations.csv generated/correlations.csv
+          wc -l generated/*.csv >> "$GITHUB_STEP_SUMMARY"
+          sha256sum generated/* >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tov-cycle-906
+          path: ${{ env.PACKAGE }}/generated/
+          if-no-files-found: error
+          retention-days: 30
