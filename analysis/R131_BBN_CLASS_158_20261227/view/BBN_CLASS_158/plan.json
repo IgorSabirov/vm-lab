@@ -1,0 +1,8 @@
+{
+ "design":"PR266. Re-run 48 cuts, LINX thermal history and networks F=0,1 and selected controls, PRIMAT, CLASS v3.3.4. Re-evaluate 12 published locations without reusing spectra; assess profiles separately. Fixed H0 and fixed acoustic angle from spectra.py. Test matched energy B*19/20. Late radiation enters CLASS as constant massless N_ur, adiabatic perturbations, no source perturbation.",
+ "seen":"PR266 benchmark columns in inputs, Audit906. Not blind. No randomness.",
+ "grid":"archive and fine for 12 saved coordinates. Add finer at fixed coordinates for error estimate. Optimize within available CPU at full l_max=8200. Test proposals only by forward solves.",
+ "abs_tol":{"Neff":1e-5,"Yp":5e-6,"D_H":1e-9,"r_drag_Mpc":0.0001,"DM_over_rd":0.0001,"DH_over_rd":0.0001,"chi2_replay":0.01,"delta_chi2_refit":0.1},
+ "why":"Benchmark rerun tolerances (not uncertainty). Geometry above last printed digit, likelihood below archived grid sensitivity and A-B difference, refit allows small local optimization effects. BBN below percent of the pulse effect. Grid tests at different settings are descriptive.",
+ "units":"MeV, Mpc, km/s/Mpc, primordial Yp=4*nHe/nb and D/H. CMB D_ell in microK^2."
+}
