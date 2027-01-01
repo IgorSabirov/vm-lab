@@ -1,19 +1,20 @@
 # vm-lab · Рабочая очередь
 
-**Открыто 171** · Задачи 73 · PR 98 · Черновики PR 50 · Всего с архивом 325
+**Открыто 172** · Задачи 73 · PR 99 · Черновики PR 50 · Всего с архивом 326
 
 [HTML с поиском](https://github.com/IgorSabirov/vm-lab/raw/refs/heads/vm-lab-board/VM_Lab.html?download=1) · [Скачать ZIP](https://github.com/IgorSabirov/vm-lab/archive/refs/heads/vm-lab-board.zip) · [Данные](board.json) · [Обновления](https://github.com/IgorSabirov/vm-lab/actions/workflows/board.yml) · [Как устроена доска](https://github.com/IgorSabirov/vm-lab/blob/main/infra/BOARD.md)
 
-Снимок данных от 2026-12-31 10:37:03 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
+Снимок данных от 2027-01-01 03:28:04 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
 
 [Открытые PR](#pulls) · [Задачи](#tasks) · [Сверка](#review) · [Архив](#archive)
 
 <a name="pulls"></a>
 
-## Открытые PR · 98
+## Открытые PR · 99
 
 Номер | Состояние | Тема | Дата (UTC)
 ---|---|---|---
+[#326](https://github.com/IgorSabirov/vm-lab/pull/326) | Открыто | R130 &#183; Zero906 &#8212; нулевой срез&#44; восстановление памяти и полный перебор в GitHub Actions | 2027-01-01
 [#325](https://github.com/IgorSabirov/vm-lab/pull/325) | Открыто | R130 &#47; R131 &#183; Гибрид 906 &#8212; парная память&#44; обратная связь и проверка передачи в BBN | 2026-12-31
 [#314](https://github.com/IgorSabirov/vm-lab/pull/314) | Открыто | R130 &#183; Gen&#95;906 и Corr&#95;906 &#8212; происхождение шеститочечной корреляции и знак времени в Q7 | 2026-12-30
 [#313](https://github.com/IgorSabirov/vm-lab/pull/313) | Открыто | R131 &#183; Slice&#95;906 &#8212; форма нейтринного спектра&#44; часы и выходы BBN | 2026-12-30
