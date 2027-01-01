@@ -1,0 +1,53 @@
+name: R130 Horizon906
+on:
+  pull_request:
+    paths:
+      - 'analysis/R130_HORIZON_906_20270101/**'
+      - '.github/workflows/r130-horizon-906.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'analysis/R130_HORIZON_906_20270101/**'
+      - '.github/workflows/r130-horizon-906.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: analysis/R130_HORIZON_906_20270101
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          sparse-checkout: ${{ env.PACKAGE }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Reproduce Horizon906 and verify all 1118480 transitions
+        shell: bash
+        working-directory: ${{ env.PACKAGE }}
+        run: |
+          set -euo pipefail
+          test ! -e generated/words.csv
+          start=$SECONDS
+          bash rebuild.sh | tee "$RUNNER_TEMP/horizon.log"
+          {
+            echo "## Horizon906"
+            echo "Tree tested at $(git rev-parse HEAD), run $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+            echo "Elapsed $((SECONDS-start)) seconds. CSV includes one header row."
+            echo '~~~'
+            cat "$RUNNER_TEMP/horizon.log"
+            sha256sum Horizon906/Horizon906.html generated/words.csv
+            wc -cl generated/words.csv
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish verified data, source, lineage and offline report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: r130-horizon-906
+          path: ${{ env.PACKAGE }}/
+          if-no-files-found: error
+          retention-days: 30
