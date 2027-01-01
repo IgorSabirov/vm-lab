@@ -1,0 +1,39 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#142838;background:#edf2f2;font:11pt/1.49 "Noto Serif",serif;font-variant-numeric:lining-nums}
+.pg{position:relative;break-after:page;padding:13mm 18mm 15mm;width:210mm;height:296.8mm;background:white;margin:6mm auto}
+.pg:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:9pt "Noto Sans";color:#395367}
+header{margin-bottom:6mm;border-top:3px solid #16364b;padding-top:3mm}
+header b{letter-spacing:1.55px;text-transform:uppercase;font-size:8pt}
+header span{font-weight:bold;color:#006d68}
+footer{position:absolute;bottom:10.4mm;left:18mm;right:18mm;border-top:1px solid #b6c8cd;padding-top:2.6mm;font-size:8pt}
+footer strong{font-size:9pt;color:#006d68}
+h1,h2{font-family:"Noto Sans";line-height:1.2;color:#12344a;letter-spacing:-.3pt}
+h1{font-size:22.2pt;margin:0 0 4mm}
+h2{font-size:13.6pt;margin:5.2mm 0 2.4mm;color:#006d68}
+p{margin:0 0 2.75mm}
+strong{color:#13374c}
+.p1 h1{font-size:27pt;letter-spacing:-.65pt}
+.p1 h1+p{font:9.5pt "Noto Sans";color:#516c77;margin-bottom:4mm}
+.p1 h1+p em{font-style:normal}
+a{color:#00686b;text-decoration:underline;text-underline-offset:2px}
+math{font-family:"Latin Modern Math","DejaVu Math TeX Gyre";font-size:1.085em}
+math[display="block"]{font-size:1.18em;margin:3.3mm 0;color:#082c43}
+math mtext{font-family:"Noto Serif";font-size:.87em}
+blockquote{border-left:3px solid #07837b;margin:3.5mm 0;background:#eff7f5;padding:3.2mm 4mm;color:#0d403f}
+blockquote p:last-child,blockquote math[display="block"]:last-child{margin-bottom:0}
+blockquote math[display="block"]:first-child{margin-top:0}
+table{width:100%;border-collapse:collapse;font:10pt/1.35 "Noto Sans";margin:3mm 0}
+th,td{padding:1.85mm 2.6mm;border-bottom:1px solid #c7d7d9}
+th{background:#e8f2f1;color:#124c51}
+td:nth-child(2){font-variant-numeric:tabular-nums}
+.p10,.p25{font-size:10.4pt;line-height:1.43}
+.p10 h2,.p25 h2{margin-top:3.5mm}
+.p25 table td:first-child{width:38%}
+.p25 h2:last-of-type~p{font:9.15pt/1.35 "Noto Sans";margin-bottom:1.55mm}
+code{font-size:.96em}
+@media print{body{background:white}.pg{margin:0}}
+@media screen and (max-width:790px){.pg{width:auto;margin:2mm auto;padding:5mm;height:auto}footer{position:static;margin-top:8mm}math[display="block"]{overflow:auto}body{font-size:10pt}}
+
+.pg{height:auto;min-height:296.8mm}footer{position:static;margin-top:8mm}math[display="block"]{overflow:auto}body{overflow-wrap:break-word}main{overflow-wrap:anywhere}

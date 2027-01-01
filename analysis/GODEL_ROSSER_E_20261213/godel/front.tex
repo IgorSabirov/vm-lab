@@ -1,0 +1,40 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=18mm,top=23mm,bottom=21mm,headheight=15pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,fontspec,unicode-math}
+\usepackage{xcolor,booktabs,longtable,array,calc,fancyhdr,framed}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.91]
+\setmathfont{Latin Modern Math}
+\def\blacksquare{\mathord{■}}\def\Box{\mathord{□}}\def\square{\mathord{□}}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{blue}{HTML}{11344A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{shadecolor}{HTML}{EBF6F4}
+\hypersetup{urlcolor=teal,linkcolor=blue,pdftitle={Самотождественность и пределы самоописания}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.4pt}
+\setlength\LTpre{3pt}
+\setlength\LTpost{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\seriesname}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{blue}МАТЕМАТИЧЕСКИЕ ЗАМЕТКИ}
+\fancyhead[R]{\small\sffamily\bfseries\color{teal}\seriesname}
+\fancyfoot[L]{\footnotesize\sffamily\color{blue}Самотождественность и пределы самоописания}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\ifnum\value{page}<10 0\fi\thepage\quad/\quad25}
+\renewcommand{\headrulewidth}{1.1pt}
+\renewcommand{\footrulewidth}{.35pt}
+\renewcommand{\subsection}[1]{\par\addvspace{8pt}{\sffamily\fontsize{13.4}{16}\selectfont\bfseries\color{teal}#1\par}\nobreak}
+\renewcommand{\section}[1]{\pdfbookmark[1]{#1}{pg\thepage}{\sffamily\fontsize{21.4}{25.4}\selectfont\bfseries\color{blue}#1\par}\vspace{3pt}}
+\newsavebox{\claimbox}
+\renewenvironment{quote}{\par\addvspace{5pt}\begin{lrbox}{\claimbox}\begin{minipage}{\dimexpr\linewidth-16pt\relax}\setlength{\parskip}{3pt}\color{teal}\raggedright}{\end{minipage}\end{lrbox}\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{shadecolor}{\usebox{\claimbox}}\endgroup\par\color{ink}\addvspace{5pt}}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\begin{document}
+\color{ink}\raggedright
+\raggedbottom
+\newcommand{\pagefmt}[3]{\color{ink}\renewcommand{\seriesname}{#1}\fontsize{#2}{#3}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+
