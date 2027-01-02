@@ -1,5 +1,7 @@
 // Exact two-step length tally on the uniform nibble ensemble.
-// Plus uses S. Unmarked minus uses G. No tags, no probe.
+// Same law on both rays: S and G, both signs. No tags, no probe.
+// The control that was missing is plus_G. Comparing minus_G with plus_S
+// mixes two laws and hides where the same-law gap sits.
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -163,6 +165,7 @@ int main(int argc, char** argv) {
     return 0;
   }
   show("plus_S", tally(n, +1, 0), n);
-  show("minus_G", tally(n, -1, 1), n);
   show("minus_S", tally(n, -1, 0), n);
+  show("plus_G", tally(n, +1, 1), n);
+  show("minus_G", tally(n, -1, 1), n);
 }

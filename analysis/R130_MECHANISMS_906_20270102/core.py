@@ -3,9 +3,10 @@
 The geometric lock is a theorem: no colour law opens a closed cycle.
 What remains is an operator on the preparation. Open deposition is lossy
 on the crystal alone; the tape below is part of the state, written by the
-forward map, and is not an external schedule. The second-step tally is an
-exact count on the uniform ensemble, not a limit and not an arrow claim
-until the two signs differ.
+forward map, and is not an external schedule. The second-step tally counts both signs of one law. Under S the two
+signs match. Under G the reverse ray grows more on the second step, and
+that ensemble gap is not the sign of a deadline on one orbit: along
+221/328 the deadline sign passes through zero and flips.
 """
 from __future__ import annotations
 
@@ -102,6 +103,21 @@ def step(b, w, sign: int, law: str):
         b, w = rewrite(b, w, -1)
         w = D(w, -1)
     return b, w
+
+
+def first_length_change(upper, lower, sign: int, law: str, limit: int = 200):
+    """First tick at which classical length changes. None means none inside the limit.
+
+    Geometric admission is a different number: a door can be open for many
+    ticks before the colour law takes it. G on 221/328 is the example.
+    """
+    b, w = list(upper), list(lower)
+    n0 = len(b)
+    for t in range(1, limit + 1):
+        b, w = step(b, w, sign, law)
+        if len(b) != n0:
+            return {"tick": t, "delta": len(b) - n0, "upper": hx(b), "lower": hx(w)}
+    return {"tick": None, "delta": 0, "upper": hx(b), "lower": hx(w)}
 
 
 def parse(text: str):
@@ -304,18 +320,17 @@ def earliest(upper, lower, limit: int = 50000):
 
 
 def second_step(n: int = 3):
-    """Exact step-1 and step-2 length increments on the uniform ensemble of nibbles.
+    """Exact step-1 and step-2 length sums on the uniform ensemble of nibbles.
 
-    Plus uses S, the staff unmarked minus uses G. Both are the classical control
-    in Lock/REPORT.md §4, with no tags and no probe. Every one of the 16^{2n} inputs
-    is visited once.
+    Both signs of S and both signs of G. No tags and no probe. The comparison
+    that mixes minus-G with plus-S is returned separately and is not the
+    same-law gap.
     """
     if n < 2 or n > 3:
         raise ValueError("exact tally is implemented for n=2 and n=3")
     codes = 16 ** (2 * n)
 
     def accum(sign, law):
-        # Counters: joint (d1, d2) -> count. Deltas are small.
         joint = {}
         for code in range(codes):
             u, w = [], []
@@ -336,9 +351,8 @@ def second_step(n: int = 3):
 
     def moments(joint):
         total = sum(joint.values())
-        s1 = s2 = s11 = both = pos = neg = 0
-        cond_pos = cond_neg = cond_zero = 0
-        npos = nneg = nzero = 0
+        s1 = s2 = s11 = both = pos = neg = still = 0
+        npos = nneg = nstill = 0
         for (d1, d2), c in joint.items():
             s1 += d1 * c
             s2 += d2 * c
@@ -351,10 +365,15 @@ def second_step(n: int = 3):
                 neg += d2 * c
                 nneg += c
             else:
-                cond_zero += d2 * c
-                nzero += c
+                still += d2 * c
+                nstill += c
         return {
             "inputs": total,
+            "sum1": s1,
+            "sum2": s2,
+            "sum2_after_growth": pos,
+            "sum2_after_shrink": neg,
+            "sum2_after_still": still,
             "mean1": s1 / total,
             "mean2": s2 / total,
             "mean1_over_n": (s1 / total) / n,
@@ -362,22 +381,34 @@ def second_step(n: int = 3):
             "cross": s11 / total,
             "mean2_after_growth": None if not npos else pos / npos,
             "mean2_after_shrink": None if not nneg else neg / nneg,
-            "mean2_after_still": None if not nzero else cond_zero / nzero,
+            "mean2_after_still": None if not nstill else still / nstill,
             "p_two_growths": both / total,
         }
 
     plus = moments(accum(1, "S"))
-    minus = moments(accum(-1, "G"))
     minus_s = moments(accum(-1, "S"))
+    plus_g = moments(accum(1, "G"))
+    minus = moments(accum(-1, "G"))
     target = 255 / 32768
+    step1 = all(
+        row["sum1"] * 32768 == row["inputs"] * n * 255
+        for row in (plus, minus_s, plus_g, minus)
+    )
     return {
         "n": n,
         "mu": target,
         "plus_S": plus,
-        "minus_G": minus,
         "minus_S": minus_s,
-        "step1_matches_mu": abs(plus["mean1_over_n"] - target) < 1e-15 and abs(minus["mean1_over_n"] - target) < 1e-15,
-        "step2_sign_gap": minus["mean2"] - plus["mean2"],
+        "plus_G": plus_g,
+        "minus_G": minus,
+        "step1_matches_mu": step1,
+        "gap_same_G": minus["sum2"] - plus_g["sum2"],
+        "gap_mixed_minusG_plusS": minus["sum2"] - plus["sum2"],
+        "gap_same_G_by_class": {
+            "growth": minus["sum2_after_growth"] - plus_g["sum2_after_growth"],
+            "still": minus["sum2_after_still"] - plus_g["sum2_after_still"],
+            "shrink": minus["sum2_after_shrink"] - plus_g["sum2_after_shrink"],
+        },
     }
 
 
@@ -386,8 +417,10 @@ class Tape:
 
     The crystal map alone is not injective: every draw below the threshold
     adds the same node. The tape stores the draw and the accepted bit.
-    Inverse pops that record and undoes the add. It does not resample and it
-    does not read an outside journal. Drop the tape and the inverse refuses.
+    Inverse checks the crystal and only then pops the record. A mismatch
+    refuses without shortening the tape. It does not resample and it does
+    not read an outside journal. Drop the tape and the inverse refuses.
+    This gate does not reverse druse growth.
     """
 
     def __init__(self):
@@ -412,13 +445,14 @@ class Tape:
     def inverse(self):
         if not self.tape:
             raise RuntimeError("no tape: the open map is not reversed")
-        draw, threshold, target, accept, size = self.tape.pop()
+        draw, threshold, target, accept, size = self.tape[-1]
         if accept:
             if not self.nodes or self.nodes[-1] != target or len(self.nodes) != size + 1:
                 raise RuntimeError("tape does not match the crystal; refusing a guessed undo")
             self.nodes.pop()
         elif len(self.nodes) != size:
             raise RuntimeError("tape does not match the crystal")
+        self.tape.pop()
         return draw, threshold, target, accept
 
 
