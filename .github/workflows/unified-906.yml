@@ -55,10 +55,12 @@ jobs:
           python3 -m unittest discover -v -s analysis/R130_UNIFIED_906_20270101/joint -t . -p 'test_*.py'
       - name: Rebuild both signs, four masks and independent readings
         working-directory: kit
+        env:
+          FULL_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
         run: |
           MODE=validation
           OPTIONS=--validation
-          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.full }}" = true ]; then
+          if [ "$FULL_RUN" = true ]; then
             MODE=full
             OPTIONS=
           fi
