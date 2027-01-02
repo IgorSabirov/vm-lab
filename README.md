@@ -363,7 +363,7 @@ analysis — 178 · candidate — 1 · document — 9 · experiment — 7 · inv
 | [PROJECT\_BRIEF.md](https://github.com/IgorSabirov/vm-lab/blob/556736fd5c6b23c22b24751accab63932a7c4825/PROJECT_BRIEF.md) | document | — |
 | [SQRT.md](https://github.com/IgorSabirov/vm-lab/blob/e55f75a598d26cc39f1d2f2733e6efdf78a1fa69/SQRT.md) | document | — |
 | [SQRT\_RUNTIME.md](https://github.com/IgorSabirov/vm-lab/blob/e55f75a598d26cc39f1d2f2733e6efdf78a1fa69/SQRT_RUNTIME.md) | document | — |
-| [VM\_Lab.html](https://github.com/IgorSabirov/vm-lab/blob/f3b79b9855661189d82ce80ee17dbd2950658bea/VM_Lab.html) | document | — |
+| [VM\_Lab.html](https://github.com/IgorSabirov/vm-lab/blob/8f5f33f779a85d47c6d1e74a70a924ff885ae2c9/VM_Lab.html) | document | — |
 | [analysis/ADD\_AUTHOR\_CORRESPONDENCE\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/ADD_AUTHOR_CORRESPONDENCE_20261109) | analysis | — |
 | [analysis/ADD\_DICHOTOMY\_SYMMETRY\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/ADD_DICHOTOMY_SYMMETRY_20261109) | analysis | — |
 | [analysis/ADD\_NEIGHBOR\_REVIEW\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/ADD_NEIGHBOR_REVIEW_20261109) | analysis | — |
