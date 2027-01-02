@@ -7,7 +7,7 @@ from .. import kernel
 
 
 def echo(first,N=4,tensor=False,upper='221',lower='328',radius=2,links=63,h=.002):
-    m=Joint(upper,lower,links=links,tensor=tensor,radius=radius,echo=True,h=h)
+    m=Joint(upper,lower,links=links,tensor=tensor,radius=radius,h=h)
     try:
         x0,v0=(a.copy() for a in m.D)
         p0=v0.sum(axis=0)
@@ -26,25 +26,11 @@ def echo(first,N=4,tensor=False,upper='221',lower='328',radius=2,links=63,h=.002
                  links=links,h=h,peak=peak,terms=len(m.R.z),momentum=momentum,angular=angular,
                  norm=norm,druse_x=float(abs(x-x0).max()),druse_v=float(abs(v-v0).max()),
                  discarded=float(m.R.dead))
-        total=noninitial=0.
-        main=None
-        for (n,b,w,i,f),a in m.R.z.items():
-            size=float(np.linalg.norm(a))
-            total+=size
-            X,V=m.R.mech.states[i]
-            X0,V0=m.R.mech.start
-            errors=[float(abs(X-X0).max()),float(abs(V-V0).max()),abs(f)]
-            if (n,b,w)!=m.R.initial or max(errors)>1.e-7:
-                noninitial+=size
-            else:
-                if main is not None:raise ArithmeticError('duplicate initial sector')
-                main=a
-                ans.update(lattice_x=errors[0],lattice_v=errors[1],field=errors[2])
-        if main is None:raise ArithmeticError('no return')
-        ans.update(noninitial=noninitial,amplitude=float(np.linalg.norm(main-(q0 if tensor else 1))),
-                   q_error=float(np.linalg.norm(m.psi-q0)) if not tensor else float(np.linalg.norm(main-q0)))
+        from .return_metric import measure
+        ans.update(measure(m.R,q0 if tensor else 1))
+        ans['q_error']=ans['ket_bound'] if tensor else float(np.linalg.norm(m.psi-q0))
         ans['max_error']=max(ans[k] for k in ('momentum','angular','norm','druse_x','druse_v',
-            'discarded','lattice_x','lattice_v','field','noninitial','amplitude','q_error'))
+            'discarded','lattice_x','lattice_v','ket_bound','q_error'))
         return ans
     finally:
         m.close()

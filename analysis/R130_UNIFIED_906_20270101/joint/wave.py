@@ -53,43 +53,19 @@ def _project(z):
     return out
 
 
-class Body:
-    """Shared evaluation of the same physical move. Never stores comparison data."""
-    def __init__(self,seed=202612303,rate=1024):
-        self.rate=rate
-        self.start=crystal.sim.init(seed,1,True)
-        self.states=[self.start]
-        self.cache={}
-
-    def move(self,i,s,write):
-        k=(i,s,bool(write))
-        if k not in self.cache:
-            x,v=self.states[i]
-            if s==1:x,v,_=crystal.move(x,v,1,self.rate)
-            v,d=crystal.reflect(x,v,write)
-            read=-d if s==1 and write else d
-            if s==-1:x,v,_=crystal.move(x,v,-1,self.rate)
-            j=len(self.states)
-            self.states.append((x,v))
-            self.cache[k]=(j,read)
-        return self.cache[k]
-
-
-@lru_cache(maxsize=3)
-def body(seed,rate):
-    return Body(seed,rate)
+from .sector import Body, body
 
 
 class Wave:
     def __init__(self,upper,lower,mask=511,cut=0,width=4,probe=None,
-                 seed=202612303,rate=1024,motion=True,swap=True,echo=False,vector=None):
+                 seed=202612303,rate=1024,motion=True,swap=True,echo=False,vector=None,bits=46):
         self.engine=kernel.Engine(upper,motion=motion,swap=swap)
         self.kind,self.wr=kernel.choice(mask)
         self.mask=mask
         self.initial=self.engine.init(cut,kernel.prepare(lower,mask),width,probe)
         self.z={(*self.initial,0,0j):1+0j if vector is None else vector.copy()}
-        self.mech=body(seed,rate)
-        self.echo=echo
+        self.mech=body(seed,rate,bits)
+        # echo is a compatibility argument only. No alternate dynamics.
         self.dead=0.
         self.min_read=math.inf
 
@@ -97,7 +73,7 @@ class Wave:
         self.engine.names_move.cache_clear()
 
     def _wire(self,b,i,s):
-        if not self.wr and not self.echo:return b,i
+        # Evolve the probe even when neither read nor write is used.
         j,on=crystal.active(b)
         i,d=self.mech.move(i,s,bool(self.wr&1) and on)
         if on and self.wr&2:
@@ -110,19 +86,6 @@ class Wave:
         osc=cmath.exp(-1j*s)
         geom=bool(self.mask&256)
         collide=bool(self.mask&16)
-        # During physical echoes identify equivalent coordinates in the same time slice.
-        sectors={};fs=[]
-        def canonical_body(i):
-            if i not in sectors:
-                x,v=self.mech.states[i]
-                match=i
-                for other in set(sectors.values()):
-                    y,u=self.mech.states[other]
-                    if np.max(abs(x-y))<1e-9 and np.max(abs(v-u))<1e-9:
-                        match=other
-                        break
-                sectors[i]=match
-            return sectors[i]
         for (n,b,w,i,f),a in self.z.items():
             n0=len(n)
             if s>0:
@@ -141,18 +104,9 @@ class Wave:
                 kick=force*(osc-1)
                 phase=(s-math.sin(s))*force**2+(kick*base.conjugate()).imag
                 g=base+kick
-                if self.echo:
-                    j=canonical_body(j)
-                    same=next((v for v in fs if abs(v-g)<1e-11),None)
-                    if same is None:fs.append(g)
-                    else:g=same
                 key=(*u,j,g)
                 out[key]=out.get(key,0j)+a*c*cmath.exp(1j*phase)
-        self.z={}
-        for k,a in out.items():
-            r=abs(a) if np.isscalar(a) else np.linalg.norm(a)
-            if self.echo and r<2e-13:self.dead+=r
-            elif r:self.z[k]=a
+        self.z={k:a for k,a in out.items() if (a!=0 if np.isscalar(a) else np.any(a))}
 
     def port(self):
         return sum((p for _,p in _weights(_project(self.z))),0.)

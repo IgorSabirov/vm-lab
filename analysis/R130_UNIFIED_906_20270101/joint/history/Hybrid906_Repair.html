@@ -1,0 +1,1292 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Гибрид 906.2 · Исправления и новые проверки</title><style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f5f4ee;color:#192838;font:17px/1.57 system-ui,sans-serif;--line:#cbd2d5}main{max-width:970px;margin:0 auto;padding:24px clamp(14px,4vw,36px) 65px}
+a{color:#144e91;text-underline-offset:3px}h1,h2,h3{line-height:1.13;color:#122b43;letter-spacing:-.03em}h1{font-size:clamp(28px,4.2vw,45px)}h2{font-size:clamp(22px,3.8vw,31px);margin:1.5em 0 .65em}nav{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin:.9rem 0}nav a{font-size:15px;font-weight:650}p,li{overflow-wrap:anywhere;max-width:79ch}p{margin:.85em 0}li{margin:10px 0}ul,ol{padding-left:1.45em}code,pre{font:14px/1.55 ui-monospace,monospace}pre{overflow:auto;background:#e7edf1;padding:1em;border-left:3px solid #335776}pre code{white-space:pre}code{overflow-wrap:anywhere}
+.scroll{overflow-x:auto;margin:18px 0}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.38;background:#fff; font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;min-width:100px}td{max-width:44ch}th{background:#193855;color:white;text-align:left}tr:nth-child(even){background:#eef1f4}
+section{margin-top:42px;padding-top:8px;border-top:2px solid #173753}section h1{font-size:clamp(24px,4vw,34px)}.kicker{color:#825119;font-weight:750;font-size:13px;font-variant-numeric:tabular-nums;text-transform:uppercase;letter-spacing:.13em;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}.filename{font-weight:600}.panel{padding:19px 24px 23px;border:1px solid #c6d3dd;background:#fff;box-shadow:0 3px 0 #dce0e1;border-radius:6px;margin-top:22px}.panel h2{margin:.3em 0 .5em}.panel p{font-size:15px}.selectors{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:15px 0}select,button{font:inherit;color:#12344b;border:1px solid #9faab8;background:#fafafa;border-radius:4px;padding:4px 8px;cursor:pointer}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0}#grid button{font-size:15px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px;line-height:1.35;padding:9px 3px;font-weight:600}#grid small{font-weight:400}#grid .d{background:#fcdfae;border-color:#ca8228;color:#61370c}#grid .m{background:#e2eefc;color:#163d76;border-color:#77a0c9}#grid .b{color:white;background:#193855;border-color:#193855}#grid button.sel{outline:2px solid #121217;outline-offset:1px}.note{font-size:14px;color:#405266}#detail{border-top:1px solid var(--line);padding:10px 0 0;font-size:15px;min-height:44px}#numbers{font-size:18px;font-weight:700;color:#193855}
+@media(max-width:600px){main{font-size:16px}#grid{grid-template-columns:repeat(4,1fr)}.panel{padding:12px}th,td{padding:8px;min-width:80px;font-size:14px}.scroll table{width:max-content;min-width:100%}.scroll td,.scroll th{max-width:50vw}.intro table{width:100%}.intro td,.intro th{font-size:13px;overflow-wrap:anywhere;min-width:62px}nav{gap:7px 12px}}
+@media print{body{background:white;font-size:11pt}nav,button,select,.selectors,.panel{display:none}main{padding:0}section{break-before:page}tr{break-inside:avoid}.scroll{overflow:visible}th{background:white;color:black}td,th{font-size:9pt;min-width:0}pre{white-space:pre-wrap}}
+
+input{font:18px monospace;border:1px solid #536e88;border-radius:4px;padding:.35em;color:#173651;max-width:100%}#check{display:flex;flex-wrap:wrap;gap:12px;align-items:end}#check label{display:flex;flex-direction:column;max-width:42%}#check button{background:#193855;color:white;padding:.33em .72em}#verdict{font-weight:700;color:#193855}button:hover{border-color:#12344b}math[display=block]{overflow-x:auto;max-width:100%;padding:5px 0}details summary{font-weight:650}main{overflow-wrap:anywhere}pre{overflow-wrap:normal}.panel{border-left:4px solid #9a5a18}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+</style></head>
+<body><main id="start"><div class="kicker"><span>906.2 · Экспериментальная сборка</span><span>02.01.2027 &nbsp; / &nbsp; 0de9580</span></div>
+<nav><a href="#Engine">01 Обращение</a><a href="#Lock">02 Геометрия</a><a href="#Run">03 Передача Q7</a><a href="#Decisions">04 Осаждение</a><a href="#Readouts">05 Кристалл и R131</a><a href="#REPLAY">06 Повтор и источники</a></nav><h1>Гибрид 906.2. Исправление обращения и прогноз перестройки</h1>
+<p><strong>Выявлены три разных источника расхождений.</strong> Механическая проба теряла интерференцию при развороте. Геометрия нижнего ряда запрещает перестройку до вычислимого такта. В росте даже один переход через порог может изменить множество последующих целей. У каждого механизма есть отдельный контроль.</p>
+<p><strong>Новый результат при всех связях.</strong> На повторе 32 и радиусе Q7, равном 6, замена 246 → 135 не меняет ни одного конечного узла в двух изолированных каналах. При всех связях она меняет массу на +15 и +14. При сохранённых обратных связях разложение по двум выходам Q7 даёт</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>M</mi><mo>+</mo></msub><mo>=</mo><mn>0</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>15</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><msub><mi>M</mi><mo>−</mo></msub><mo>=</mo><mn>0</mn><mo>+</mo><mn>19</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>14</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta M_+=0+3+12=15,\qquad \Delta M_-=0+19-5=14.</annotation></semantics></math></p>
+<p>Слагаемые отвечают выходу в кольцо, выходу в рост и их взаимодействию. На прямом луче кольцо усиливает отклик, на обратном ослабляет. Это разложение одного потока. Подробности и данные отключений приведены в разделе 03.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Проблема</th>
+<th>Реализованное решение</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Обратимость</td>
+<td>Точный ключ и обратимая сетка для пробы, один вариант шага Joint</td>
+<td>Сбоев 15/20 → 14/20 с одним ключом → 0/20 с сеткой. Ещё 16 возвратов после удаления механического кэша</td>
+</tr>
+<tr class="even">
+<td>Действительны ли прежние лучи</td>
+<td>Проверены все 2 044 узла двоичного дерева механики до глубины 9 и 72 архивных среза</td>
+<td>Нет точных дубликатов на одной глубине. Все проверенные односторонние выходы воспроизведены</td>
+</tr>
+<tr class="odd">
+<td>Когда может измениться длина</td>
+<td>Конечная перестановка низа и относительных положений потоков</td>
+<td>Для 221/328 первые возможности +2 и −14. Для 906/20B это +3 и −2. Подтверждены восемь опытов</td>
+</tr>
+<tr class="even">
+<td>Насколько распространена блокировка</td>
+<td>Полный перебор по нижним словам для одного A и одного B</td>
+<td>При длине 6 геометрически закрыты 60 622 464 из 100 663 296 стартов. Один равномерный сбой снизу снимает гарантию в 18,406% закрытых случаев</td>
+</tr>
+<tr class="odd">
+<td>Что различает кольцо</td>
+<td>Разделены адрес считывания Q7 и адрес поля осаждения</td>
+<td>Для 246 и 357 перенос только точки чтения меняет 0/32 на 11/32 на каждом знаке, R=2</td>
+</tr>
+<tr class="even">
+<td>Чем усилен эффект</td>
+<td>Проверены одиночные замены поля и автономный выбор по физическим рёбрам</td>
+<td>В прежних примерах +25 и +19 достаточно по одной замене. Подача одних чисел на разные цели усиливает размер каскада</td>
+</tr>
+<tr class="odd">
+<td>Кристаллизация</td>
+<td>Введено время пересечения двух геометрических границ и проверено удержание</td>
+<td>Порядок событий меняется при переходе от контакта 32 к 128 в 18 из 18 проверок. Рост наследуемого шва остаётся открытым</td>
+</tr>
+<tr class="even">
+<td>R131</td>
+<td>Отдельный вход от одного журнала 906.2, разделение дозы и формы</td>
+<td>Реализован контроль чувствительности. Размерная связь с космологией не выведена</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Пределы роста зависят от подготовки.</strong> Для плотного ансамбля с независимыми равномерными верхом и низом доказан положительный предел относительного прироста на первом шаге при росте начальной длины. Он одинаков для двух знаков и равен 255/32768. Этот предел и доля блокировки для двух носителей относятся к разным ансамблям. Из обоих результатов не следует долговременная термодинамическая стрела.</p>
+<p><strong>Статус.</strong> Это локальная экспериментальная сборка на закреплённом снимке. Компаратор работает снаружи. Проверка полного обращения относится к замкнутой модели. При открытой подаче меняется знак гамильтоновых шагов, подача в обоих опытах идёт вперёд. Внешний PR не изменён.</p>
+<div class="panel"><h2>Проверить другое кольцо</h2>
+<p>Калькулятор ищет первый такт, на котором нижний ряд допускает перестройку при некоторой окраске. Введите верх и подготовленный низ. Для обоих используются цифры 0–9 и буквы A–F. Указана полная маска.</p>
+<form id="check"><label>Верх<input id="upper" value="221" size="10" maxlength="24"></label><label>Низ<input id="low" value="328" size="10" maxlength="24"></label><button type="submit">Вычислить</button></form>
+<div class="selectors"><button data-preset="221/328">221/328</button><button data-preset="906/20B">906/20B</button><button data-preset="1200/1000">1200/1000</button><button data-preset="1200/2000">1200/2000</button><button data-preset="1200/0200">1200/0200</button><button data-preset="1200/1300">1200/1300</button></div>
+<p id="verdict" aria-live="polite"></p><p>Период относится к конечной перестановке без перестроек. Настоящее событие может наступить позже допуска либо не наступить. Программа ограничена 50 000 переходами. Полный алгоритм и доказательство есть в разделе 02.</p><noscript>Для калькулятора включите JavaScript. Табличные ответы приведены в разделе 02.</noscript></div><section id="Engine"><a href="#start">К началу ↑</a><h1>Обращение одного состояния</h1>
+<p>Исходный снимок <a href="https://github.com/IgorSabirov/vm-lab/tree/0de95802a3ad2c0bb40299b2e634b03fd53b5124/analysis/R130_UNIFIED_906_20270101/joint">vm-lab, 0de9580</a> сохраняется отдельно. Экспериментальная сборка изменяет только путь Joint и его проверку. Старый независимый фасад 906.1 сохранён для сравнений. Все таблицы относятся к одной и той же исходной подготовке соответствующего опыта. Влияние одной экспериментальной копии на другую исключено.</p>
+<h2>Почему одного нового ключа недостаточно</h2>
+<p>В <a href="https://github.com/IgorSabirov/vm-lab/blob/0de95802a3ad2c0bb40299b2e634b03fd53b5124/analysis/R130_UNIFIED_906_20270101/joint/wave.py">исходном Wave</a> разные истории записи могут дать одному механическому состоянию разные номера. Белый шум сюда не вводился. Отличие вызвано потерей членов интерференции в следе по пробе. Ни цветовое правило, ни закон импульса трёх подсистем при исправлении менять не потребовалось.</p>
+<p>Проверяем три схемы. Старая оставляет номер родителя в механическом ключе. Промежуточная присваивает один номер одной точной паре массивов из 768 координат и 768 скоростей, с сохранением порядка атомов и тождеством двух записей нуля. Две различные пары на любом ненулевом расстоянии остаются разными. Это режим bits=0. Третья сохраняет тот же способ адресации и вводит обратимое численное представление движения пробы. Оно используется в обычном Joint() при всех направлениях и при открытой подаче.</p>
+<p>На 221/328, Q7=246, после +2 и −2 одна лишь точная адресация восстанавливает среднюю длину 3. Сами скорости ещё отличаются на величину порядка округления. На +3,−3 та же поправка снова даёт 3,711392. На +5,−5 вес промежуточного варианта равен 1,000282216574. В таблице turn_raw.csv записаны и такие сбои. После исключения при чтении нормы сохранены ненормированные суммы для диагностики, дальнейшей эволюции этих состояний нет. Частичные совпадения при необратимом округлении способны нарушить даже нормировку. Близость механических массивов сама по себе не даёт права складывать амплитуды.</p>
+<h2>Сетка и отражение</h2>
+<p>Используется двоичная сетка <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>b</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\delta=2^{-b}</annotation></semantics></math> для состояния пробы из 256 атомов. Округление начальных массивов выполняется один раз. В каждой из 128 итераций на такт применены три сдвига, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>s</mi><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">h=s/1024</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>←</mo><mi>v</mi><mo>+</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>h</mi><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>δ</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>←</mo><mi>x</mi><mo>+</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>h</mi><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>δ</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>←</mo><mi>v</mi><mo>+</mo><msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>h</mi><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>δ</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v\gets v+[h a(x)/2]_\delta,\qquad
+x\gets x+[h v]_\delta,\qquad
+v\gets v+[h a(x)/2]_\delta .
+</annotation></semantics></math></p>
+<p>Каждый сдвиг изменяет одну группу координат, используя другую. Округление к ближайшему с разрешением половины в сторону чётного нечётно как функция аргумента. Смена знака отменяет прибавку в точности. Шаг симметричен относительно перестановки полушагов. Хранимые кратные сетки в пределах проверяемого диапазона точно представимы в double. При выходе за диапазон программа останавливается. Координаты не обрезаются.</p>
+<p>Закон силы взят из исходного dynamics.cpp. Отключено разделение списка пар между векторной группой и скалярным хвостом. Тем самым сила для одинакового x получает один порядок арифметики независимо от истории обновления списка соседей. Список пересобирается при достижении половины запаса. Порядок ненулевых пар фиксирован. Радиус отсечения с запасом меньше половины стороны ящика. Идея обратимых сдвигов при вычислении сил в плавающей точке использована, например, в <a href="https://arxiv.org/abs/1704.07715">Rein, Tamayo, JANUS</a>. Оператор контакта ниже составлен для этой пробы.</p>
+<p>Отражение затрагивает атомы 168 и 171. Простое округление обычной формулы отражения может сломать инволюцию. Выбираем ось наибольшего по модулю компонента нормали и поворачиваем к ней относительную скорость. В каждой из двух плоскостей угол с косинусом c и синусом q реализован через три сдвига с коэффициентами <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>q</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>−</mi><mi>q</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">t=q/(1+c),-q,t</annotation></semantics></math>. Ориентация оси выбрана так, что c положителен. Сдвиг вдоль оси i при фиксированной j реализован как</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo>round</mo><mo stretchy="false" form="prefix">{</mo><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>V</mi><mrow><mn>1</mn><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mn>2</mn><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><mo>←</mo><msub><mi>V</mi><mrow><mn>1</mn><mi>i</mi></mrow></msub><mo>+</mo><mi>d</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>V</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo>←</mo><msub><mi>V</mi><mrow><mn>2</mn><mi>i</mi></mrow></msub><mo>−</mo><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d=\operatorname{round}\{\alpha(V_{1j}-V_{2j})/2\},\qquad
+V_{1i}\gets V_{1i}+d,\quad V_{2i}\gets V_{2i}-d .
+</annotation></semantics></math></p>
+<p>Здесь V измеряется в шагах сетки. Суммарный импульс пары сохраняется. Обозначим всю последовательность сдвигов через T, обмен продольных компонент скоростей через P. Тогда</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><msup><mi>T</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>P</mi><mi>T</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>J</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">J=T^{-1}PT,\qquad J^2=1.</annotation></semantics></math></p>
+<p>При вычислении обратной последовательности используется та же неподвижная нормаль. Чтение ведётся по продольной разности в повёрнутых координатах с восстановлением ориентации нормали. При обмене её знак меняется точно, при нуле чтение в обе стороны ложно. Без записи скорости не меняются. Сохранение кинетической энергии при округлённом повороте приближённое. Для бинарной сетки доказано обращение механических отображений в пределах диапазона, фиксированной арифметики и корректного списка соседей. Значение приращений зависит от реализации арифметики.</p>
+<h2>Что именно проверяет возврат</h2>
+<p>Друза конечного размера, Q7, фазы волновых амплитуд и осциллятор остаются в исходной плавающей арифметике. Их возврат численный. Значение echo больше не меняет тождество секторов, отбрасывание малых членов отсутствует. Удаляются лишь точные нули. Открытая подача остаётся протоколом с потерями. Разворот одного объекта проверен в замкнутом варианте. Новая дискретизация не задаёт условие успеха проверки остальных подсистем.</p>
+<p>В первом варианте внешней оценки остатка складывались модули отдельных слагаемых вне начального сектора. На трёх шагах она давала границу больше единицы даже для почти полностью гасящихся вкладов. Для контроля оставлены first_bound.py и исходные столбцы от lattice_x до ket_bound в turn_*.csv и cold_default.csv. Эти столбцы — грубые верхние оценки. Они не измеряют остаток напрямую. В refined_default.csv и restart_default.csv те же траектории проверены повторно с более точной оценкой, отдельно добавлена тензорная проверка.</p>
+<p>Вычитаем начальный вектор только во внешнем измерителе. В каждом точном дискретном и механическом секторе разбиваем когерентные центры на группы. Для любой опоры h в группе имеем</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∥</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="true" form="postfix">∥</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">∥</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>a</mi><mi>j</mi></msub><msup><mi>e</mi><mrow><mi>i</mi><mo>Im</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mo>*</mo></msup><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo stretchy="true" form="postfix">∥</mo></mrow><mo>+</mo><munder><mo>∑</mo><mi>j</mi></munder><mo stretchy="false" form="postfix">∥</mo><msub><mi>a</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left\|\sum_j a_j|f_j\rangle\right\|
+\leq \left\|\sum_j a_j e^{i\operatorname{Im}(h^*f_j)}\right\|
++\sum_j\|a_j\|\,|f_j-h|.
+</annotation></semantics></math></p>
+<p>Следует из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mn>2</mn><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>f</mi><mi>j</mi></msub><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2-2\exp(-|f_j-h|^2/2)\leq |f_j-h|^2</annotation></semantics></math> и неравенства треугольника. В каждом слагаемом полностью оплачено отклонение центра. Смена способа группировки меняет тесноту оценки. В шаг эволюции не возвращается ничего. Сумма таких оценок ограничивает остаток вектора. После умножения на максимальное смещение координат или скоростей в соответствующем секторе она ограничивает норму действия этого смещения на остаток. Граница аналитическая, её численное значение получено с обычным округлением, без интервальной арифметики. Глобальная фаза не вычитается.</p>
+<p>Проверка с перезапуском сбрасывает таблицу механических индексов, её кэш и перенумеровывает только живые массивы перед обратным ходом. Эталон механики вновь доступен измерителю лишь после последнего шага. Нет журнала, который диктовал бы обратному оператору действия. Кэш названий вершин кольца сохраняется как словарь синтаксиса имён. Это не сериализация всех подсистем в новый процесс.</p>
+<h2>Контроль области применимости</h2>
+<p>Полный двоичный перебор историй записи охватывает даже последовательности, которые исследуемый цветовой закон не порождает. Для каждого знака и каждой глубины 1…9 проверены все <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>t</mi></msup><annotation encoding="application/x-tex">2^t</annotation></semantics></math> последовательностей на исходной пробе с seed 202612303 и шагом 1/1024. Это конечная гарантия для соответствующего одностороннего механического дерева. Она не включает иной seed, смешанные знаки или произвольную глубину.</p>
+<p>Дополнительная серия stress.csv заставляла механизм пробы исполнять одно расписание записи и его обратное. Два старта, два знака, три сетки. Это отдельный тест локального оператора с заданными извне действиями. В замкнутом Joint решения записи принимаются самой системой. На 24 шагах при b=36,41,46 наибольшие отклонения координат или скоростей от исходного метода составили соответственно <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>86</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1{,}86\cdot10^{-8}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>17</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5{,}17\cdot10^{-10}</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>46</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1{,}46\cdot10^{-11}</annotation></semantics></math>. Все 12 обратных расчётов точно вернули исходные массивы на своей сетке. Максимальная ошибка кинетической энергии одного отражения при b=46 составила <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>,</mo><mn>53</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8{,}53\cdot10^{-14}</annotation></semantics></math>. Проверка сходимости при уточнении сетки выполнена при фиксированной длительности шага. Это не предел по шагу интегрирования.</p>
+<h2>Итоги разворотов</h2>
+<p>Для 221/328 и 906/20B с Q7 = 246 проверены оба порядка движения и горизонты 1…5. Все шесть связей включены. В столбец сбоя входят длина, полная вариация цвета, порт, излучение, норма, состояние Q7 и обе переменные атомной друзы с порогом 10⁻⁹.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Схема</th>
+<th style="text-align: right;">Сбои</th>
+<th style="text-align: right;">Нарушения нормы выше 10⁻⁸</th>
+<th style="text-align: right;">Максимум по наблюдаемым</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Номер пути</td>
+<td style="text-align: right;">15/20</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,845674</td>
+</tr>
+<tr class="even">
+<td>Точный ключ и исходный Верле</td>
+<td style="text-align: right;">14/20</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0,763723</td>
+</tr>
+<tr class="odd">
+<td>Точный ключ и новая сетка, b=36</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,18·10⁻¹⁴</td>
+</tr>
+<tr class="even">
+<td>То же, b=41</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,18·10⁻¹⁴</td>
+</tr>
+<tr class="odd">
+<td>То же, b=46</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,18·10⁻¹⁴</td>
+</tr>
+</tbody>
+</table></div>
+<p>Оценка ошибки вектора кольца с механической пробой при b=46 до 4,01·10⁻¹⁵, смещения скоростей пробы до 1,57·10⁻¹⁴. На 16 проверках после сброса кэша, включая горизонты 6 и чередование знаков, наибольшая ошибка наблюдаемых 6,48·10⁻¹⁴, оценка ошибки вектора до 9,35·10⁻¹⁵. Ещё четыре проверки в тензорном режиме при радиусе 1 и горизонтах 3 и 4 прошли с максимальным отклонением, включая импульс и момент, ниже 7·10⁻¹⁴. Серии пересекаются по подготовкам.</p>
+<h2>Что стало с архивными лучами</h2>
+<p>На 2 044 узлах полного дерева механики нет ни одной пары различных историй с совпавшими координатами и скоростями на одном знаке и одной глубине. Это выполнено и в исходной, и в новой арифметике. Различий знака чтения ноль. Минимальный модуль показания в исходной арифметике равен 0,0008219004, максимальный сдвиг показания 1,31·10⁻¹¹. Следовательно, через девятый такт замена индексатора не меняет блоки интерференции ни для одной последовательности записей дерева.</p>
+<p>На 72 срезах двух основных входов 221/328 с 246 и 906/20B со 135 при связях 63 выходные длины, цвета, порт, излучение, норма и заполнение Q7 совпали с архивом. Повторные массивы Q7, положения и скорости атомов замкнутой друзы совпали с новым прогоном исходной сборки численно без разности. Совпали хеши всех 36 открытых геометрий. Собственные координаты пробы и абсолютные значения считываемой скорости на сетке отличаются от исходных, что видно в tree.csv. Вывод об устойчивости односторонних результатов не распространяется автоматически на большее время.</p>
+</section><section id="Lock"><a href="#start">К началу ↑</a><h1>Кольцо. Как заранее распознать запрет перестроек</h1>
+<p><strong>Два вывода.</strong> Для любого числа верхних носителей проверка одного конечного цикла решает, разрешает ли геометрия хотя бы одну перестройку при какой-либо последовательности знаков. Для 221/328 она запрещает всякую перестройку первые 13 отрицательных тактов. В отдельном ансамбле длинных колец с независимым равномерным заполнением первый шаг с высокой вероятностью увеличивает и размер, и энтропию портов при обоих знаках. Предел по размеру старта не решает задачу о пределе по времени.</p>
+<h2>1. Что сохраняет контакт</h2>
+<p>Далее берём полный перенос, геометрию, столкновение D и нижний ряд после фильтрации prepare. Номера мест по модулю n. Множества A и B отмечают верхние вершины с ненулевой маской соответственно 5 и 10. У одного места возможны оба признака.</p>
+<p><strong>Лемма.</strong> На входе и выходе каждого местного действия оба признака сохраняются. Перенос сдвигает только соответствующее множество вместе с одноимёнными нижними битами.</p>
+<p>В S два бита данного направления переставляются. В C к перестановке добавляется обратимое сложение пары битов по модулю два. В ветвях цветовых вентилей переключение разрешено при занятом втором бите, потому последняя единица направления не исчезает. Метки и зонд едут со своим направлением. У зонда всегда есть A. Обмен crystal.exchange вызывается лишь при наличии B. Поэтому до и после него заняты <strong>оба</strong> направления, хотя их цветовые рисунки могут поменяться местами. Удар Q7 и возврат от друзы входят через фазовый оператор. Его перестановка на зондовой вершине меняет 1 и 4 местами, сохраняя A. Низ ни одно из этих действий не меняет. Не требуется, чтобы сохранялись индивидуальные биты цвета или амплитуды.</p>
+<p>Проверка фактических функций дала 128 локальных масок × 6 законов × 2 знака = 1 536 входов и 1 952 выхода без смены признаков. Отдельно проверены все 48 комбинаций битов с установленным зондом и ненулевым A, включая избыточные метки, в том числе 24 активных обмена. Результаты в validation.json. Любой общий поворот слов оставляет доказательство в силе.</p>
+<p><strong>Поправки к приложенному разбору.</strong></p>
+<ul>
+<li>Запрет всей маски 10 внизу избыточен. Достаточно отсутствия бита 2 в смысле значения маски, то есть младшего бита BB. Бит 8 разрешён. Столь же допустим симметричный запрет маски 1. При любом из этих запретов D тождественно на всём движении до первой перестройки.</li>
+<li>Защитить можно B. У 1200/0200 нет покрытия A, однако B всегда движется со своим нижним битом 2. Всякая перестройка требует и A, и B над пустотой. Защиты одного из потоков хватает.</li>
+<li>Под 1200/1300 в первом проходе D действует тождественно на начальную единицу. Во втором её меняет отражённая таблица dl одним переходом 1→2. Последовательность 1→9→6→2 принадлежит dr и описывает три применения другой таблицы. Одной соседней тройки здесь действительно достаточно.</li>
+<li>Условие покрытия, взятое без ограничения на эволюцию D, не является первым интегралом. Несовпадение мест покрытия само по себе ещё не разрешает перестройку.</li>
+</ul>
+<h2>2. Конечный критерий для любого числа A и B</h2>
+<p>Рассмотрим систему координат, в которой A покоится. Временно пропустим все перестройки. Это отдельная внешняя задача на конечной перестановке. Пусть w — нижнее слово, d=D₊(w). До первого реального изменения топологии следующий кадр здесь задаётся формулой</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mi>′</mi><mo>,</mo><mi>B</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>w</mi><msub><mi>′</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>i</mi></msub><mo>&amp;</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">|</mo><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>&amp;</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">F(w,B)=(w&#39;,B+1),\qquad w&#39;_i=(d_i\mathbin{\&amp;}5)\,\vert\,(d_{i-1}\mathbin{\&amp;}10).</annotation></semantics></math></p>
+<p>Оба прохода D — перестановки. Проверка того, имеет ли сосед оба бита вещества, сохраняется локальными таблицами соответствующего прохода. Перенос тоже перестановка. Поэтому F возвращается к началу за период не более <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mn>16</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">n16^n</annotation></semantics></math>. Верхнее B проходит только общие сдвиги. Для одного и того же ребра цикла положительная перестройка смотрит на d после D, отрицательная видит <strong>тот же</strong> d после обратного переноса, до обратного D.</p>
+<p>Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo>:</mo><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Z=\{i:d_i=0\}</annotation></semantics></math>. На каждом ребре проверяем два события.</p>
+<ol type="1">
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>∩</mo><mi>Z</mi><mo>≠</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">A\cap B\cap Z\ne\varnothing</annotation></semantics></math>. Возможно деление.</li>
+<li>Есть соседние вершины, одна из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>\</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">(A\setminus B)\cap Z</annotation></semantics></math>, другая из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>\</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">(B\setminus A)\cap Z</annotation></semantics></math>. Возможно слияние в одной из двух цветовых ориентаций.</li>
+</ol>
+<p><strong>Теорема.</strong> Если оба события отсутствуют на всём цикле, то при любой последовательности знаков, любом из исследуемых законов цвета, работе зонда и любых фазовых контактах не произойдёт ни одной перестройки ни в одной ветви. Длина будет постоянна, пока эволюция определена.</p>
+<p>Доказательство от первого события. Раньше него траектория в указанных переменных может только переходить по F или по обратной перестановке. На любом её ребре рисунки 3, 12, (1,2), (8,4) требуют одного из запрещённых событий. Противоречие.</p>
+<p><strong>Обратная сторона.</strong> Для класса, допускающего выбор начальных цветов и классический S без внешних импульсов и чтения, критерий необходим. На первом пригодном положительном ребре выбираем одну пару. Остальным носителям задаём двойные цвета 5 и 10. Они никогда не дают чистого рисунка. Двум выбранным носителям задаём одноразрядные цвета с учётом чётности числа предшествующих S, чтобы получить ровно нужный рисунок. Происходит единственное деление или слияние. Поэтому тест точно решает задачу универсального запрета во всём этом классе. При фиксированной подготовке 906.2 открытое ребро означает возможность. Попадание в требуемый цвет и вес ветви проверяются отдельно.</p>
+<p>В general.py реализованы оба направления доказательства. Перебраны 4 352 пары бинарных верхов и низов длины 2 и 3. Для всех 1 892 открытых случаев автоматически построенный свидетель изменил длину точно в предсказанный первый положительный момент. Остальные пары закрыты по критерию. Для одного A и B обе ориентации всех 12 800 состояний длины 2 и 3 с <strong>полными</strong> нижними нибблами проверены также через Engine.structure. Совпали обратный сосед, наличие возможности, числа закрытых состояний и одноразрядных отказов.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Подготовка</th>
+<th style="text-align: right;">Период геометрии без перестроек</th>
+<th style="text-align: right;">Первое разрешённое +</th>
+<th style="text-align: right;">Первое разрешённое −</th>
+<th>Свидетель S на +</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>221/328</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">14</td>
+<td>A84/328</td>
+</tr>
+<tr class="even">
+<td>906/20B</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>70B/20B</td>
+</tr>
+<tr class="odd">
+<td>1200/2000</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>4800/2000</td>
+</tr>
+<tr class="even">
+<td>1200/1300</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td>4800/1300</td>
+</tr>
+<tr class="odd">
+<td>1200/0200</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">нет</td>
+<td style="text-align: right;">нет</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>1212/0202</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">нет</td>
+<td style="text-align: right;">нет</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Проверка прогноза в исправленном Joint.</strong> Все шесть связей, радиус 2, подача 14 при повторе 0. Приведён вес <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≠</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">L\ne3</annotation></semantics></math> на первом разрешённом такте. Ранее него проверено отсутствие изменений длины во всех слагаемых.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Вход</th>
+<th style="text-align: right;">Такт</th>
+<th style="text-align: right;">Замкнутая система</th>
+<th style="text-align: right;">Подача</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>221/328, Q7=246</td>
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">0,949656</td>
+<td style="text-align: right;">0,999989</td>
+</tr>
+<tr class="even">
+<td>221/328, Q7=246</td>
+<td style="text-align: right;">−14</td>
+<td style="text-align: right;">0,230285</td>
+<td style="text-align: right;">0,231263</td>
+</tr>
+<tr class="odd">
+<td>906/20B, Q7=135</td>
+<td style="text-align: right;">+3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>906/20B, Q7=135</td>
+<td style="text-align: right;">−2</td>
+<td style="text-align: right;">0,078407</td>
+<td style="text-align: right;">0,025562</td>
+</tr>
+</tbody>
+</table></div>
+<p>В каждом из восьми опытов длина впервые изменилась в разрешённый такт. На отрицательном луче 221/328 в обоих режимах на срезе −13 все 6 378 слагаемых имели длину 3. На срезе −14 слагаемых 9 900. Значения для подачи получены при противоположной ориентации гамильтоновых шагов, без обращения осаждения. Данные подтверждают момент первого допуска для этих двух входов. Равенство момента допуска и реализации в других подготовках не предполагается.</p>
+<p>При 1200/2000 с исходной окраской в полном Joint первое отличие от длины 4 возникает на +4 и −1 как для подачи, так и в замкнутом режиме. Сдвиг между +3 и +4 отличает геометрический допуск от фактического события. Встречающийся в приложении пример с 3000 также полностью закрыт.</p>
+<h2>3. Доля и чувствительность в разреженном верху</h2>
+<p>Фиксируем одно A в нуле, смещение единственного B равномерно от 0 до n−1. Каждый нижний ниббл независимо равномерен на 0…15. Поворот учтён выбором начала. Считаем конфигурации занятости, без весов цвета, имён и механики.</p>
+<p>В подансамбле без младшего бита BB носитель A покрыт с вероятностью 3/4, B покрыт с вероятностью 1/2. Эти признаки независимы даже при совпадении мест. Если оба не покрыты, то за оборот при встрече они окажутся над пустотой. Отсюда <strong>точно 7/8</strong> закрытых в этом подансамбле для любой длины. Аналогично при отсутствии младшего бита AA. Объединение даёт <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>7</mn><mo>⋅</mo><msup><mn>8</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>3</mn><mo>⋅</mo><msup><mn>4</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\cdot7\cdot8^{n-1}-3\cdot4^{n-1}</annotation></semantics></math> закрытых низов на смещение. Для сравнения, условие «нет всего BB и покрыт A» даёт лишь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><msup><mn>4</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\cdot4^{n-1}</annotation></semantics></math>. Большинство фактически закрытых на n=6 не попадает даже в объединение.</p>
+<p>В census.cpp обойдены полные циклы F для каждого старта при n≤6. Доля при фиксированном смещении та же, что в таблице, поскольку F биективно переносит слой j в слой j+1.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Стартов</th>
+<th style="text-align: right;">Закрыты</th>
+<th style="text-align: right;">Доля</th>
+<th style="text-align: right;">Из них с изменением низа в D на цикле</th>
+<th style="text-align: right;">Утрата гарантии при одном сбое</th>
+<th style="text-align: right;">Сохранение при каждом одиночном сбое</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">480</td>
+<td style="text-align: right;">93,750%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,333%</td>
+<td style="text-align: right;">73,333%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12 288</td>
+<td style="text-align: right;">10 608</td>
+<td style="text-align: right;">86,328%</td>
+<td style="text-align: right;">5 184</td>
+<td style="text-align: right;">7,139%</td>
+<td style="text-align: right;">45,060%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">262 144</td>
+<td style="text-align: right;">213 248</td>
+<td style="text-align: right;">81,348%</td>
+<td style="text-align: right;">139 264</td>
+<td style="text-align: right;">9,148%</td>
+<td style="text-align: right;">34,501%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5 242 880</td>
+<td style="text-align: right;">3 407 680</td>
+<td style="text-align: right;">64,996%</td>
+<td style="text-align: right;">2 568 000</td>
+<td style="text-align: right;">16,976%</td>
+<td style="text-align: right;">15,427%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">100 663 296</td>
+<td style="text-align: right;">60 622 464</td>
+<td style="text-align: right;">60,223%</td>
+<td style="text-align: right;">50 810 496</td>
+<td style="text-align: right;">18,406%</td>
+<td style="text-align: right;">11,705%</td>
+</tr>
+</tbody>
+</table></div>
+<p>В двух последних столбцах знаменатель обусловлен закрытостью исходного старта. Сбой — однократное переключение одного из 4n нижних битов перед запуском. Предпоследний столбец усредняет равновероятный выбор бита. Последний требует сохранения при <strong>любом</strong> таком выборе. Для n=6 утрачивают гарантию 267 800 832 из 1 454 939 136 пар «закрытый старт, бит». Обратных переходов в точности столько же, так как смена бита — инволюция. Получена надёжность конкретного геометрического признака при заявленном повреждении. Поведение логической схемы Власова и случайное повреждение в произвольный момент здесь не измерялись.</p>
+<h2>4. Что типично в плотном ансамбле</h2>
+<p>Теперь верхние и нижние нибблы независимы и равномерны на 0…15. В этом ансамбле сам выбор числа носителей изменён. На первом ребре после D низ снова равномерен и независим от верха. Вероятность, что в заданной вершине есть оба направления и низ пуст, равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>16</mn><mo>=</mo><mn>9</mn><mi>/</mi><mn>256</mn></mrow><annotation encoding="application/x-tex">(3/4)^2/16=9/256</annotation></semantics></math>. Универсальный геометрический запрет имеет вероятность не выше <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>247</mn><mi>/</mi><mn>256</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><annotation encoding="application/x-tex">(247/256)^n</annotation></semantics></math>. Его доля стремится к нулю.</p>
+<p><strong>Закон первого шага.</strong> При штатной ширине метки 4 и одном зонде в обоих направлениях времени</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>±</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>n</mi></mrow><mi>n</mi></mfrac><munderover><mo>→</mo><mrow></mrow><mo>Pr</mo></munderover><mi>μ</mi><mo>=</mo><mfrac><mn>255</mn><mn>32768</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{L(\pm1)-n}{n}\xrightarrow[]{\Pr}\mu=\frac{255}{32768}.</annotation></semantics></math></p>
+<p>На плюсе вероятность деления в данном месте <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>256</mn></mrow><annotation encoding="application/x-tex">s=2/256</annotation></semantics></math>, слияния на данном ориентированном ребре <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn><mi>/</mi><msup><mn>256</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">m=2/256^2</annotation></semantics></math>. Для n≥3 длина меняется на сумму n величин вида «деление минус слияние». Ожидание суммы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>μ</mi><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n\mu=n(s-m)</annotation></semantics></math>. Соседние члены имеют ковариацию <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">m\mu</annotation></semantics></math>, так как на общем узле два слияния или слияние и деление одновременно невозможны. Остальные независимы. Дисперсия <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>m</mi><mo>−</mo><msup><mi>μ</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>m</mi><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n(s+m-\mu^2+2m\mu)</annotation></semantics></math> доказывает предел по неравенству Чебышёва.</p>
+<p>На минусе сначала сравним с классическим G без меток и обмена. При двух занятых направлениях обратный G применяет обратимый C, в противном случае S. Эти два класса сохраняются, поэтому обратный G — перестановка 16 нибблов. Его произведение по местам и перенос биективны на равномерном наборе. Входом перестройки теперь служит перенесённый низ до обратного D. Он также равномерен и независим от классического верха. Таким образом, для этого контрольного закона справедлив в точности тот же расчёт, что на плюсе.</p>
+<p>У штатного закона minus в ports.rule при отсутствии меток действует именно G. В Joint при полной маске 511 до первой обратной перестройки адреса возможных отклонений ограничены четырьмя помеченными местами и одним местом зонда. Обмен, фазовый импульс и смешивание могут давать там разные цвета и амплитуды. Вне этого множества ветви совпадают с G по всем верхним нибблам. Зависимость адреса зонда от входа этому поточечному ограничению не мешает. После переноса отличия занимают не более десяти вершин. Замена одного верхнего ниббла меняет счёт делений минус слияний не более чем на два, поскольку два соседних слияния с одной общей вершиной несовместимы. Поэтому для любой ветви абсолютное отклонение от классического приращения не более 20. После деления на n оно исчезает. Для любого другого локального закона с немеченой биекцией, в частности S вместо G, тот же аргумент применяется с этой биекцией. На переменную ширину меток порядка n такой вывод не распространён.</p>
+<p>Вероятностное пространство сначала выбирает независимые равномерные верх и низ. При желании можно обусловить наличие обоих потоков, вероятность исключения стремится к нулю. Затем измеряется длина с весами физических секторов, включая когерентные перекрытия поля. Оценка по модулю верна <strong>для всех длин в носителе распределения данного входа</strong>. Интерференция может обнулить вес, но не создать новую длину. Поэтому вероятность отклонения более чем на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> при таком измерении не превышает вероятности того, что классическая плотность приращения отклонилась от <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> более чем на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>−</mo><mn>20</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\varepsilon-20/n</annotation></semantics></math> при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>20</mn><mi>/</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">n&gt;20/\varepsilon</annotation></semantics></math>. Та же граница действует для условного среднего по состоянию. Самим слагаемым когерентной суммы независимые вероятности здесь не приписываются.</p>
+<p>Число занятых портов p сохраняется, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mi>n</mi><mo>→</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p/n\to3/2</annotation></semantics></math> по вероятности. По формуле Стирлинга для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>L</mi></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S&#39;=\ln\binom{2L}{p}</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>u</mi><mo>ln</mo><mi>u</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(u)=-u\ln u-(1-u)\ln(1-u)</annotation></semantics></math> имеем</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>S</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>±</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>S</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>n</mi></mfrac><munderover><mo>→</mo><mrow></mrow><mo>Pr</mo></munderover><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>3</mn><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>02139688</mn><mi>…</mi></mrow><annotation encoding="application/x-tex">\frac{S&#39;(\pm1)-S&#39;(0)}n\xrightarrow[]{\Pr}2(1+\mu)h\!\left(\frac{3}{4(1+\mu)}\right)-2h(3/4)=0{,}02139688\ldots</annotation></semantics></math></p>
+<p>Итак, такая равномерная подготовка даёт рост в обе стороны. Вывод касается первого шага из этого ансамбля. О длительном росте, необратимости или предпочтительном знаке времени он не говорит.</p>
+<p><strong>Точное конечное распределение на плюсе.</strong> Коэффициенты полинома Лорана <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_n(z)</annotation></semantics></math> считают входы по величине приращения. При раскрытии множителей <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>z</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mn>𝟏</mn><mtext mathvariant="normal">слияние</mtext></msub></mrow><annotation encoding="application/x-tex">1+(z^{-1}-1)\mathbf1_{\text{слияние}}</annotation></semantics></math> отмеченные слияния лежат на непересекающихся рёбрах цикла. Каждое такое ребро даёт <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>z</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(z^{-1}-1)</annotation></semantics></math>, каждая свободная вершина <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>254</mn><mo>+</mo><mn>2</mn><mi>z</mi></mrow><annotation encoding="application/x-tex">254+2z</annotation></semantics></math>. Подсчёт паросочетаний цикла даёт</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mn>254</mn><mo>+</mo><mn>2</mn><mi>z</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>P</mi><mi>n</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>254</mn><mo>+</mo><mn>2</mn><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>P</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>z</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>P</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">P_0=2,\quad P_1=254+2z,\quad P_n=(254+2z)P_{n-1}+2(z^{-1}-1)P_{n-2}.</annotation></semantics></math></p>
+<p>Начальные значения формальны. При n≥2 знаменатель равен <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>256</mn><mi>n</mi></msup><annotation encoding="application/x-tex">256^n</annotation></semantics></math>. В dense.py для каждого n до 1 024 проверены сумма и первые два момента, при n≤6 — каждый коэффициент независимым перебором шести типов вершин с кратностями. Вероятность положительного первого изменения при n=64, 128, 256, 1 024 равна соответственно 39,407%, 63,212%, 86,359%, 99,959%. На минусе эта точная конечная таблица относится к классическому контролю. В полной системе на минусе доказан только указанный предел и граница отклонения.</p>
+<h2>5. Энтропия с фактическими весами</h2>
+<p>На каждом срезе использована непосредственно функция wave._weights. Вероятность нормирована суммой весов того же среза. Независимый контроль суммировал все пары когерентных амплитуд внутри одинаковых дискретных и механических состояний. На 1 160 срезах исходной сборки максимум расхождения по сектору <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>11</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1{,}11\cdot10^{-16}</annotation></semantics></math>, отклонение нормы не более <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>,</mo><mn>78</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">7{,}78\cdot10^{-16}</annotation></semantics></math>. На 60 выбранных срезах исправленного Joint при 1200/0000 те же значения средних совпали численно, включая оба знака и оба режима роста.</p>
+<p>В таблице открытая подача 14, повтор 0, Q7=246, радиус 2, все шесть связей, 1200/0000, девять тактов. Логарифмы натуральные. k обозначает число занятых вершин в данной ветви.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Изменение от старта</th>
+<th style="text-align: right;">+9</th>
+<th style="text-align: right;">−9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Средняя длина</td>
+<td style="text-align: right;">+0,069197</td>
+<td style="text-align: right;">−0,056727</td>
+</tr>
+<tr class="even">
+<td>Среднее <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>L</mi></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln\binom{2L}{2}</annotation></semantics></math>, два из всех портов</td>
+<td style="text-align: right;">−0,003219</td>
+<td style="text-align: right;">−0,072294</td>
+</tr>
+<tr class="odd">
+<td>Подстановка средней длины в предыдущую функцию</td>
+<td style="text-align: right;">+0,036729</td>
+<td style="text-align: right;">−0,030624</td>
+</tr>
+<tr class="even">
+<td>Среднее <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>ln</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">2\ln L</annotation></semantics></math>, ровно один A и один B</td>
+<td style="text-align: right;">−0,000203</td>
+<td style="text-align: right;">−0,064442</td>
+</tr>
+<tr class="odd">
+<td>Среднее <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>L</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln\binom{L+1}{2}</annotation></semantics></math>, без направления, двойное заселение разрешено</td>
+<td style="text-align: right;">+0,002684</td>
+<td style="text-align: right;">−0,054936</td>
+</tr>
+<tr class="even">
+<td>Среднее <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>L</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln\binom{L}{k}</annotation></semantics></math>, различим только факт занятости вершины</td>
+<td style="text-align: right;">−0,008591</td>
+<td style="text-align: right;">−0,084758</td>
+</tr>
+</tbody>
+</table></div>
+<p>Использование <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>L</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln\binom{L}{2}</annotation></semantics></math> при двух частицах и запрещённом двойном заселении вообще не задаёт конечную наблюдаемую. На +9 вероятность L=1 равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>,</mo><mn>34</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6{,}34\cdot10^{-7}</annotation></semantics></math>. Удаление этих случаев изменило бы меру. Условные кратности в таблице соответствуют разным наблюдениям. Полная энтропия трёх взаимодействующих систем здесь не вводится.</p>
+<p>На всех 16 дополнительных потоках 64…79 на плюсе средняя длина выросла, портовая величина упала на 0,003178…0,003322 нат, при фиксированных направлениях — на 0,000165…0,000298 нат. После стирания направлений с разрешённым двойным заселением получен рост на 0,002599…0,002718 нат. Воспроизведены и потоки 32…47. Выбор наблюдаемой меняет даже знак. Величина <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>L</mi></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln\binom{2L}p</annotation></semantics></math> взята для сравнения с портовым подсчётом, сохранение той же статистической интерпретации при изменении закона отдельно не предполагается.</p>
+<h2>6. Повтор и границы</h2>
+<p>Из каталога комплекта командой <code>bash Lock/replay.sh</code> при заданных абсолютных путях KIT906 и FIX906 можно повторить весь расчёт. KIT906 указывает на исходную версию, FIX906 — на исправленную. Для выборочного запуска в каталоге Lock укажите KIT906, равный абсолютному пути к распакованному комплекту, содержащему hybrid906.py. Сначала используется исходная версия 906.2.</p>
+<pre class="bash"><code>export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 census.py
+python3 lock.py
+python3 general.py
+python3 dense.py
+python3 weights.py
+python3 general.py --upper 221 --lower 328</code></pre>
+<p>Далее задайте KIT906 для исправленной сборки и выполните <code>python3 fixed.py</code> и <code>python3 onset.py</code>. Завершите проверкой <code>python3 verify.py</code>. Команды пересчитывают соответствующие таблицы в каталоге Lock. Для исходных файлов с контрольными суммами предпочтительна рабочая копия. Условие включено только в анализ результата. В шаг кольца, импульс или рост не передаётся указание разрешать либо запрещать перестройки.</p>
+<p>Файлы census.csv и totals.csv содержат точные числа нижних слов и отказов, validation.json и general.json — проверки операторов и свидетелей, dense.csv и exact_counts.json — распределение первого шага, hist.csv — совместное распределение длины и числа занятых вершин, weights.csv и deltas.csv — исходные средние, fixed.csv — контроль исправленной версии, onset.csv — проверку первых разрешённых моментов.</p>
+</section><section id="Run"><a href="#start">К началу ↑</a><h1>Какие различия Q7 доходят до роста</h1>
+<h2>Два разных измерения поля</h2>
+<p>В прежней таблице заголовок «Макс. изменение квадратуры» допускал двоякое прочтение. Для прямого пути считалась разность <strong>двух слов</strong> в одном базисе, по 72 входам в осаждение. При радиусе 6 это 0,00359544 для 246 и 135. Разность двух радиусов у <strong>одного слова</strong> на 73 срезах свободного движения меньше. Её максимум по шести компонентам при переходе от 5 к 6 равен 0,00006223 у 246, 0,00021927 у 135 и 0,00006223 у 357. Для заполнения первого узла максимум составил 0,00000435. Числа относятся к трём выбранным входам. Ни одно не служит оценкой всего отрезанного хвоста.</p>
+<p>Смена ориентации при радиусах 2, 5 и 6 проведена прямым интегрированием с обоими знаками для всех трёх слов. В свободной Q7 шесть наблюдаемых поля, вес края и заполнение первого узла при разных знаках совпали во всех записанных числах. Реальный симметричный гамильтониан и вещественный старт дают это равенство аналитически. В полном опыте с обратным влиянием обе стороны рассчитаны заново на каждом шаге.</p>
+<h2>Два изолированных пути</h2>
+<p>Маска 6 оставляет Q7 → кольцо → рост. Маска 16 оставляет Q7 → рост. При них Q7 эволюционирует свободно. Её вычисление вынесено из повторов, каждый поток роста развивается независимо. Результат сравнивается по отсортированным четвёркам «зерно, x, y, z». Отдельно записаны хеши, размер симметрической разности и массы. Для прежней пары все 384 сопоставления пар хешей на выбранных радиусах совпали с аудитом. Отрицательный прямой канал сравнивался с прежним положительным на основании проверенной симметрии.</p>
+<p>В таблице число изменённых конечных геометрий из 32. Вход 221/328, подача 14, повторы 32…63, первый контакт. Радиусы 2, 5, 6 дают соответственно 4 655, 360 850, 1 120 630 комплексных амплитуд.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Замена</th>
+<th>Канал</th>
+<th style="text-align: right;">R=2</th>
+<th style="text-align: right;">R=5</th>
+<th style="text-align: right;">R=6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>246 → 135</td>
+<td>Через кольцо, +</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td>246 → 135</td>
+<td>Через кольцо, −</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td>246 → 135</td>
+<td>Напрямую, каждый знак</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>246 → 357</td>
+<td>Через кольцо, каждый знак</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>246 → 357</td>
+<td>Напрямую, каждый знак</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>При передаче через кольцо полные конечные геометрии каждого слова на каждом потоке совпали между всеми тремя радиусами при фиксированном знаке. Номера повторов, в которых 135 отличается от 246 на плюсе и минусе, различаются. Для прямого пути при 5 и 6 остались повторы 38 и 62, не входящие ни в одну из двух групп по 11. У двух слов с нулевым числом срабатываний могут оставаться разные непрерывные поля. Например, у 357 и 246 на R=6 они различаются на величину до 0,00066012 на входе в рост.</p>
+<h2>Как вернуть различимость 246 и 357</h2>
+<p>Для этих двух слов Q7 на месте 1 почти не даёт сигнала различия. Максимальная разность заполнений на 73 срезах в трёх радиусах меньше 3,53·10⁻¹⁴. После обнаружения этого результата проведён отдельный опыт. Разделены адрес считывания i в Q7 и адрес j профиля поля на семи зёрнах. Коэффициент 1/2, девять тактов, две ориентации, те же 32 подачи и проекция 2 сохранены. Изменён только адрес наблюдаемого Q7. В каждом опыте он задан до начала движения и не зависит от того, дошёл ли сигнал.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">i</th>
+<th style="text-align: right;">j</th>
+<th style="text-align: right;">Знак</th>
+<th style="text-align: right;">Максимум разности заполнений за 9 чтений</th>
+<th style="text-align: right;">Максимум разности портов кольца</th>
+<th style="text-align: right;">Геометрии</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+</td>
+<td style="text-align: right;">&lt;2·10⁻¹⁶</td>
+<td style="text-align: right;">&lt;2·10⁻¹⁶</td>
+<td style="text-align: right;">0/32</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−</td>
+<td style="text-align: right;">&lt;2·10⁻¹⁶</td>
+<td style="text-align: right;">&lt;2·10⁻¹⁶</td>
+<td style="text-align: right;">0/32</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+</td>
+<td style="text-align: right;">0,965719</td>
+<td style="text-align: right;">0,021825</td>
+<td style="text-align: right;">11/32</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−</td>
+<td style="text-align: right;">0,965719</td>
+<td style="text-align: right;">0,012908</td>
+<td style="text-align: right;">11/32</td>
+</tr>
+</tbody>
+</table></div>
+<p>Различимость можно восстановить независимо от места наложения поля на кристаллиты. Вариант разделённых адресов реализован в site.py для выделенного пути. Полное правило со связями 63 продолжает использовать общий контакт.</p>
+<h2>Все связи</h2>
+<p>На заранее выбранном первом повторе b=32 пересчитаны оба слова 246 и 135, оба знака и три радиуса в полном операторе Joint с обратными связями. Общей свободной траектории Q7 у разных прогонов здесь нет. Масса — число занятых узлов семи зёрен к пакету 72.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Знак</th>
+<th style="text-align: right;">Радиус</th>
+<th style="text-align: right;">246</th>
+<th style="text-align: right;">135</th>
+<th style="text-align: right;">Разность</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11 053</td>
+<td style="text-align: right;">11 078</td>
+<td style="text-align: right;">+25</td>
+</tr>
+<tr class="even">
+<td>+</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11 063</td>
+<td style="text-align: right;">11 078</td>
+<td style="text-align: right;">+15</td>
+</tr>
+<tr class="odd">
+<td>+</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11 063</td>
+<td style="text-align: right;">11 078</td>
+<td style="text-align: right;">+15</td>
+</tr>
+<tr class="even">
+<td>−</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11 082</td>
+<td style="text-align: right;">11 115</td>
+<td style="text-align: right;">+33</td>
+</tr>
+<tr class="odd">
+<td>−</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">11 101</td>
+<td style="text-align: right;">11 115</td>
+<td style="text-align: right;">+14</td>
+</tr>
+<tr class="even">
+<td>−</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">11 101</td>
+<td style="text-align: right;">11 115</td>
+<td style="text-align: right;">+14</td>
+</tr>
+</tbody>
+</table></div>
+<p>Между 5 и 6 совпали хеши геометрий на 36 из 36 срезов. Для тех же срезов максимальные расхождения квадратур, заполнения и порта составили 0,00020568, 0,00000376 и 4,67·10⁻⁸. Первая строка с +25 относится к другому опыту, чем известный пример маски 6 и b=0 с той же разностью масс. Прогон с обратными связями на одном b проверяет возможность эффекта. Частота в 32 подачах для него не оценена.</p>
+<h2>Что создаёт отклик при двух нулевых изолированных контрастах</h2>
+<p>На b=32 и R=6 при замене 246 → 135 ответ роста равен нулю в каждой из двух изолированных схем 6 и 16 при каждом знаке. После обнаружения этого результата сделан второй опыт. Фиксируем остальные четыре направления R→Q, D→Q, R→D, D→R. Отключаем по одному только два выхода Q7. В каждом случае ведём заново всю траекторию. Индекс a означает Q→R, b в формуле означает Q→D. Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><msub><mi>M</mi><mn>135</mn></msub><mo>−</mo><msub><mi>M</mi><mn>246</mn></msub></mrow><annotation encoding="application/x-tex">Y_{ab}=M_{135}-M_{246}</annotation></semantics></math> при одной маске и одной подаче.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Маска</th>
+<th>Выходы из Q7</th>
+<th>Массы +t, 246 и 135</th>
+<th style="text-align: right;">Контраст +t</th>
+<th>Массы −t, 246 и 135</th>
+<th style="text-align: right;">Контраст −t</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>45</td>
+<td>Нет</td>
+<td>Равны по закону</td>
+<td style="text-align: right;">0</td>
+<td>Равны по закону</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>47</td>
+<td>В кольцо</td>
+<td>11 082 и 11 082</td>
+<td style="text-align: right;">0</td>
+<td>11 122 и 11 122</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>61</td>
+<td>В рост</td>
+<td>11 063 и 11 066</td>
+<td style="text-align: right;">+3</td>
+<td>11 096 и 11 115</td>
+<td style="text-align: right;">+19</td>
+</tr>
+<tr class="even">
+<td>63</td>
+<td>Оба</td>
+<td>11 063 и 11 078</td>
+<td style="text-align: right;">+15</td>
+<td>11 101 и 11 115</td>
+<td style="text-align: right;">+14</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для 45 Y равен нулю по индукции. При идентичных R, D и подаче состояние Q не входит ни в один их следующий вход. Сами абсолютные массы 45 не вычислялись. В 47 между словами совпали все девять геометрий на каждом луче. В 61 первая различимая из девяти геометрий получена на +8 и −5. В 63 — на +7 и −5. Сравнение между 61 и 63 даёт геометрически неизменное слово 246 на + и 135 на − на всех девяти датах. Другое слово меняется на тактах 7–9 для + и на такте 9 для −. Это временное разрешение в восемь пакетов.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>Y</mi><mn>11</mn></msub><mo>−</mo><msub><mi>Y</mi><mn>10</mn></msub><mo>−</mo><msub><mi>Y</mi><mn>01</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>00</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>I</mi><mo>+</mo></msub><mo>=</mo><mn>12</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>I</mi><mo>−</mo></msub><mo>=</mo><mi>−</mi><mn>5</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">I=Y_{11}-Y_{10}-Y_{01}+Y_{00},\qquad I_+=12,\quad I_-=-5.</annotation></semantics></math></p>
+<p><strong>Вход в кольцо даёт нулевой контраст по массе при отключённой прямой подаче Q7 → D. Его включение вместе с ней усиливает отклик на одном луче и ослабляет на другом.</strong> Выходы Q7 можно различить именно потому, что четыре фоновые связи в сравнении оставлены одинаковыми. Отдельно виден вклад перехода от двух изолированных схем к этому фону. При одном активном выходе в рост контраст меняется с 0 до +3 и +19. Разложение полного ответа на данном потоке имеет вид <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">0+3+12=15</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>19</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">0+19-5=14</annotation></semantics></math>. Приписывать весь эффект от изменения фона одному обратному каналу нельзя.</p>
+<p>Это смешанная конечная разность только двух выходов Q7, условная на включение остальных четырёх. Отличие знаков не доказывает стрелу времени. Подача в обоих опытах открытая. Устойчивость самой разности I по радиусу и на других потоках пока не проверена. Полный ответ 63 совпал при радиусах 5 и 6. Восстановление I по отдельным сокращённым схемам 6 и 16 дало бы ложное разложение. Подробные девять срезов находятся в full.csv и cuts.csv раздела Run.</p>
+</section><section id="Decisions"><a href="#start">К началу ↑</a><h1>Рождение и усиление разницы при осаждении</h1>
+<p><strong>В обоих исходных примерах весь каскад можно воспроизвести, заменив поле ровно в одном месте.</strong> Следующие 338 и 98 расхождений решений возникли при одинаковой ленте случайных чисел. В 335 и 97 из них расходящиеся поверхности подставили разные физические цели. Практическое решение состоит в раздельной регистрации первого события, числа необходимых замен поля, смен физических целей и сохранения различия при общей адресации рёбер.</p>
+<p>Вход 221/328, кольцо с Q7 при радиусе 2, открытая подача 14, первый контакт. Маска 6 пропускает только Q7 → кольцо → рост. Проверены 246 и 135 при знаках + и −. Время осаждения в обоих опытах идёт вперёд. Пара слов была выбрана после просмотра прежних данных. Кроме исходного примера и серии 32…63, заранее добавлены повторы 64…95 без отбора ответа. Сравнения проводятся над результатами отдельных прогонов.</p>
+<h2>Как отличить потерю синхронизации от смены узла</h2>
+<p><strong>Ряд случайных чисел совпадает до конца.</strong> В <a href="https://github.com/IgorSabirov/vm-lab/blob/0de95802a3ad2c0bb40299b2e634b03fd53b5124/analysis/R130_UNIFIED_906_20270101/joint/growth.cpp">growth.cpp</a> для каждого зерна до проверки захвата и отрыва выбираются сразу четыре числа. Проверка защищённого атома исключает отрыв, но число для него уже получено. Количество обращений к генератору на пакет всегда 32 × (1 + 7 × 4) = 928. Операции с поверхностью не вызывают генератор.</p>
+<p>В 72 пакетах 32 256 мест для решений и 66 816 обращений к генератору. Адрес решения задают пакет, проход внутри пакета, зерно и вид операции. В <span class="filename" title="В архиве · pairs.csv">pairs.csv</span> номер slot отсчитывается с единицы по порядку посещения, зерно с нуля. Номер valid исключает защищённые атомы вплоть до первого различия. Во всех 130 парах проверено точное равенство чисел выбора ребра, чисел принятия и порядка зёрен на всех местах. Для 260 выходов проверено равенство полных множеств узлов исходному оператору Growth. Связь с кольцом вынесена в заранее вычисляемую подачу, что допускает именно однонаправленная маска.</p>
+<p>Когда длина списка рёбер меняется, одинаковый селектор <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> указывает на элемент с номером <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor u |S|\rfloor</annotation></semantics></math> в каждом из двух списков. В <a href="https://github.com/IgorSabirov/vm-lab/blob/0de95802a3ad2c0bb40299b2e634b03fd53b5124/analysis/R130_UNIFIED_906_20270101/joint/lattice.hpp">lattice.hpp</a> освобождённый элемент списка замещается последним. Измениться может и порядок элементов. Поэтому одинаковые случайные числа часто попадают на разные физические рёбра. Сравнивать строки из журналов, в которых исключены защищённые атомы, после первого пропуска некорректно.</p>
+<h2>Два пороговых события</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Показатель на повторе 0</th>
+<th style="text-align: right;">+</th>
+<th style="text-align: right;">−</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Пакет, место, действие</td>
+<td style="text-align: right;">51, 22 717, захват</td>
+<td style="text-align: right;">59, 26 278, отрыв</td>
+</tr>
+<tr class="even">
+<td>Зерно, узел</td>
+<td style="text-align: right;">3, (−39, 8, 5)</td>
+<td style="text-align: right;">2, (−2, 39, 1)</td>
+</tr>
+<tr class="odd">
+<td>Вероятность при 246</td>
+<td style="text-align: right;">0,504265046</td>
+<td style="text-align: right;">0,048494017</td>
+</tr>
+<tr class="even">
+<td>Число принятия</td>
+<td style="text-align: right;">0,504147861</td>
+<td style="text-align: right;">0,048487001</td>
+</tr>
+<tr class="odd">
+<td>Вероятность при 135</td>
+<td style="text-align: right;">0,504128614</td>
+<td style="text-align: right;">0,048472410</td>
+</tr>
+<tr class="even">
+<td>Зазор до ближайшего порога на пересечении</td>
+<td style="text-align: right;">1,925·10⁻⁵</td>
+<td style="text-align: right;">7,016·10⁻⁶</td>
+</tr>
+<tr class="odd">
+<td>Следующее различие ответов, место</td>
+<td style="text-align: right;">22 718</td>
+<td style="text-align: right;">27 109</td>
+</tr>
+<tr class="even">
+<td>Последующие разные ответы</td>
+<td style="text-align: right;">338</td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr class="odd">
+<td>Из них захваты / отрывы</td>
+<td style="text-align: right;">241 / 97</td>
+<td style="text-align: right;">75 / 23</td>
+</tr>
+<tr class="even">
+<td>Из них выбранный узел разный / тот же</td>
+<td style="text-align: right;">335 / 3</td>
+<td style="text-align: right;">97 / 1</td>
+</tr>
+<tr class="odd">
+<td>Всего разных целей после пересечения</td>
+<td style="text-align: right;">1 780</td>
+<td style="text-align: right;">691</td>
+</tr>
+<tr class="even">
+<td>Δ захваты, Δ растворения, Δ отколовшиеся узлы</td>
+<td style="text-align: right;">+18, −5, −2</td>
+<td style="text-align: right;">+13, −6, 0</td>
+</tr>
+<tr class="odd">
+<td>Разность масс</td>
+<td style="text-align: right;">+25</td>
+<td style="text-align: right;">+19</td>
+</tr>
+<tr class="even">
+<td>Симметрическая разность множеств</td>
+<td style="text-align: right;">575</td>
+<td style="text-align: right;">321</td>
+</tr>
+</tbody>
+</table></div>
+<p>В первом опыте 135 пропускает захват, совершённый при 246. Начальная разность масс −1, к концу того же пакета +1, в конце опыта +25. Во втором случае 135 избегает отрыва. Разность масс начинается с +1 и заканчивается на +19. Остатки неопределённости у одного сравнения с порогом и последующее расхождение сотен целей — две разные величины.</p>
+<p>Зазор cross_gap в каждом случае равен меньшему из двух расстояний до порога на самом пересечении. Отдельно в prefix_gap записан минимум на всём общем участке, включая пересечение. Он может оказаться меньше. after_flips учитывает только последующие пары фактически разрешённых решений с разными ответами. after_same и after_diff делят их по совпадению выбранного узла. Различие разрешения отрыва у якоря учтено отдельно в diff_anchor. Число случаев, в которых второй опыт действительно изменил такой узел, — anchor_action. Баланс массы после 72 пакетов проверяется по формуле <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>M</mi><mo>=</mo><mi>Δ</mi><mi>A</mi><mo>−</mo><mi>Δ</mi><mi>B</mi><mo>−</mo><mi>Δ</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">\Delta M=\Delta A-\Delta B-\Delta F</annotation></semantics></math>, где A — захваты, B — растворения, F — отделившиеся фрагменты в единицах узлов. Знак всех разностей соответствует 135 минус 246. <span class="filename" title="В архиве · examples.csv">По пакетам</span>.</p>
+<h2>Сколько входных замен действительно нужно</h2>
+<p>Первое решение обнаружено снаружи на двух законченных траекториях. Затем построены две заранее фиксированные подачи из шести компонент на каждом месте. В первой опыт 246 получает поле 135 лишь в месте первого расхождения. Во второй опыт 135 получает поле 246 только там. Проверяется полное совпадение последовательности выбора рёбер, действий, отделений и конечных геометрий. Сами вероятности при разных полях могут различаться. <span class="filename" title="В архиве · cuts.csv">Результаты одиночной замены</span>.</p>
+<p>После этого расчёта добавлена проверка минимальности. Для воспроизведения заданного пути 135 из 246 заново вычислим обе вероятности на каждой фактически посещённой позиции пути 135. Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> состоит из мест, где при одном и том же числе принятия решения различаются. Пропуски не входят в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>. Подменить поле 246 полем 135 на всех местах <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> достаточно по индукции. До первого различия действий совпадают геометрия, порядок списка и предложения, а в каждом месте <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> подмена устраняет различие. Каждый элемент <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> необходим, поскольку при совпадающем прошлом его пропуск изменит действие. Обратная конструкция для пути 246 требует собственного набора. Это точный минимум для всей последовательности действий, при фиксированной исходной ленте и выборе только из двух данных полей в каждом месте. Минимум для одной конечной массы может быть меньше. Результат не означает, что такая чередующаяся подача порождается одним физическим словом Q7.</p>
+<p>Все вероятности на опорном пути проверены по точному численному равенству в формате double. Подмножества предъявлены и испытаны отдельным повтором в обоих направлениях замены. <span class="filename" title="В архиве · support.csv">Номера мест</span>.</p>
+<p><strong>На обоих исходных примерах минимальное число замен равно единице в каждом направлении.</strong> При + достаточно только места 22 717. При − достаточно только места 26 278. Все последующие различия действий и конечных геометрий воспроизвелись. Когда соответствующее место исключали из полной замены, оставался исходный путь. В 66 парах для b=0 и 32…63 сверены все 132 конечные геометрии по контрольным суммам с предыдущим аудитом.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Повторы и знак</th>
+<th style="text-align: right;">Сработало</th>
+<th style="text-align: right;">Одно место даёт путь 135</th>
+<th style="text-align: right;">Пропуск его возвращает 246</th>
+<th style="text-align: right;">Оба условия</th>
+<th style="text-align: right;">Максимум для 135 / 246</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>32…63, +</td>
+<td style="text-align: right;">11/32</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3 / 3</td>
+</tr>
+<tr class="even">
+<td>32…63, −</td>
+<td style="text-align: right;">11/32</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2 / 2</td>
+</tr>
+<tr class="odd">
+<td>64…95, +</td>
+<td style="text-align: right;">16/32</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3 / 4</td>
+</tr>
+<tr class="even">
+<td>64…95, −</td>
+<td style="text-align: right;">15/32</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3 / 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Всего испытано 110 минимальных расписаний на 55 сработавших парах. В 37 парах достаточна одна замена в каждом направлении. В остальных требуются дополнительные места хотя бы в одном направлении. Например, на повторе 95 при + для пути 135 достаточно мест 17 770, 20 692 и 25 114. Для возврата к пути 246 необходимо подменить ещё и место 24 139. Здесь «возврат» означает воспроизведение действий исходного роста при другой подаче. Обращения открытого роста во времени не производится.</p>
+<h2>Проверка зависимости от адресации рёбер</h2>
+<p>Альтернативное продолжение после первого отличающегося решения ставит каждому физическому ребру в данном месте общий псевдослучайный приоритет. Выбирается ребро с наименьшим значением независимо от порядка хранения. Перед запуском заданы адрес перехода и два варианта поля приоритетов. Главное событие, состояния сразу после него, числа принятия, порядок посещения зёрен и поле от кольца сохраняются. Оба опыта исполняются независимо. Ни один из них не видит поверхность другого.</p>
+<p>Для независимых непрерывных приоритетов каждое ребро в одиночном опыте равновероятно по симметрии. Два множества <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>,</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">S,T</annotation></semantics></math> выберут общее ребро с вероятностью <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo>∩</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo>∪</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|S \cap T|/|S \cup T|</annotation></semantics></math>, поскольку минимум на объединении равновероятен. При одном различающемся ребре вероятность смены цели мала. Здесь применена детерминированная 64-битная перестановка с ключом из селектора, номера места и варианта опыта, без совпадений приоритетов внутри списка. Для этой конечной схемы независимость приоритетов не доказана. Это контроль чувствительности к способу совместной подачи шума, с изменённой реализацией случайного выбора после первого расхождения.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Сработавшие пары</th>
+<th style="text-align: right;">Число пар</th>
+<th style="text-align: right;">Разные узлы, исходная медиана</th>
+<th style="text-align: right;">Медиана при общей адресации рёбер</th>
+<th style="text-align: right;">Минимальный зазор на первом пересечении</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>32…63, +</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">660</td>
+<td style="text-align: right;">130</td>
+<td style="text-align: right;">2,917·10⁻⁶</td>
+</tr>
+<tr class="even">
+<td>32…63, −</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">412</td>
+<td style="text-align: right;">7,5</td>
+<td style="text-align: right;">4,405·10⁻⁶</td>
+</tr>
+<tr class="odd">
+<td>64…95, +</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">825,5</td>
+<td style="text-align: right;">154,5</td>
+<td style="text-align: right;">2,484·10⁻⁶</td>
+</tr>
+<tr class="even">
+<td>64…95, −</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">457</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">7,697·10⁻⁷</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для повтора 0 при + исходные +25 массы и 575 несовпадений превращаются в +1 и 7 либо +3 и 29. При − исходные +19 и 321 превращаются в −2 и 4 либо −1 и 5. Первое решение при каждом знаке прежнее. В двух продолжениях изменились даже знаки конечного эффекта на отрицательном луче. Одного первого события недостаточно, чтобы предсказать размер и знак прибавки независимо от способа продолжения. Числа отражают как зависимость от способа адресации, так и конкретные реализации случайного выбора. Доля эффекта, принадлежащая исключительно перестановке массива, этими числами не определяется.</p>
+<p>В 14 из 110 продолжений после первого различия конечные множества узлов снова совпали. Значит, факт пересечения и сохранение последствий нужно проверять отдельно. Это совпадение не доказывает тождество внутреннего порядка массивов. В исходной подаче на всех 55 сработавших парах встречалось конечное различие.</p>
+<p>Сравниваемое множество состоит из четвёрок (зерно, x, y, z). Смена принадлежности одного узла добавляет два элемента симметрической разности. Нулевые пары не включены в условное сравнение продолжений. Два продолжения одной пары не являются независимыми экспериментами. <span class="filename" title="В архиве · tail.csv">Результаты продолжений</span>.</p>
+<h2>Внешний контроль и автономная подача</h2>
+<p>Опыты с продолжениями выше являются отдельным внешним контролем. Для них момент изменения адресации выбран по уже завершённому опыту. Режим не внедряется в шаг гибрида. В дополнительной проверке на b=64…95 приоритеты применены с первого предложения ко всем рёбрам, вариант 0. Все входы и обе ориентации заданы заранее. Сравнение с исходным режимом выполняется только после завершения обеих траекторий. <span class="filename" title="В архиве · autonomous.csv">Автономные прогоны</span>.</p>
+<p>Для отделения влияния соответствия между подачами от изменения отдельных выборок сохранены все 32 исхода каждого слова и изменено попарное сопоставление уже после расчёта. Проверен каждый из 31 ненулевого циклического сдвига одной колонки относительно другой. Каждый сдвиг сохраняет обе эмпирические маргинальные меры в точности. При любой перестановке <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> выполняется</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>32</mn></mfrac><munder><mo>∑</mo><mi>j</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>M</mi><mrow><mn>135</mn><mo>,</mo><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>−</mo><msub><mi>M</mi><mrow><mn>246</mn><mo>,</mo><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mover><mi>M</mi><mo accent="true">‾</mo></mover><mn>135</mn></msub><mo>−</mo><msub><mover><mi>M</mi><mo accent="true">‾</mo></mover><mn>246</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac1{32}\sum_j (M_{135,\pi(j)}-M_{246,j}) = \bar M_{135}-\bar M_{246}.</annotation></semantics></math></p>
+<p>Это тождество не распространяется на модули разностей, число расхождений и саму геометрию. Сравнение перемешанных и согласованных пар проверяет чистое влияние сопоставления. Сравнение двух реализаций выбора рёбер при том же семени дополнительно меняет сами одиночные траектории. При независимых непрерывных селекторах равномерное обращение к списку и независимые непрерывные приоритеты дают одно и то же условное распределение одиночного шага. Реализованные генераторы конечны. Без дополнительной проверки переносить это равенство на них нельзя.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Режим</th>
+<th style="text-align: right;">Первое различие /32</th>
+<th style="text-align: right;">Иная геометрия /32</th>
+<th style="text-align: right;">Средняя масса 246 / 135</th>
+<th style="text-align: right;">Средняя ΔM</th>
+<th style="text-align: right;">Средний модуль ΔM при одном / разных потоках</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Список +</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">11094,06 / 11097,59</td>
+<td style="text-align: right;">3,53</td>
+<td style="text-align: right;">9,66 / 68,08</td>
+</tr>
+<tr class="even">
+<td>Список −</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">11111,56 / 11108,22</td>
+<td style="text-align: right;">−3,34</td>
+<td style="text-align: right;">5,41 / 74,13</td>
+</tr>
+<tr class="odd">
+<td>Приоритет +</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">11102,94 / 11105,66</td>
+<td style="text-align: right;">2,72</td>
+<td style="text-align: right;">7,72 / 74,53</td>
+</tr>
+<tr class="even">
+<td>Приоритет −</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11096,94 / 11096,91</td>
+<td style="text-align: right;">−0,03</td>
+<td style="text-align: right;">1,41 / 68,32</td>
+</tr>
+</tbody>
+</table></div>
+<p>На новом блоке 64…95 медиана числа несовпавших узлов среди конечных различий при замене списка приоритетами снизилась с 825,5 до 108 на + и с 457 до 11 на −. Состав сработавших пар сменился. В приоритетном варианте на + при b=88 и на − при b=79 первое решение изменилось, а итоговые множества совпали. При нулевой разности масс геометрия может оставаться разной. На + при b=64 разность масс нулевая при 16 несовпадающих узлах. Все 992 пары каждого режима и знака при несовпадающих номерах подач дали разные геометрии.</p>
+<p>В колонке для разных подач усреднены 992 пары каждого режима и знака. Повторно используются те же 32 результата каждого слова, поэтому размер выборки не увеличивается. <span class="filename" title="В архиве · coupling.csv">Показатели двух режимов</span>.</p>
+<h2>Как измерять чувствительность порога без привязки к одному броску</h2>
+<p>После основной серии добавлена условная оценка для исходного порядка рёбер. Рассмотрим один путь 246, сохранив селекторы рёбер, порядок зёрен и действия, но забыв точные числа принятия решений. При независимых равномерных бросках каждое забытое число равномерно на оставшейся допустимой части сетки. Условия раздельны по местам, поскольку после фиксации действий путь и все его пороги уже известны.</p>
+<p>Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msup><mn>2</mn><mn>53</mn></msup></mrow><annotation encoding="application/x-tex">N=2^{53}</annotation></semantics></math> и вероятностей <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math> при подаче полей 246 и 135 на одних и тех же позициях пути 246 положим <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mi>N</mi><mi>p</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">a=\lceil Np\rceil</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><mi>N</mi><mi>q</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">b=\lceil Nq\rceil</annotation></semantics></math>. Это точные количества чисел сетки ниже порогов при строгом сравнении. Если действие принято, условная вероятность его смены <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">r=(a-b)_+/a</annotation></semantics></math>. Если отвергнуто, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=(b-a)_+/(N-a)</annotation></semantics></math>. У защищённого атома <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r=0</annotation></semantics></math>. Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x)_+=\max(x,0)</annotation></semantics></math>.</p>
+<p>Условная вероятность хотя бы одного различия при общей подаче шума</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mo>*</mo></msub><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∏</mo><mi>j</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">P_* = 1 - \prod_j(1-r_j).</annotation></semantics></math></p>
+<p>Пока ответы совпадают, обе геометрии, списки и очередные позиции совпадают. Поэтому для события «ни одного различия» достаточно одного записанного пути. После первого расхождения формула не предсказывает размер эффекта. Получаем вторую оценку при обратном выборе опорного слова 135, затем берём среднее двух оценок. Их математические ожидания в модели независимых бросков равны вероятности хотя бы одного различия. Закон полной дисперсии гарантирует для каждой условной оценки дисперсию не больше, чем у бинарного индикатора. То же следует для их среднего из выпуклости квадрата. Для конечной последовательности фиксированных семян это модельная интерпретация, а не утверждение о независимости генератора.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Потоки</th>
+<th>Знак</th>
+<th style="text-align: right;">Фактических различий</th>
+<th style="text-align: right;">Среднее условной оценки</th>
+<th style="text-align: right;">Выборочное стандартное отклонение оценки / индикатора</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>32…63</td>
+<td>+</td>
+<td style="text-align: right;">11/32</td>
+<td style="text-align: right;">0,5986</td>
+<td style="text-align: right;">0,0069 / 0,4826</td>
+</tr>
+<tr class="even">
+<td>32…63</td>
+<td>−</td>
+<td style="text-align: right;">11/32</td>
+<td style="text-align: right;">0,3983</td>
+<td style="text-align: right;">0,0062 / 0,4826</td>
+</tr>
+<tr class="odd">
+<td>64…95</td>
+<td>+</td>
+<td style="text-align: right;">16/32</td>
+<td style="text-align: right;">0,5989</td>
+<td style="text-align: right;">0,0061 / 0,5080</td>
+</tr>
+<tr class="even">
+<td>64…95</td>
+<td>−</td>
+<td style="text-align: right;">15/32</td>
+<td style="text-align: right;">0,3971</td>
+<td style="text-align: right;">0,0050 / 0,5070</td>
+</tr>
+</tbody>
+</table></div>
+<p>На + для двух блоков вместе наблюдались 27/64 = 0,422 при средней условной оценке 0,599. На − получено 26/64 = 0,406 при оценке 0,398. Расхождение на + существенно для трактовки. Для масштаба, у биномиального закона с 64 независимыми попытками и заранее известной вероятностью 0,59877 вероятность получить не более 27 равна 0,00318. Здесь параметр оценён на тех же траекториях, а проверка добавлена после просмотра опытов. Это ориентир, формальной проверки гипотезы на независимых данных не проводилось. Нельзя приписывать реальной ленте частоту 0,599 или выводить стрелу времени из этой разницы. Устойчивость оценки и соответствие бросков модели независимости требуют отдельного контроля на новых семенах и другой схеме шума.</p>
+<p><strong>Дополнительная проверка после обнаружения разрыва.</strong> На отдельных, заранее зафиксированных для этого контроля номерах 96…223 использована исправленная сборка и та же привязка к номеру ребра. Зафиксировано 74/128 первых расхождений на + и 60/128 на −. Конечная геометрия различалась в 74/128 и 60/128 пар. На + отклонение от условной оценки стало меньше. Испытана одна и та же выбранная пара слов и один тип генератора. На всех 130 прежних парах при переходе к исправленным полям совпали контрольные суммы геометрий обоих слов, место первого пересечения и число последующих разных решений. <span class="filename" title="В архиве · follow.csv">Дополнительный расчёт</span>.</p>
+<p><span class="filename" title="В архиве · hazard.csv">Условные вероятности</span> не зависят от того, как два опыта будут сопоставлять уже различающиеся поверхности. Так можно сообщать отдельно частоту возбуждения расхождения и усиление при данном продолжении.</p>
+<h2>Повтор</h2>
+<p>При запуске через основной сценарий переменная KIT906 указывает на базовую ревизию 0de9580, FIX906 — на исправленный комплект. Основная серия использует базовое кольцо, дополнительный контроль следует за исправленной сборкой. Завершающая проверка verify.py сопоставляет файлы роста обеих сборок и сверяет 128 контрольных сумм узлов за повторы 32…63 с Run/paths.py. Дополнительная проверка follow.py использует поля исправленной сборки из Run/ports.csv для исходных и новых номеров подач. Нужны компилятор C++17 и зависимости исходной сборки. Запускать в копии каталога проверки, поскольку таблицы создаются заново. Для инструментирования growth.cpp используется временный каталог. После опытов с адресами autonomous.py вызывает расчёт условных вероятностей из hazard.py.</p>
+<pre class="bash"><code>python3 -B decisions.py
+python3 -B support.py
+python3 -B summarize.py
+python3 -B autonomous.py
+python3 -B coupling.py
+python3 -B follow.py
+python3 -B verify.py</code></pre>
+</section><section id="Readouts"><a href="#start">К началу ↑</a><h1>Измерители кристалла и R131</h1>
+<h2>Какие пороги смешаны в рецензии</h2>
+<p>Исправление касается трёх раздельных границ <a href="https://github.com/IgorSabirov/vm-lab/blob/0de95802a3ad2c0bb40299b2e634b03fd53b5124/analysis/R130_UNIFIED_906_20270101/joint/packing.py">packing.py</a>. Абсолютный потолок расстояния до двенадцатого соседа равен 1,35. В графе его двенадцати ближайших соседей ребро проведено при расстоянии меньше <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>c</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msqrt><mn>2</mn></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mover><mi>d</mi><mo accent="true">‾</mo></mover><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">r_c=(1+\sqrt2)\bar d/2</annotation></semantics></math>, где среднее взято по этим соседям. Наконец, при распознавании Σ3 радиус поиска флангов тоже равен 1,35. Каждая граница изменялась независимо на 0 и ±0,0001 в единицах Леннарда — Джонса. При этом относительное условие на двенадцатого и тринадцатого соседей в формировании оболочки, допуски 0,15 и 5° оставлены прежними.</p>
+<p>На +9 в опыте 221/328, 246, grown при h = 0,0005 результат у <strong>атома 436</strong> таков. Индексы от нуля.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Измерение</th>
+<th style="text-align: right;">Связи 0</th>
+<th style="text-align: right;">Связи 63, ближайшая пара</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Расстояние до соседа №12 по удалённости</td>
+<td style="text-align: right;">1,244843</td>
+<td style="text-align: right;">1,244305</td>
+</tr>
+<tr class="even">
+<td>Локальная граница ребра</td>
+<td style="text-align: right;">1,372851</td>
+<td style="text-align: right;">1,372814</td>
+</tr>
+<tr class="odd">
+<td>Зазор 217–444 относительно неё</td>
+<td style="text-align: right;">+0,00003587</td>
+<td style="text-align: right;">−0,00002036</td>
+</tr>
+<tr class="even">
+<td>ГПУ при потолке оболочки 1,3499 / 1,3500 / 1,3501</td>
+<td style="text-align: right;">нет / нет / нет</td>
+<td style="text-align: right;">да / да / да</td>
+</tr>
+<tr class="odd">
+<td>ГПУ при сдвиге порога ребра −0,0001 / 0 / +0,0001</td>
+<td style="text-align: right;">нет / нет / да</td>
+<td style="text-align: right;">нет / да / да</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сдвиг потолка оболочки на ±0,0001 сохраняет различие. Сдвиг границы ребра его устраняет. Объяснение для 436 из рецензии требует этой поправки. У атома 1230 решает именно потолок оболочки. При выключенных связях расстояние до двенадцатого соседа 1,349780. На второй паре контакта получено 1,350014, на 32-й — 1,350255. Атом 1253 теряет статус Σ3 из-за фланга 1230. Второй фланг 15 принадлежит затравке.</p>
+<h2>Как отличить потерю статуса от изменения шва</h2>
+<p>Для каждого атома фиксируем принадлежность к множеству на <strong>всех</strong> последних w срезах, w от 1 до 9. Далее по двум сеткам h = 0,0005 и 0,00025 и 27 сочетаниям трёх границ строим нижнее множество (пересечение) и верхнее (объединение). Прибавку засчитываем, если атом присутствует в нижнем множестве при связях 63 и отсутствует в верхнем при связях 0. Для убыли наоборот. Это консервативный критерий устойчивости к указанной сетке вариантов. Набор просмотрен после исходного аудита.</p>
+<ul>
+<li>Для 436 при первом контакте итоговая прибавка к числу центров видна в 18 из 54 сочетаний. При w ≥ 2 она исчезает.</li>
+<li>Для второго контакта выпадение 1253 на +9 видно в 36 из 54 сочетаний. Для 32-го контакта — в 54 из 54. Оно сохраняется в сравнении пересечений за последние два кадра. За последние три кадра различия нет. Если расходятся последние пересечения, это ещё не означает, что расхождение длилось все w кадров. Здесь хватило одного среза.</li>
+<li>По критерию «центр Σ3 и оба подходящих фланга принадлежат подаче» множества удержанных атомов совпадают при каждом w, обоих знаках и всех четырёх контактах (ранги 1, 2, 32, 128). При w = 3 на первом контакте таких центров 30 на +t и 22 на −t. Члены тройки могут меняться между срезами. Исключено непосредственное участие затравки в тройке, но сама затравка остаётся в системе.</li>
+<li>По общим ID центров измерены углы между нормалями <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>arccos</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>n</mi><mn>0</mn></msub><mo>⋅</mo><msub><mi>n</mi><mn>63</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\arccos |n_0\cdot n_{63}|</annotation></semantics></math>. На штатном детекторе максимумы по всем контактам с дополнительными кадрами +9 составили 0,382° на положительном луче и 0,0146° на отрицательном. В оценку нормали входят все допущенные пары флангов. Изменение состава таких пар тоже влияет на угол. Опыт не доказывает поворота плоскости целиком.</li>
+</ul>
+<p>Есть важная промежуточная потеря, скрытая конечным окном. На −8 у 128-й пары исчезают три центра 98, 447 и 1196 во всех 54 вариантах. На −9 набор снова совпадает. Все три центра используют <strong>одни и те же фланги 154 и 975</strong>. При h = 0,0005 их общая угловая ошибка проходит от 4,992990° без связей до 5,000685° со связями. При h = 0,00025 она проходит от 4,992960° до 5,000655°. Порог 5° переключает сразу три результата. При 3° обе постановки отвергают пару, при 7° обе принимают. Считать следует также уникальные пары флангов. Три центра в этом случае несут одно угловое свидетельство.</p>
+<h2>Время двух локальных событий</h2>
+<p>Изменение порога может сдвинуть момент пересечения, оставив порядок нескольких пересечений определённым. Выбраны события, уже замеченные в предыдущем аудите. Время дано в единицах Леннарда — Джонса относительно импульса +9. Такт равен 0,24.</p>
+<ul>
+<li>Событие A происходит при сближении 217 и 444 через границу ребра у атома 436.</li>
+<li>Событие B происходит при выходе 1381, двенадцатого соседа 1230 по удалённости, за абсолютный потолок оболочки.</li>
+</ul>
+<p>С обеих сторон импульса проверены отрезки длиной 0,002. Положение перед скачком скорости воспроизведено по срезу +8. Для левой стороны взята скорость перед скачком, для правой — после. При каждом из двух h рассмотрены локальные шаги h и h/16. В выбранных окнах на узлах сетки оба зазора монотонны, состав оболочек постоянен. На h/16 для каждого порога записаны два момента, между которыми меняется знак зазора. Для A и B пороги варьируются независимо на 0 и ±0,0001. Над скобками времени выполнено интервальное вычитание. Крайние значения ниже включают все 18 сочетаний и дискретный разброс при h/16. Это численные интервалы для двух сеток. Строгой оценки глобальной ошибки интегрирования за 9 тактов они не дают.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Ранг контакта</th>
+<th style="text-align: right;">Нижняя граница <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>B</mi></msub><mo>−</mo><msub><mi>t</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">t_B-t_A</annotation></semantics></math></th>
+<th style="text-align: right;">Верхняя граница</th>
+<th>Порядок при всех изменениях порогов</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Связи 0</td>
+<td style="text-align: right;">−0,00021875</td>
+<td style="text-align: right;">+0,00128125</td>
+<td>Зависит от порогов</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−0,00025000</td>
+<td style="text-align: right;">+0,00121875</td>
+<td>Зависит от порогов</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">−0,00109375</td>
+<td style="text-align: right;">+0,00037500</td>
+<td>Зависит от порогов</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">−0,00156250</td>
+<td style="text-align: right;">−0,00012500</td>
+<td>Сначала B</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">+0,00081250</td>
+<td style="text-align: right;">+0,00231250</td>
+<td>Сначала A</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Смена места приложения импульса меняет порядок этих двух локальных событий</strong> на исследованной прямой траектории. Для первого контакта само A происходит раньше, чем при выключенных связях, на 0,0001875…0,00028125 при попарно одинаковой границе. Эффект времени сдвига сохраняется и при границах, устраняющих различие моментной метки 436. Доказательств изменения скорости отрастания или самовоспроизводства шва это не даёт. Оба события и геометрические области выбраны после первоначального просмотра. Для проверки воспроизводимости подхода на других заготовках следует объявить их до запуска.</p>
+<p>В таблицах flanks.csv и shells.csv сохранены идентификаторы общих флангов и диагностические параметры. В crossings.csv приведены скобки и линейные оценки. Для вывода о знаке в order.csv используются только скобки. Интерполяция не участвует.</p>
+<h2>R131. Разнести источник, расписание и контроль</h2>
+<p>В предшествующем приборе 906.1 само расписание ввода строится с контрольной копией, а фиксированная и согласованная копии дают разные расписания. Проверил на том же решателе две постановки B⁻ с исходной таблицей долей. Контраст по дейтерию везде определён как <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>6</mn></msup><mo>ln</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>/</mi><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>1</mn></msub><mi>/</mi><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>/</mi><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>0</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">10^6\ln[(D/H)_1/(D/H)_0]</annotation></semantics></math>. Маска 0 сохраняет ненулевой выпуск.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Контроль</th>
+<th style="text-align: right;">Единицы при маске 0</th>
+<th style="text-align: right;">328 к маске 0</th>
+<th style="text-align: right;">328 к нулевой дозе</th>
+<th style="text-align: right;">B20 минус 328</th>
+<th style="text-align: right;">Только доза</th>
+<th style="text-align: right;">Только форма</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>fixed</td>
+<td style="text-align: right;">644</td>
+<td style="text-align: right;">−14 356,00</td>
+<td style="text-align: right;">+40 531,77</td>
+<td style="text-align: right;">+50,56</td>
+<td style="text-align: right;">+58,57</td>
+<td style="text-align: right;">−8,00</td>
+</tr>
+<tr class="even">
+<td>matched</td>
+<td style="text-align: right;">640</td>
+<td style="text-align: right;">−13 918,95</td>
+<td style="text-align: right;">+40 640,16</td>
+<td style="text-align: right;">−57,84</td>
+<td style="text-align: right;">−58,55</td>
+<td style="text-align: right;">+0,71</td>
+</tr>
+</tbody>
+</table></div>
+<p>В обоих случаях 328 сравнивается при полной маске 2047, а парный контраст использует полную маску в обоих опытах. Полная невязка суммы двух чистых вкладов −0,0113 и −0,0010 лог-ppm соответственно. Здесь меняется и базовый ответ при 328. Полный ответ B20 для двух контролей совпал.</p>
+<h3>Новый вход от 906.2</h3>
+<p>Сделан автономный <strong>внешний измеритель одного журнала</strong>. Вход — штатная вероятность <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><mi>P</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">p_j=\langle P\rangle</annotation></semantics></math> на отмеченном порту A после тактов <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">j=2,\ldots,9</annotation></semantics></math>. Пара подготавливается при фиксированных 221, 246, R = 2, k = 0,5, малой замкнутой друзе и h = 0,002. Здесь низ B20 не тождествен 20B из второй подготовки прежнего PR. Выбраны те же два низа, что и у внешнего опыта 906.1, при общем новом верхе. Числа двух версий напрямую несопоставимы.</p>
+<p>Каждый такт записан в собственный временной слот. Его доза <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><msub><mi>p</mi><mi>j</mi></msub><mi>/</mi><mn>128</mn></mrow><annotation encoding="application/x-tex">F p_j/128</annotation></semantics></math>, время <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\lambda t_j</annotation></semantics></math>. Опорные времена — восемь центральных квантилей с уровнями <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">(2k+1)/16</annotation></semantics></math>, k от 0 до 7, рассчитанных по 82 записям часов R131 с loss = 1. Время рождения запаса — минимум этих 82 времён. Тепловой возраст сети идёт вперёд при обоих знаках движения кольца. Делитель 128 выбран для проверки, чтобы при восьми единичных срабатываниях и F = 1 суммарный ввод составил 1/16. При F &gt; 0 линейный переход от восьми вероятностей к восьми весам имеет ранг 8. Сам сигнал p по-прежнему теряет часть сведений о микросостоянии.</p>
+<p>Отдельный прогон без ввода проводится с теми же узлами времени. Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> — векторы доз для 328 и B20, суммы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b&gt;0</annotation></semantics></math>. У исходной пары считаем контраст <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y(y)-Y(x)</annotation></semantics></math>, где <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msup><mn>10</mn><mn>6</mn></msup><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mi>/</mi><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y=10^6\ln(D/H)</annotation></semantics></math>. Чистый вклад количества задан разностью <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mi>x</mi><mi>/</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y(bx/a)-Y(x)</annotation></semantics></math>, формы — <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>y</mi><mi>/</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y(ay/b)-Y(x)</annotation></semantics></math>. Остаток — смешанный член. В файле contrasts.csv сохранены также разности при смене порядка замены формы и количества. Сравнения не влияют на траектории.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Луч</th>
+<th style="text-align: right;">Связи</th>
+<th style="text-align: right;">B20 минус 328</th>
+<th style="text-align: right;">Количество</th>
+<th style="text-align: right;">Форма</th>
+<th style="text-align: right;">Смешанный</th>
+<th style="text-align: right;">ΔN_eff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">−1 266,612</td>
+<td style="text-align: right;">−1 341,448</td>
+<td style="text-align: right;">+82,474</td>
+<td style="text-align: right;">−7,638</td>
+<td style="text-align: right;">−0,010333</td>
+</tr>
+<tr class="even">
+<td>+</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">−1 366,240</td>
+<td style="text-align: right;">−1 422,053</td>
+<td style="text-align: right;">+61,817</td>
+<td style="text-align: right;">−6,004</td>
+<td style="text-align: right;">−0,011179</td>
+</tr>
+<tr class="odd">
+<td>−</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>−</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">−5,165342</td>
+<td style="text-align: right;">−5,166816</td>
+<td style="text-align: right;">+0,001474</td>
+<td style="text-align: right;">−0,00000045</td>
+<td style="text-align: right;">−0,00004239</td>
+</tr>
+</tbody>
+</table></div>
+<p>Здесь q = 3200, F = λ = 1, ω_b = 0,02230, таблица L. На прямом луче вклад включения связей в парную разность равен −99,628 лог-ppm. В сетке из девяти сочетаний F, λ ∈ {0,5, 1, 2} этот дополнительный вклад лежит в пределах от −232,37 до −39,08. На обратном луче диапазон от −12,65 до −2,01. На этом луче разность при равной дозе меняет знак, диапазон от −0,143 до +0,009. При единичных масштабах переход с сетки 3200 на 6400 меняет четыре полных парных разности менее чем на 0,000009 лог-ppm. Смешанный остаток на обратном луче сравним с сеточной ошибкой.</p>
+<p>Прямой тест читаемости динамики обнаруживает пропуск. На −t без связей после пятого шага средняя длина двух колец равна 3 и 3,25. Вероятности p при этом тождественны на всех восьми срезах. При включённых связях на пятом шаге получаем p(328) = 0,241660, p(B20) = 0,240329. Поэтому нулевой отклик R131 совместим с разными кольцами. Журнал сохраняет длину и заполнение места Q7 рядом с p.</p>
+<h3>Где появляется различимость</h3>
+<p>После просмотра этого результата выполнено разложение вероятностей по трём двусторонним связям. Для краткости R — кольцо, Q — Q7, D — друза. Каждая запись в столбце Δp — полный парный контраст на срезе −5 для указанного подмножества. Последний столбец содержит коэффициенты разложения суммарной разности доз на обратном луче в единицах <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> при F = 1. Для коэффициента по множеству J берём разность доз на J и вычитаем все коэффициенты строгих подмножеств.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Активны</th>
+<th style="text-align: right;">Δp на −5</th>
+<th style="text-align: right;">Коэффициент дозы × 10⁶</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Нет</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>RQ</td>
+<td style="text-align: right;">−0,000000030</td>
+<td style="text-align: right;">+4,84669</td>
+</tr>
+<tr class="odd">
+<td>RD</td>
+<td style="text-align: right;">−0,000974466</td>
+<td style="text-align: right;">−7,76138</td>
+</tr>
+<tr class="even">
+<td>QD</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>RQ и RD</td>
+<td style="text-align: right;">−0,001427675</td>
+<td style="text-align: right;">−5,08877</td>
+</tr>
+<tr class="even">
+<td>RQ и QD</td>
+<td style="text-align: right;">−0,000000023</td>
+<td style="text-align: right;">−2,33484</td>
+</tr>
+<tr class="odd">
+<td>RD и QD</td>
+<td style="text-align: right;">−0,000960911</td>
+<td style="text-align: right;">+0,07027</td>
+</tr>
+<tr class="even">
+<td>Все</td>
+<td style="text-align: right;">−0,001330809</td>
+<td style="text-align: right;">+1,67705</td>
+</tr>
+</tbody>
+</table></div>
+<p>Коэффициенты в сумме дают −8,59097. Различимость в этом канале появляется уже при одной связи с друзой. Коэффициент взаимодействия двух пар RQ и RD по модулю превосходит одиночный RQ. Разделить два направления внутри пары этот опыт не позволяет. На прямом луче исходная разность вероятностей уже ненулевая при отключении связей. Оба знака разложены в channels.csv и coefficients.csv.</p>
+<h3>Выравнивание суммарного ввода, времени и конечного N_eff</h3>
+<p>Сделан дополнительный внешний опыт после просмотра p. Положительные веса B20 умножены на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><msub><mi>z</mi><mi>j</mi></msub><mo>+</mo><mi>b</mi><msubsup><mi>z</mi><mi>j</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(az_j+bz_j^2)</annotation></semantics></math> с <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>−</mo><msub><mi>t</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>9</mn></msub><mo>−</mo><msub><mi>t</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z_j=(t_j-t_2)/(t_9-t_2)</annotation></semantics></math> и нормированы к сумме 328. Коэффициент a найден по совпадению первого момента. На первом проходе b = 0. На втором b подобран так, чтобы совпало и конечное <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><annotation encoding="application/x-tex">N_{\mathrm{eff}}</annotation></semantics></math> на сетке 3200. Затем полученные расписания без нового подбора проверены на сетках 1600 и 6400.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Луч, связи 63</th>
+<th style="text-align: right;">Сырой D</th>
+<th style="text-align: right;">Равна доза</th>
+<th style="text-align: right;">Равны доза и первый момент</th>
+<th style="text-align: right;">Также выровнен конечный N_eff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+</td>
+<td style="text-align: right;">−1366,24</td>
+<td style="text-align: right;">+61,8173</td>
+<td style="text-align: right;">−17,4975</td>
+<td style="text-align: right;">−0,0190883</td>
+</tr>
+<tr class="even">
+<td>−</td>
+<td style="text-align: right;">−5,16534</td>
+<td style="text-align: right;">+0,00147</td>
+<td style="text-align: right;">−0,0589794</td>
+<td style="text-align: right;">−0,00009935</td>
+</tr>
+</tbody>
+</table></div>
+<p>На сетке 6400 остатки равны −0,01908837 и −0,00009935 лог-ppm при расхождении N_eff меньше <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>14</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\cdot10^{-14}</annotation></semantics></math>. Малое остаточное различие разрешено данной сеткой. Значение зависит от выбранного способа выравнивания. Одинаковая доза, первый момент и конечный N_eff получены искусственной корректировкой расписания по тому же решателю. Это опыт над чувствительностью сети, без независимой физической проверки. В moment_weights.csv и moments.csv сохранены исходные и изменённые дозы и ответы сети.</p>
+<h3>Границы интерпретации</h3>
+<p>Измеритель охватывает восемь сигналов одной реализации. Он не выводит физическую энергию из события или число секунд из такта. Выбор p, коэффициента 1/128 и квантилей создаёт новую модель источника. Оценивать космологическую значимость чисел нельзя. Для проверки такой интерпретации потребуются независимые соотношения между механической энергией, временем, выпуском вещества или излучения и единицами R131, а также расчёт независимым решателем. Сохранение расписания и абсолютных выходов позволяет заменить закон ввода без нового прогона кольца.</p>
+<h2>Повтор и данные</h2>
+<p>При повторе с исправленным ядром совпали побайтово журналы 72 срезов p, заполнения Q7 и длины. Совпали контрольные суммы всех 20 массивов положений, включающих 220 кадров кристалла. Сравнение проведено в одной вычислительной среде. Итоги обоих запусков записаны в traces.csv и traces_fixed.csv, frames.csv и frames_fixed.csv.</p>
+<p>В каталоге Readouts выполните <code>bash replay.sh</code> с переменными KIT906 и FIX906, указывающими на исходный и исправленный комплекты. Требуются Python, NumPy, SciPy и компилятор C++17. Повтор обновляет CSV и проверяет регрессию. Программы запускались по стадиям. subset в channels.csv задаёт включённые пары, а links — маску направлений. Уровень связи и выключение по отдельности уже заданы на старте. Выходы приборов и результаты сопоставления не подаются в уравнения движения.</p>
+<ul>
+<li>frames.csv содержит SHA-256 массивов положений, полученных из grown.csv. Вычисление координат ведётся штатным интегратором. Анализ использует штатный классификатор с вынесенными параметрами графа и флангов. При нулевых сдвигах совпадение исходных меток, центров и нормалей проверяется на каждом кадре.</li>
+<li>В edge.csv находятся зазоры, в events.csv — полные различия по атомам в каждом срезе. В held.csv и held_changes.csv записаны крайние множества и различия по конечным окнам. В normals.csv указаны числа общих центров, среднеквадратичные и максимальные углы.</li>
+<li>В legacy_cuts.csv скопированы 96 строк из R131/cuts.csv предыдущего аудита для B⁻ с полной маской. В данном опыте использованы готовые суммы доз маски 0 из R131/baselines.csv той же проверки. Пересчёт расписаний и интегрирование в legacy.csv используют исходный решатель из того же комплекта. Контрольные суммы 46 входных файлов сверяются до сборки.</li>
+<li>Записи состояния кольца находятся в traces.csv. В clock.csv — времена слотов. В network.csv сохранены 220 ответов при разных параметрах. В contrasts.csv и meter_summary.csv записаны разности, их разложение, смена знака и сеточные погрешности. Параметр 3200 задаёт плотность численной сетки по логарифму температуры. Это не число тактов кольца.</li>
+</ul>
+</section><section id="REPLAY"><a href="#start">К началу ↑</a><h1>Воспроизведение и источники</h1>
+<p>Работа выполнена 2 января 2027 г. на снимке <a href="https://github.com/IgorSabirov/vm-lab/pull/333">vm-lab PR 333</a> с <a href="https://github.com/IgorSabirov/vm-lab/commit/0de95802a3ad2c0bb40299b2e634b03fd53b5124">коммитом 0de9580</a>. Архив содержит локальную поправку, программы опытов и полученные данные. Для сборки требуется один исходный <a href="https://github.com/IgorSabirov/vm-lab/blob/0de95802a3ad2c0bb40299b2e634b03fd53b5124/analysis/R130_UNIFIED_906_20270101/joint/snapshot/Hybrid906_2.zip">Hybrid906_2.zip</a>. Загрузчик сверяет SHA-256 исходного ZIP и манифест файлов. При указании уже распакованного каталога сверяется манифест. Сеть не нужна, если исходный архив есть на машине.</p>
+<p>Для повтора в Linux использованы Python 3.12, NumPy, SciPy и g++ с C++17. Версии зафиксированы в environment.json. Папка для новой сборки должна ещё не существовать и располагаться вне комплекта.</p>
+<pre class="bash"><code>python3 check_manifest.py verify .
+bash replay.sh ../work906</code></pre>
+<p>Команда выше загружает закреплённый снимок, строит новую копию и проводит 22 теста. Для заранее скачанного файла можно выбрать один из четырёх вариантов с разными рабочими каталогами.</p>
+<pre class="bash"><code>bash replay.sh ../build906 ../Hybrid906_2.zip build
+bash replay.sh ../check906 ../Hybrid906_2.zip quick
+bash replay.sh ../core906 ../Hybrid906_2.zip core
+bash replay.sh ../all906 ../Hybrid906_2.zip all</code></pre>
+<ul>
+<li>build создаёт исходную копию old и экспериментальную kit. Для единого входа из kit выполняется python3 hybrid906.py joint --help. Основной конструктор — Joint(). Аргумент bits=0 в Python предназначен только для воспроизведения промежуточного сбоя. Режим echo для замкнутого запуска оставлен для совместимости и не меняет правила.</li>
+<li>quick включает сборку и тесты. В первом прототипе изменение заголовка Q7 нарушало проверку контрольной суммы и грубая оценка остатка не позволяла подтвердить возврат. В итоговой сборке оригинал сохранён, расширенная копия проверяется отдельно, оценка исправлена с сохранением обоих журналов.</li>
+<li>core пересчитывает развороты, механические деревья, обе ориентации Q7, перенос, полную обратную связь и отключения. Файлы в experiments/Run. Число одновременных расчётов Q7 можно ограничить переменными FREE_JOBS, FULL_JOBS, CUT_JOBS и PATH_JOBS. Значение 1 уменьшает потребность в памяти. Архивная команда joint-all пересчитывает и другие подготовленные серии и не требуется для этих проверок.</li>
+<li>all добавляет Lock, Decisions, Readouts. Полный сценарий второй раз как одно задание не запускался. Его расчётные части выполнены по стадиям. Новые таблицы пишутся в отдельной копии. Интерактивный расчёт можно проверить дополнительно командой node Viewer/check.js. Для пересборки HTML служит Viewer/render.py с установленным Pandoc.</li>
+</ul>
+<p>В Run/archived.csv сохранены 72 строки основных наблюдаемых связей 63 из main_rays.csv снимка. Run/reference.csv содержит хеши из Paths/extended.csv предыдущей проверки Hybrid906_Audit.zip. Срезы для старой калибровки R131 описаны в Readouts. В локальных материалах не менялись исходные публикации или история репозитория.</p>
+<h2>Сверка публикаций</h2>
+<p>В <a href="https://arxiv.org/pdf/2306.07121v2">PDF Арриги, Довека и Дюрбек, arXiv:2306.07121v2</a> на страницах 6–8 находятся теоремы 1, 2, 3. На странице 7 в определении 6 написано именно <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mrow><mi>p</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S&#39;(X)=\log\binom{2|V(X)|}{p}</annotation></semantics></math>. Это согласуется с <a href="https://arxiv.org/html/2306.07121v2">официальным HTML</a>. Предложенная в рецензии перенумерация на 7, 9, 10 и замена числа портов числом вершин в этом PDF не подтверждаются. Для гибрида кратность является выбранной проекцией, доказательства статьи заново на неё не переносятся.</p>
+<p>В <a href="https://arxiv.org/html/1311.4297v2">работе Власова 1311.4297v2</a> бинарный XOR второго порядка действительно записан формулой (10). В <a href="https://arxiv.org/pdf/2312.13034v3">другой работе 2312.13034v3</a> нужное семейство находится в (3)–(5), а (10) описывает репликатор Фредкина. Чтобы получить измерение надёжности именно этой системы, в разделе Lock отдельно введены двоичный выход «геометрия запрещает перестройку», место сбоя и равномерная мера одиночных инверсий. Это даёт собственную проверяемую вероятность утраты функции. Надёжность вентилей двумерной решётки при других повреждениях отсюда не следует.</p>
+</section></main><script>
+'use strict';
+// External finite-orbit certificate. No amplitudes, histories of the growth law or RNG.
+function orbit(top,low,limit=50000) {
+  const valid=/^[0-9A-Fa-f]{1,24}$/;
+  if (!valid.test(top)||!valid.test(low)||top.length!==low.length)throw Error('Введите два шестнадцатеричных слова одной длины от 1 до 24.');
+  const parse=t=>Array.from(t,x=>parseInt(x,16)), n=low.length;
+  const a=parse(top).map(x=>!!(x&5)), b0=parse(top).map(x=>!!(x&10));
+  const w0=parse(low);
+  const right=Array.from({length:16},(_,i)=>i);
+  for(const c of [[2,1,9,6],[10,5,13,14]])c.forEach((v,j)=>right[v]=c[(j+1)%4]);
+  const flip=x=>((x&5)<<1)|((x&10)>>1);
+  const left=right.map((_,x)=>flip(right[flip(x)]));
+  let w=w0,b=b0,first=null,last=null;
+  for(let t=0;t<limit;t++){
+    const p=w.map((x,i)=>(w[(i+n-1)%n]&3)===3?right[x]:x);
+    const d=p.map((x,i)=>(p[(i+1)%n]&3)===3?left[x]:x);
+    const hit=a.some((x,i)=>x&&!d[i]&&(b[i]||[1,n-1].some(h=>{
+      let j=(i+h)%n;
+      return !a[j]&&b[j]&&!d[j];
+    })));
+    if(hit){if(first===null)first=t+1;last=t;}
+    w=d.map((x,i)=>(x&5)|(d[(i+n-1)%n]&10));
+    b=b.map((_,i)=>b[(i+n-1)%n]);
+    if(w.every((x,i)=>x===w0[i]&&b[i]===b0[i])){
+      return {period:t+1,first_plus:first,first_minus:last===null?null:t+1-last,locked:first===null};
+    }
+  }
+  return {period:null,first_plus:first,first_minus:null,locked:null};
+}
+if(typeof document!=='undefined'){
+  const by=id=>document.getElementById(id);
+  function show(){
+    let res;
+    try{
+      const a=orbit(by('upper').value.trim(),by('low').value.trim());
+      if(a.period===null)res='Цикл не замкнулся за 50 000 переходов. '+(a.first_plus?'Первый допуск на +'+a.first_plus+'.':'Заключение о блокировке пока невозможно.');
+      else res='Период '+a.period+'. '+(a.locked?'Перестройки запрещены при любой последовательности знаков.':'Первый геометрический допуск на +'+a.first_plus+' и −'+a.first_minus+'.');
+    }catch(error){res=error.message;}
+    by('verdict').textContent=res;
+  }
+  by('check').onsubmit=e=>{e.preventDefault();show();};
+  for(let b of document.querySelectorAll('[data-preset]'))b.onclick=()=>{
+    [by('upper').value,by('low').value]=b.getAttribute('data-preset').split('/');show();
+  };
+  show();
+}
+if(typeof module!=='undefined')module.exports=orbit;
+
+</script></body></html>

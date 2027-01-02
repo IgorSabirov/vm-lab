@@ -1,6 +1,6 @@
 // ABI of the inherited Druse_Q7_906 projection. Each row is a complex ket.
 #include <string>
-#include "q7_engine.hpp"
+#include "q7_extended.hpp"
 namespace {
 thread_local std::string error;
 using State = std::vector<double>;

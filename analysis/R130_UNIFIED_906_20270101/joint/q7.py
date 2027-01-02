@@ -60,18 +60,18 @@ def _mode_energy(radius, dim, omega):
     return z[:,3:] @ omega
 
 
-_DIM = (35, 595, 4655, 24675, 102620)
+_DIM = (35, 595, 4655, 24675, 102620, 360850, 1120630)
 _MASKS = tuple(w for w in range(128) if w.bit_count()==3)
 _OCC = np.array([[(w >> i) & 1 for i in range(7)] for w in _MASKS], dtype=np.uint8)
 
 
 class Q7:
-    """Projection by distance of shape plus total number of quanta, R=0..4."""
+    """Projection by distance of shape plus total number of quanta, R=0..6."""
     words = tuple(''.join(str(i+1) for i in range(7) if w & (1<<i)) for w in _MASKS)
 
     def __init__(self, radius=1):
-        if not isinstance(radius, (int, np.integer)) or not 0 <= radius <= 4:
-            raise ValueError('Q7 radius must be an integer in 0..4')
+        if not isinstance(radius, (int, np.integer)) or not 0 <= radius <= 6:
+            raise ValueError('Q7 radius must be an integer in 0..6')
         self.radius = int(radius)
         self._lib = _load()
         self._e = self._lib.q7_make(self.radius)

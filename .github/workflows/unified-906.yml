@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: Recompute 906.1 tables, R131 and joint 906.2 experiments
+        description: Recompute 906.1 tables, R131 and joint 906.3 experiments
         default: true
         type: boolean
 permissions:
@@ -33,23 +33,42 @@ jobs:
           python-version: "3.12"
       - name: Assemble portable kit, including all pinned R131 inputs
         run: |
-          python3 hybrid906.py pack --out Hybrid906_2.zip
-          unzip -q Hybrid906_2.zip -d kit
+          python3 hybrid906.py pack --out Hybrid906_3.zip
+          unzip -q Hybrid906_3.zip -d kit
           cd kit
           sha256sum --quiet -c SHA256SUMS
           python3 hybrid906.py --version
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hybrid-906-kit
-          path: Hybrid906_2.zip
+          path: Hybrid906_3.zip
           if-no-files-found: error
           compression-level: 0
       - name: Test the standalone copy on both time rays
         working-directory: kit
         run: |
           python3 -m pip install -r analysis/R130_UNIFIED_906_20270101/requirements.txt
+          HISTORY=analysis/R130_UNIFIED_906_20270101/joint/history
+          bash "$HISTORY/restore_history.sh" tables both "$RUNNER_TEMP/verify906"
+          python3 "$HISTORY/check_weights.py"
           python3 -m unittest -v analysis.R130_UNIFIED_906_20270101.test_entry
-          python3 -m unittest -v analysis.R130_UNIFIED_906_20270101.joint.test_q7 analysis.R130_UNIFIED_906_20270101.joint.test_decompose analysis.R130_UNIFIED_906_20270101.joint.test_joint
+          python3 -m unittest discover -v -s analysis/R130_UNIFIED_906_20270101/joint -t . -p 'test_*.py'
+      - name: Rebuild both signs, four masks and independent readings
+        working-directory: kit
+        run: |
+          MODE=validation
+          OPTIONS=--validation
+          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.full }}" = true ]; then
+            MODE=full
+            OPTIONS=
+          fi
+          python3 hybrid906.py joint-rebuild $OPTIONS --jobs 3 --raw --out results906/readout
+          python3 -m analysis.R130_UNIFIED_906_20270101.joint.test_reference results906/readout "$MODE"
+          if [ "$MODE" = full ]; then
+            HISTORY=analysis/R130_UNIFIED_906_20270101/joint/history
+            python3 "$HISTORY/check_weights.py" results906/readout/weights.csv
+            JOBS=3 bash "$HISTORY/restore_history.sh" full both "$RUNNER_TEMP/replay906"
+          fi
       - name: Verify reversible operators and tagged orbits
         if: github.event_name == 'pull_request' || !inputs.full
         working-directory: kit

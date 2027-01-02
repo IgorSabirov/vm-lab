@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Public Python interface and CLI for unified Arrighi–Vlasov 906."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 from analysis.R130_UNIFIED_906_20270101 import kernel, tagged
@@ -10,14 +9,10 @@ from analysis.R130_UNIFIED_906_20270101.api import (
     deterministic, TaggedRing, named, word, step, undo, two_rows,
 )
 
-VERSION="906.2"
-ROOT=Path(kernel.__file__).parent
+from analysis.R130_UNIFIED_906_20270101.joint.identity import VERSION, fingerprint
+from analysis.R130_UNIFIED_906_20270101.joint import cli as joint_commands
 
-def fingerprint():
-    digest=hashlib.sha256()
-    for name in ("kernel.py","lower.py","ports.py","sim.py","crystal.py","dynamics.cpp"):
-        digest.update(name.encode()+b"\0"+(ROOT/name).read_bytes())
-    return digest.hexdigest()
+ROOT=Path(kernel.__file__).parent
 
 def one(args):
     opts=vars(args)
@@ -52,14 +47,8 @@ def joint_cli(a):
     import os
     for name in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):
         os.environ[name]="1"
-    if a.action=="joint":
-        opts=vars(a).copy()
-        for key in ("action","sign","growth"):del opts[key]
-        for g in (("closed","open") if a.growth=="both" else (a.growth,)):
-            for s in ((1,-1) if a.sign=="both" else (int(a.sign),)):
-                for r in joint(sign=s,growth=g,**opts):
-                    print(json.dumps(dict(version=VERSION,growth=g,**r),allow_nan=False),flush=True)
-        return
+    if a.action not in ("joint-all","joint-report"):
+        return joint_commands.execute(a)
     from analysis.R130_UNIFIED_906_20270101.joint import experiment, analysis, verify
     if a.action=="joint-all":
         if a.jobs<1:raise ValueError("--jobs must be positive")
@@ -88,6 +77,7 @@ def joint_parser(sub):
                          ("channels",7),("gas",64),("bath",0),("feed",14),("repeat",0),
                          ("packets",8),("site",0),("cut",0),("spacing",3)):
         p.add_argument("--"+option,type=int,default=value)
+    joint_commands.install(sub,p)
     for name in ("joint-all","joint-report"):
         p=sub.add_parser(name)
         p.add_argument("--out",type=Path,default=Path("results906/joint"))
@@ -113,7 +103,7 @@ def main():
     p.add_argument("--omit",action="append",help="one-based omission, e.g. 6=R or 1=DW")
     for k in ("cut","width","probe","seed"):p.add_argument("--"+k,type=int)
     p=sub.add_parser("pack",help="verify the snapshot and package all local and shared inputs")
-    p.add_argument("--out",type=Path,default=Path("Hybrid906_2.zip"))
+    p.add_argument("--out",type=Path,default=Path("Hybrid906_3.zip"))
     for stage in ("check","tags","probes","timing","structural","cube","effects","external","summary","all"):
         p=sub.add_parser(stage)
         p.add_argument("--out",type=Path,default=Path("results906"))
@@ -129,7 +119,7 @@ def main():
         return
     if a.action=="run":
         try: return one(a)
-        except ValueError as ex: parser.error(str(ex))
+        except (ValueError, OSError) as ex: parser.error(str(ex))
     if a.jobs<1:parser.error("--jobs must be positive")
     from analysis.R130_UNIFIED_906_20270101.pipeline import execute
     execute(a.action,a.out,a.jobs,VERSION,fingerprint())

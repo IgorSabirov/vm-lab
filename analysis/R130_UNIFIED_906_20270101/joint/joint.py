@@ -16,24 +16,48 @@ def seven(radius):
     return Q7(radius)
 
 
+def _weighted(a,x,b,y):
+    """Keep 906.2's operation order when the two gains coincide."""
+    return a*(x+y) if a==b else a*x+b*y
+
+
 class Joint:
     def __init__(self,upper='221',lower='328',word='246',growth='closed',
                  links=63,radius=2,k=.5,site=0,channels=7,packets=8,
                  gas=64,bath=0,h=.002,feed=14,repeat=0,spacing=3,
-                 tensor=False,echo=False,preformed=False,order='signed',**ring):
+                 tensor=False,echo=False,preformed=False,order='signed',
+                 k_rq=None,k_rd=None,k_qd=None,feed_site=None,reverse_d=False,**ring):
         if growth not in ('closed','open'):raise ValueError('growth')
+        if feed_site is None:feed_site=site
+        if any(isinstance(i,bool) or not isinstance(i,(int,np.integer))
+               or not 0<=i<7 for i in (site,feed_site)):
+            raise ValueError('site and feed_site must be indices from 0 to 6')
+        if not isinstance(reverse_d,bool) or (reverse_d and growth!='closed'):
+            raise ValueError('reverse_d is a closed preparation only')
         if not (0<=links<=63 and 0<=channels<=7 and 0<=site<7 and packets>=1):
             raise ValueError('links, channels, site, packets')
         if tensor and links&3 not in (0,3):raise ValueError('tensor interaction needs both RQ and QR or neither')
         if growth=='open' and (preformed or echo):raise ValueError('open feed is not invertible')
         if growth=='closed' and channels!=7:raise ValueError('frequency selector only for open deposition')
-        if not math.isfinite(k):raise ValueError('nonfinite interaction')
+        # Historically the open Q-D exchange had unit strength even at k=0.
+        self.k_rq=float(k if k_rq is None else k_rq)
+        self.k_rd=float(k if k_rd is None else k_rd)
+        default_qd=1. if growth=='open' else k
+        self.k_qd=float(default_qd if k_qd is None else k_qd)
+        if not all(math.isfinite(x) for x in (k,self.k_rq,self.k_rd,self.k_qd)):
+            raise ValueError('nonfinite interaction')
         self.Q=seven(radius)
         self.word=word
         self.tensor=tensor
         self.psi=self.Q.initial(word)
         self.R=Wave(upper,lower,echo=echo,vector=self.psi if tensor else None,**ring)
-        self.site=site
+        self.site=int(site)
+        self.feed_site=int(feed_site)
+        self.reverse_d=reverse_d
+        self.bath=bath
+        self.gas=gas
+        self.preformed=preformed
+        self.last_pulse=None
         self.links=links
         self.enabled=tuple(bool(links&(1<<i)) for i in range(6))
         self.k=k
@@ -52,6 +76,7 @@ class Joint:
                 self.D=grown()
             else:self.D=druse.initial(bath,gas)
             self.pair=druse.pair(self.D)
+            if reverse_d:self.D=(self.D[0],-self.D[1])
 
     def close(self):
         self.R.close()
@@ -67,12 +92,28 @@ class Joint:
     def _kick(self,s,p,n,to_r,to_q):
         rq,qr,_,_,_,_=self.enabled
         if self.tensor:
-            angle=s*self.k*(to_r+(self.Q.n[self.site] if qr else 0.))
+            angle=s*_weighted(self.k_rd,to_r,self.k_rq,self.Q.n[self.site] if qr else 0.)
             self.R.phase(angle)
-            if to_q:self.R.map_vectors(lambda a:self.Q.phase(a,self.site,s*self.k*to_q))
+            if to_q and self.k_qd:
+                self.R.map_vectors(lambda a:self.Q.phase(a,self.site,s*self.k_qd*to_q))
         else:
-            self.R.phase(s*self.k*(to_r+qr*n))
-            self.psi=self.Q.phase(self.psi,self.site,s*self.k*(to_q+rq*p))
+            self.R.phase(s*_weighted(self.k_rd,to_r,self.k_rq,qr*n))
+            phi=_weighted(self.k_qd,to_q,self.k_rq,rq*p)
+            self.psi=self.Q.phase(self.psi,self.site,s*phi)
+
+    def _record(self,s,p,n,g,r=None):
+        # Log the pre-kick inputs only. No step consults last_pulse.
+        _,qr,_,dr,_,_=self.enabled
+        conditional=self.tensor and qr and self.k_rq!=0.
+        def theta(z):
+            return float(_weighted(self.k_rd,dr*g,self.k_rq,qr*z))
+        self.last_pulse=dict(
+            q=float(n),g=float(g),p=float(p),r=None if r is None else float(r),
+            sign=int(s),site=self.site,feed_site=self.feed_site if self.open else None,
+            k_rq=self.k_rq,k_rd=self.k_rd,k_qd=self.k_qd,
+            theta=None if conditional else theta(n),
+            theta_empty=theta(0.) if conditional else None,
+            theta_occupied=theta(1.) if conditional else None)
 
     def _pulse(self,s):
         # Coupled Hamiltonian kick. Its generators commute with the three driving
@@ -86,9 +127,10 @@ class Joint:
         r=np.linalg.norm(delta)
         g=math.exp(-.5*(r-1.12)**2)
         self._kick(s,p,n,dr*g,dq*g)
-        u=s*self.k*(rd*p+qd*n)*(r-1.12)*g*delta/r
+        u=s*_weighted(self.k_rd,rd*p,self.k_qd,qd*n)*(r-1.12)*g*delta/r
         v[i]+=u
         v[j]-=u
+        self._record(s,p,n,g,r)
 
     def _free(self,s):
         self.R.tick(s)
@@ -99,19 +141,21 @@ class Joint:
         # Growth is an open process for BOTH Hamiltonian orientations.
         rq,qr,rd,dr,qd,dq=self.enabled
         p=self.R.port()
-        anchor=self.Q.C[self.site]
-        signal=self.k*rd*p*anchor
+        anchor=self.Q.C[self.feed_site]
+        signal=self.k_rd*rd*p*anchor
         returned=0.
         self.pulse_log=[]
         for _ in range(self.packets):
             coord=self.Q.q(self._qstate())
-            load,meta=self.D.step(qd*self.keep*coord+signal)
-            self._qmove(s/80,dq*self.keep*load)
+            load,meta=self.D.step(self.k_qd*qd*self.keep*coord+signal)
+            self._qmove(s/80,self.k_qd*dq*self.keep*load)
             returned+=float(load@anchor)
             self.pulse_log.append((meta,coord,load))
         self.last=meta
         n=self.Q.occupation(self._qstate(),self.site)
-        self._kick(s,p,n,dr*returned/self.packets,0.)
+        g=returned/self.packets
+        self._kick(s,p,n,dr*g,0.)
+        self._record(s,p,n,g)
 
     def tick(self,s):
         if s not in (-1,1):raise ValueError('sign')
