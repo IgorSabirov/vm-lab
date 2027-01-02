@@ -1,5 +1,9 @@
 """Stream the second-step charge at the origin from the transition rules.
 
+This is a local diagnostic. The negative stream requires the right
+boundary through i+5, seven raw sites including i-1. For exact sums
+use minus_ring.cc and second/transfer906.py.
+
 Sites are fed left to right, starting at the left neighbour of the origin.
 A symbol is scored when the two symbols to its right exist: the rewrite
 branch at a symbol reads that symbol and the next, and a merge also reads

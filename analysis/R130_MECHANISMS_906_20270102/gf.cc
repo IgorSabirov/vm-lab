@@ -6,9 +6,10 @@
 // split (3 or 12) and -1 on a visible merge ((1,2) or (8,4)).
 // The charge is the sum of branches whose left parent is the origin.
 //
-// For a window of six sites the stream below is the charge. Paths that
-// have already scored every origin symbol collapse to one sink, so the
-// transfer of the uniform ensemble is a finite sum, not a fit.
+// The six-site stream is used for the positive ray only. The negative
+// stream in this historical file truncates a boundary dependence. The
+// active negative-ray calculation is minus_ring.cc, with all four rays
+// checked independently by second/transfer906.py.
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -1059,12 +1060,10 @@ int main(int argc, char** argv) {
   }
   if (check_witness()) return 1;
   if (check_agree(3000)) return 1;
-  bool minus_only = argc > 1 && std::strcmp(argv[1], "minus") == 0;
-  bool plus_only = argc > 1 && std::strcmp(argv[1], "plus") == 0;
-  if (!minus_only) run_plus();
-  if (!plus_only) {
-    run_minus(0);
-    run_minus(1);
+  if (argc > 2 || (argc == 2 && std::strcmp(argv[1], "plus"))) {
+    std::fprintf(stderr, "Only plus is supported. Use minus_ring.cc for the negative ray.\n");
+    return 2;
   }
+  run_plus();
   return 0;
 }
