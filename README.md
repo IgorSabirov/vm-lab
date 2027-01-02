@@ -8,7 +8,7 @@
 |---|---:|
 | Основная ветка | 248 |
 | В открытых PR вне main | 76 |
-| На боковых ветках вне main и открытых PR | 40 |
+| На боковых ветках вне main и открытых PR | 41 |
 | Закрытые PR без слияния | 0 |
 | Только в истории main | 0 |
 | Из прежних снимков | 0 |
@@ -377,6 +377,7 @@ analysis — 178 · candidate — 1 · document — 9 · experiment — 7 · inv
 | [analysis/INTEGRATED\_SCOPE\_REPAIR\_20261107](https://github.com/IgorSabirov/vm-lab/tree/f5e2e47baea7225626a530a8c123e9457a79d263/analysis/INTEGRATED_SCOPE_REPAIR_20261107) | analysis | — |
 | [analysis/INTEGRATED\_SCOPE\_VALIDATION\_20261108](https://github.com/IgorSabirov/vm-lab/tree/f5e2e47baea7225626a530a8c123e9457a79d263/analysis/INTEGRATED_SCOPE_VALIDATION_20261108) | analysis | — |
 | [analysis/K\_PROOF\_REVISION\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/K_PROOF_REVISION_20261109) | analysis | — |
+| [analysis/R130\_MECHANISMS\_906\_20270102](https://github.com/IgorSabirov/vm-lab/tree/266aaffa84fd867bd3e05b90a8c79e56192a8ec9/analysis/R130_MECHANISMS_906_20270102) | analysis | — |
 | [analysis/R144\_SYMMETRY\_UNIFICATION](https://github.com/IgorSabirov/vm-lab/tree/62185cd506986bcde82875c33ba578f23f219c0a/analysis/R144_SYMMETRY_UNIFICATION) | analysis | — |
 | [analysis/THREE\_PARTICLE\_GENERATIONS\_20261117](https://github.com/IgorSabirov/vm-lab/tree/b2355b25b603450c05cabdda29caa23c3419a3c4/analysis/THREE_PARTICLE_GENERATIONS_20261117) | analysis | — |
 | [analysis/U008\_CAUSAL\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/U008_CAUSAL_20261109) | analysis | — |
