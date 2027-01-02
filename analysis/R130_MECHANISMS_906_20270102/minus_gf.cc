@@ -1,3 +1,8 @@
+// SUPERSEDED. This enumerator treats every vacuum pair (1,4) and (8,2) as a
+// merge. The transition rule merges only (1,2) and (8,4). The node sums it
+// printed (3156749730046 and 3284562877952) are not the window. The corrected
+// count is minus_ring.cc.
+//
 // Minus second-step charge, summed from the transition rules.
 // Seven sites. Six i.i.d. uniform nodes, 256 site preimages each.
 // Result on the uniform node ensemble (2^48 sequences, 256 site preimages each):
