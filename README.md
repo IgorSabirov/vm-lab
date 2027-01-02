@@ -7,7 +7,7 @@
 | Раздел | Число путей |
 |---|---:|
 | Основная ветка | 248 |
-| В открытых PR вне main | 76 |
+| В открытых PR вне main | 77 |
 | На боковых ветках вне main и открытых PR | 41 |
 | Закрытые PR без слияния | 0 |
 | Только в истории main | 0 |
@@ -59,6 +59,7 @@ analysis — 178 · candidate — 1 · document — 9 · experiment — 7 · inv
 | [analysis/R130\_GEN\_CORR\_906\_20261230](https://github.com/IgorSabirov/vm-lab/tree/e49cdba4a27d252d38288943e9659cbdc4f4ed7e/analysis/R130_GEN_CORR_906_20261230) | analysis | [#314](https://github.com/IgorSabirov/vm-lab/pull/314) · вложений 2 |
 | [analysis/R130\_HYBRID\_MEMORY\_906\_20261231](https://github.com/IgorSabirov/vm-lab/tree/c3469142534b7cf76aca5e8e5392322786c299b6/analysis/R130_HYBRID_MEMORY_906_20261231) | analysis | [#325](https://github.com/IgorSabirov/vm-lab/pull/325) · вложений 1 |
 | [analysis/R130\_LAYERS\_AUDIT\_906\_20261231](https://github.com/IgorSabirov/vm-lab/tree/c3469142534b7cf76aca5e8e5392322786c299b6/analysis/R130_LAYERS_AUDIT_906_20261231) | analysis | [#325](https://github.com/IgorSabirov/vm-lab/pull/325) · вложений 1 |
+| [analysis/R130\_NOW\_906\_20270102](https://github.com/IgorSabirov/vm-lab/tree/c48eb9c4b8c8b03396da85bc972be9f8134b490e/analysis/R130_NOW_906_20270102) | analysis | [#334](https://github.com/IgorSabirov/vm-lab/pull/334) · вложений 1 |
 | [analysis/R130\_UNIFIED\_906\_20270101](https://github.com/IgorSabirov/vm-lab/tree/0de95802a3ad2c0bb40299b2e634b03fd53b5124/analysis/R130_UNIFIED_906_20270101) | analysis | [#333](https://github.com/IgorSabirov/vm-lab/pull/333) |
 | [analysis/R130\_ZERO\_906\_20270101](https://github.com/IgorSabirov/vm-lab/tree/b039e9c9ff35d2243f03587ffefd843fda858dba/analysis/R130_ZERO_906_20270101) | analysis | [#326](https://github.com/IgorSabirov/vm-lab/pull/326) · вложений 1 |
 | [analysis/R131\_ARRIGHI\_PROFUMO\_20261216](https://github.com/IgorSabirov/vm-lab/tree/08126f1d008d1c273a1b3b1fcc941db7687609b4/analysis/R131_ARRIGHI_PROFUMO_20261216) | analysis | [#288](https://github.com/IgorSabirov/vm-lab/pull/288) |
