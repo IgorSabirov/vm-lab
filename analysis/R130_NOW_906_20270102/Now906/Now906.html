@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>906.2 · Прошлое и будущее одного кадра</title>
+<style>
+*{box-sizing:border-box}html{background:#f6f5f0;color:#17283e;font:17px/1.53 "Open Sans",Arial,sans-serif}
+body{margin:0}main{margin:auto;max-width:860px;padding:24px 24px 60px}header{display:flex;justify-content:space-between;align-items:center;font-size:.73rem;font-weight:bold;letter-spacing:.1em;border-bottom:1px solid #aeb9c4;padding-bottom:14px;color:#304c70}
+h1,h2{font-family:Georgia,"Liberation Serif",serif;font-weight:normal;line-height:1.07;letter-spacing:-.03em}
+h1{font-size:clamp(2.15rem,6.8vw,3.8rem);margin:.65em 0 .32em}h2{font-size:clamp(1.7rem,4vw,2.2rem);margin:1.1em 0 .5em}
+p{margin:.75em 0}a{color:#144e94;text-underline-offset:.2em}strong{font-weight:700}
+.intro{font-size:1.1rem;max-width:735px}.lab{background:#fff;border:1px solid #c8d0d7;margin:24px 0;padding:20px;border-radius:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+label,button,select{font:inherit;font-weight:bold;font-size:.9rem}button,select{background:white;color:#243f62;border:1px solid #b1bdce;padding:8px 13px;border-radius:6px;min-height:42px}
+button{cursor:pointer}button[aria-pressed=true]{background:#183c6a;color:white;border-color:#183c6a}
+button:focus-visible,select:focus-visible{outline:3px solid #c66d17}span.label,.sub{color:#4a6179;font-size:.86rem}
+.track{display:grid;grid-template-columns:1fr .4fr 1fr .4fr 1fr;text-align:center;align-items:center;gap:6px;padding:22px 0 16px}
+.track b{font:normal clamp(1.8rem,5vw,2.9rem) Georgia,serif;display:block}
+.track .mid{color:#8e440b;background:#ffedce;border-radius:6px;padding:10px 0}
+.arrow{font-size:1.6rem;color:#516c89}.choice{display:flex;gap:6px;flex-wrap:wrap}.choice button{min-width:50px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center;font-size:.96rem;margin:16px 0 12px}
+th,td{border-bottom:1px solid #cfdae3;padding:.5em .25em}th{font-size:.88rem;background:#edf2f7;font-weight:bold}
+td.active{box-shadow:inset 0 0 0 2px #b15a12;background:#ffedce;font-weight:bold;color:#843c09}td.rev{background:#dce7f7;color:#1b4378}
+tr:last-child.sum td,.sumcol{font-weight:bold;background:#f2f4f6}
+.form{font-size:1.05rem;text-align:center;background:#edf2f7;padding:12px 6px;border-radius:5px;margin:12px 0;font-variant-numeric:tabular-nums}
+.focus{border-left:3px solid #b15a12;padding:0 0 0 16px;margin:24px 0}
+code{font:normal .95em monospace;color:#743610}summary{cursor:pointer;font-weight:bold;color:#174e8f;padding:14px 0}details{border-top:1px solid #aeb9c4;margin-top:22px}#proof{font-size:.95rem}#proof h2{font-size:1.7rem}#proof p{overflow-wrap:anywhere}
+math{font-size:1.04em}math[display=block]{overflow-x:auto;overflow-y:hidden;display:block;padding:10px 0;max-width:100%;text-align:center}
+footer{padding-top:18px;border-top:1px solid #aeb9c4;color:#415976;font-size:.84rem;margin-top:18px}
+@media(max-width:520px){main{padding:18px 14px 40px}.lab{padding:13px 10px}.track{gap:1px}.choice button{padding:7px;min-width:38px}header{font-size:.66rem}td,th{font-size:.88rem}span.label{font-size:.77rem}#proof{font-size:.92rem}}
+@media print{body,html{background:white}details>*{display:block!important}summary{display:none}.lab,.form,table{break-inside:avoid}button{border:none}main{max-width:none;padding:0}h2{break-after:avoid}}
+</style></head>
+<body><main><header><span>906.2　 /　 КЛАССИЧЕСКОЕ КОЛЬЦО</span><span>02.01.2027</span></header>
+<h1>Прошлое и будущее<br>одного кадра</h1>
+<p class="intro">Распределения двух соседних длин совпадают по отдельности. Если сохранить их связь через один и тот же кадр, у закона G обнаруживается порядок, который нельзя обратить при тех же правилах чтения.</p>
+<h2>Что изменилось в «Сейчас»</h2>
+<p>Одна A и одна B, нижний ряд пуст. На кольце длины <i>n</i> есть 9<i>n</i> равновероятных сочетаний положения и цветов. У среднего кадра измеряем отклонения соседних длин от <i>n</i>. Строка <i>p</i> относится к прошлому, столбец <i>f</i> к будущему.</p>
+<div class="lab">
+<div class="row"><div><button id="lawG" aria-pressed="true">Закон G</button> <button id="lawS" aria-pressed="false">Контроль S</button></div><label>Длина n <select id="size" aria-label="Длина кольца"><option>4</option><option>5</option><option selected>6</option><option>8</option><option>12</option><option>32</option><option>128</option></select></label></div>
+<div class="track" aria-live="polite">
+<div><span class="label">Прошлое</span><b id="prev">7</b></div><div class="arrow">→</div>
+<div class="mid"><span class="label">Сейчас</span><b id="now">6</b></div><div class="arrow">→</div>
+<div><span class="label">Будущее</span><b id="next">5</b></div></div>
+<div class="choice" aria-label="Текущая фаза" id="phases"></div>
+<p id="note">У 12 в прошлом на один узел больше, в будущем на один меньше.</p>
+<table id="mat" aria-label="Число фаз при заданных прошлом и будущем"></table>
+<p class="sub" id="desc"></p>
+<p class="sub">Суммы по строкам и столбцам совпадают. Рамкой отмечена выбранная пара. Зеркальная клетка получается обменом строки и столбца. Перечислены семь фаз, у которых хотя бы в одном законе меняется длина. В словах опущены нули, положение начала кольца произвольно.</p>
+<noscript>Для смены фазы нужен JavaScript. Полная статическая таблица приведена ниже в доказательстве.</noscript>
+</div>
+<p>Сравните <code>3</code> и <code>F</code>. В контроле S у кадра <code>3</code> прошлое короче, будущее длиннее. В G такое прошлое получает <code>F</code>. Возможность деления в будущем остаётся у <code>3</code>. Это единственные две фазы, в которых смена закона меняет соседние длины.</p>
+<p class="focus"><b>Одно разрешение отделилось от другого.</b> В G сохраняется запись <i>n</i>+1 → <i>n</i> → <i>n</i>−1. Её зеркало не встречается ни при одной фазе этого класса. По каждому из лучей отдельно есть ровно два деления и две склейки.</p>
+<h2>Где появляется среднее</h2>
+<p>Для одной пары над пустым низом асимметрия видна в паре соседей. При подсчёте среднего второго прироста от заданной начальной длины три возможные длины среднего кадра дают вклады в отношении +1, −2, +1. Сумма равна нулю.</p>
+<p>Равномерное заполнение нижнего ряда меняет число допустимых записей для каждого из трёх размеров. При <i>n</i> ≥ 5 вклад в разность вторых приростов на узел равен</p>
+<div class="form">δ₂ = (16⁻³ − 2·16⁻² + 16⁻¹) / (9<i>n</i>²)<br>= 25 / (4096<i>n</i>²).</div>
+<p>Нижний ряд делает уже существующее различие заметным в среднем. Если разрешить любое число верхних носителей, среднее может различаться и при пустом низе.</p>
+<h2>Все 256<sup>n</sup> состояний</h2>
+<p>На равномерных словах без ограничения на число носителей получаем для каждого <i>n</i> ≥ 4</p>
+<div class="form">𝔼[(<i>p</i> − <i>f</i>)³] / <i>n</i> = 97 491 / 2³⁰.</div>
+<p>Это третий момент <b>разности на одном кадре</b>. Разность отдельных третьих моментов равна нулю. Из той же совместной таблицы с переносом начала отсчёта получается прежняя дробь для <i>n</i> ≥ 6</p>
+<div class="form">δ₂ = 1 090 389 204 225 / 2⁴⁸.</div>
+<p>У S обе величины равны нулю. Связь между величинами задана ниже через одну производящую функцию. Два числа измеряют разные свойства таблицы.</p>
+<p class="focus">«Сейчас» здесь означает общее состояние, которое связывает два соседних перехода. Ориентация некоторых записей различима при фиксированном законе. Оба направления остаются вычислимы, и физическая стрела времени из этого не следует.</p>
+<details id="math"><summary>Доказательство, границы и воспроизведение</summary><section id="proof"><h2 id="срез-мера-и-знак">Срез, мера и знак</h2>
+<p>Закон
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+действует на два ряда одинаковой длины. Общий циклический поворот
+физически ничего не меняет. При подсчёте равновероятны <strong>слова с
+выделенным началом</strong>. Верхняя и нижняя буквы шестнадцатеричные.
+Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m=N(z)</annotation></semantics></math>
+и</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>G</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>m</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>f</mi><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p=N(G^{-1}z)-m,\qquad f=N(Gz)-m.</annotation></semantics></math></p>
+<p>Оба отклонения направлены <strong>от</strong> среднего кадра. Прирост
+на входе в этот кадр при чтении вперёд равен
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">-p</annotation></semantics></math>.
+При обмене направлений
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+меняются местами. Полный кадр определяет обоих соседей. Сам по себе он
+не сообщает, в какой последовательности наблюдателю покажут фильм.</p>
+<p>В прямом ходе операции идут в порядке
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>,</mo><mi>I</mi><mo>,</mo><mi>Q</mi><mo>,</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">D,I,Q,L</annotation></semantics></math>.
+Действие
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+на низ перестановочно, сохраняет пустые места и не меняет верх. Только
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>
+меняет длину. Над пустыми нижними местами оно одновременно выполняет
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>↔</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">3\leftrightarrow12</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>↔</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">C\leftrightarrow84</annotation></semantics></math>.
+Низ там меняется как
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>↔</mo><mn>00</mn></mrow><annotation encoding="application/x-tex">0\leftrightarrow00</annotation></semantics></math>.
+Каждый ряд переносится по правилу
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>&amp;</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>&amp;</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(Qz)_i=(z_i\mathbin{\&amp;}10)+(z_{i+1}\mathbin{\&amp;}5)</annotation></semantics></math>,
+где маски здесь десятичные. Буква верха состоит из портов A и B с
+масками 5 и 10.</p>
+<p>Один занятый порт меняет цвета
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>↔</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1\leftrightarrow4</annotation></semantics></math>
+или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>↔</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">2\leftrightarrow8</annotation></semantics></math>
+с сохранением 5 и A. При двух занятых портах
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+в законе
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+действует циклами
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,4,5)</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>8</mn><mo>,</mo><mi mathvariant="normal">A</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,8,\mathrm A)</annotation></semantics></math>.
+Контроль
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+и при встрече оставляет одиночные перестановки. Обратный шаг применяет
+обратные операции в обратном порядке.</p>
+<p>Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(a)</annotation></semantics></math>
+отмечает возможность деления,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">j(a,b)</annotation></semantics></math>
+— возможность склейки на соседних буквах, включая проверку низа.
+Обозначим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>j</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c(a,b)=s(a)-j(a,b)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>,</mo><msub><mi>z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\gamma(z)=\sum_i c(z_i,z_{i+1})</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>L</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">R=LQ</annotation></semantics></math>.
+Тогда</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> f=\gamma(z),\qquad p=\gamma(R^{-1}z). </annotation></semantics></math></p>
+<p>Так как
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+переставляет слова фиксированной длины,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+имеют <strong>одинаковые распределения</strong> на равномерном множестве
+слов. Это верно также на секторе с одной A и одной B при пустом либо
+равномерном низе. Совпадение этих распределений допускает несимметричную
+совместную таблицу.</p>
+<h2 id="одна-пара-и-семь-фаз">Одна пара и семь фаз</h2>
+<p>Фиксируем A в нуле, варьируем позицию B и оба цвета. Всего
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">9m</annotation></semantics></math>
+фаз. При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m\ge4</annotation></semantics></math>
+и пустом низе только семь фаз имеют хотя бы одно изменение длины у
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.
+Дополняем слово нулями до длины
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+и допускаем общий поворот.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Фаза</th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p,f)</annotation></semantics></math>
+у
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></th>
+<th
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(p,f)</annotation></semantics></math>
+у
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">12</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+1,-1)</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+1,-1)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,+1)</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,+1)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,+1)</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,+1)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">48</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+1,0)</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+1,0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">84</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-1)</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-1)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">408</td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math></td>
+<td
+style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Для проверки полноты обозначим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msub><mi>i</mi><mi>B</mi></msub><mo>−</mo><msub><mi>i</mi><mi>A</mi></msub><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>m</mi></mrow></mrow><annotation encoding="application/x-tex">d=i_B-i_A\bmod m</annotation></semantics></math>,
+а
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">a,b\in\{1,2,3\}</annotation></semantics></math>
+— номера цветов по порядку в циклах. Прямой ход делит при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d=0</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">a=b\in\{1,2\}</annotation></semantics></math>.
+Склейка возможна при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=b=1</annotation></semantics></math>
+либо
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=m-1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a=b=2</annotation></semantics></math>.
+Для прошлого сначала применяем обратное изменение цветов, затем заменяем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>m</mi></mrow></mrow><annotation encoding="application/x-tex">d-1\bmod m</annotation></semantics></math>
+и используем те же тесты. Получается таблица. При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m=3</annotation></semantics></math>
+фазы 408 и 84 совпадают по повороту. Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>
+две ориентации соседства совпадают. Эти случаи проверяются отдельно.</p>
+<p>На фазе 12 прямой ход склеивает буквы. Обратный ход сначала даёт 48,
+перенос собирает C и происходит деление. Для зеркальной записи нужен
+кадр с прямым делением, то есть 3 или C. В
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+обратная перекраска даёт соответственно F или 3. После переноса ни в
+одном случае нет склейки. Склейку даёт обратная перекраска F в C. У
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+её давала 3.</p>
+<p>Итак, при пустом низе у
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+разность частот
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>f</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p-f=2</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>f</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p-f=-2</annotation></semantics></math>
+равна
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(9m)</annotation></semantics></math>.
+Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+против
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+разность равна
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-2/(9m)</annotation></semantics></math>.
+Это даёт</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mn>2</mn><mrow><mn>3</mn><mi>m</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E(p-f)=0,\qquad \mathbb E[(p-f)^3]=\frac{2}{3m}.</annotation></semantics></math></p>
+<p>Доля фаз с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≠</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">p\ne f</annotation></semantics></math>
+составляет
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">7/(9m)</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m\ge4</annotation></semantics></math>.
+Расстояние полной вариации совместной таблицы до её транспонированной
+версии равно
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(3m)</annotation></semantics></math>.
+В разреженном классе этот сигнал убывает с длиной. У
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+таблица симметрична, хотя на отдельных фазах
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≠</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">p\ne f</annotation></semantics></math>.</p>
+<h2 id="как-центр-кадра-связан-со-вторым-шагом">Как центр кадра связан
+со вторым шагом</h2>
+<p>Рассмотрим множество
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Ω</mi><mi>m</mi></msub><annotation encoding="application/x-tex">\Omega_m</annotation></semantics></math>
+всех нумерованных слов длины
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+либо сектор, который сохраняется при переходах между длинами. Для
+равномерной меры на нём определим</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mrow><mi>z</mi><mo>∈</mo><msub><mi>Ω</mi><mi>m</mi></msub></mrow></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>p</mi><msup><mi>u</mi><mi>f</mi></msup><mo>−</mo><mi>f</mi><msup><mi>u</mi><mi>p</mi></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex"> W_m(u)=\frac1m\sum_{z\in\Omega_m}\big(pu^f-fu^p\big). </annotation></semantics></math></p>
+<p>Это часть совместной таблицы, чувствительная к обмену направлений.
+Симметричная таблица даёт нуль. Обратная импликация для общего случая
+здесь не требуется. Имеем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>W</mi><msub><mi>′</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W_m(1)=W&#39;_m(1)=0</annotation></semantics></math>.
+Первое равенство следует из совпадения средних, второе выполняется для
+каждого слова. Разность чистых кубов исчезает из-за совпадения
+распределений. Раскрывая оставшиеся члены, получаем</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mi>W</mi><mi>m</mi></msub><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mrow><mi>z</mi><mo>∈</mo><msub><mi>Ω</mi><mi>m</mi></msub></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex"> 3W_m&#39;&#39;(1)=\frac1m\sum_{z\in\Omega_m}(p-f)^3. </annotation></semantics></math></p>
+<p>Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Δ</mi><mn>2</mn><mo>±</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>G</mi><mrow><mi>±</mi><mn>2</mn></mrow></msup><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>G</mi><mrow><mi>±</mi><mn>1</mn></mrow></msup><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_2^\pm(y)=N(G^{\pm2}y)-N(G^{\pm1}y)</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>Δ</mi><mn>2</mn><mo>−</mo></msubsup><mo>−</mo><msubsup><mi>Δ</mi><mn>2</mn><mo>+</mo></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\delta_2(n)=\mathbb E[\Delta_2^- -\Delta_2^+]/n</annotation></semantics></math>
+на словах начальной длины
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+Тогда</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Ω</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><msub><mi>δ</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>x</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><munder><mo>∑</mo><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow></munder><msup><mi>x</mi><mi>m</mi></msup><msub><mi>W</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> |\Omega_n|\,\delta_2(n)=[x^n]\sum_{m\ge1}x^mW_m(x). </annotation></semantics></math></p>
+<p><strong>Доказательство сменой кадра.</strong> В первом слагаемом
+условие
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>f</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m+f=n</annotation></semantics></math>
+фиксирует длину
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>G</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">y=Gz</annotation></semantics></math>.
+При этом
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>Δ</mi><mn>2</mn><mo>−</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(z)=\Delta_2^-(y)</annotation></semantics></math>.
+Во втором условие
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>p</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m+p=n</annotation></semantics></math>
+фиксирует длину
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>G</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi></mrow><annotation encoding="application/x-tex">y=G^{-1}z</annotation></semantics></math>,
+где
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>Δ</mi><mn>2</mn><mo>+</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(z)=\Delta_2^+(y)</annotation></semantics></math>.
+Суммирование с весом
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1/m</annotation></semantics></math>
+учитывает длину среднего кадра. Если слово есть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+повторений примитивного блока, число его нумерованных поворотов равно
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">m/r</annotation></semantics></math>.
+Общий вес равен
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">1/r</annotation></semantics></math>.
+Локальные правила переводят повторённый вход в столько же повторов
+выхода, в том числе при склейке на шве. Обратный закон даёт обратную
+делимость, поэтому максимальная кратность
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+сохраняется. При переходе к
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+общий вес остаётся тем же и для нумерованных слов даёт множитель
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math>.
+Доказательство не требует стационарной меры по всем длинам.</p>
+<p><strong>Одна пара.</strong> Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r_0=1</annotation></semantics></math>
+при пустом низе и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">r_0=16</annotation></semantics></math>
+при равномерном. Имеется
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><msup><mi>m</mi><mn>2</mn></msup><msubsup><mi>r</mi><mn>0</mn><mi>m</mi></msubsup></mrow><annotation encoding="application/x-tex">9m^2r_0^m</annotation></semantics></math>
+слов. При фиксированной A разность чисел фаз
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+1,-1)</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,+1)</annotation></semantics></math>
+равна
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>r</mi><mn>0</mn><mrow><mi>m</mi><mo>−</mo><mn>2</mn></mrow></msubsup><annotation encoding="application/x-tex">r_0^{m-2}</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m\ge4</annotation></semantics></math>.
+Единственной фазе 12 нужны два нижних нуля, которые обеспечивают и
+обратное деление. Нижний ряд может запретить событие, никаких новых
+делений или склеек при этом не возникает. Равные маргинали однозначно
+задают кососимметричную часть таблицы размера
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math>
+по одному элементу. Множитель
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+от поворотов сокращается. Отсюда</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>r</mi><mn>0</mn><mrow><mi>m</mi><mo>−</mo><mn>2</mn></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>u</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>+</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> W_m(u)=r_0^{m-2}(u^{-1}-2+u). </annotation></semantics></math></p>
+<p>Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n\ge5</annotation></semantics></math>
+в коэффициент входят только
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=n-1,n,n+1</annotation></semantics></math>.
+После деления на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><msubsup><mi>r</mi><mn>0</mn><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">9n^2r_0^n</annotation></semantics></math>
+получаем</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msubsup><mi>r</mi><mn>0</mn><mrow><mi>−</mi><mn>3</mn></mrow></msubsup><mo>−</mo><mn>2</mn><msubsup><mi>r</mi><mn>0</mn><mrow><mi>−</mi><mn>2</mn></mrow></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>0</mn><mrow><mi>−</mi><mn>1</mn></mrow></msubsup></mrow><mrow><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex"> \delta_2(n)=\frac{r_0^{-3}-2r_0^{-2}+r_0^{-1}}{9n^2}. </annotation></semantics></math></p>
+<p>При пустом низе три вклада суммы сокращаются. При равномерном низе
+выходит
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4096</mn><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">25/(4096n^2)</annotation></semantics></math>.
+Формула учитывает разное число допустимых нижних записей при сдвиге
+средней длины. Это две точки ранее найденного закона
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(1-v)^2/(9n^2)</annotation></semantics></math>,
+где
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+означает вероятность пустой нижней клетки. На
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=3,4</annotation></semantics></math>
+тот же итог проверен отдельно. На
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math>
+пустой низ даёт
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>36</mn></mrow><annotation encoding="application/x-tex">-1/36</annotation></semantics></math>.</p>
+<h2 id="точный-расчёт-при-произвольном-числе-верхних-портов">Точный
+расчёт при произвольном числе верхних портов</h2>
+<p>Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">q=256</annotation></semantics></math>
+для равномерных байтов или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">q=16</annotation></semantics></math>
+для равномерного верха над пустым низом. Теперь
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Ω</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mi>q</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">|\Omega_m|=q^m</annotation></semantics></math>.
+После замены переменной
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>↦</mo><mi>R</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">z\mapsto Rz</annotation></semantics></math>
+во втором слагаемом</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munder><mo>∑</mo><mi>z</mi></munder><msup><mi>u</mi><mrow><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex"> W_m(u)=\frac1m\sum_z u^{\gamma(z)}\big[\gamma(R^{-1}z)-\gamma(Rz)\big]. </annotation></semantics></math></p>
+<p>Разность в скобках есть сумма по центрам. Симметрия по поворотам
+позволяет взять один центр без множителя
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1/m</annotation></semantics></math>.
+Для тройки
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>
+с индексами
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1,0,1</annotation></semantics></math>
+берём</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>c</mi><mrow><mi>−</mi><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>c</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>,</mo><msub><mi>z</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> \psi=c_0(R^{-1}z)-c_{-1}(Rz),\quad c_i(z)=c(z_i,z_{i+1}). </annotation></semantics></math></p>
+<p>Оба члена зависят лишь от тройки. Обозначим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>j</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>j</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">e=s(a)+s(b)+s(c)-j(a,b)-j(b,c)</annotation></semantics></math>.
+Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+— признаки возможного начала и конца склейки над пустым низом. Вычисляем
+четыре суммы по всем тройкам с весом
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi><msup><mi>u</mi><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">\psi u^e</annotation></semantics></math>
+и дополнительными множителями</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>l</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>l</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>j</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> 1,\quad l(c)+h(a),\quad l(c)h(a),\quad j(c,a). </annotation></semantics></math></p>
+<p>Их значения
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>,</mo><msub><mi>B</mi><mn>1</mn></msub><mo>,</mo><msub><mi>B</mi><mn>2</mn></msub><mo>,</mo><msub><mi>B</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">B_0,B_1,B_2,B_3</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">q=256</annotation></semantics></math>
+равны</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><mn>254</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mi>u</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex"> B_0=254(u-1)^2/u,\quad B_1=2(u-1)(16u-1)/u, </annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><msub><mi>B</mi><mn>3</mn></msub><mo>=</mo><mi>u</mi><mo>−</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex"> B_2=B_3=u-1. </annotation></semantics></math></p>
+<p>При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">q=16</annotation></semantics></math>
+константы 254 и 16 в первых двух формулах заменяются на 14 и 4. Для двух
+букв отождествляем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a=c</annotation></semantics></math>
+и учитываем обе границы один раз. В обоих случаях
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>2</mn></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">W_2=(u-1)^2/u</annotation></semantics></math>.
+При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math>
+обе величины бинарны и одинаково распределены, откуда
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W_1=0</annotation></semantics></math>.
+В контроле
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+все четыре суммы и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mn>2</mn></msub><annotation encoding="application/x-tex">W_2</annotation></semantics></math>
+обращаются в нуль.</p>
+<p><strong>Проверка конечных сумм.</strong> Скрипт bridge.py перебирает
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>64</mn><mn>3</mn></msup><annotation encoding="application/x-tex">64^3</annotation></semantics></math>
+либо
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>16</mn><mn>3</mn></msup><annotation encoding="application/x-tex">16^3</annotation></semantics></math>
+троек. Ненулевые цвета каждого нижнего порта объединяются с весом три,
+поскольку для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>
+и переноса существенна только занятость этого порта. Добавление
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+здесь излишне, так как оно сохраняет пустоту клетки и применяется
+снаружи пары операций в формулах для длин.</p>
+<p><strong>Продолжение любой длины.</strong> Положим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msup><mi>u</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=u^{-1}-1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=q+2(u-1)</annotation></semantics></math>.
+Вес цепочки из
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+оставшихся свободных букв равен
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Z</mi><mi>k</mi></msub><annotation encoding="application/x-tex">Z_k</annotation></semantics></math>
+с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_0=1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Z_k=0</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k&lt;0</annotation></semantics></math>.
+Разлагая вес каждого стыка как
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>d</mi><mspace width="0.167em"></mspace><mi>j</mi></mrow><annotation encoding="application/x-tex">1+d\,j</annotation></semantics></math>,
+получаем при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>k</mi></msub><mo>=</mo><mi>A</mi><msub><mi>Z</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>2</mn><mi>d</mi><msub><mi>Z</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex"> Z_k=A Z_{k-1}+2d Z_{k-2}. </annotation></semantics></math></p>
+<p>Выбранные склейки не перекрываются, каждая допускает ровно две пары
+букв. При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><mo>−</mo><mn>3</mn><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=m-3\ge0</annotation></semantics></math>
+добавляем возможные склейки на левом, правом либо обоих краях
+продолжения. При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>
+остаётся прямой стык крайних букв.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>m</mi></msub><mo>=</mo><msub><mi>B</mi><mn>0</mn></msub><msub><mi>Z</mi><mi>k</mi></msub><mo>+</mo><mi>d</mi><msub><mi>B</mi><mn>1</mn></msub><msub><mi>Z</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><msub><mi>B</mi><mn>2</mn></msub><msub><mi>Z</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>k</mi><mo>=</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>d</mi><msub><mi>B</mi><mn>3</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex"> W_m=B_0 Z_k+d B_1 Z_{k-1}+d^2 B_2 Z_{k-2}+[k=0]d B_3. </annotation></semantics></math></p>
+<p>Отсюда для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow></msub><msup><mi>x</mi><mi>m</mi></msup><msub><mi>W</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(x,u)=\sum_{m\ge1}x^m W_m(u)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><msub><mi>B</mi><mn>3</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>B</mi><mn>0</mn></msub><mo>+</mo><mi>d</mi><mi>x</mi><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><msup><mi>x</mi><mn>2</mn></msup><msub><mi>B</mi><mn>2</mn></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>A</mi><mi>x</mi><mo>−</mo><mn>2</mn><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex"> W(x,u)=x^2 W_2+x^3\left(d B_3+\frac{B_0+d x B_1+d^2 x^2 B_2}{1-A x-2d x^2}\right). </annotation></semantics></math></p>
+<p>При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">q=256</annotation></semantics></math>
+сокращение даёт две разные операции над одной функцией</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msubsup><mi>∂</mi><mi>u</mi><mn>2</mn></msubsup><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>226</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mn>256</mn><mi>x</mi></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex"> 3\partial_u^2 W(x,1)=\frac{6x^2(1-3x+226x^2)}{1-256x}, </annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>x</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>+</mo><mn>223</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mn>256</mn><mi>x</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex"> W(x,x)=\frac{x(1-x)^2(1-x+223x^2+x^3)}{1-256x}. </annotation></semantics></math></p>
+<p>Коэффициент при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>n</mi></msup><annotation encoding="application/x-tex">x^n</annotation></semantics></math>
+в первой строке делим на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>256</mn><mi>n</mi></msup><annotation encoding="application/x-tex">256^n</annotation></semantics></math>.
+Начиная с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=4</annotation></semantics></math>
+получаем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>97</mn><mspace width="0.167em"></mspace><mn>491</mn><mi>/</mi><msup><mn>2</mn><mn>30</mn></msup></mrow><annotation encoding="application/x-tex">97\,491/2^{30}</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\mathbb E[(p-f)^3]/n</annotation></semantics></math>.
+На
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n=2,3</annotation></semantics></math>
+значения равны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>32</mn><mspace width="0.167em"></mspace><mn>768</mn></mrow><annotation encoding="application/x-tex">3/32\,768</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>759</mn><mi>/</mi><mn>8</mn><mspace width="0.167em"></mspace><mn>388</mn><mspace width="0.167em"></mspace><mn>608</mn></mrow><annotation encoding="application/x-tex">759/8\,388\,608</annotation></semantics></math>.
+Во второй строке такое же деление даёт
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_2(n)</annotation></semantics></math>,
+с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">n=6</annotation></semantics></math>
+ровно
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>090</mn><mspace width="0.167em"></mspace><mn>389</mn><mspace width="0.167em"></mspace><mn>204</mn><mspace width="0.167em"></mspace><mn>225</mn><mi>/</mi><msup><mn>2</mn><mn>48</mn></msup></mrow><annotation encoding="application/x-tex">1\,090\,389\,204\,225/2^{48}</annotation></semantics></math>.
+При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">q=16</annotation></semantics></math>
+заменяем 256, 226 и 223 на 16, 10 и 7 соответственно. Тогда постоянные
+равны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>327</mn><mi>/</mi><mn>16</mn><mspace width="0.167em"></mspace><mn>384</mn></mrow><annotation encoding="application/x-tex">327/16\,384</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>889</mn><mspace width="0.167em"></mspace><mn>425</mn><mi>/</mi><mn>16</mn><mspace width="0.167em"></mspace><mn>777</mn><mspace width="0.167em"></mspace><mn>216</mn></mrow><annotation encoding="application/x-tex">889\,425/16\,777\,216</annotation></semantics></math>.</p>
+<p>Для обоих алфавитов при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n\ge4</annotation></semantics></math>
+получаем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>/</mi><mi>n</mi><mo>=</mo><mn>6</mn><msub><mi>δ</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\mathbb E[(p-f)^3]/n=6\delta_2(3)/q</annotation></semantics></math>.
+Это объясняет появление числителя
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>97</mn><mspace width="0.167em"></mspace><mn>491</mn><mo>=</mo><mn>194</mn><mspace width="0.167em"></mspace><mn>982</mn></mrow><annotation encoding="application/x-tex">2\cdot97\,491=194\,982</annotation></semantics></math>
+в прямом переборе второго шага на трёх узлах. В общем случае для
+восстановления
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_2(n)</annotation></semantics></math>
+нужен набор коэффициентов, одного кубического момента недостаточно.</p>
+<h2 id="контроли-и-область-вывода">Контроли и область вывода</h2>
+<p>Метод окон в windows.py независимо складывает вклады
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><msub><mi>c</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>R</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>c</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_i=c_i(R^{-1}z)-c_i(z)</annotation></semantics></math>.
+Каждый
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>
+имеет среднее нуль и зависит от трёх букв. В кубе при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">n\ge7</annotation></semantics></math>
+ненулевыми могут быть только тройки центров с двумя последовательными
+промежутками от 0 до 2. Остальной циклический промежуток больше двух и
+задаёт единственное начало. Случаи с одинаковыми, двумя разными или
+тремя разными центрами имеют кратность 1, 3, 6. Максимум семь букв.
+Суммы в int64 ограничены
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>⋅</mo><msup><mn>256</mn><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">8\cdot256^7</annotation></semantics></math>
+по абсолютной величине, окончательное сложение выполняется рационально.
+Оба расчёта используют одни правила перестройки, поэтому дополнительно
+проверены малые кольца на исходном C++.</p>
+<p>При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+сопряжение отражением и переносом A меняет направление, сохраняя длину.
+На симметричной по этому сопряжению подготовке вся совместная таблица
+равна транспонированной. Различие двух шагов отдельного состояния
+совместимо с этой симметрией. В
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+для рассмотренных мер нарушена симметрия <strong>совместной</strong>
+таблицы. Из этого не следуют абсолютная ориентация времени,
+монотонность, старение или физическая необратимость. Числа относятся к
+классическому кольцу гибрида 906.2. Когерентные состояния, Q7 и рост
+друзы в расчёт не входят.</p>
+</section></details>
+<footer>Основание работы　·　<a href="https://github.com/IgorSabirov/vm-lab/pull/333">гибрид 906.2</a>　·　<a href="https://github.com/IgorSabirov/vm-lab/blob/93cc5f231142b19551f50d15a15439c75e360fd9/analysis/R130_MECHANISMS_906_20270102/second.cc">исходный расчёт G и S</a>.<br>Работы 2 января 2027 г. «Где возникает асимметрия G» и «Знак прироста и накопленный разрыв» дают прежние односторонние сравнения. Новый расчёт фиксирует один средний кадр. Программы и данные сверок входят в комплект Now906.</footer>
+</main><script>
+const el=id=>document.getElementById(id);
+let law='G',current='12';
+
+const keys=['12','3','F','C','48','84','408'];
+const notes={'12':'Прямой ход склеивает 12. Обратный ход даёт 48, перенос собирает C, затем C делится.','C':'В будущее C делится. В прошлое склейка запрещена в обоих законах.','48':'При ходе назад цвета меняются, перенос собирает 3 и происходит деление.','84':'В будущее 84 склеивается в C. При ходе назад длина сохраняется.','408':'В обратном ходе после смены цветов и переноса получается 12. Пара склеивается.'};
+function pair(n,d,a,b){
+ function gamma(i,A,B){
+   if(i===0&&A===B&&A!==3)return 1;
+   if((i===1&&A===1&&B===1)||(i===n-1&&A===2&&B===2))return -1;
+   return 0;
+ }
+ const inv=(d===0&&law==='G')?[0,3,1,2]:[0,2,1,3];
+ return [gamma((d+n-1)%n,inv[a],inv[b]),gamma(d,a,b)];
+}
+function data(z){
+ const n=Number(el('size').value);
+ const states={'12':[1,1,1],'3':[0,1,1],'F':[0,3,3],'C':[0,2,2],'48':[1,2,2],'84':[n-1,2,2],'408':[2,2,2]};
+ return pair(n,...states[z]);
+}
+function render(){
+ const n=Number(el('size').value),[p,f]=data(current),a=Array.from({length:3},()=>[0,0,0]);
+ for(let j=0;j<n;j++)for(let A=1;A<=3;A++)for(let B=1;B<=3;B++){
+   const [u,v]=pair(n,j,A,B);a[u+1][v+1]++;
+ }
+ for(const s of ['G','S'])el('law'+s).setAttribute('aria-pressed',String(law===s));
+ for(const b of el('phases').children)b.setAttribute('aria-pressed',String(current===b.textContent));
+ el('prev').textContent=n+p;el('now').textContent=n;el('next').textContent=n+f;
+ el('note').textContent=notes[current]||(current==='3'?(law==='S'?'S даёт 3 → C при обратной перекраске. После переноса 84 склеивается. В будущее 3 делится.':'G даёт 3 → F при обратной перекраске. Склейка в прошлое исчезла. Деление в будущее сохранилось.'):(law==='S'?'В S оба соседних кадра той же длины.':'G даёт F → C при обратной перекраске. Теперь склейка в прошлое происходит здесь. Деления в будущее нет.'));
+ const sum=x=>x.reduce((u,v)=>u+v,0),lab=['−1','0','+1'];
+ let html='<thead><tr><th>p ↓　f →</th>'+lab.map(v=>'<th>'+v+'</th>').join('')+'<th>Σ</th></tr></thead><tbody>';
+ for(let i=0;i<3;i++){html+='<tr><th>'+lab[i]+'</th>';for(let j=0;j<3;j++){const cl=i===p+1&&j===f+1?'active':i===f+1&&j===p+1?'rev':'';html+='<td class="'+cl+'">'+a[i][j]+'</td>'}html+='<td class="sumcol">'+sum(a[i])+'</td></tr>'}
+ el('mat').innerHTML=html+'<tr class="sum"><th>Σ</th>'+[0,1,2].map(j=>'<td>'+sum(a.map(row=>row[j]))+'</td>').join('')+'<td>'+9*n+'</td></tr></tbody>';
+ el('desc').textContent='Число фаз в выбранной клетке — '+a[p+1][f+1]+', в зеркальной — '+a[f+1][p+1]+'. Всего фаз — '+9*n+'.';
+}
+for(const k of keys){const btn=document.createElement('button');btn.textContent=k;btn.onclick=()=>{current=k;render()};el('phases').appendChild(btn)}
+for(const l of ['S','G'])el('law'+l).onclick=()=>{law=l;render()};
+el('size').onchange=render;render();
+</script></body></html>
