@@ -1,0 +1,59 @@
+/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/inputs/primat/weak_rates/corrections.py:131: RuntimeWarning: overflow encountered in exp
+  * np.exp((np.pi * cfg.alphaem) / b)
+/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/inputs/primat/weak_rates/corrections.py:128: RuntimeWarning: invalid value encountered in multiply
+  return ((1. + Gamma / 2.)
+/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/inputs/primat/weak_rates/corrections.py:131: RuntimeWarning: overflow encountered in exp
+  * np.exp((np.pi * cfg.alphaem) / b)
+/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/inputs/primat/weak_rates/corrections.py:128: RuntimeWarning: invalid value encountered in multiply
+  return ((1. + Gamma / 2.)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/workspace/scratch/5ff117dd484b/Slice_906/bands.py", line 54, in build
+    else:compare=C.delta(val(base+z[label]),val(base))
+                         ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5ff117dd484b/Slice_906/bands.py", line 48, in val
+    def val(rate):return C.solve(name,weak=np.maximum(rate,1e-25))[:3]
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/core.py", line 51, in solve
+    z=E.solve('A',w=.02230,q=q,table=table,F=f,lam=1.,law=C.series('A',1,m)[:2],birth=C.begin if m&8 else 0.,details=True)[0]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp_vmjvnpn/work/engine.py", line 64, in solve
+    if ret or not np.isfinite(y).all() or min(y[:8])<0 or y[10]>1e-7:raise ValueError((ret,y))
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: (-9, array([-2.55244927, -2.15158581, -1.94169331, -1.80753295, -1.71655483,
+       -1.65527126, -1.61710665, -1.59873586, -1.59873586, -1.61710665,
+       -1.65527126, -1.71655483, -1.80753295, -1.94169331, -2.15158581,
+       -2.55244927]))
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/5ff117dd484b/Slice_906/bands.py", line 71, in <module>
+    data=list(pool.map(build,[(m,g) for g in [16,32,64] for m in ['H','QD']]))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+ValueError: (-9, array([-2.55244927, -2.15158581, -1.94169331, -1.80753295, -1.71655483,
+       -1.65527126, -1.61710665, -1.59873586, -1.59873586, -1.61710665,
+       -1.65527126, -1.71655483, -1.80753295, -1.94169331, -2.15158581,
+       -2.55244927]))

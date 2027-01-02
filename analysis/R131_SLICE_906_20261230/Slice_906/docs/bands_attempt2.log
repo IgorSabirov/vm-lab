@@ -1,0 +1,48 @@
+QD 16 split integral [('live', 350.00198836161525, -8.890218339274725e-06), ('fixed', 805.9824866345845, -1.5815253618711722e-05), ('fixed_minus_live', 455.98049826615625, -6.931735640591796e-06)]
+H 16 split integral [('live', 342.8287230745423, -8.783071393736464e-06), ('fixed', 795.5368949227316, -1.560708471970429e-05), ('fixed_minus_live', 452.7081718486517, -6.823671469646797e-06)]
+H 32 split integral [('live', 342.8287328680143, 1.0104005809807859e-06), ('fixed', 795.5369098165105, -7.133057806640863e-07), ('fixed_minus_live', 452.7081769447103, -1.7276128687626624e-06)]
+/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/inputs/primat/weak_rates/corrections.py:131: RuntimeWarning: overflow encountered in exp
+  * np.exp((np.pi * cfg.alphaem) / b)
+/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/inputs/primat/weak_rates/corrections.py:128: RuntimeWarning: invalid value encountered in multiply
+  return ((1. + Gamma / 2.)
+/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/inputs/primat/weak_rates/corrections.py:131: RuntimeWarning: overflow encountered in exp
+  * np.exp((np.pi * cfg.alphaem) / b)
+/workspace/scratch/5ff117dd484b/source/Tail_906/Nu_906/inputs/primat/weak_rates/corrections.py:128: RuntimeWarning: invalid value encountered in multiply
+  return ((1. + Gamma / 2.)
+QD 32 split integral [('live', 350.0019982406962, 9.888626095744257e-07), ('fixed', 805.9825017265558, -7.23282255421509e-07), ('fixed_minus_live', 455.98050347316985, -1.7247220398530771e-06)]
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/workspace/scratch/5ff117dd484b/Slice_906/bands.py", line 45, in build
+    assert np.isfinite(parts).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/5ff117dd484b/Slice_906/bands.py", line 74, in <module>
+    data=list(pool.map(build,[(m,g) for g in [16,32,64] for m in ['H','QD']]))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+AssertionError
