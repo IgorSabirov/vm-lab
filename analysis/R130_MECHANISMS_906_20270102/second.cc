@@ -115,11 +115,12 @@ struct Acc {
 static Acc tally(int n, int sign, int law) {
   Acc a;
   int u[8], w[8], b1[32], w1[32], b2[32], w2[32];
-  uint32_t codes = 1u << (8 * n); // 16^{2n} = 2^{8n}
-  for (uint32_t code = 0; code < codes; code++) {
-    uint32_t x = code;
-    for (int i = 0; i < n; i++) { u[i] = x & 15; x >>= 4; }
-    for (int i = 0; i < n; i++) { w[i] = x & 15; x >>= 4; }
+  // 16^{2n} = 2^{8n}. n=4 is 2^32, so the counter is 64-bit. n>4 is not this loop.
+  uint64_t codes = 1ull << (8 * n);
+  for (uint64_t code = 0; code < codes; code++) {
+    uint64_t x = code;
+    for (int i = 0; i < n; i++) { u[i] = int(x & 15); x >>= 4; }
+    for (int i = 0; i < n; i++) { w[i] = int(x & 15); x >>= 4; }
     int m1 = step(u, w, n, sign, law, b1, w1);
     int d1 = m1 - n;
     int m2 = step(b1, w1, m1, sign, law, b2, w2);
