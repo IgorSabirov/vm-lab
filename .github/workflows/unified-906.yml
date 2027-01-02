@@ -1,0 +1,94 @@
+name: Hybrid 906
+on:
+  pull_request:
+    paths:
+      - hybrid906.py
+      - analysis/R130_UNIFIED_906_20270101/**
+      - .github/workflows/unified-906.yml
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Recompute 906.1 tables, R131 and joint 906.3 experiments
+        default: true
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            analysis/R130_UNIFIED_906_20270101
+            analysis/R131_LAYERS_906_20261230/Layers_906/echo/base
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Assemble portable kit, including all pinned R131 inputs
+        run: |
+          python3 hybrid906.py pack --out Hybrid906_3.zip
+          unzip -q Hybrid906_3.zip -d kit
+          cd kit
+          sha256sum --quiet -c SHA256SUMS
+          python3 hybrid906.py --version
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: hybrid-906-kit
+          path: Hybrid906_3.zip
+          if-no-files-found: error
+          compression-level: 0
+      - name: Test the standalone copy on both time rays
+        working-directory: kit
+        run: |
+          python3 -m pip install -r analysis/R130_UNIFIED_906_20270101/requirements.txt
+          HISTORY=analysis/R130_UNIFIED_906_20270101/joint/history
+          bash "$HISTORY/restore_history.sh" tables both "$RUNNER_TEMP/verify906"
+          python3 "$HISTORY/check_weights.py"
+          python3 -m unittest -v analysis.R130_UNIFIED_906_20270101.test_entry
+          python3 -m unittest discover -v -s analysis/R130_UNIFIED_906_20270101/joint -t . -p 'test_*.py'
+      - name: Rebuild both signs, four masks and independent readings
+        working-directory: kit
+        env:
+          FULL_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
+        run: |
+          MODE=validation
+          OPTIONS=--validation
+          if [ "$FULL_RUN" = true ]; then
+            MODE=full
+            OPTIONS=
+          fi
+          python3 hybrid906.py joint-rebuild $OPTIONS --jobs 3 --raw --out results906/readout
+          python3 -m analysis.R130_UNIFIED_906_20270101.joint.test_reference results906/readout "$MODE"
+          if [ "$MODE" = full ]; then
+            HISTORY=analysis/R130_UNIFIED_906_20270101/joint/history
+            python3 "$HISTORY/check_weights.py" results906/readout/weights.csv
+            JOBS=3 bash "$HISTORY/restore_history.sh" full both "$RUNNER_TEMP/replay906"
+          fi
+      - name: Verify reversible operators and tagged orbits
+        if: github.event_name == 'pull_request' || !inputs.full
+        working-directory: kit
+        run: |
+          python3 hybrid906.py check
+          python3 hybrid906.py tags
+      - name: Rebuild all tables
+        if: github.event_name == 'workflow_dispatch' && inputs.full
+        working-directory: kit
+        env:
+          R131_REBUILD_CLOCKS: "1"
+        run: |
+          python3 hybrid906.py all --jobs 4 --out results906
+          python3 hybrid906.py joint-all --jobs 4 --out results906/joint
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: success()
+        with:
+          name: hybrid-906-checks
+          path: kit/results906/
+          if-no-files-found: error
+          retention-days: 14
