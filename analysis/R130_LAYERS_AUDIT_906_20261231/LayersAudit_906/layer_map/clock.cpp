@@ -1,0 +1,43 @@
+#define main original_main
+#include "full.cpp"
+#undef main
+struct H{size_t operator()(const R&v) const noexcept{return ((v.a*8191+v.b)*524287+v.c)*65537+v.d+v.n;}};
+bool operator==(const R&v,const R&w){return v.a==w.a&&v.b==w.b&&v.c==w.c&&v.d==w.d&&v.n==w.n;}
+int main(int argc,char **argv){
+ ifstream in(argv[1]);string l;getline(in,l);int i=0;
+ set<int>sel;int j;while(cin>>j)sel.insert(j);
+ cout<<"row,hit,high,cost,plan"<<endl;
+ while(getline(in,l)){
+   if(!sel.count(++i))continue;
+   istringstream f(l);string a[6];for(auto&q:a)getline(f,q,',');
+   R x=R::parse(a[3]),y=R::parse(a[4]);
+   struct Plan{int cost;string acts;};using M=unordered_map<R,Plan,H>;
+   M prev,tmp;prev.emplace(y,Plan{0,""});int peak=0,hit=0;Plan match{-1,""};
+   for(int t=0;t<36;t++){
+     tmp.clear();auto C=x.cmd(-1);x.step(C,-1);
+     for(const auto &[z,path]:prev){
+       auto u=z.cmd(-1);if(u.countE!=C.countE)continue;
+       R w=z;w.I(u);if(w.n>31){hit=-2;break;}
+       w.L(-1);U pos=w.A()&w.B(),m=t?((pos&w.b)|((pos&w.d)<<32)):0;
+       for(U sub=m;;sub=(sub-1)&m){
+         R v=w;v.a^=uint32_t(sub);v.c^=sub>>32;v.Q(-1);
+         int k=path.cost+pc(sub);auto it=tmp.find(v);
+         if(it==tmp.end()||it->second.cost>k){
+          string record=path.acts;
+          if(sub){record+=to_string(t)+"@";
+           for(U p=sub;p;p&=p-1){int h=__builtin_ctzll(p);record+=to_string(h%32)+(h<32?"A":"B");}
+           record+="/";
+          }
+          tmp[v]={k,record};
+          if(v.rot(x)&&(match.cost<0||k<match.cost)){hit=t+1;match=tmp[v];}
+         }
+         if(!sub)break;
+       }
+     }
+     peak=max(peak,int(tmp.size()));if(hit)break;
+     if(peak>160000){hit=-1;break;}
+     prev.swap(tmp);
+   }
+   cout<<i<<","<<hit<<","<<peak<<","<<match.cost<<","<<match.acts<<endl;
+ }
+}
