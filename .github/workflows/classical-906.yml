@@ -1,0 +1,52 @@
+name: Classical 906
+on:
+  pull_request:
+    paths:
+      - analysis/R130_MECHANISMS_906_20270102/**
+      - .github/workflows/classical-906.yml
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Rebuild classical ring certificates or generate long series
+        default: full
+        type: choice
+        options: [check, full, ring4, long]
+permissions:
+  contents: read
+jobs:
+  classical:
+    runs-on: ubuntu-latest
+    env:
+      MODE: ${{ inputs.mode || 'check' }}
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "1"
+      FOURTH_JOBS: "4"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            analysis/R130_MECHANISMS_906_20270102
+            analysis/R130_UNIFIED_906_20270101
+            analysis/R130_ZERO_906_20270101
+            analysis/R130_NOW_906_20270102/Now906
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Verify the selected calculations
+        working-directory: analysis/R130_MECHANISMS_906_20270102
+        run: |
+          python3 -m pip install --only-binary=:all: -r requirements.txt
+          time bash reproduce.sh "$MODE" "$RUNNER_TEMP/outputs906"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: classical-906-${{ env.MODE }}
+          path: |
+            ${{ runner.temp }}/outputs906/**/*.csv
+            ${{ runner.temp }}/outputs906/**/*.log
+            ${{ runner.temp }}/outputs906/**/*.txt
+            ${{ runner.temp }}/outputs906/**/*.npz
+            ${{ runner.temp }}/outputs906/**/*.json
+          if-no-files-found: error
+          retention-days: 14
