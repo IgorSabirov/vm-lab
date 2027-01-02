@@ -7,8 +7,8 @@
 | Раздел | Число путей |
 |---|---:|
 | Основная ветка | 250 |
-| В открытых PR вне main | 75 |
-| На боковых ветках вне main и открытых PR | 41 |
+| В открытых PR вне main | 76 |
+| На боковых ветках вне main и открытых PR | 40 |
 | Закрытые PR без слияния | 0 |
 | Только в истории main | 0 |
 | Из прежних снимков | 0 |
@@ -59,7 +59,8 @@ analysis — 180 · candidate — 1 · document — 9 · experiment — 7 · inv
 | [analysis/R130\_GEN\_CORR\_906\_20261230](https://github.com/IgorSabirov/vm-lab/tree/e49cdba4a27d252d38288943e9659cbdc4f4ed7e/analysis/R130_GEN_CORR_906_20261230) | analysis | [#314](https://github.com/IgorSabirov/vm-lab/pull/314) · вложений 2 |
 | [analysis/R130\_HYBRID\_MEMORY\_906\_20261231](https://github.com/IgorSabirov/vm-lab/tree/c3469142534b7cf76aca5e8e5392322786c299b6/analysis/R130_HYBRID_MEMORY_906_20261231) | analysis | [#325](https://github.com/IgorSabirov/vm-lab/pull/325) · вложений 1 |
 | [analysis/R130\_LAYERS\_AUDIT\_906\_20261231](https://github.com/IgorSabirov/vm-lab/tree/c3469142534b7cf76aca5e8e5392322786c299b6/analysis/R130_LAYERS_AUDIT_906_20261231) | analysis | [#325](https://github.com/IgorSabirov/vm-lab/pull/325) · вложений 1 |
-| [analysis/R130\_ZERO\_906\_20270101](https://github.com/IgorSabirov/vm-lab/tree/b039e9c9ff35d2243f03587ffefd843fda858dba/analysis/R130_ZERO_906_20270101) | analysis | [#326](https://github.com/IgorSabirov/vm-lab/pull/326) · вложений 1 |
+| [analysis/R130\_MECHANISMS\_906\_20270102](https://github.com/IgorSabirov/vm-lab/tree/c3fdc282acf74693e6b7d71038f5e478116db083/analysis/R130_MECHANISMS_906_20270102) | analysis | [#335](https://github.com/IgorSabirov/vm-lab/pull/335) |
+| [analysis/R130\_ZERO\_906\_20270101](https://github.com/IgorSabirov/vm-lab/tree/c3fdc282acf74693e6b7d71038f5e478116db083/analysis/R130_ZERO_906_20270101) | analysis | [#335](https://github.com/IgorSabirov/vm-lab/pull/335) · [#326](https://github.com/IgorSabirov/vm-lab/pull/326) · вложений 1 |
 | [analysis/R131\_ARRIGHI\_PROFUMO\_20261216](https://github.com/IgorSabirov/vm-lab/tree/08126f1d008d1c273a1b3b1fcc941db7687609b4/analysis/R131_ARRIGHI_PROFUMO_20261216) | analysis | [#288](https://github.com/IgorSabirov/vm-lab/pull/288) |
 | [analysis/R131\_BBN\_CLASS\_158\_20261227](https://github.com/IgorSabirov/vm-lab/tree/a3c9d0300e71a3408e6d4b1ab642b46bdd54d56a/analysis/R131_BBN_CLASS_158_20261227) | analysis | [#296](https://github.com/IgorSabirov/vm-lab/pull/296) · вложений 2 |
 | [analysis/R131\_HYBRID\_CHANNEL\_906\_20261231](https://github.com/IgorSabirov/vm-lab/tree/c3469142534b7cf76aca5e8e5392322786c299b6/analysis/R131_HYBRID_CHANNEL_906_20261231) | analysis | [#325](https://github.com/IgorSabirov/vm-lab/pull/325) |
@@ -378,7 +379,6 @@ analysis — 180 · candidate — 1 · document — 9 · experiment — 7 · inv
 | [analysis/INTEGRATED\_SCOPE\_REPAIR\_20261107](https://github.com/IgorSabirov/vm-lab/tree/f5e2e47baea7225626a530a8c123e9457a79d263/analysis/INTEGRATED_SCOPE_REPAIR_20261107) | analysis | — |
 | [analysis/INTEGRATED\_SCOPE\_VALIDATION\_20261108](https://github.com/IgorSabirov/vm-lab/tree/f5e2e47baea7225626a530a8c123e9457a79d263/analysis/INTEGRATED_SCOPE_VALIDATION_20261108) | analysis | — |
 | [analysis/K\_PROOF\_REVISION\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/K_PROOF_REVISION_20261109) | analysis | — |
-| [analysis/R130\_MECHANISMS\_906\_20270102](https://github.com/IgorSabirov/vm-lab/tree/93cc5f231142b19551f50d15a15439c75e360fd9/analysis/R130_MECHANISMS_906_20270102) | analysis | — |
 | [analysis/R144\_SYMMETRY\_UNIFICATION](https://github.com/IgorSabirov/vm-lab/tree/62185cd506986bcde82875c33ba578f23f219c0a/analysis/R144_SYMMETRY_UNIFICATION) | analysis | — |
 | [analysis/THREE\_PARTICLE\_GENERATIONS\_20261117](https://github.com/IgorSabirov/vm-lab/tree/b2355b25b603450c05cabdda29caa23c3419a3c4/analysis/THREE_PARTICLE_GENERATIONS_20261117) | analysis | — |
 | [analysis/U008\_CAUSAL\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/U008_CAUSAL_20261109) | analysis | — |
