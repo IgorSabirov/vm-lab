@@ -1,19 +1,20 @@
 # vm-lab · Рабочая очередь
 
-**Открыто 174** · Задачи 73 · PR 101 · Черновики PR 50 · Всего с архивом 333
+**Открыто 175** · Задачи 73 · PR 102 · Черновики PR 50 · Всего с архивом 334
 
 [HTML с поиском](https://github.com/IgorSabirov/vm-lab/raw/refs/heads/vm-lab-board/VM_Lab.html?download=1) · [Скачать ZIP](https://github.com/IgorSabirov/vm-lab/archive/refs/heads/vm-lab-board.zip) · [Данные](board.json) · [Обновления](https://github.com/IgorSabirov/vm-lab/actions/workflows/board.yml) · [Как устроена доска](https://github.com/IgorSabirov/vm-lab/blob/main/infra/BOARD.md)
 
-Снимок данных от 2027-01-02 00:13:29 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
+Снимок данных от 2027-01-02 08:16:18 UTC. Статусы из Issues и PR. Научную приёмку эта таблица не определяет.
 
 [Открытые PR](#pulls) · [Задачи](#tasks) · [Сверка](#review) · [Архив](#archive)
 
 <a name="pulls"></a>
 
-## Открытые PR · 101
+## Открытые PR · 102
 
 Номер | Состояние | Тема | Дата (UTC)
 ---|---|---|---
+[#334](https://github.com/IgorSabirov/vm-lab/pull/334) | Открыто | R130 &#183; Now906 &#8212; асимметрия прошлого и будущего одного кадра&#44; генеалогия и восстановление данных | 2027-01-02
 [#333](https://github.com/IgorSabirov/vm-lab/pull/333) | Открыто | R130 &#47; R131 &#183; Гибрид 906&#46;2 &#8212; кольцо Арриги &#8212; Власова&#44; Q7 и рост друзы | 2027-01-01
 [#329](https://github.com/IgorSabirov/vm-lab/pull/329) | Открыто | ToV &#183; Cycle906 &#8212; как внутренние флуктуации различают одну и три реализации | 2027-01-01
 [#326](https://github.com/IgorSabirov/vm-lab/pull/326) | Открыто | R130 &#183; Zero906 &#8212; нулевой срез&#44; восстановление памяти и полный перебор в GitHub Actions | 2027-01-01
