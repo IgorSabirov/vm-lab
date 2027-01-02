@@ -59,7 +59,7 @@ analysis — 179 · candidate — 1 · document — 9 · experiment — 7 · inv
 | [analysis/R130\_GEN\_CORR\_906\_20261230](https://github.com/IgorSabirov/vm-lab/tree/e49cdba4a27d252d38288943e9659cbdc4f4ed7e/analysis/R130_GEN_CORR_906_20261230) | analysis | [#314](https://github.com/IgorSabirov/vm-lab/pull/314) · вложений 2 |
 | [analysis/R130\_HYBRID\_MEMORY\_906\_20261231](https://github.com/IgorSabirov/vm-lab/tree/c3469142534b7cf76aca5e8e5392322786c299b6/analysis/R130_HYBRID_MEMORY_906_20261231) | analysis | [#325](https://github.com/IgorSabirov/vm-lab/pull/325) · вложений 1 |
 | [analysis/R130\_LAYERS\_AUDIT\_906\_20261231](https://github.com/IgorSabirov/vm-lab/tree/c3469142534b7cf76aca5e8e5392322786c299b6/analysis/R130_LAYERS_AUDIT_906_20261231) | analysis | [#325](https://github.com/IgorSabirov/vm-lab/pull/325) · вложений 1 |
-| [analysis/R130\_UNIFIED\_906\_20270101](https://github.com/IgorSabirov/vm-lab/tree/0de95802a3ad2c0bb40299b2e634b03fd53b5124/analysis/R130_UNIFIED_906_20270101) | analysis | [#333](https://github.com/IgorSabirov/vm-lab/pull/333) |
+| [analysis/R130\_UNIFIED\_906\_20270101](https://github.com/IgorSabirov/vm-lab/tree/bcd25418df63311bed44e7916ceee0f63a0c5c9a/analysis/R130_UNIFIED_906_20270101) | analysis | [#333](https://github.com/IgorSabirov/vm-lab/pull/333) |
 | [analysis/R130\_ZERO\_906\_20270101](https://github.com/IgorSabirov/vm-lab/tree/b039e9c9ff35d2243f03587ffefd843fda858dba/analysis/R130_ZERO_906_20270101) | analysis | [#326](https://github.com/IgorSabirov/vm-lab/pull/326) · вложений 1 |
 | [analysis/R131\_ARRIGHI\_PROFUMO\_20261216](https://github.com/IgorSabirov/vm-lab/tree/08126f1d008d1c273a1b3b1fcc941db7687609b4/analysis/R131_ARRIGHI_PROFUMO_20261216) | analysis | [#288](https://github.com/IgorSabirov/vm-lab/pull/288) |
 | [analysis/R131\_BBN\_CLASS\_158\_20261227](https://github.com/IgorSabirov/vm-lab/tree/a3c9d0300e71a3408e6d4b1ab642b46bdd54d56a/analysis/R131_BBN_CLASS_158_20261227) | analysis | [#296](https://github.com/IgorSabirov/vm-lab/pull/296) · вложений 2 |
@@ -364,7 +364,7 @@ analysis — 179 · candidate — 1 · document — 9 · experiment — 7 · inv
 | [PROJECT\_BRIEF.md](https://github.com/IgorSabirov/vm-lab/blob/556736fd5c6b23c22b24751accab63932a7c4825/PROJECT_BRIEF.md) | document | — |
 | [SQRT.md](https://github.com/IgorSabirov/vm-lab/blob/e55f75a598d26cc39f1d2f2733e6efdf78a1fa69/SQRT.md) | document | — |
 | [SQRT\_RUNTIME.md](https://github.com/IgorSabirov/vm-lab/blob/e55f75a598d26cc39f1d2f2733e6efdf78a1fa69/SQRT_RUNTIME.md) | document | — |
-| [VM\_Lab.html](https://github.com/IgorSabirov/vm-lab/blob/23ffcc8e9c4f6848e61d423cfd3ed35858de7f87/VM_Lab.html) | document | — |
+| [VM\_Lab.html](https://github.com/IgorSabirov/vm-lab/blob/717b92bde26f40cd2063d0ce0019c37bbb95d5d3/VM_Lab.html) | document | — |
 | [analysis/ADD\_AUTHOR\_CORRESPONDENCE\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/ADD_AUTHOR_CORRESPONDENCE_20261109) | analysis | — |
 | [analysis/ADD\_DICHOTOMY\_SYMMETRY\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/ADD_DICHOTOMY_SYMMETRY_20261109) | analysis | — |
 | [analysis/ADD\_NEIGHBOR\_REVIEW\_20261109](https://github.com/IgorSabirov/vm-lab/tree/b919e64ad89a5afe2c395a0218895c856088c57d/analysis/ADD_NEIGHBOR_REVIEW_20261109) | analysis | — |
