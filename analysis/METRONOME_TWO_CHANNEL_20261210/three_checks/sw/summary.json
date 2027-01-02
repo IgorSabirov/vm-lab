@@ -1,0 +1,86 @@
+{
+  "M": 0.5928,
+  "tau": 0.005,
+  "tol": 0.001,
+  "nominal_width_m": 1e-06,
+  "nominal_velocity_m_s": 0.0001,
+  "readout_rms_m": 1e-07,
+  "widths_m": [
+    1.005291324480558e-06,
+    1.1241176518649286e-06
+  ],
+  "independent_lower_M_point": 2.332987799017129e-25,
+  "lower_M_simultaneous95": 2.312582763030179e-25,
+  "w4": [
+    {
+      "case": "sham",
+      "delta_var_m2_ci": [
+        -2.7153688984126454e-15,
+        -1.8282698962989e-14,
+        1.2851961166163708e-14
+      ],
+      "calibration_noise_delta": [
+        -1.3206057588114571e-17,
+        -1.3777860752254436e-16,
+        1.1136649234631522e-16
+      ],
+      "noise_state_pearson": -0.005665180176209311
+    },
+    {
+      "case": "fault_second_rms_x2",
+      "delta_var_m2_ci": [
+        2.607580256506489e-14,
+        1.031954599156725e-14,
+        4.183205913856253e-14
+      ],
+      "calibration_noise_delta": [
+        3.004615387204502e-14,
+        2.968307445856036e-14,
+        3.040923328552968e-14
+      ],
+      "noise_state_pearson": -0.005665180176209311
+    },
+    {
+      "case": "second_kick_calibration_0.0",
+      "rms_velocity_scale": 8.894836518607932e-28,
+      "corr_kick_state": [
+        0.004995501846329366,
+        0.0006867935333726899
+      ],
+      "corr_kick_squared_state": [
+        -0.0014263352930821032,
+        0.004786153206377546
+      ],
+      "difference_normalized_kick_variance_ci": [
+        0.0031136125407000836,
+        -0.009224449410342875,
+        0.015451674491743042
+      ]
+    },
+    {
+      "case": "second_kick_calibration_0.2",
+      "rms_velocity_scale": 8.894836518607932e-28,
+      "corr_kick_state": [
+        0.006087424036990929,
+        8.178112583804824e-05
+      ],
+      "corr_kick_squared_state": [
+        0.2536517422584894,
+        0.25481998858444943
+      ],
+      "difference_normalized_kick_variance_ci": [
+        0.00028155452744593745,
+        -0.014772018234206341,
+        0.015335127289098216
+      ]
+    },
+    {
+      "case": "state_dependent_noise_0.0",
+      "corr_squared_noise_and_state": -0.003339304426048051
+    },
+    {
+      "case": "state_dependent_noise_0.2",
+      "corr_squared_noise_and_state": 0.24941549143620684
+    }
+  ]
+}
